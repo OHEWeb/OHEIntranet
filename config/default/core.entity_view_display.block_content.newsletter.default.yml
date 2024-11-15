@@ -1,0 +1,33 @@
+uuid: 782be8c9-7b6b-4f62-a6ec-ad9ceebd9499
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.newsletter
+    - field.field.block_content.newsletter.body
+    - field.field.block_content.newsletter.field_form_embed
+  module:
+    - text
+_core:
+  default_config_hash: vgiFDVoff7yRTExbwC8EvAVg7D-8DWzVwP_b0d-oLmY
+id: block_content.newsletter.default
+targetEntityType: block_content
+bundle: newsletter
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_form_embed:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

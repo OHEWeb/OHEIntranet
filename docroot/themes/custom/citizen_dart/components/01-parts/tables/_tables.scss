@@ -1,0 +1,16 @@
+/* ===============
+	 TABLES
+============== */
+@use '../../00-base' as *;
+
+/* TABLE STYLING
+-------------------- */
+.text-with-summary,
+.text-long,
+.view-content,
+.webform-submission-form {
+  table {
+    @include table;
+    margin-bottom: $spaceMd;
+  }
+}

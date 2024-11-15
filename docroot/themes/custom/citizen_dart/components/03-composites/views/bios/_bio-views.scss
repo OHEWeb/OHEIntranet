@@ -1,0 +1,52 @@
+/* ==================
+    BIOS VIEWS
+==================== */
+
+@use '../../../00-base' as *;
+
+/* ALL BIOS
+------------- */
+.bios.all-bios {
+  .view {
+    padding-bottom: $elementSpace;
+  }
+
+  .view-content {
+    margin-bottom: -$spaceLg;
+    @include bleed(padding, 40px);
+  }
+
+  .views-row {
+    text-align: center;
+
+    &:not(:last-child) {
+      margin-bottom: $spaceMd;
+    }
+
+    @include smallTab {
+      width: 50%;
+    }
+
+    @include tab {
+      width: 33.33%;
+    }
+
+    @include desk {
+      width: 25%;
+    }
+  }
+
+  .node-teaser {
+    display: block;
+  }
+
+  .node-field-image {
+    margin-bottom: $spaceXs;
+    padding-right: 0;
+  }
+
+  .node-field-title {
+    @include heading4;
+    margin-bottom: $spaceXxs;
+  }
+}

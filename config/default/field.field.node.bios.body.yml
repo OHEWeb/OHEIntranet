@@ -1,0 +1,28 @@
+uuid: 92772198-587a-4c51-82ac-68757d47a4eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - filter.format.basic_html
+    - node.type.bios
+  module:
+    - text
+_core:
+  default_config_hash: ldbS166HAOcyxQxVK-JURxvfw5YOpoxlhz9WCrHEI9M
+id: node.bios.body
+field_name: body
+entity_type: node
+bundle: bios
+label: Bio
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats:
+    - basic_html
+field_type: text_with_summary

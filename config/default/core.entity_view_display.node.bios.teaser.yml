@@ -1,0 +1,54 @@
+uuid: a02b1ccf-d497-4a8f-831d-2fb813c6530f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.bios.body
+    - field.field.node.bios.field_bio_order
+    - field.field.node.bios.field_email
+    - field.field.node.bios.field_first_name
+    - field.field.node.bios.field_image
+    - field.field.node.bios.field_last_name
+    - field.field.node.bios.field_list_widget
+    - field.field.node.bios.field_meta_description
+    - field.field.node.bios.field_phone
+    - field.field.node.bios.field_position
+    - node.type.bios
+  module:
+    - user
+_core:
+  default_config_hash: GcMFOKkHknTq5Z-NOeMq3iF5l6xpiMQeQmzC-qaGt3Y
+id: node.bios.teaser
+targetEntityType: node
+bundle: bios
+mode: teaser
+content:
+  field_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: square
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_position:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  body: true
+  field_bio_order: true
+  field_email: true
+  field_first_name: true
+  field_last_name: true
+  field_list_widget: true
+  field_meta_description: true
+  field_phone: true
+  links: true
+  search_api_excerpt: true

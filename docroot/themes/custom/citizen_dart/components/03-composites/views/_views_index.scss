@@ -1,0 +1,12 @@
+/* ==================
+    global views settings
+==================== */
+
+//no code should be added to index files
+
+@forward 'general-views';
+@forward 'bios/bio-views';
+@forward 'events/event-views';
+@forward 'news/news-views';
+@forward 'search/search';
+@forward 'support-search/support-search';

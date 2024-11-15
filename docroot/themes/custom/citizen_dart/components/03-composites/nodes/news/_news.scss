@@ -1,0 +1,36 @@
+/* =============
+   NEWS NODE
+================ */
+
+@use '../../../00-base' as *;
+
+.node-news {
+  @include auto;
+  max-width: $contentStop;
+
+  .block-field.block-title {
+    max-width: 100%;
+
+    h1 {
+      text-align: left;
+    }
+  }
+
+  .block-created {
+    @include metaText;
+  }
+}
+
+.node-news.node-teaser {
+  .date {
+    @include metaText;
+    margin-bottom: $spaceXxs;
+  }
+}
+
+.node-news.node-listing {
+  .date {
+    @include metaText;
+    margin-bottom: $spaceXxs;
+  }
+}

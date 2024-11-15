@@ -1,0 +1,169 @@
+uuid: b3c2ab3f-4d52-4b2c-b35f-4dc6d9673b00
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - field.storage.node.field_exclude_search
+    - field.storage.node.field_meta_description
+    - search_api.server.local
+  module:
+    - node
+    - search_api
+_core:
+  default_config_hash: t2DsQd4U0dH3PyvGMWVR6HHEBwqdBqnnnMyMMGpL9EE
+id: nodes
+name: Content
+description: 'Search settings for nodes, paragraphs, terms.'
+read_only: false
+field_settings:
+  body:
+    label: Body
+    datasource_id: 'entity:node'
+    property_path: body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.body
+  field_exclude_search:
+    label: 'Exclude from Site Search'
+    datasource_id: 'entity:node'
+    property_path: field_exclude_search
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_exclude_search
+  field_meta_description:
+    label: 'Meta Description'
+    datasource_id: 'entity:node'
+    property_path: field_meta_description
+    type: text
+    boost: 8.0
+    dependencies:
+      config:
+        - field.storage.node.field_meta_description
+  title:
+    label: Title
+    datasource_id: 'entity:node'
+    property_path: title
+    type: text
+    boost: 21.0
+    dependencies:
+      module:
+        - node
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: true
+      selected:
+        - bios
+        - event
+        - news
+        - support_book
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  html_filter:
+    weights:
+      preprocess_index: -47
+      preprocess_query: -47
+    all_fields: false
+    fields:
+      - body
+    title: true
+    alt: true
+    tags:
+      b: 2
+      h1: 5
+      h2: 3
+      h3: 2
+      h4: 2
+      h5: 2
+      h6: 2
+      strong: 2
+  ignore_character:
+    weights:
+      preprocess_index: -44
+      preprocess_query: -43
+    all_fields: true
+    fields:
+      - body
+      - field_meta_description
+      - title
+    ignorable: "['¿¡!?,.:;]"
+    ignorable_classes:
+      - Pc
+      - Pd
+      - Pe
+      - Pf
+      - Pi
+      - Po
+      - Ps
+  ignorecase:
+    weights:
+      preprocess_index: -48
+      preprocess_query: -48
+    all_fields: true
+    fields:
+      - body
+      - field_meta_description
+      - title
+  language_with_fallback: {  }
+  rendered_item: {  }
+  stemmer:
+    weights:
+      preprocess_index: -46
+      preprocess_query: -46
+    all_fields: true
+    fields:
+      - body
+      - field_meta_description
+      - title
+    exceptions:
+      mexican: mexic
+      texan: texa
+  tokenizer:
+    weights:
+      preprocess_index: -49
+      preprocess_query: -49
+    all_fields: true
+    fields:
+      - body
+      - field_meta_description
+      - title
+    spaces: ''
+    ignored: ._-
+    overlap_cjk: 1
+    minimum_word_size: '3'
+  transliteration:
+    weights:
+      preprocess_index: -50
+      preprocess_query: -50
+    all_fields: true
+    fields:
+      - body
+      - field_meta_description
+      - title
+  type_boost:
+    weights:
+      preprocess_index: -45
+    boosts:
+      'entity:node':
+        datasource_boost: 1.0
+        bundle_boosts:
+          landing_page: 5.0
+          page: 3.0
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  index_directly: true
+  track_changes_in_references: true
+server: local

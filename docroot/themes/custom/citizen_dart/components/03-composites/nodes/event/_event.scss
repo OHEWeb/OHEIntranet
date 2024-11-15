@@ -1,0 +1,30 @@
+/* =============
+   EVENT NODE
+================ */
+
+@use '../../../00-base' as *;
+
+.node-event {
+  max-width: $contentStop;
+  @include auto;
+
+  .block-field.block-title {
+    max-width: 100%;
+
+    h1 {
+      text-align: left;
+    }
+  }
+
+  .block-field-dates {
+    @include metaText;
+  }
+
+  &.node-teaser,
+  &.node-listing {
+    .field-dates {
+      @include metaText;
+      margin-bottom: $spaceSm;
+    }
+  }
+}
