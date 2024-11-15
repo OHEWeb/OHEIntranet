@@ -14,11 +14,9 @@
         "acquia/drupal-environment-detector": "^1",
         "acquia/drupal-recommended-settings": "^1.0",
         "acquia/memcache-settings": "^1",
+        "bower-asset/lazysizes": "^5.1",
         "composer/installers": "^2.1",
         "cweagans/composer-patches": "^1.6",
-        "drupal/config_sync_without_site_uuid": "^1.0@beta",
-        "drupal/core-composer-scaffold": "^10",
-        "drupal/core-recommended": "^10",
         "drupal/addanother": "^1.0",
         "drupal/address": "^2.0",
         "drupal/admin_toolbar": "^3.0",
@@ -33,7 +31,10 @@
         "drupal/config_filter": "^2.0",
         "drupal/config_ignore": "^3.0",
         "drupal/config_split": "^2.0",
+        "drupal/config_sync_without_site_uuid": "^1.0@beta",
+        "drupal/core-composer-scaffold": "^10",
         "drupal/core-project-message": "10.3.*",
+        "drupal/core-recommended": "^10",
         "drupal/crop": "^2.1",
         "drupal/ctools": "^4.0",
         "drupal/default_content": "^2.0",
@@ -54,7 +55,7 @@
         "drupal/image_style_quality": "^1.4",
         "drupal/jquery_ui_draggable": "^2.0",
         "drupal/layout_paragraphs": "^2.0",
-        "drupal/lazy": "^4.0",
+        "drupal/lazy": "^3.0",
         "drupal/linkit": "^6.0",
         "drupal/masquerade": "^2.0",
         "drupal/media_entity_file_replace": "^1.0",
@@ -179,12 +180,16 @@
         },
         "patches": {}
     },
-    "repositories": {
-        "drupal": {
+    "repositories": [
+        {
             "type": "composer",
             "url": "https://packages.drupal.org/8"
+        },
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
         }
-    },
+    ],
     "minimum-stability": "dev",
     "prefer-stable": true,
     "scripts": {
