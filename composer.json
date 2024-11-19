@@ -85,6 +85,7 @@
         "drupal/xmlsitemap": "^1.0",
         "drush-ops/behat-drush-endpoint": "^9.4",
         "drush/drush": "^12",
+        "justinrainbow/json-schema": "^6.0",
         "oomphinc/composer-installers-extender": "^2.0"
     },
     "require-dev": {
