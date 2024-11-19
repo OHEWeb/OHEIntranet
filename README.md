@@ -1,6 +1,6 @@
 Acquia Drupal Recommended Project
 ====
-
+EC
 This is a project template providing a great out-of-the-box experience for new
 Drupal 10 projects hosted on Acquia. It is based on the [Drupal Recommended
 Project](https://github.com/drupal/recommended-project/tree/9.0.x), with the
