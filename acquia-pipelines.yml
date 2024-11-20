@@ -53,14 +53,14 @@ events:
     steps:
       - deploy:
           script:
-            #- set +e  # Continue execution even if pipelines-deploy (CDE deletion) fails
+            - set +e  # Continue execution even if pipelines-deploy (CDE deletion) fails
             - pipelines-deploy  # This deletes the CDE, but failure won't stop the rest of the pipeline
 
   pr-closed:
     steps:
       - deploy:
           script:
-            #- set +e  # Prevent the pipeline from stopping if no CDE is found to delete
+            - set +e  # Prevent the pipeline from stopping if no CDE is found to delete
             - pipelines-deploy  # This deletes the CDE, and errors here will be ignored
 
 
