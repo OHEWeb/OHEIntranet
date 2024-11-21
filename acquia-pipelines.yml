@@ -39,15 +39,26 @@ events:
       - setup:
           type: script
           script:
-            - composer validate --no-check-all --ansi
-            - composer install
+            - git fetch --all
+            - |
+              if [[ "$(git symbolic-ref HEAD)" == "refs/heads/main" ]]; then
+                echo "Building main branch..."
+                composer install
+              else
+                echo "Not the main branch. Skipping build steps."
+              fi
   post-deploy:
     steps:
       - deploy:
           script:
-            - pipelines-deploy
-            - set +e
-            - pipelines-sync-dbs ohewebsite
+            - git fetch --all
+            - |
+              if [[ "$(git symbolic-ref HEAD)" == "refs/heads/main" ]]; then
+                echo "Deploying changes for main branch..."
+                pipelines-deploy
+              else
+                echo "Not the main branch. Skipping deploy."
+              fi
 
   pr-merged:
     steps:
