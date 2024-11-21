@@ -72,7 +72,7 @@ DB Pull - Optional
 
 See note above about the extra sql-dump options
 
-`fin drush @mostmadison.dev sql-dump --extra-dump="--set-gtid-purged=off --column-statistics=0 --no-tablespaces" > database.sql`
+`fin drush @ohewebsite.dev sql-dump --extra-dump="--set-gtid-purged=off --column-statistics=0 --no-tablespaces" > database.sql`
 
 `fin db import database.sql`
 
@@ -147,7 +147,7 @@ Note that not all projects will have all environments enabled.
 Whenever you create a Github pull request, a new Acquia CDE is created in the format `ODENN`  (e.g. ODE20).
 
 To interact with these CDEs using drush aliases, you need to edit you local copy of this file:
-`~/Projects/drupal-most/drush/sites/ohe.site.yml`
+`~/Projects/ohe/drush/sites/ohe.site.yml`
 
 There should be at least one entry in the alias file for an alias 'odeNN'. Likely there is at least one that points to a a CDE that no longer exists. Either edit this to update all occurrences of the old name 'odeXX' to the new name 'odeYY'. Otherwise, create a new entry by copy and pasting one of the other ode NN aliases and updating the name. Another option is to download the alias file from the Acquia Cloud UI. IN any case, you only need to make sure that the alias is available locally, no need for another push.
 
@@ -162,7 +162,7 @@ Once you have updated the local alias file, you can interact with this environme
 ## Docksal Images
 - CLI - docksal/cli:php8.2-3.8
 
-See `~/Projects/mostmadison/.docksal/docksal.env`
+See `~/Projects/ohe/.docksal/docksal.env`
 
 ## settings.docksal.php
 - database connection
@@ -175,8 +175,6 @@ See `~/Projects/mostmadison/.docksal/docksal.env`
 - permissions_hardening
 - trusted_host_pattern
 - file paths
-
-See `/Projects/mostmadison/docroot/sites/default/settings/local.settings.php`
 
 # Enabling Xdebug [ignore this for now, may be obsolete]
 
