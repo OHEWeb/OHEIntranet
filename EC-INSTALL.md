@@ -104,6 +104,17 @@ Open the generated login URL and you should be set to go.
   * The second pipelines job kicked of by merging the PR deletes the previously created `pipelines-build-pr[PR#]` CDE.
 * After the PR is merged, and all pipelines jobs are finished, please remove any CDEs which were not removed automatically by Acquia pipelines. This will include the `pipelines-build-[branch name]` CDE, as well as, possibly, the `pipelines-build-master` CDE.
 
+## Deploying directly to main branch/DEV
+
+If for some reason you need to push directly to the main branch/DEV server without a PR you will need to manually trigger the Pipelines build.
+
+* From the Acquia Dashboard application page go to Pipelines
+* Click the "Start Job" from the top toolbar
+* Select the 'main' branch
+* Click Start to trigger the deploy
+
+This will run a pipelines job that deploys your code from `main` branch to the Acquia Dev server.
+
 # Code Standards
 This project will automatically check any committed code to ensure that it
 aligns with [Drupal Coding Standards](https://www.drupal.org/docs/develop/standards/php/php-coding-standards)
