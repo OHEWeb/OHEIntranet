@@ -890,6 +890,44 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 # if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
 #   include $app_root . '/' . $site_path . '/settings.local.php';
 # }
+/**
+ * Set up config splits
+ */
+
+// Default case for CDEs
+
+$config['config_split.config_split.dev']['status'] = TRUE;
+
+if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+  $settings['file_temp_path'] = '/tmp';
+
+  switch ($_ENV['AH_SITE_ENVIRONMENT']) {
+    case 'prod':
+      $config['config_split.config_split.prod']['status'] = TRUE;
+      break;
+
+    case 'test':
+      $config['config_split.config_split.stage']['status'] = TRUE;
+      break;
+
+    default:
+      $config['config_split.config_split.dev']['status'] = TRUE;
+      break;
+
+  }
+} else {
+  // LOCAL
+  $config['config_split.config_split.local']['status'] = TRUE;
+
+  /**
+   * If there is a docksal settings file, then include it
+   */
+  $docksal_settings =$repoRoot . "/docroot/sites/default/settings.docksal.php";
+  if (file_exists($docksal_settings)) {
+    include $docksal_settings;
+  }
+}
+
 
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
 /**
