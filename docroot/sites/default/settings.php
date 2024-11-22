@@ -1,6 +1,7 @@
 <?php
 
 // phpcs:ignoreFile
+use Acquia\Drupal\RecommendedSettings\Helpers\EnvironmentDetector;
 
 /**
  * @file
