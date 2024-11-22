@@ -894,6 +894,9 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
  * Set up config splits
  */
 
+$repoRoot = EnvironmentDetector::getRepoRoot();
+
+
 // Default case for CDEs
 
 $config['config_split.config_split.dev']['status'] = TRUE;
