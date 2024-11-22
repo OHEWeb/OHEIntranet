@@ -39,7 +39,7 @@ Note: the extra options on the sql-dump command are to avoid SQL syntax error in
 
 https://acquia.my.site.com/s/article/1500002909602-Drush-throws-an-Access-denied-you-need-at-least-one-of-the-PROCESS-privilege-s-error-message
 
-`fin drush @ohe.dev sql-dump --extra-dump="--set-gtid-purged=off --column-statistics=0 --no-tablespaces" > database.sql`
+`fin drush @ohewebsite.dev sql-dump --extra-dump="--set-gtid-purged=off --column-statistics=0 --no-tablespaces" > database.sql`
 
 `fin db import database.sql`
 
@@ -106,14 +106,7 @@ Open the generated login URL and you should be set to go.
 
 ## Deploying directly to main branch/DEV
 
-If for some reason you need to push directly to the main branch/DEV server without a PR you will need to manually trigger the Pipelines build.
-
-* From the Acquia Dashboard application page go to Pipelines
-* Click the "Start Job" from the top toolbar
-* Select the 'main' branch
-* Click Start to trigger the deploy
-
-This will run a pipelines job that deploys your code from `main` branch to the Acquia Dev server.
+f you push directly to the `main` branch in GitHub this will trigger a new Pipelines build that deploys your code directly to the `pipelines-build-main` branch and deploy the Acquia Dev server with no CDE creation.
 
 # Code Standards
 This project will automatically check any committed code to ensure that it
