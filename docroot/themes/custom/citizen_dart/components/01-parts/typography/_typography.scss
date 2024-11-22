@@ -186,6 +186,10 @@ blockquote {
   }
 }
 
+.arrow-link{
+  @include arrowLink;
+}
+
 /* ICONS
 --------------- */
 svg {
