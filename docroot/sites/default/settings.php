@@ -2,6 +2,9 @@
 
 // phpcs:ignoreFile
 use Acquia\Drupal\RecommendedSettings\Helpers\EnvironmentDetector;
+if (file_exists('/var/www/site-php')) {
+  require '/var/www/site-php/ohewebsite/ohewebsite-settings.inc';
+}
 
 /**
  * @file
