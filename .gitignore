@@ -119,3 +119,7 @@ oauth_keys/
 /.env*
 /.editorconfig
 /.gitattributes
+
+# database files
+*.sql
+*.sql.gz
