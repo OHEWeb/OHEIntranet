@@ -1,0 +1,25 @@
+uuid: 0bdd67c4-2e9d-4c72-a093-86e5e987b8a3
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:1c862835-dd84-4cdd-a31a-903fb9121c85'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_address
+theme: citizen_dart
+region: footer
+weight: -6
+provider: null
+plugin: 'block_content:1c862835-dd84-4cdd-a31a-903fb9121c85'
+settings:
+  id: 'block_content:1c862835-dd84-4cdd-a31a-903fb9121c85'
+  label: Address
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

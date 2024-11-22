@@ -26,12 +26,6 @@
 
     // Limit footer content to max-width and set flex parenting.
     & > div {
-      @include safeFlex(row, wrap, start, start);
-
-      @include tab {
-        @include bleed(padding, 40px);
-      }
-
       & > * {
         &:not(:last-child) {
           margin-bottom: $spaceMd;
@@ -43,44 +37,6 @@
           @include tab {
             text-align: left;
           }
-        }
-      }
-
-      // About block.
-      .block-1 {
-        width: 100%;
-
-        @include tab {
-          width: 33.333%;
-        }
-      }
-
-      // Newsletter block.
-      .block-newsletter {
-        width: 100%;
-
-        @include tab {
-          width: 33.33%;
-        }
-
-        .field.body {
-          a {
-            color: $prefooterLink;
-
-            &:hover,
-            &:focus {
-              color: $prefooterLinkHover;
-            }
-          }
-        }
-      }
-
-      // Footer menu block.
-      .block-footer-menu {
-        width: 100%;
-
-        @include tab {
-          width: 33.33%;
         }
       }
     }
@@ -108,10 +64,12 @@
     }
 
     & > div {
-      @include safeFlex(row, wrap, justify, center);
-
       @include tab {
-        @include bleed(padding, 40px);
+        @include tab {
+          display: grid;
+          grid-gap: 10px;
+          grid-template-columns: 345px 1fr;
+        }
       }
 
       & > * {
@@ -132,15 +90,39 @@
         }
       }
 
+      // About block.
+      .block-6 {
+        width: 100%;
+
+        @include tab {
+          grid-column: 1 / 2;
+          grid-row: 1 / 3;
+        }
+      }
+      
+      .block-footer-menu {
+        width: 100%;
+
+        @include tab {
+          grid-column: 2 / 3;
+          grid-row: 1 / 1;
+
+          ul:not(.contextual-links){
+            @include safeFlex(row,nowrap,end,start);
+            gap: 16px;
+          }
+        }
+      }
+
       .block-social-media-links {
         width: 100%;
 
         @include tab {
-          max-width: 320px;
-          @include safeFlexOrder(2);
+          grid-column: 2 / 3;
+          grid-row: 2 / 3;
 
           .platform-links {
-            @include safeFlex(row, wrap, start, start);
+            @include safeFlex(row, wrap, end, start);
           }
         }
 
@@ -158,9 +140,23 @@
         }
       }
 
-      .block-4 {
-        @include onlySmall {
-          width: 100%;
+      //copyright
+      .block-1 {
+        @include tab {
+          grid-column: 1 / 2;
+          grid-row: 3 / 4;
+        }
+      }
+
+      .block-ancillary-menu {
+        @include tab{
+          grid-column: 2 / 3;
+          grid-row: 3 / 4;
+
+          ul:not(.contextual-links){
+            @include safeFlex(row,nowrap,end,start);
+            gap: 16px;
+          }
         }
       }
     }

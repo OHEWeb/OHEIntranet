@@ -11,7 +11,7 @@ dependencies:
 id: citizen_dart_ancillary
 theme: citizen_dart
 region: footer
-weight: -5
+weight: -2
 provider: null
 plugin: 'menu_block:ancillary'
 settings:

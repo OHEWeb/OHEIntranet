@@ -12,14 +12,14 @@ _core:
   default_config_hash: 2VA69XayHZewRlk5D2y0nLUtkrvITcyLRTCOsCDiJUA
 id: citizen_dart_footer
 theme: citizen_dart
-region: prefooter
-weight: -6
+region: footer
+weight: -5
 provider: null
 plugin: 'menu_block:footer'
 settings:
   id: 'menu_block:footer'
   label: Quicklinks
-  label_display: visible
+  label_display: '0'
   provider: menu_block
   follow: false
   follow_parent: child

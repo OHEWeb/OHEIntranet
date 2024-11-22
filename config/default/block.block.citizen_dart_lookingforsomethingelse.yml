@@ -1,0 +1,25 @@
+uuid: b95da924-fa83-4237-b173-2950497e75d2
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:4c8d0d4c-7747-4c23-bdf2-22dbee87498d'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_lookingforsomethingelse
+theme: citizen_dart
+region: prefooter
+weight: 0
+provider: null
+plugin: 'block_content:4c8d0d4c-7747-4c23-bdf2-22dbee87498d'
+settings:
+  id: 'block_content:4c8d0d4c-7747-4c23-bdf2-22dbee87498d'
+  label: 'Looking for something else?'
+  label_display: visible
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

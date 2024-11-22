@@ -1,0 +1,33 @@
+uuid: 81928622-f128-4bc8-aa87-086512fee722
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.secondary
+  module:
+    - menu_block
+  theme:
+    - citizen_dart
+id: citizen_dart_secondary
+theme: citizen_dart
+region: header
+weight: -5
+provider: null
+plugin: 'menu_block:secondary'
+settings:
+  id: 'menu_block:secondary'
+  label: Secondary
+  label_display: '0'
+  provider: menu_block
+  follow: false
+  follow_parent: child
+  label_link: false
+  label_type: block
+  level: 1
+  depth: 2
+  expand_all_items: false
+  parent: 'secondary:'
+  render_parent: false
+  suggestion: secondary
+  hide_on_nonactive: false
+visibility: {  }

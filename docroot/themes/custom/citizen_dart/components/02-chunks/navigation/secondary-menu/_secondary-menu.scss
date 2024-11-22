@@ -1,0 +1,16 @@
+/* ==================
+	SECONDARY MENU
+=================== */
+@use '../../../00-base' as *;
+
+.block-secondary-menu{
+  width: 100%;
+  padding-bottom: 40px;
+  & > ul:not(.contextual-links){
+    @include listReset;
+    @include safeFlex(row,nowrap,end,start);
+    gap: 2rem;
+  }
+}
+
+

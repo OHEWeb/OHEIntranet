@@ -1,0 +1,25 @@
+uuid: 2f4b0fb2-7df5-4f64-a902-35388022bd1e
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:social_media_links:7ebe0593-9a41-4ca4-9611-76eaa8dd91cc'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_sociallinks
+theme: citizen_dart
+region: footer
+weight: -4
+provider: null
+plugin: 'block_content:7ebe0593-9a41-4ca4-9611-76eaa8dd91cc'
+settings:
+  id: 'block_content:7ebe0593-9a41-4ca4-9611-76eaa8dd91cc'
+  label: 'Social Links'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }
