@@ -55,9 +55,9 @@ events:
             - |
               if [[ "$(git symbolic-ref HEAD)" == "refs/heads/main" ]]; then
                 echo "Deploying changes for main branch..."
-                - pipelines-deploy
-                - set +e
-                - pipelines-sync-dbs ohewebsite
+                pipelines-deploy
+                set +e
+                pipelines-sync-dbs ohewebsite
               else
                 echo "Not the main branch. Skipping deploy."
               fi
