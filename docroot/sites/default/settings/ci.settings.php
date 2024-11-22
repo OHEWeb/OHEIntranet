@@ -51,7 +51,7 @@ $settings['container_yamls'][] = $repoRoot . "/docroot/sites/default/services.ym
 /**
  * Place the config directory outside of the Drupal root.
  */
-$settings['config_sync_directory'] = $repoRoot . "/config/default";
+$settings['config_sync_directory'] = '../config/default';
 
 
 /**
