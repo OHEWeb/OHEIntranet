@@ -200,9 +200,6 @@
         ],
         "nuke": [
             "rm -rf docroot vendor composer.lock"
-        ],
-        "nuke": [
-            "rm -rf docroot vendor composer.lock"
         ]
     }
 }
