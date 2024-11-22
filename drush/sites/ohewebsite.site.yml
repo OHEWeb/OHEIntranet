@@ -8,7 +8,7 @@ dev:
   host: ohewebsitedev.ssh.prod.acquia-sites.com
   user: ohewebsite.dev
   paths:
-    drush-script: drush9
+    drush-script: drush
 
 
 # Application 'ohewebsite', environment 'ode11'.
@@ -24,7 +24,7 @@ ode11:
   host: ohewebsiteode11.ssh.prod.acquia-sites.com
   user: ohewebsite.ode11
   paths:
-    drush-script: drush9
+    drush-script: drush
 
 
 # Application 'ohewebsite', environment 'prod'.
@@ -37,7 +37,7 @@ prod:
   host: ohewebsiteprod.ssh.prod.acquia-sites.com
   user: ohewebsite.prod
   paths:
-    drush-script: drush9
+    drush-script: drush
 
 
 # Application 'ohewebsite', environment 'stage'.
@@ -50,6 +50,6 @@ stage:
   host: ohewebsitestage.ssh.prod.acquia-sites.com
   user: ohewebsite.stage
   paths:
-    drush-script: drush9
+    drush-script: drush
 
 
