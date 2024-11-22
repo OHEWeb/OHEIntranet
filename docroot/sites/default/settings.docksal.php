@@ -29,8 +29,8 @@ $databases['migrate']['default'] = [
 $settings['hash_salt'] = 'I wish i were a boy in France.';
 
 // Site Specific URL
-$base_url = "http://drupal-most.docksal.site";
-$settings['trusted_host_patterns'] = array('^drupal-most\.docksal\.site');
+$base_url = "http://ohe.docksal.site";
+$settings['trusted_host_patterns'] = array('^ohe\.docksal\.site');
 
 // Use development service parameters.
 $settings['container_yamls'][] = EnvironmentDetector::getRepoRoot() . '/docroot/sites/development.services.yml';
