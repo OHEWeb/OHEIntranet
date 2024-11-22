@@ -119,6 +119,10 @@
     }
   }
 
+  a.arrow-link{
+    @include arrowLink;
+  }
+
   small {
     font-size: 80%;
   }

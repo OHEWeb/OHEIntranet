@@ -1,14 +1,14 @@
 _core:
   default_config_hash: lanTo3Ur0uVCOkUlu8znLn_uPkCbk-TtYtfMOj2KNv4
 langcode: en
-uuid: b1cd91b1-aa9e-4f9c-89ad-06c297c6bedf
+uuid: 5fab0e0c-ecc9-4305-a9f6-f0612f3c8b81
 name: 'Minnesota Office of Higher Education'
 mail: no-reply@electriccitizen.com
 slogan: ''
 page:
   403: ''
   404: ''
-  front: /node
+  front: /node/1
 admin_compact_mode: false
 weight_select_max: 100
 default_langcode: en

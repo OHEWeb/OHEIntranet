@@ -1,7 +1,8 @@
 _core:
   default_config_hash: SDj8Ufm8uZ_MN1Yy-tZV4vEgQOBCiw3Srry9-U_9QAk
 protocol_style: full
-local_paths: "http://newupstream.docksal/\r\nhttp://dev-newupstream.pantheonsite.io/"
+local_paths: "http://ohe.docksal.site/\r\nhttp://ohewebsitedev.prod.acquia-sites.com/\r\nhttp://ohewebsitestage.prod.acquia-sites.com/\r\nhttps://www.ohe.state.mn.us/"
+keep_language_prefix: null
 scheme_whitelist:
   - http
   - https
