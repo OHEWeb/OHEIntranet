@@ -8,7 +8,23 @@ dev:
   host: ohewebsitedev.ssh.prod.acquia-sites.com
   user: ohewebsite.dev
   paths:
-    drush-script: drush
+    drush-script: drush9
+
+
+# Application 'ohewebsite', environment 'ode11'.
+ode11:
+  root: /var/www/html/ohewebsite.ode11/docroot
+  ac-site: ohewebsite
+  ac-env: ode11
+  ac-realm: prod
+  uri: ohewebsiteode11.prod.acquia-sites.com
+  ode11.livedev:
+    parent: '@ohewebsite.ode11'
+    root: /mnt/gfs/ohewebsite.ode11/livedev/docroot
+  host: ohewebsiteode11.ssh.prod.acquia-sites.com
+  user: ohewebsite.ode11
+  paths:
+    drush-script: drush9
 
 
 # Application 'ohewebsite', environment 'prod'.
