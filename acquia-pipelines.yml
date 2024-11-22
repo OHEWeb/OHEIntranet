@@ -41,12 +41,17 @@ events:
           script:
             - git fetch --all
             - |
-              if [[ "$(git symbolic-ref HEAD)" == "refs/heads/main" ]]; then
+              branch_name=$(git symbolic-ref --short HEAD)
+              if [[ "$branch_name" == "main" ]]; then
                 echo "Building main branch..."
                 composer install
+              elif [[ "$branch_name" =~ ^pr/ ]]; then
+                echo "Skipping build for pull request branch ($branch_name)."
               else
-                echo "Not the main branch. Skipping build steps."
+                echo "Building non-main branch..."
+                composer install
               fi
+
   post-deploy:
     steps:
       - deploy:

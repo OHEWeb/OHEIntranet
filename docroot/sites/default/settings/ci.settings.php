@@ -1,5 +1,5 @@
 <?php
-
+use Acquia\Drupal\RecommendedSettings\Helpers\EnvironmentDetector;
 /**
  * @file
  * Common settings for CI envs.
