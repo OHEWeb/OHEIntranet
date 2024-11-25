@@ -81,12 +81,14 @@
   }
 
   &:before {
-    @include materialIconOutline(\e873);
+    content: '';
+    background: url(../images/elements/file.svg) no-repeat center;
+    background-size: contain;
     display: block;
     position: absolute;
-    top: 1px;
+    top: 3px;
     left: -2px;
-    color: $fileIcon;
-    font-size: 20px;
+    width: 18px;
+    height: 18px;
   }
 }
