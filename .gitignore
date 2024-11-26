@@ -119,6 +119,7 @@ oauth_keys/
 /.env*
 /.editorconfig
 /.gitattributes
+/.acquia-cli.yml
 
 # database files
 *.sql

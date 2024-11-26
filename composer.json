@@ -200,18 +200,6 @@
         ],
         "nuke": [
             "rm -rf docroot vendor composer.lock"
-        ],
-        "nuke": [
-            "rm -rf docroot vendor composer.lock"
-        ],
-        "post-install-cmd": [
-            "rm -f docroot/sites/default/settings/local.settings.php"
-        ],
-        "post-update-cmd": [
-            "rm -f docroot/sites/default/settings/local.settings.php"
-        ],
-        "post-require-cmd": [
-            "rm -f docroot/sites/default/settings/local.settings.php"
         ]
     }
 }
