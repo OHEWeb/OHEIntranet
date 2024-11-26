@@ -20,7 +20,16 @@
  * Acquia Drupal Recommended Settings includes
  * file in docroot/sites/{site-name}/settings/default.includes.settings.php.
  */
+
 $additionalSettingsFiles = [
-  ( DRUPAL_ROOT . "/sites/settings/custom.settings.php" )
+  // e.g,( DRUPAL_ROOT . "/sites/settings/foo.settings.php" )
+  // Added a custom setting file for custom settings.
+  (DRUPAL_ROOT . "/sites/settings/custom.settings.php"),
 ];
 
+foreach ($additionalSettingsFiles as $settingsFile) {
+  if (file_exists($settingsFile)) {
+    // phpcs:ignore
+    require $settingsFile;
+  }
+}
