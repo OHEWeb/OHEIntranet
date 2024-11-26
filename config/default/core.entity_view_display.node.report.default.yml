@@ -14,8 +14,157 @@ dependencies:
     - node.type.report
   module:
     - entity_reference_revisions
+    - layout_builder
     - text
     - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          a03a6d47-029a-4474-a9c5-9429c339a43b:
+            uuid: a03a6d47-029a-4474-a9c5-9429c339a43b
+            region: content
+            configuration:
+              id: 'field_block:node:report:field_meta_description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: basic_string
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          88c4a738-318c-43ff-8758-62c12b28da25:
+            uuid: 88c4a738-318c-43ff-8758-62c12b28da25
+            region: content
+            configuration:
+              id: 'field_block:node:report:field_report_type'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          e1589c56-f5e3-4131-ac0e-b0e753d0983b:
+            uuid: e1589c56-f5e3-4131-ac0e-b0e753d0983b
+            region: content
+            configuration:
+              id: 'field_block:node:report:field_topic'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+          91153db2-c6ae-4a7d-b70b-510992826bb5:
+            uuid: 91153db2-c6ae-4a7d-b70b-510992826bb5
+            region: content
+            configuration:
+              id: 'field_block:node:report:field_program'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 3
+            additional: {  }
+          26482e46-16c3-47a0-a0b3-9b49c4aa2369:
+            uuid: 26482e46-16c3-47a0-a0b3-9b49c4aa2369
+            region: content
+            configuration:
+              id: 'field_block:node:report:body'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          822c8271-dc24-44aa-9ce4-44aa2132b4a3:
+            uuid: 822c8271-dc24-44aa-9ce4-44aa2132b4a3
+            region: content
+            configuration:
+              id: 'field_block:node:report:field_primary_attachment'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
+          80aae0d8-5d29-421e-8562-538d0a5f51fa:
+            uuid: 80aae0d8-5d29-421e-8562-538d0a5f51fa
+            region: content
+            configuration:
+              id: 'field_block:node:report:field_paragraphs'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: above
+                settings:
+                  view_mode: default
+                  link: ''
+                third_party_settings: {  }
+            weight: 6
+            additional: {  }
+          07d56b62-ff2a-4fda-b132-d06958745f2a:
+            uuid: 07d56b62-ff2a-4fda-b132-d06958745f2a
+            region: content
+            configuration:
+              id: 'field_block:node:report:field_related_attachments'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 7
+            additional: {  }
+          334cb573-e659-4de8-930c-a55e4d3a33a6:
+            uuid: 334cb573-e659-4de8-930c-a55e4d3a33a6
+            region: content
+            configuration:
+              id: 'extra_field_block:node:report:links'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 8
+            additional: {  }
+        third_party_settings: {  }
 id: node.report.default
 targetEntityType: node
 bundle: report
@@ -83,6 +232,11 @@ content:
       link: true
     third_party_settings: {  }
     weight: 2
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
     region: content
   links:
     settings: {  }

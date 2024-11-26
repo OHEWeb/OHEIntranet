@@ -1,0 +1,20 @@
+uuid: a7607583-59d4-4518-9a4b-550198f5aaa3
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.institution
+  module:
+    - path
+id: node.institution.path
+field_name: path
+entity_type: node
+bundle: institution
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

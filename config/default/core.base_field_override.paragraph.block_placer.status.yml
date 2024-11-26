@@ -1,0 +1,22 @@
+uuid: 8f5068ba-2094-423c-acaf-a36ae2586f45
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.block_placer
+id: paragraph.block_placer.status
+field_name: status
+entity_type: paragraph
+bundle: block_placer
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,22 @@
+uuid: 2b4fa92f-e187-4cd5-8b18-43857764d849
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.horizontal_rule
+id: paragraph.horizontal_rule.status
+field_name: status
+entity_type: paragraph
+bundle: horizontal_rule
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

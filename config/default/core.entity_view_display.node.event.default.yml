@@ -9,6 +9,7 @@ dependencies:
     - field.field.node.event.field_dates
     - field.field.node.event.field_list_widget
     - field.field.node.event.field_meta_description
+    - field.field.node.event.field_microsite
     - field.field.node.event.field_paragraphs
     - node.type.event
   module:
@@ -74,6 +75,102 @@ third_party_settings:
                   link: ''
                 third_party_settings: {  }
             weight: 2
+            additional: {  }
+          89d2fcfa-774d-44af-992c-a3e0fac1cfc0:
+            uuid: 89d2fcfa-774d-44af-992c-a3e0fac1cfc0
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_microsite'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 3
+            additional: {  }
+          7cc5a16f-4802-497b-ad49-aab352655042:
+            uuid: 7cc5a16f-4802-497b-ad49-aab352655042
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_address'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: address_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          62f3e7c0-fcbc-4791-9b99-fe78777b16ab:
+            uuid: 62f3e7c0-fcbc-4791-9b99-fe78777b16ab
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_paragraphs'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: above
+                settings:
+                  view_mode: default
+                  link: ''
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
+          e7523d39-855c-4a30-a000-2b03825b5144:
+            uuid: e7523d39-855c-4a30-a000-2b03825b5144
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_microsite'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 6
+            additional: {  }
+          c78c1d36-bbc0-4581-9fc0-461e59c5155a:
+            uuid: c78c1d36-bbc0-4581-9fc0-461e59c5155a
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_address'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: address_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 7
+            additional: {  }
+          5acc1805-06b3-48ed-a632-80c4ebece0af:
+            uuid: 5acc1805-06b3-48ed-a632-80c4ebece0af
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_paragraphs'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: above
+                settings:
+                  view_mode: default
+                  link: ''
+                third_party_settings: {  }
+            weight: 8
             additional: {  }
         third_party_settings: {  }
       -
@@ -164,7 +261,7 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   field_list_widget:
     type: entity_reference_label
@@ -174,6 +271,14 @@ content:
     third_party_settings: {  }
     weight: 101
     region: content
+  field_microsite:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
   field_paragraphs:
     type: entity_reference_revisions_entity_view
     label: above
@@ -181,7 +286,12 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 2
+    weight: 3
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
     region: content
   links:
     settings: {  }

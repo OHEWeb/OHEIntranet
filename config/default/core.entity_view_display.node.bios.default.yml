@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.bios.field_last_name
     - field.field.node.bios.field_list_widget
     - field.field.node.bios.field_meta_description
+    - field.field.node.bios.field_microsite
     - field.field.node.bios.field_phone
     - field.field.node.bios.field_position
     - node.type.bios
@@ -73,6 +74,102 @@ third_party_settings:
                   link: true
                 third_party_settings: {  }
             weight: 2
+            additional: {  }
+          1a14102b-398d-445f-9df9-881f82696b77:
+            uuid: 1a14102b-398d-445f-9df9-881f82696b77
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_microsite'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 3
+            additional: {  }
+          5c4895e2-b685-4fe7-85a4-c4c63042aab4:
+            uuid: 5c4895e2-b685-4fe7-85a4-c4c63042aab4
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_image'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          8d238759-071c-4a35-a12a-9d519b899ff2:
+            uuid: 8d238759-071c-4a35-a12a-9d519b899ff2
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_affiliation'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
+          8a2ee97c-c863-4632-bc29-7439d0411890:
+            uuid: 8a2ee97c-c863-4632-bc29-7439d0411890
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_microsite'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 6
+            additional: {  }
+          83ea2177-a7bb-4588-9c72-b09f79b775a7:
+            uuid: 83ea2177-a7bb-4588-9c72-b09f79b775a7
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_image'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 7
+            additional: {  }
+          14aa5c80-a270-4c64-a770-9a2ca494bf54:
+            uuid: 14aa5c80-a270-4c64-a770-9a2ca494bf54
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_affiliation'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 8
             additional: {  }
         third_party_settings: {  }
       -
@@ -214,7 +311,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   field_bio_order:
     type: number_integer
@@ -246,7 +343,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
   field_last_name:
     type: string
@@ -263,6 +360,14 @@ content:
     third_party_settings: {  }
     weight: 109
     region: content
+  field_microsite:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
   field_phone:
     type: basic_string
     label: above
@@ -277,6 +382,11 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 106
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 110
     region: content
   links:
     settings: {  }

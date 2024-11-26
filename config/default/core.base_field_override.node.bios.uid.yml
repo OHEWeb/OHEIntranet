@@ -1,0 +1,20 @@
+uuid: f925281a-f97b-48a0-a619-80d44c105d01
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.bios
+id: node.bios.uid
+field_name: uid
+entity_type: node
+bundle: bios
+label: 'Authored by'
+description: 'The username of the content author.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\node\Entity\Node::getDefaultEntityOwner'
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

@@ -1,0 +1,20 @@
+uuid: a26fff94-e2bb-4e68-b46e-8d24eef590c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.award_levels
+  module:
+    - path
+id: taxonomy_term.award_levels.path
+field_name: path
+entity_type: taxonomy_term
+bundle: award_levels
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

@@ -1,0 +1,20 @@
+uuid: d7d724f5-eeb6-4e72-bb05-5c66d8a1e7ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant
+  module:
+    - path
+id: node.grant.path
+field_name: path
+entity_type: node
+bundle: grant
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

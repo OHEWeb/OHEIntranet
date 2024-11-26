@@ -43,12 +43,17 @@ dependencies:
     - field_group
     - link
     - media_library
-    - path
     - telephone
 third_party_settings:
   field_group:
     group_classifications:
       children:
+        - field_type
+        - field_award_levels
+        - field_area_study
+        - field_type
+        - field_award_levels
+        - field_area_study
         - field_type
         - field_award_levels
         - field_area_study
@@ -71,6 +76,24 @@ third_party_settings:
       context: form
     group_general_information:
       children:
+        - field_address
+        - field_phone
+        - field_toll_free
+        - field_website
+        - field_campus
+        - field_geographic_setting
+        - field_size
+        - field_housing
+        - field_county
+        - field_address
+        - field_phone
+        - field_toll_free
+        - field_website
+        - field_campus
+        - field_geographic_setting
+        - field_size
+        - field_housing
+        - field_county
         - field_address
         - field_phone
         - field_toll_free
@@ -108,6 +131,24 @@ third_party_settings:
         - field_sara
         - field_child_care
         - field_self_loan
+        - field_ohe_license
+        - field_is_title_iv
+        - field_licensor
+        - field_online_only
+        - field_has_online_courses
+        - field_evening_weekend
+        - field_sara
+        - field_child_care
+        - field_self_loan
+        - field_ohe_license
+        - field_is_title_iv
+        - field_licensor
+        - field_online_only
+        - field_has_online_courses
+        - field_evening_weekend
+        - field_sara
+        - field_child_care
+        - field_self_loan
       label: 'Licenses, Codes & Offerings'
       region: content
       parent_name: ''
@@ -130,12 +171,6 @@ targetEntityType: node
 bundle: institution
 mode: default
 content:
-  created:
-    type: datetime_timestamp
-    weight: 10
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_address:
     type: ''
     weight: 8
@@ -382,29 +417,9 @@ content:
     settings:
       include_locked: true
     third_party_settings: {  }
-  path:
-    type: path
-    weight: 30
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  promote:
-    type: boolean_checkbox
-    weight: 15
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 120
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
-  sticky:
-    type: boolean_checkbox
-    weight: 16
     region: content
     settings:
       display_label: true
@@ -417,19 +432,14 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  uid:
-    type: entity_reference_autocomplete
-    weight: 5
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   url_redirects:
     weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
-hidden: {  }
+hidden:
+  created: true
+  path: true
+  promote: true
+  sticky: true
+  uid: true

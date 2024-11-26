@@ -1,0 +1,20 @@
+uuid: f759a1d6-e6f9-40c0-aada-9521cdb41f0f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.financial_program
+  module:
+    - path
+id: node.financial_program.path
+field_name: path
+entity_type: node
+bundle: financial_program
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

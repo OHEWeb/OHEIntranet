@@ -1,0 +1,18 @@
+uuid: 296ffc06-d688-49e0-83ba-5873d2481064
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.portals
+id: paragraph.portals.created
+field_name: created
+entity_type: paragraph
+bundle: portals
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

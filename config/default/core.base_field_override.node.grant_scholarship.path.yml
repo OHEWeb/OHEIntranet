@@ -1,0 +1,20 @@
+uuid: d5fab4a2-489d-490a-a73d-6d511a4defeb
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant_scholarship
+  module:
+    - path
+id: node.grant_scholarship.path
+field_name: path
+entity_type: node
+bundle: grant_scholarship
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

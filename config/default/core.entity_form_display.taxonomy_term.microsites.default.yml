@@ -5,22 +5,11 @@ dependencies:
   config:
     - field.field.taxonomy_term.microsites.field_base_url
     - taxonomy.vocabulary.microsites
-  module:
-    - path
-    - text
 id: taxonomy_term.microsites.default
 targetEntityType: taxonomy_term
 bundle: microsites
 mode: default
 content:
-  description:
-    type: text_textfield
-    weight: 0
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   field_base_url:
     type: string_textfield
     weight: 0
@@ -44,17 +33,7 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  path:
-    type: path
-    weight: 30
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  status:
-    type: boolean_checkbox
-    weight: 100
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
-hidden: {  }
+hidden:
+  description: true
+  path: true
+  status: true

@@ -1,0 +1,22 @@
+uuid: a5c7dd4f-16a4-4ce5-8c8c-085fb3fab47b
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.quick_action_item
+id: paragraph.quick_action_item.status
+field_name: status
+entity_type: paragraph
+bundle: quick_action_item
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

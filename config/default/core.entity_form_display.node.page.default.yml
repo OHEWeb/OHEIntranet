@@ -13,7 +13,6 @@ dependencies:
   module:
     - allowed_formats
     - layout_paragraphs
-    - path
     - text
 _core:
   default_config_hash: AiIN5NmdeLPo4TB4twM4DqmFPIh2MoiDLb-mjYmVdHE
@@ -84,12 +83,6 @@ content:
     settings:
       include_locked: true
     third_party_settings: {  }
-  path:
-    type: path
-    weight: 7
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 8
@@ -107,6 +100,7 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  path: true
   promote: true
   sticky: true
   uid: true

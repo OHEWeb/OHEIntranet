@@ -1,0 +1,21 @@
+uuid: 701257fb-776d-443c-b16e-98c7782cdd37
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.microsites
+  module:
+    - text
+id: taxonomy_term.microsites.description
+field_name: description
+entity_type: taxonomy_term
+bundle: microsites
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

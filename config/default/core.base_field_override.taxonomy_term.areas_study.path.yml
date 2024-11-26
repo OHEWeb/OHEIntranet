@@ -1,0 +1,20 @@
+uuid: 545046a4-6280-47a2-8076-e250f5662f2a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.areas_study
+  module:
+    - path
+id: taxonomy_term.areas_study.path
+field_name: path
+entity_type: taxonomy_term
+bundle: areas_study
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

@@ -1,0 +1,20 @@
+uuid: f7b61768-950d-4ceb-9883-439b080de71d
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.audiences
+  module:
+    - path
+id: taxonomy_term.audiences.path
+field_name: path
+entity_type: taxonomy_term
+bundle: audiences
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

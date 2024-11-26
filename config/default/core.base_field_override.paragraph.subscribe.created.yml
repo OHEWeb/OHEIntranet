@@ -1,0 +1,18 @@
+uuid: fc55afcf-770a-4684-a070-d6257c629fd6
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.subscribe
+id: paragraph.subscribe.created
+field_name: created
+entity_type: paragraph
+bundle: subscribe
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

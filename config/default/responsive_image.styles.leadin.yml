@@ -1,0 +1,56 @@
+uuid: 8c22fcfd-7554-4351-82b0-02828b6d0b6f
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.leadin_desk_non_webp
+id: leadin
+label: Lead-in
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: lead-in
+    breakpoint_id: 'Citizen Patterns.mobile'
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: lead-in_1_5x
+    breakpoint_id: 'Citizen Patterns.mobile'
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: lead-in_2x
+    breakpoint_id: 'Citizen Patterns.mobile'
+    multiplier: 2x
+  -
+    image_mapping_type: image_style
+    image_mapping: ''
+    breakpoint_id: 'Citizen Patterns.tablet'
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: _1_5x
+    breakpoint_id: 'Citizen Patterns.tablet'
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: _2x
+    breakpoint_id: 'Citizen Patterns.tablet'
+    multiplier: 2x
+  -
+    image_mapping_type: image_style
+    image_mapping: null
+    breakpoint_id: 'Citizen Patterns.desk'
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: null
+    breakpoint_id: 'Citizen Patterns.middesk'
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: null
+    breakpoint_id: 'Citizen Patterns.largedesk'
+    multiplier: 1x
+breakpoint_group: 'Citizen Patterns'
+fallback_image_style: leadin_desk_non_webp

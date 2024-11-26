@@ -1,0 +1,20 @@
+uuid: eba826bf-324d-47dd-8251-dfcce46ccba0
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.support_book
+id: node.support_book.uid
+field_name: uid
+entity_type: node
+bundle: support_book
+label: 'Authored by'
+description: 'The username of the content author.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\node\Entity\Node::getDefaultEntityOwner'
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

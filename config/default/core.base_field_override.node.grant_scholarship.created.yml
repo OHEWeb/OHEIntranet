@@ -1,0 +1,18 @@
+uuid: 85b9fb36-fa8a-4db9-a4a3-ce9da408a4cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant_scholarship
+id: node.grant_scholarship.created
+field_name: created
+entity_type: node
+bundle: grant_scholarship
+label: 'Authored on'
+description: 'The date and time that the content was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created
