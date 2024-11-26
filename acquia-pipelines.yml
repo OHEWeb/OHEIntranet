@@ -1,35 +1,11 @@
-# For more acquia-pipelines.yaml pipelines examples, see
-# https://docs.acquia.com/pipelines/yaml/examples/
-
-# Must have a value of at least 1.0.0
-# Version: 1.1.0
-#   Enables users to use a custom PHP version other than the default version.
-#   For default and supported PHP versions, see
-#   https://docs.acquia.com/pipelines/yaml/#php7
-#   Note: As PHP is available by default, user need not mention 'php' as
-#   a service unless a custom PHP version is required.
-# Version: 1.2.0
-#   Adds support for the 'cde-databases' key in your YAML file.
-# Version: 1.3.0
-#   Adds memcached support.
-# For more info and supported versions, see
-# https://docs.acquia.com/pipelines/yaml/#version-key
 version: 1.3.0
 
-# For more info on services supported, see
-# https://docs.acquia.com/pipelines/yaml/#services-key
-
 services:
-
-  # mysql is supported from version: 1.0.0
   - mysql
-
-  # custom php version is supported from version: 1.1.0
   - php:
-      version: 8.2
-
-  # memcached is supported from version: 1.3.0
+      version: 8.3
   - memcached
+
 cde-databases:
   - ohewebsite
 
@@ -39,38 +15,16 @@ events:
       - setup:
           type: script
           script:
-            - git fetch --all
-            - |
-              branch_name=$(git symbolic-ref --short HEAD)
-              if [[ "$branch_name" == "main" ]]; then
-                echo "Building main branch..."
-                composer install
-              elif [[ "$branch_name" =~ ^pr/ ]]; then
-                echo "Skipping build for pull request branch ($branch_name)."
-              else
-                echo "Building non-main branch..."
-                composer install
-              fi
+            - composer validate --no-check-all --ansi
+            - composer install
 
   post-deploy:
     steps:
       - deploy:
           script:
-            - git fetch --all
-            - |
-              if [[ "$(git symbolic-ref HEAD)" == "refs/heads/main" ]]; then
-                echo "Deploying changes for main branch..."
-                pipelines-deploy
-              else
-                echo "Not the main branch. Skipping deploy."
-              fi
-            - |
-              if [[ "$(git symbolic-ref HEAD)" == "refs/heads/main" ]]; then
-                echo "Syncing databases..."
-                pipelines-sync-dbs ohewebsite
-              else
-                echo "Not the main branch. Skipping database sync."
-              fi
+            - pipelines-deploy
+            - set +e
+            - pipelines-sync-dbs ohewebsite
 
   pr-merged:
     steps:
@@ -85,6 +39,3 @@ events:
           script:
             - set +e  # Prevent the pipeline from stopping if no CDE is found to delete
             - pipelines-deploy  # This deletes the CDE, and errors here will be ignored
-
-
-
