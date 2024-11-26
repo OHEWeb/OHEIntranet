@@ -22,7 +22,7 @@ events:
     steps:
       - deploy:
           script:
-            - pipelines-deploy
+            -if [[ ${PIPELINE_DEPLOY_VCS_PATH} == pipelines-build-pr* ]]; then echo "Creating CD environment for PR." && pipelines-deploy; else echo "Not a PR. Skipping CD environment creation."; fi
             - set +e
             - pipelines-sync-dbs ohewebsite
 
@@ -31,7 +31,7 @@ events:
       - deploy:
           script:
             - set +e  # Continue execution even if pipelines-deploy (CDE deletion) fails
-            - pipelines-deploy  # This deletes the CDE, but failure won't stop the rest of the pipeline
+            - if [[ ${PIPELINE_DEPLOY_VCS_PATH} == pipelines-build-pr* ]]; then echo "Creating CD environment for PR." && pipelines-deploy; else echo "Not a PR. Skipping CD environment creation."; fi  # This deletes the CDE, but failure won't stop the rest of the pipeline
 
   pr-closed:
     steps:
