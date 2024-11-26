@@ -45,6 +45,8 @@ https://acquia.my.site.com/s/article/1500002909602-Drush-throws-an-Access-denied
 
 `fin drush cr`
 
+NOTE: if you get an error at this point about "SQLSTATE No such file or directory", remove /docroot/sites/default/settings/local.settings.php, then clear your cache again.
+
 ## Import local configuration
 
 `fin drush cim`
@@ -198,4 +200,3 @@ Run `fin restart` to restart the Docksal project.
 # Backstop Testing
 
 Refer to [EC-BACKSTOP.md](/tests/backstop/EC-BACKSTOP.md) for complete instructions for Visual Regression Testing using Backstop JS.
-
