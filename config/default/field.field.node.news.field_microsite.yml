@@ -1,0 +1,24 @@
+uuid: db0f2208-cc22-45b2-b216-509214e24c8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_microsite
+    - node.type.news
+    - taxonomy.vocabulary.microsites
+id: node.news.field_microsite
+field_name: field_microsite
+entity_type: node
+bundle: news
+label: Microsite
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      microsites: microsites
+field_type: entity_reference

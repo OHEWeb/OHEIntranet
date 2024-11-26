@@ -25,6 +25,12 @@ third_party_settings:
         - field_report_type
         - field_topic
         - field_program
+        - field_report_type
+        - field_topic
+        - field_program
+        - field_report_type
+        - field_topic
+        - field_program
       label: References
       region: content
       parent_name: ''

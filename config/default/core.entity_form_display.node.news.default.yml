@@ -9,6 +9,7 @@ dependencies:
     - field.field.node.news.field_image
     - field.field.node.news.field_list_widget
     - field.field.node.news.field_meta_description
+    - field.field.node.news.field_microsite
     - field.field.node.news.field_paragraphs
     - node.type.news
   module:
@@ -38,7 +39,7 @@ content:
         hide_guidelines: '1'
   field_caption:
     type: string_textfield
-    weight: 0
+    weight: 1
     region: content
     settings:
       size: 60
@@ -65,9 +66,15 @@ content:
       rows: 5
       placeholder: ''
     third_party_settings: {  }
+  field_microsite:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_paragraphs:
     type: layout_paragraphs
-    weight: 1
+    weight: 2
     region: content
     settings:
       view_mode: default

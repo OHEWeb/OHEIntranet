@@ -1,0 +1,24 @@
+uuid: fe39f512-6d53-4887-8b62-b80e19d1fa06
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_microsite
+    - node.type.event
+    - taxonomy.vocabulary.microsites
+id: node.event.field_microsite
+field_name: field_microsite
+entity_type: node
+bundle: event
+label: Microsite
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      microsites: microsites
+field_type: entity_reference

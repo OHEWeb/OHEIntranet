@@ -20,6 +20,8 @@ third_party_settings:
     group_references:
       children:
         - field_topic
+        - field_topic
+        - field_topic
       label: References
       region: content
       parent_name: ''

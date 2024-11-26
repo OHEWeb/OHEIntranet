@@ -9,6 +9,7 @@ dependencies:
     - field.field.node.event.field_dates
     - field.field.node.event.field_list_widget
     - field.field.node.event.field_meta_description
+    - field.field.node.event.field_microsite
     - field.field.node.event.field_paragraphs
     - node.type.event
   module:
@@ -57,7 +58,7 @@ content:
         hide_guidelines: '1'
   field_address:
     type: ''
-    weight: 1
+    weight: 2
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -103,9 +104,15 @@ content:
       rows: 5
       placeholder: ''
     third_party_settings: {  }
+  field_microsite:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_paragraphs:
     type: layout_paragraphs
-    weight: 2
+    weight: 3
     region: content
     settings:
       view_mode: default

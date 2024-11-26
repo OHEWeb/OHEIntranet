@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.landing_page.field_exclude_search
     - field.field.node.landing_page.field_image
     - field.field.node.landing_page.field_meta_description
+    - field.field.node.landing_page.field_microsite
     - field.field.node.landing_page.field_paragraphs
     - field.field.node.landing_page.field_topic
     - field.field.node.landing_page.layout_builder__layout
@@ -113,6 +114,134 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 6
             additional: {  }
+          1bc50c67-85ec-4d71-a334-f5e8f0e8bf6d:
+            uuid: 1bc50c67-85ec-4d71-a334-f5e8f0e8bf6d
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_microsite'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 7
+            additional: {  }
+          065fc0c0-6c4d-47dd-bf83-8e4fb0427df6:
+            uuid: 065fc0c0-6c4d-47dd-bf83-8e4fb0427df6
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_audience'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 8
+            additional: {  }
+          016590ac-5ce1-4d89-a04e-60b8544325ec:
+            uuid: 016590ac-5ce1-4d89-a04e-60b8544325ec
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_topic'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 9
+            additional: {  }
+          4007b0eb-3d29-4308-a087-4d48aee1bd53:
+            uuid: 4007b0eb-3d29-4308-a087-4d48aee1bd53
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_image'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 10
+            additional: {  }
+          93ef9ca3-cd69-41e5-bce8-a2bfec0894df:
+            uuid: 93ef9ca3-cd69-41e5-bce8-a2bfec0894df
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_microsite'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 11
+            additional: {  }
+          d902d4f8-184f-4a3b-8df6-206d500fcce4:
+            uuid: d902d4f8-184f-4a3b-8df6-206d500fcce4
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_audience'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 12
+            additional: {  }
+          8452bc0a-e97e-4d75-acb9-b6416dd45119:
+            uuid: 8452bc0a-e97e-4d75-acb9-b6416dd45119
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_topic'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 13
+            additional: {  }
+          f0b9f940-920a-472c-8f43-f1bf111145d5:
+            uuid: f0b9f940-920a-472c-8f43-f1bf111145d5
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_image'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 14
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
@@ -183,7 +312,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
   field_exclude_search:
     type: boolean
@@ -201,7 +330,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   field_meta_description:
     type: basic_string
@@ -209,6 +338,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 107
+    region: content
+  field_microsite:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
     region: content
   field_paragraphs:
     type: entity_reference_revisions_entity_view
@@ -225,7 +362,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   links:
     settings: {  }

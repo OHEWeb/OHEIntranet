@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.news.field_image
     - field.field.node.news.field_list_widget
     - field.field.node.news.field_meta_description
+    - field.field.node.news.field_microsite
     - field.field.node.news.field_paragraphs
     - node.type.news
   module:
@@ -37,6 +38,7 @@ hidden:
   field_category: true
   field_image: true
   field_list_widget: true
+  field_microsite: true
   field_paragraphs: true
   langcode: true
   links: true
