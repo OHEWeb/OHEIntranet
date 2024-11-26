@@ -1,0 +1,21 @@
+uuid: aa4d9402-5242-4e9d-b554-21ea4a08d033
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.topics
+  module:
+    - text
+id: taxonomy_term.topics.description
+field_name: description
+entity_type: taxonomy_term
+bundle: topics
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

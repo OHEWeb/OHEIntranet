@@ -1,0 +1,18 @@
+uuid: 7a859ab0-d430-4431-a97c-6e5f1af898c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.support_book
+id: node.support_book.created
+field_name: created
+entity_type: node
+bundle: support_book
+label: 'Authored on'
+description: 'The date and time that the content was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

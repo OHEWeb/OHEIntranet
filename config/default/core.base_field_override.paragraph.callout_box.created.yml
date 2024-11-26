@@ -1,0 +1,18 @@
+uuid: 329896e0-b4b9-4d33-ab0b-dd96ec1295fe
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.callout_box
+id: paragraph.callout_box.created
+field_name: created
+entity_type: paragraph
+bundle: callout_box
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

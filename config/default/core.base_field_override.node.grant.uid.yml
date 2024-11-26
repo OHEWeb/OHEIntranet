@@ -1,0 +1,20 @@
+uuid: 077260c7-4c02-4f67-b7fb-848930f1fdf6
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant
+id: node.grant.uid
+field_name: uid
+entity_type: node
+bundle: grant
+label: 'Authored by'
+description: 'The username of the content author.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\node\Entity\Node::getDefaultEntityOwner'
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

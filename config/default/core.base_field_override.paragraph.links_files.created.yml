@@ -1,0 +1,18 @@
+uuid: 69ce3b1b-8491-4cb4-b428-80bbd113a124
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.links_files
+id: paragraph.links_files.created
+field_name: created
+entity_type: paragraph
+bundle: links_files
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

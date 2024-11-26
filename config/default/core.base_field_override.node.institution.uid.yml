@@ -1,0 +1,20 @@
+uuid: 544b5ad0-a1ba-4863-b253-431155b2441d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.institution
+id: node.institution.uid
+field_name: uid
+entity_type: node
+bundle: institution
+label: 'Authored by'
+description: 'The username of the content author.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\node\Entity\Node::getDefaultEntityOwner'
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

@@ -1,0 +1,21 @@
+uuid: c5f4f637-6757-4196-8371-64198a534cd2
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.report_types
+  module:
+    - text
+id: taxonomy_term.report_types.description
+field_name: description
+entity_type: taxonomy_term
+bundle: report_types
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

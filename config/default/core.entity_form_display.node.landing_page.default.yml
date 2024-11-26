@@ -11,13 +11,11 @@ dependencies:
     - field.field.node.landing_page.field_microsite
     - field.field.node.landing_page.field_paragraphs
     - field.field.node.landing_page.field_topic
-    - field.field.node.landing_page.layout_builder__layout
     - node.type.landing_page
   module:
     - allowed_formats
     - layout_paragraphs
     - media_library
-    - path
     - text
 _core:
   default_config_hash: gbY6a9MX0FQZ0CX4y9Ms2PnP6UO6AW27EelFEQURt5s
@@ -100,12 +98,6 @@ content:
     settings:
       include_locked: true
     third_party_settings: {  }
-  path:
-    type: path
-    weight: 8
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 7
@@ -123,7 +115,7 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
-  layout_builder__layout: true
+  path: true
   promote: true
   sticky: true
   uid: true

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.base_field_override.node.news.created
     - field.field.node.news.body
     - field.field.node.news.field_caption
     - field.field.node.news.field_category
@@ -316,6 +317,11 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 2
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
     region: content
   links:
     settings: {  }

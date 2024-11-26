@@ -1,0 +1,22 @@
+uuid: c75de4c3-3594-4c6e-b824-671b12b9ece2
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.audiences
+id: taxonomy_term.audiences.status
+field_name: status
+entity_type: taxonomy_term
+bundle: audiences
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

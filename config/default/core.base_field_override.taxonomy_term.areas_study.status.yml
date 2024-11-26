@@ -1,0 +1,22 @@
+uuid: 487f8d7a-c831-4794-87b3-622e5da743a0
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.areas_study
+id: taxonomy_term.areas_study.status
+field_name: status
+entity_type: taxonomy_term
+bundle: areas_study
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

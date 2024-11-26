@@ -1,0 +1,22 @@
+uuid: 11b64be2-fc0e-4fee-b7a1-04dda88845dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.report
+id: node.report.sticky
+field_name: sticky
+entity_type: node
+bundle: report
+label: 'Sticky at top of lists'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

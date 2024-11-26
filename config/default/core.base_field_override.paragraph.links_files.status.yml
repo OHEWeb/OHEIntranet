@@ -1,0 +1,22 @@
+uuid: f0a938f8-5eda-4bd5-997f-d527f493609f
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.links_files
+id: paragraph.links_files.status
+field_name: status
+entity_type: paragraph
+bundle: links_files
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

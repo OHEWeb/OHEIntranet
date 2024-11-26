@@ -1,0 +1,22 @@
+uuid: 27fe4eaa-9f25-418e-9253-e31355e4da55
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.form_placer
+id: paragraph.form_placer.status
+field_name: status
+entity_type: paragraph
+bundle: form_placer
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

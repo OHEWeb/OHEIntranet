@@ -1,0 +1,18 @@
+uuid: 8f124f7c-56d8-4ba7-9956-b1ecc76df305
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.form_placer
+id: paragraph.form_placer.created
+field_name: created
+entity_type: paragraph
+bundle: form_placer
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

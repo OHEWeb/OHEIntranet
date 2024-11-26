@@ -1,0 +1,20 @@
+uuid: 5ad08b37-b03c-4824-b810-67799a4a365e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.bios
+id: node.bios.menu_link
+field_name: menu_link
+entity_type: node
+bundle: bios
+label: 'Menu link'
+description: 'Computed menu link for the node (only available during node saving).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

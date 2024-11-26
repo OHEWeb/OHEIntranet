@@ -1,0 +1,21 @@
+uuid: d3a447b7-50af-48a1-96d2-9681f67b815a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.affiliations
+  module:
+    - text
+id: taxonomy_term.affiliations.description
+field_name: description
+entity_type: taxonomy_term
+bundle: affiliations
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

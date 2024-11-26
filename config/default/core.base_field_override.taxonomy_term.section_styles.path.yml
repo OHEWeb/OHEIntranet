@@ -1,0 +1,20 @@
+uuid: 5f2f3324-89cd-4c88-b224-601f737999e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.section_styles
+  module:
+    - path
+id: taxonomy_term.section_styles.path
+field_name: path
+entity_type: taxonomy_term
+bundle: section_styles
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

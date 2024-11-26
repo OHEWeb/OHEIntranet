@@ -1,0 +1,20 @@
+uuid: 0367a176-5e41-404a-ad61-0a3b183e6859
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.bios
+  module:
+    - metatag
+id: node.bios.metatag
+field_name: metatag
+entity_type: node
+bundle: bios
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The computed meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag_computed

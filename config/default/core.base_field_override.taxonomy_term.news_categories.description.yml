@@ -1,0 +1,21 @@
+uuid: d9a9f6f5-2c09-4261-9a7b-5a255b0cce1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.news_categories
+  module:
+    - text
+id: taxonomy_term.news_categories.description
+field_name: description
+entity_type: taxonomy_term
+bundle: news_categories
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

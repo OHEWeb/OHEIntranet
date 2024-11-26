@@ -1,0 +1,22 @@
+uuid: 7d3f769c-c4a4-4579-8d42-9139a771813a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.financial_program
+id: node.financial_program.promote
+field_name: promote
+entity_type: node
+bundle: financial_program
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

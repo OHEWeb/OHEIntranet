@@ -1,0 +1,22 @@
+uuid: 99f0ce65-8627-4167-be41-b28a8fabf72a
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.portals
+id: paragraph.portals.status
+field_name: status
+entity_type: paragraph
+bundle: portals
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

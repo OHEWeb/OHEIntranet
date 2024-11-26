@@ -1,0 +1,22 @@
+uuid: 79d4142c-9584-4d7f-8edd-a1fdb76d7796
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.student_record_contact
+id: paragraph.student_record_contact.status
+field_name: status
+entity_type: paragraph
+bundle: student_record_contact
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

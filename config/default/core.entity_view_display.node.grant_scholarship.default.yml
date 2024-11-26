@@ -12,9 +12,125 @@ dependencies:
     - node.type.grant_scholarship
   module:
     - entity_reference_revisions
+    - layout_builder
     - options
     - text
     - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          208a3f6a-1cd7-4d05-88c0-75b1a3483109:
+            uuid: 208a3f6a-1cd7-4d05-88c0-75b1a3483109
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:field_meta_description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: basic_string
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          1008ab6b-7f4b-452f-837e-1133d599a4b6:
+            uuid: 1008ab6b-7f4b-452f-837e-1133d599a4b6
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:field_gs_type'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: list_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          b6c2b8cd-ce67-4070-8dcf-16430600e526:
+            uuid: b6c2b8cd-ce67-4070-8dcf-16430600e526
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:field_topic'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+          49cf2ffb-477a-4f09-b513-b9e47c4725f2:
+            uuid: 49cf2ffb-477a-4f09-b513-b9e47c4725f2
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:body'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 3
+            additional: {  }
+          c2d5914f-e4e6-4ec1-b0a6-d53614b9f5e8:
+            uuid: c2d5914f-e4e6-4ec1-b0a6-d53614b9f5e8
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:field_paragraphs'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: above
+                settings:
+                  view_mode: default
+                  link: ''
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          9e296a44-0e35-45d4-9b18-b3c40b43dc17:
+            uuid: 9e296a44-0e35-45d4-9b18-b3c40b43dc17
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:field_related_attachments'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
+          f422f95c-6ce5-4dc5-8f20-ff664ff0d13c:
+            uuid: f422f95c-6ce5-4dc5-8f20-ff664ff0d13c
+            region: content
+            configuration:
+              id: 'extra_field_block:node:grant_scholarship:links'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 6
+            additional: {  }
+        third_party_settings: {  }
 id: node.grant_scholarship.default
 targetEntityType: node
 bundle: grant_scholarship
@@ -65,6 +181,11 @@ content:
       link: true
     third_party_settings: {  }
     weight: 2
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
     region: content
   links:
     settings: {  }

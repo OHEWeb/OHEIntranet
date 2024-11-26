@@ -1,0 +1,20 @@
+uuid: 3020863c-be34-41f4-b19e-70de5c232a5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.institution
+  module:
+    - metatag
+id: node.institution.metatag
+field_name: metatag
+entity_type: node
+bundle: institution
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The computed meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag_computed

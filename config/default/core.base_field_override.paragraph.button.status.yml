@@ -1,0 +1,22 @@
+uuid: ac943a84-8bf7-40b6-ad5d-21b52285bef2
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.button
+id: paragraph.button.status
+field_name: status
+entity_type: paragraph
+bundle: button
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

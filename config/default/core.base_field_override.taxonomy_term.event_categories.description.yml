@@ -1,0 +1,21 @@
+uuid: 3b777261-ac79-41ab-b411-13c1aa4bb627
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.event_categories
+  module:
+    - text
+id: taxonomy_term.event_categories.description
+field_name: description
+entity_type: taxonomy_term
+bundle: event_categories
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

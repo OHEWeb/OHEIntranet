@@ -1,0 +1,20 @@
+uuid: 9cd3c087-ef30-4b35-8ee4-5b217acc53f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.affiliations
+  module:
+    - path
+id: taxonomy_term.affiliations.path
+field_name: path
+entity_type: taxonomy_term
+bundle: affiliations
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

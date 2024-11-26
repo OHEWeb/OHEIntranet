@@ -1,0 +1,22 @@
+uuid: 5c1533f5-34ca-4299-a7fe-1415494ae3ea
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.content_placer
+id: paragraph.content_placer.status
+field_name: status
+entity_type: paragraph
+bundle: content_placer
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

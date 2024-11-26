@@ -1,0 +1,18 @@
+uuid: 945fd3b8-0138-4265-ab74-dc163f9500e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.quick_actions
+id: paragraph.quick_actions.created
+field_name: created
+entity_type: paragraph
+bundle: quick_actions
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

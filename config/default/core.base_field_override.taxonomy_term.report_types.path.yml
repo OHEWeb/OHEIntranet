@@ -1,0 +1,20 @@
+uuid: dde7e87b-b359-4886-be5a-99cc1614b51d
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.report_types
+  module:
+    - path
+id: taxonomy_term.report_types.path
+field_name: path
+entity_type: taxonomy_term
+bundle: report_types
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

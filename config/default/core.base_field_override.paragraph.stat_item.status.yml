@@ -1,0 +1,22 @@
+uuid: 0b4839ce-3c1c-4cd1-8cbc-e21d88f8bb48
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.stat_item
+id: paragraph.stat_item.status
+field_name: status
+entity_type: paragraph
+bundle: stat_item
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

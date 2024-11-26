@@ -1,0 +1,22 @@
+uuid: 7ba1d778-c62b-48c3-b403-053fd58f270c
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant_scholarship
+id: node.grant_scholarship.sticky
+field_name: sticky
+entity_type: node
+bundle: grant_scholarship
+label: 'Sticky at top of lists'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,20 @@
+uuid: d3c57772-6133-42e8-bcf1-a7927c59d4a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant_scholarship
+id: node.grant_scholarship.menu_link
+field_name: menu_link
+entity_type: node
+bundle: grant_scholarship
+label: 'Menu link'
+description: 'Computed menu link for the node (only available during node saving).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

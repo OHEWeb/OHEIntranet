@@ -373,6 +373,11 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
+    region: content
   links:
     settings: {  }
     third_party_settings: {  }

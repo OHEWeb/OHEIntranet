@@ -1,0 +1,18 @@
+uuid: 4fc10b12-b7ee-4ea8-9deb-18d207f8b206
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.accordions
+id: paragraph.accordions.created
+field_name: created
+entity_type: paragraph
+bundle: accordions
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

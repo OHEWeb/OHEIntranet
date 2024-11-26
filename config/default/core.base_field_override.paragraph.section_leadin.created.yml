@@ -1,0 +1,18 @@
+uuid: 22a6303d-f6b4-4108-bcd3-d7a23737fd46
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.section_leadin
+id: paragraph.section_leadin.created
+field_name: created
+entity_type: paragraph
+bundle: section_leadin
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

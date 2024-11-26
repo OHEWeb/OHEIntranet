@@ -1,0 +1,21 @@
+uuid: b4c0d6a3-7e54-47b5-a472-c4ea49361f1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.years
+  module:
+    - text
+id: taxonomy_term.years.description
+field_name: description
+entity_type: taxonomy_term
+bundle: years
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

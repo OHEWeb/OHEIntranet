@@ -4,22 +4,11 @@ status: true
 dependencies:
   config:
     - taxonomy.vocabulary.affiliations
-  module:
-    - path
-    - text
 id: taxonomy_term.affiliations.default
 targetEntityType: taxonomy_term
 bundle: affiliations
 mode: default
 content:
-  description:
-    type: text_textfield
-    weight: 0
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   langcode:
     type: language_select
     weight: 2
@@ -35,17 +24,7 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  path:
-    type: path
-    weight: 30
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  status:
-    type: boolean_checkbox
-    weight: 100
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
-hidden: {  }
+hidden:
+  description: true
+  path: true
+  status: true

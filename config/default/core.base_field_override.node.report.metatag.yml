@@ -1,0 +1,20 @@
+uuid: dfe3cc09-f70a-4bb2-8d62-86f8aa0d5239
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.report
+  module:
+    - metatag
+id: node.report.metatag
+field_name: metatag
+entity_type: node
+bundle: report
+label: 'Metatags (Hidden field for JSON support)'
+description: 'The computed meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag_computed
