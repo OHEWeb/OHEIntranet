@@ -1,0 +1,30 @@
+uuid: 5b92db3e-224d-4306-87cb-aca87c5ac499
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+    - image_style_quality
+name: 360x294_2x
+label: '360x294 2x'
+effects:
+  1e46630a-d54e-46fe-a43b-b16c5275ce39:
+    uuid: 1e46630a-d54e-46fe-a43b-b16c5275ce39
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 720
+      height: 588
+      crop_type: focal_point
+  65ee2ab0-2337-4faa-a5bb-018b29efa3f9:
+    uuid: 65ee2ab0-2337-4faa-a5bb-018b29efa3f9
+    id: image_style_quality
+    weight: 1
+    data:
+      quality: 35
+  0221a4ad-b6bd-4fab-bfeb-7acfb0588d02:
+    uuid: 0221a4ad-b6bd-4fab-bfeb-7acfb0588d02
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

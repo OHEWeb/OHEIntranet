@@ -1,0 +1,32 @@
+uuid: e0807d33-596f-4a26-ab06-dc7988cc27df
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.microsites.field_base_url
+    - taxonomy.vocabulary.microsites
+  module:
+    - text
+id: taxonomy_term.microsites.default
+targetEntityType: taxonomy_term
+bundle: microsites
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_base_url:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

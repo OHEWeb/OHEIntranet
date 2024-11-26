@@ -1,0 +1,10 @@
+uuid: 56bdfbd0-249d-4f16-ad84-f244c10c4785
+langcode: en
+status: true
+dependencies: {  }
+id: president_contact
+label: 'President Contact'
+icon_uuid: null
+icon_default: null
+description: 'Contact info for instutition presidents.'
+behavior_plugins: {  }

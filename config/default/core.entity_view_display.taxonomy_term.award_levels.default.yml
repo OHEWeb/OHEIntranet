@@ -1,0 +1,31 @@
+uuid: fe149ea8-9899-45ea-9d36-cfeed53981f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.award_levels.field_description
+    - taxonomy.vocabulary.award_levels
+  module:
+    - text
+id: taxonomy_term.award_levels.default
+targetEntityType: taxonomy_term
+bundle: award_levels
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_description:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

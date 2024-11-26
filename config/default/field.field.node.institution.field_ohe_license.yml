@@ -1,0 +1,19 @@
+uuid: 50d18872-0c3a-4e34-9ebf-87b6b194adec
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ohe_license
+    - node.type.institution
+id: node.institution.field_ohe_license
+field_name: field_ohe_license
+entity_type: node
+bundle: institution
+label: 'OHE License'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

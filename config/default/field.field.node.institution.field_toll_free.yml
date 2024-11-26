@@ -1,0 +1,21 @@
+uuid: 3346505b-df09-4064-9636-429a4d0eebf2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_toll_free
+    - node.type.institution
+  module:
+    - telephone
+id: node.institution.field_toll_free
+field_name: field_toll_free
+entity_type: node
+bundle: institution
+label: 'Toll Free'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

@@ -1,0 +1,24 @@
+uuid: ee894b78-f2b9-42d7-80fa-ab6d9ef53e7d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_primary_attachment
+    - media.type.document
+    - node.type.report
+id: node.report.field_primary_attachment
+field_name: field_primary_attachment
+entity_type: node
+bundle: report
+label: 'Primary Attachment'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      document: document
+field_type: entity_reference

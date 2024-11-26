@@ -1,0 +1,21 @@
+uuid: 383c8a81-b290-44ab-82de-c1bf7423be66
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_layout
+    - paragraphs.paragraphs_type.quick_actions
+  module:
+    - options
+id: paragraph.quick_actions.field_layout
+field_name: field_layout
+entity_type: paragraph
+bundle: quick_actions
+label: Layout
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -4,7 +4,8 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
-    - field.field.paragraph.layout_section.field_section_title
+    - field.field.paragraph.layout_section.field_anchor
+    - field.field.paragraph.layout_section.field_column_seperator
     - field.field.paragraph.layout_section.field_style
     - paragraphs.paragraphs_type.layout_section
   module:
@@ -18,14 +19,6 @@ targetEntityType: paragraph
 bundle: layout_section
 mode: preview
 content:
-  field_section_title:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 0
-    region: content
   field_style:
     type: entity_reference_label
     label: inline
@@ -35,4 +28,6 @@ content:
     weight: 1
     region: content
 hidden:
+  field_anchor: true
+  field_column_seperator: true
   search_api_excerpt: true

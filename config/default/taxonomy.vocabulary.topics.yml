@@ -1,0 +1,9 @@
+uuid: 8998c5dc-93b6-4534-93ee-2b21ad99ce14
+langcode: en
+status: true
+dependencies: {  }
+name: Topics
+vid: topics
+description: 'Sets the topic of page nodes.'
+weight: 0
+new_revision: false

@@ -1,0 +1,11 @@
+uuid: 484ab31b-9004-4ef9-9ae5-d59c6bf3c691
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.media.548x338
+label: 548x338
+description: ''
+targetEntityType: media
+cache: true

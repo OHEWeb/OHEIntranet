@@ -1,0 +1,21 @@
+uuid: 6f65f107-35b4-4526-9aff-f00453efcab0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phone
+    - node.type.institution
+  module:
+    - telephone
+id: node.institution.field_phone
+field_name: field_phone
+entity_type: node
+bundle: institution
+label: Phone
+description: 'Suggested format:  (555) 555-5555'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

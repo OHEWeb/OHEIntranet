@@ -1,0 +1,21 @@
+uuid: 4e930e83-9673-4fa9-b950-28d1176ad492
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media.480x360
+    - field.field.media.image.field_media_image
+    - media.type.image
+id: media.image.media.480x360
+targetEntityType: media
+bundle: image
+mode: media.480x360
+content: {  }
+hidden:
+  created: true
+  field_media_image: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

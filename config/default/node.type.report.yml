@@ -1,0 +1,11 @@
+uuid: b2de8d78-9904-4997-9861-3d47a1340956
+langcode: en
+status: true
+dependencies: {  }
+name: 'Research, Data and Report'
+type: report
+description: 'Used for financial and data reporting.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

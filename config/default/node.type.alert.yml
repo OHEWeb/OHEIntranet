@@ -1,0 +1,11 @@
+uuid: 18ebb135-c332-4d33-8eb9-7a0e98c884f2
+langcode: en
+status: true
+dependencies: {  }
+name: Alert
+type: alert
+description: 'Use to display time sensitive content across the top of the site.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

@@ -1,0 +1,44 @@
+uuid: bd5aed77-b976-4573-96a3-da4100f23a64
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.400x244
+    - image.style.400x244_1_5x
+    - image.style.400x244_2x
+    - image.style.800x496_non-webp
+id: 800x496
+label: 800x496
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: 400x244
+    breakpoint_id: 'Citizen Patterns.mobile'
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: 400x244_1_5x
+    breakpoint_id: 'Citizen Patterns.mobile'
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: 400x244_2x
+    breakpoint_id: 'Citizen Patterns.mobile'
+    multiplier: 2x
+  -
+    image_mapping_type: image_style
+    image_mapping: 800x946
+    breakpoint_id: 'Citizen Patterns.tablet'
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: 800x946_1_5x
+    breakpoint_id: 'Citizen Patterns.tablet'
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: 800x946_2x
+    breakpoint_id: 'Citizen Patterns.tablet'
+    multiplier: 2x
+breakpoint_group: 'Citizen Patterns'
+fallback_image_style: 800x496_non-webp

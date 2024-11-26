@@ -1,0 +1,30 @@
+uuid: d6525b4c-bd2b-4ba0-8b9d-68c0c32fc189
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+    - image_style_quality
+name: leadin_mobile_1_5x
+label: 'Lead-in Mobile 1.5x'
+effects:
+  1ab34747-8b40-42a9-abb2-e19d43fcb95a:
+    uuid: 1ab34747-8b40-42a9-abb2-e19d43fcb95a
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 612
+      crop_type: focal_point
+  b2764942-ac98-4c4a-bbb2-d2f25c32a277:
+    uuid: b2764942-ac98-4c4a-bbb2-d2f25c32a277
+    id: image_style_quality
+    weight: 1
+    data:
+      quality: 45
+  343952dd-5ac4-4df9-b627-aef0e04a6471:
+    uuid: 343952dd-5ac4-4df9-b627-aef0e04a6471
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

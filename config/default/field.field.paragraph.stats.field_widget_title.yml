@@ -1,0 +1,19 @@
+uuid: 8b5753c5-534a-4052-9ff7-8b3f66adb04c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_widget_title
+    - paragraphs.paragraphs_type.stats
+id: paragraph.stats.field_widget_title
+field_name: field_widget_title
+entity_type: paragraph
+bundle: stats
+label: 'Stats Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

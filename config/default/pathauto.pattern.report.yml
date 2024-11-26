@@ -1,0 +1,21 @@
+uuid: d721eac9-0556-4b78-92b3-4f3a33765277
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: report
+label: 'Research, Data and Report'
+type: 'canonical_entities:node'
+pattern: 'reports/[node:title]'
+selection_criteria:
+  -
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      report: report
+selection_logic: and
+weight: 0
+relationships: {  }

@@ -1,0 +1,21 @@
+uuid: b4b00ec5-5741-4b98-a97c-a043b2f25836
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_is_title_iv
+    - node.type.institution
+id: node.institution.field_is_title_iv
+field_name: field_is_title_iv
+entity_type: node
+bundle: institution
+label: 'Is Title IV'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

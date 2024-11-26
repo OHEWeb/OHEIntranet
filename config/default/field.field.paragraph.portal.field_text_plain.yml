@@ -1,0 +1,19 @@
+uuid: 8ae8e07a-5b76-42fd-a2d4-a582fac84369
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.portal
+id: paragraph.portal.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: portal
+label: 'Additional Information'
+description: 'Add some additional context for the portal. One to two short sentences work best. Try to use the same amount of text for each action in the group.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,21 @@
+uuid: f4f02acb-247a-440e-bb98-39990517c512
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_closed_date
+    - node.type.institution
+  module:
+    - datetime
+id: node.institution.field_closed_date
+field_name: field_closed_date
+entity_type: node
+bundle: institution
+label: 'Closed Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

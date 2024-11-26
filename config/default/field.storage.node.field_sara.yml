@@ -1,0 +1,18 @@
+uuid: 74cc3774-5593-4572-b3bb-e40e3cd10562
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_sara
+field_name: field_sara
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

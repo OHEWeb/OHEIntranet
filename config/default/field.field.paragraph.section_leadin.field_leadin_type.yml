@@ -1,0 +1,21 @@
+uuid: 21ae2163-333a-4ad2-b78f-cadb0d9f6701
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_leadin_type
+    - paragraphs.paragraphs_type.section_leadin
+  module:
+    - options
+id: paragraph.section_leadin.field_leadin_type
+field_name: field_leadin_type
+entity_type: paragraph
+bundle: section_leadin
+label: 'Leadin Type'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,10 @@
+uuid: 58589387-4716-4e36-9f3a-a3be973ad121
+langcode: en
+status: true
+dependencies: {  }
+id: financial_aid_contact
+label: 'Financial Aid Contact'
+icon_uuid: null
+icon_default: null
+description: 'Contact info for instutitional financial aid.'
+behavior_plugins: {  }

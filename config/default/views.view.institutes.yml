@@ -1,0 +1,132 @@
+uuid: 13c400a2-409a-4c40-a987-8a08dbdd73cc
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: institutes
+label: Institutes
+module: views
+description: 'Lists of institutes.'
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Default
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  child_care:
+    id: child_care
+    display_title: 'Childcare Grant Schools'
+    display_plugin: embed
+    position: 3
+    display_options:
+      title: 'Childcare Grant Schools'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  closed:
+    id: closed
+    display_title: Closed
+    display_plugin: embed
+    position: 6
+    display_options:
+      title: Closed
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  licensed:
+    id: licensed
+    display_title: 'Licensed/Registered Institutions'
+    display_plugin: embed
+    position: 1
+    display_options:
+      title: 'Licensed/Registered Institutions'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  sara:
+    id: sara
+    display_title: SARA
+    display_plugin: embed
+    position: 4
+    display_options:
+      title: SARA
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  self:
+    id: self
+    display_title: SELF
+    display_plugin: embed
+    position: 5
+    display_options:
+      title: SELF
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  title_iv:
+    id: title_iv
+    display_title: 'Title IV Schools'
+    display_plugin: embed
+    position: 2
+    display_options:
+      title: 'Title IV Schools'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }

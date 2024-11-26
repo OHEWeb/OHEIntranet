@@ -1,0 +1,10 @@
+uuid: 25a30e8b-b01d-4ec9-8d17-2db6b33f947b
+langcode: en
+status: true
+dependencies: {  }
+id: featured_content
+label: 'Featured Content'
+icon_uuid: null
+icon_default: null
+description: 'Add some featured content with image and optional links/accordions.'
+behavior_plugins: {  }

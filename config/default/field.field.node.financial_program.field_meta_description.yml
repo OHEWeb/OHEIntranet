@@ -1,0 +1,19 @@
+uuid: 4767ed70-41c9-4fa6-87dc-0bcc7864570f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_meta_description
+    - node.type.financial_program
+id: node.financial_program.field_meta_description
+field_name: field_meta_description
+entity_type: node
+bundle: financial_program
+label: 'Meta Description'
+description: 'The text displayed when this page appears in search engine results or internal lists. The description should be one to two short sentences summarizing the page and should be less than 240 characters (less than 60ish words).'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

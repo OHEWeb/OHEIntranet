@@ -1,0 +1,58 @@
+uuid: 668d1a2a-5f2d-48ad-92c5-27be3035bc45
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.financial_aid_contact.field_contact
+    - field.field.paragraph.financial_aid_contact.field_email
+    - field.field.paragraph.financial_aid_contact.field_last_updated
+    - field.field.paragraph.financial_aid_contact.field_phone
+    - field.field.paragraph.financial_aid_contact.field_toll_free
+    - paragraphs.paragraphs_type.financial_aid_contact
+  module:
+    - datetime
+id: paragraph.financial_aid_contact.default
+targetEntityType: paragraph
+bundle: financial_aid_contact
+mode: default
+content:
+  field_contact:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_email:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_last_updated:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_phone:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_toll_free:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  search_api_excerpt: true

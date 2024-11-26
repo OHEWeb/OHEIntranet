@@ -1,0 +1,23 @@
+uuid: cb386ec2-27bc-40fe-bf05-38f69fe26f62
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_button
+    - paragraphs.paragraphs_type.stats
+  module:
+    - link
+id: paragraph.stats.field_button
+field_name: field_button
+entity_type: paragraph
+bundle: stats
+label: Button
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

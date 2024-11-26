@@ -1,0 +1,21 @@
+uuid: 63d3d2c5-a873-475b-aa0c-7c12c540571c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_gs_type
+field_name: field_gs_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values: {  }
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

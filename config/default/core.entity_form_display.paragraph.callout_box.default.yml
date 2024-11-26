@@ -1,0 +1,34 @@
+uuid: 494cd34b-b863-491b-9c26-bdab7a891235
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.callout_box.field_button
+    - field.field.paragraph.callout_box.field_callout_text
+    - paragraphs.paragraphs_type.callout_box
+  module:
+    - link
+id: paragraph.callout_box.default
+targetEntityType: paragraph
+bundle: callout_box
+mode: default
+content:
+  field_button:
+    type: link_default
+    weight: 1
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_callout_text:
+    type: string_textarea
+    weight: 0
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

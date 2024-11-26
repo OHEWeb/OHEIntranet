@@ -1,0 +1,48 @@
+uuid: 721f2af7-7b24-44f8-8b62-ad617238b8bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stats.field_button
+    - field.field.paragraph.stats.field_stats
+    - field.field.paragraph.stats.field_widget_title
+    - paragraphs.paragraphs_type.stats
+  module:
+    - entity_reference_revisions
+    - link
+id: paragraph.stats.default
+targetEntityType: paragraph
+bundle: stats
+mode: default
+content:
+  field_button:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_stats:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_widget_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

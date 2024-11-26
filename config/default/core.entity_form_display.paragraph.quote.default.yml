@@ -3,12 +3,9 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.quote.field_image
     - field.field.paragraph.quote.field_quote
     - field.field.paragraph.quote.field_source
     - paragraphs.paragraphs_type.quote
-  module:
-    - media_library
 _core:
   default_config_hash: a1osLY3ScvoihPXrDYDrga6YDZMbQWRSEAT_aKMzU5o
 id: paragraph.quote.default
@@ -16,13 +13,6 @@ targetEntityType: paragraph
 bundle: quote
 mode: default
 content:
-  field_image:
-    type: media_library_widget
-    weight: 1
-    region: content
-    settings:
-      media_types: {  }
-    third_party_settings: {  }
   field_quote:
     type: string_textarea
     weight: 2

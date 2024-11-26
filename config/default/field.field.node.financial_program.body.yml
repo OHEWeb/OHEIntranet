@@ -1,0 +1,24 @@
+uuid: cd5df2ab-d3ac-48f3-bc6f-9a1433509ece
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.financial_program
+  module:
+    - text
+id: node.financial_program.body
+field_name: body
+entity_type: node
+bundle: financial_program
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

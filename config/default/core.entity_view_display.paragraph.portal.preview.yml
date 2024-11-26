@@ -4,10 +4,9 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
-    - field.field.paragraph.portal.field_headline
     - field.field.paragraph.portal.field_image
     - field.field.paragraph.portal.field_link
-    - field.field.paragraph.portal.field_long_text
+    - field.field.paragraph.portal.field_text_plain
     - image.style.paragraph_preview
     - paragraphs.paragraphs_type.portal
   module:
@@ -24,14 +23,6 @@ targetEntityType: paragraph
 bundle: portal
 mode: preview
 content:
-  field_headline:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 1
-    region: content
   field_image:
     type: media_thumbnail
     label: hidden
@@ -43,5 +34,5 @@ content:
     region: content
 hidden:
   field_link: true
-  field_long_text: true
+  field_text_plain: true
   search_api_excerpt: true

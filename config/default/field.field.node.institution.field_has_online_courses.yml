@@ -1,0 +1,21 @@
+uuid: 825eba90-c708-48d6-a2d9-577492594e60
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_has_online_courses
+    - node.type.institution
+id: node.institution.field_has_online_courses
+field_name: field_has_online_courses
+entity_type: node
+bundle: institution
+label: 'Offers online courses'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,32 @@
+uuid: cbf13ede-abda-4e8f-92d8-dafa3076bd6e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.button.field_button
+    - field.field.paragraph.button.field_button_type
+    - paragraphs.paragraphs_type.button
+  module:
+    - link
+id: paragraph.button.default
+targetEntityType: paragraph
+bundle: button
+mode: default
+content:
+  field_button:
+    type: link_default
+    weight: 0
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_button_type:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

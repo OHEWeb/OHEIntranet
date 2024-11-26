@@ -1,0 +1,21 @@
+uuid: 89ed0ba9-d282-456f-91a2-d5cbb6f39271
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_evening_weekend
+    - node.type.institution
+id: node.institution.field_evening_weekend
+field_name: field_evening_weekend
+entity_type: node
+bundle: institution
+label: 'Offers evening & weekend courses'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

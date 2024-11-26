@@ -1,0 +1,21 @@
+uuid: 5f9ebaf2-d6e6-4433-9aae-c7a3f4dd9512
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: institution
+label: Institution
+type: 'canonical_entities:node'
+pattern: 'institutions/[node:title]'
+selection_criteria:
+  -
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      institution: institution
+selection_logic: and
+weight: 0
+relationships: {  }

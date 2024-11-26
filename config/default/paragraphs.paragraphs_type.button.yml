@@ -1,0 +1,10 @@
+uuid: fe378f18-8e71-4cb6-ba7f-f3eb70bf6bb5
+langcode: en
+status: true
+dependencies: {  }
+id: button
+label: Button
+icon_uuid: null
+icon_default: null
+description: 'Add a button to page'
+behavior_plugins: {  }

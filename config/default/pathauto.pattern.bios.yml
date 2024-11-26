@@ -9,7 +9,7 @@ _core:
 id: bios
 label: Bios
 type: 'canonical_entities:node'
-pattern: 'bios/[node:title]'
+pattern: '[node:field_microsite:entity:field_base_url]/bios/[node:title]'
 selection_criteria:
   1e19efa3-96e8-4998-8613-ae3f8e267d04:
     id: 'entity_bundle:node'

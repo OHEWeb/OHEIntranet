@@ -1,0 +1,17 @@
+uuid: 4ff01ae4-2506-46d2-a64e-ca631c0e19ac
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: leadin_desk_non_webp
+label: 'Lead-in Desk Non-WebP'
+effects:
+  be340445-1f54-44e3-8c2d-54d0d55292b6:
+    uuid: be340445-1f54-44e3-8c2d-54d0d55292b6
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 750
+      height: 400
+      crop_type: focal_point

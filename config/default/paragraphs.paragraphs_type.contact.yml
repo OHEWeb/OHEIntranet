@@ -1,0 +1,10 @@
+uuid: 4fe82dbb-552b-45aa-b6a5-2077c5ee9f3e
+langcode: en
+status: true
+dependencies: {  }
+id: contact
+label: Contact
+icon_uuid: null
+icon_default: null
+description: 'Add stylized contact information to page'
+behavior_plugins: {  }

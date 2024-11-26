@@ -1,0 +1,21 @@
+uuid: 279607e2-d27c-48f9-b4e1-08e5e8ba6ef8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_gs_type
+    - node.type.grant_scholarship
+  module:
+    - options
+id: node.grant_scholarship.field_gs_type
+field_name: field_gs_type
+entity_type: node
+bundle: grant_scholarship
+label: Type
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

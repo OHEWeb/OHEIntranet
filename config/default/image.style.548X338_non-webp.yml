@@ -1,0 +1,17 @@
+uuid: 65b068cf-25e0-4ace-a120-ba18a41ccad9
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 548X338_non-webp
+label: '548X338 Non-WebP'
+effects:
+  4991813a-cf7f-458d-8aab-33d289069355:
+    uuid: 4991813a-cf7f-458d-8aab-33d289069355
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 548
+      height: 338
+      crop_type: focal_point

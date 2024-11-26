@@ -1,0 +1,25 @@
+uuid: 9ffd81c9-813b-43f4-add7-c6563170d288
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_address
+    - paragraphs.paragraphs_type.student_record_contact
+  module:
+    - address
+id: paragraph.student_record_contact.field_address
+field_name: field_address
+entity_type: paragraph
+bundle: student_record_contact
+label: Address
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_countries: {  }
+  langcode_override: null
+  field_overrides: {  }
+  fields: {  }
+field_type: address

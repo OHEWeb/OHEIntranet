@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.bios.body
+    - field.field.node.bios.field_affiliation
     - field.field.node.bios.field_bio_order
     - field.field.node.bios.field_email
     - field.field.node.bios.field_first_name
@@ -40,6 +41,38 @@ third_party_settings:
               provider: system
               context_mapping: {  }
             weight: 0
+            additional: {  }
+          9a493358-144f-475c-bab4-b05866757dfe:
+            uuid: 9a493358-144f-475c-bab4-b05866757dfe
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_image'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          107765eb-f9fd-420c-9a70-fba466aa6bf2:
+            uuid: 107765eb-f9fd-420c-9a70-fba466aa6bf2
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_affiliation'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 2
             additional: {  }
         third_party_settings: {  }
       -
@@ -175,6 +208,14 @@ content:
     third_party_settings: {  }
     weight: 101
     region: content
+  field_affiliation:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
   field_bio_order:
     type: number_integer
     label: above
@@ -205,7 +246,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 107
+    weight: 0
     region: content
   field_last_name:
     type: string
@@ -244,4 +285,5 @@ content:
     region: content
 hidden:
   field_list_widget: true
+  langcode: true
   search_api_excerpt: true

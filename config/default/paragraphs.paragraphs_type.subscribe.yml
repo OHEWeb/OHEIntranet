@@ -1,0 +1,10 @@
+uuid: b911a0f4-520d-41db-9c22-f20a9f66f8d4
+langcode: en
+status: true
+dependencies: {  }
+id: subscribe
+label: Subscribe
+icon_uuid: null
+icon_default: null
+description: 'Add a newsletter subscribe form to a page.'
+behavior_plugins: {  }

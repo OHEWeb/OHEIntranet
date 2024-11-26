@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.bios.body
+    - field.field.node.bios.field_affiliation
     - field.field.node.bios.field_bio_order
     - field.field.node.bios.field_email
     - field.field.node.bios.field_first_name
@@ -43,6 +44,7 @@ content:
     region: content
 hidden:
   body: true
+  field_affiliation: true
   field_bio_order: true
   field_email: true
   field_first_name: true
@@ -50,5 +52,6 @@ hidden:
   field_list_widget: true
   field_meta_description: true
   field_phone: true
+  langcode: true
   links: true
   search_api_excerpt: true

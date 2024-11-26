@@ -1,0 +1,21 @@
+uuid: 8e260192-d665-4c7c-a136-033f48d96b52
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media.548x338
+    - field.field.media.image.field_media_image
+    - media.type.image
+id: media.image.media.548x338
+targetEntityType: media
+bundle: image
+mode: media.548x338
+content: {  }
+hidden:
+  created: true
+  field_media_image: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

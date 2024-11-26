@@ -1,0 +1,19 @@
+uuid: c5f7370a-2c74-4bcd-a3da-83c1994d6b93
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - telephone
+id: node.field_toll_free
+field_name: field_toll_free
+entity_type: node
+type: telephone
+settings: {  }
+module: telephone
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

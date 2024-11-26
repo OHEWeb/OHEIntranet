@@ -1,0 +1,9 @@
+uuid: e4858b46-ab2b-435f-a904-8623a976fa0e
+langcode: en
+status: true
+dependencies: {  }
+name: 'Award Levels'
+vid: award_levels
+description: 'Degree levels of institutions.'
+weight: 0
+new_revision: false

@@ -1,0 +1,21 @@
+uuid: 82ac127c-fa7f-4506-92fe-912a58e9e774
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sara
+    - node.type.institution
+id: node.institution.field_sara
+field_name: field_sara
+entity_type: node
+bundle: institution
+label: SARA
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

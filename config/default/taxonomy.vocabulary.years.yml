@@ -1,0 +1,9 @@
+uuid: b7f1026f-63f5-4b50-b1da-3c625d581aa4
+langcode: en
+status: true
+dependencies: {  }
+name: Years
+vid: years
+description: 'Assigns years to documents for filtering.'
+weight: 0
+new_revision: false

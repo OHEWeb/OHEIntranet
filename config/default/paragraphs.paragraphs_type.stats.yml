@@ -1,0 +1,10 @@
+uuid: 396fce6e-1e34-41ab-9a21-536d2dcfb0f7
+langcode: en
+status: true
+dependencies: {  }
+id: stats
+label: Stats
+icon_uuid: null
+icon_default: null
+description: 'add a group of statistics'
+behavior_plugins: {  }

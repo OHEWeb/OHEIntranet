@@ -1,0 +1,30 @@
+uuid: ca283092-9265-45ff-b76d-19afa5ebee3a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stat_item.field_number
+    - field.field.paragraph.stat_item.field_text_plain
+    - paragraphs.paragraphs_type.stat_item
+id: paragraph.stat_item.default
+targetEntityType: paragraph
+bundle: stat_item
+mode: default
+content:
+  field_number:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

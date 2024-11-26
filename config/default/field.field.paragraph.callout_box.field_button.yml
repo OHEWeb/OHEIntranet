@@ -1,0 +1,23 @@
+uuid: 1292dccd-b6a3-4103-9e85-230a883a035d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_button
+    - paragraphs.paragraphs_type.callout_box
+  module:
+    - link
+id: paragraph.callout_box.field_button
+field_name: field_button
+entity_type: paragraph
+bundle: callout_box
+label: Button
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

@@ -1,0 +1,41 @@
+uuid: dc4ee77c-bc5c-446f-8b56-741441b81927
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stats.field_button
+    - field.field.paragraph.stats.field_stats
+    - field.field.paragraph.stats.field_widget_title
+    - paragraphs.paragraphs_type.stats
+  module:
+    - link
+id: paragraph.stats.default
+targetEntityType: paragraph
+bundle: stats
+mode: default
+content:
+  field_button:
+    type: link_default
+    weight: 2
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_stats:
+    type: ''
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_widget_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

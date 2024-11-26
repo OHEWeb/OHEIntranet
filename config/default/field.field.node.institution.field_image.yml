@@ -1,0 +1,21 @@
+uuid: 3775f054-5c60-4a7f-9247-c90c0717488e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_image
+    - node.type.institution
+id: node.institution.field_image
+field_name: field_image
+entity_type: node
+bundle: institution
+label: Image
+description: '<strong>Optimal image size:</strong> 1600x992px'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings: {  }
+field_type: entity_reference

@@ -3,19 +3,12 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.horizontal_rule.field_width
     - paragraphs.paragraphs_type.horizontal_rule
 id: paragraph.horizontal_rule.default
 targetEntityType: paragraph
 bundle: horizontal_rule
 mode: default
-content:
-  field_width:
-    type: options_select
-    weight: 0
-    region: content
-    settings: {  }
-    third_party_settings: {  }
+content: {  }
 hidden:
   created: true
   status: true

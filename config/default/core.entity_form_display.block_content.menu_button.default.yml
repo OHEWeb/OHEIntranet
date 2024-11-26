@@ -1,0 +1,47 @@
+uuid: 6790d66e-aaef-4e65-90ac-94ce98459040
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.menu_button
+    - field.field.block_content.menu_button.field_additional_text
+    - field.field.block_content.menu_button.field_link
+  module:
+    - link
+id: block_content.menu_button.default
+targetEntityType: block_content
+bundle: menu_button
+mode: default
+content:
+  field_additional_text:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 1
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden: {  }

@@ -1,0 +1,24 @@
+uuid: d570085a-f3ad-4550-bc58-d64418b7bbef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_topic
+    - node.type.report
+    - taxonomy.vocabulary.topics
+id: node.report.field_topic
+field_name: field_topic
+entity_type: node
+bundle: report
+label: Topic
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      topics: topics
+field_type: entity_reference

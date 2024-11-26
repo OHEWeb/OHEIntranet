@@ -1,0 +1,19 @@
+uuid: 21d62def-dd6f-4a08-9892-7f0d2e2baf54
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_base_url
+    - taxonomy.vocabulary.microsites
+id: taxonomy_term.microsites.field_base_url
+field_name: field_base_url
+entity_type: taxonomy_term
+bundle: microsites
+label: 'Microsite base URL'
+description: 'Add the initial part of the URL all nodes in this microsite should use. It much be in URL friendly format and should be as short as possible.  <strong>Example:</strong> get-ready'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

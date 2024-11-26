@@ -1,0 +1,24 @@
+uuid: b17910f3-01b4-47af-b7e8-3081ba3d858e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_area_study
+    - node.type.institution
+    - taxonomy.vocabulary.areas_study
+id: node.institution.field_area_study
+field_name: field_area_study
+entity_type: node
+bundle: institution
+label: 'Areas of Study'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      areas_study: areas_study
+field_type: entity_reference

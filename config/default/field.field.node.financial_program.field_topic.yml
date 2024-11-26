@@ -1,0 +1,24 @@
+uuid: 1d32c37b-6197-427f-8a01-49abd2341fee
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_topic
+    - node.type.financial_program
+    - taxonomy.vocabulary.topics
+id: node.financial_program.field_topic
+field_name: field_topic
+entity_type: node
+bundle: financial_program
+label: Topic
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      topics: topics
+field_type: entity_reference

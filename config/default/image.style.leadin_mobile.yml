@@ -1,0 +1,23 @@
+uuid: c71f013b-c3b7-4f63-9df7-b45f3465b351
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: leadin_mobile
+label: 'Lead-in Mobile'
+effects:
+  84db58e1-e824-4786-a139-e49b21e06adc:
+    uuid: 84db58e1-e824-4786-a139-e49b21e06adc
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 400
+      height: 408
+      crop_type: focal_point
+  cb78d2d9-6b01-48f7-ab75-bbcddba7ca89:
+    uuid: cb78d2d9-6b01-48f7-ab75-bbcddba7ca89
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

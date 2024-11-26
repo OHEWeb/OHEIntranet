@@ -1,0 +1,21 @@
+uuid: 56542bdf-ffc5-4441-a369-c9318f7702d9
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: grant
+label: 'Competitive Grant'
+type: 'canonical_entities:node'
+pattern: '/competitive-grants/[node:title]'
+selection_criteria:
+  -
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      grant: grant
+selection_logic: and
+weight: 0
+relationships: {  }

@@ -1,0 +1,21 @@
+uuid: 804e7800-05bb-4737-92bf-943845e1cbf1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image_alignment
+    - paragraphs.paragraphs_type.featured_content
+  module:
+    - options
+id: paragraph.featured_content.field_image_alignment
+field_name: field_image_alignment
+entity_type: paragraph
+bundle: featured_content
+label: 'Image Alignment'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

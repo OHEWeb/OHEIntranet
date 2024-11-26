@@ -1,0 +1,52 @@
+uuid: a22ca7f3-7ed1-46c1-95f7-51881c0b1339
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: financial_programs
+label: 'Financial Programs'
+module: views
+description: 'Lists of financial programs.'
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Default
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  all_programs:
+    id: all_programs
+    display_title: 'All programs'
+    display_plugin: embed
+    position: 1
+    display_options:
+      title: 'All programs'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }

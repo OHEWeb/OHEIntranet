@@ -1,0 +1,30 @@
+uuid: 67d1842b-1b2d-4c0b-bb19-c1506d553521
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+    - image_style_quality
+name: leadin_mobile_2x
+label: 'Lead-in Mobile 2x'
+effects:
+  8d44003d-a7ad-484f-a18a-506c3048b5ed:
+    uuid: 8d44003d-a7ad-484f-a18a-506c3048b5ed
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 800
+      height: 816
+      crop_type: focal_point
+  983859c2-1859-42f1-97e8-548d18882474:
+    uuid: 983859c2-1859-42f1-97e8-548d18882474
+    id: image_style_quality
+    weight: 1
+    data:
+      quality: 35
+  46323b9b-b4d4-48a2-9a94-bef32d045423:
+    uuid: 46323b9b-b4d4-48a2-9a94-bef32d045423
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

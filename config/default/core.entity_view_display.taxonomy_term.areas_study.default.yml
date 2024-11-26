@@ -1,0 +1,23 @@
+uuid: 590ddb12-2610-41c4-b9a8-9bb31e2f2b64
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.areas_study
+  module:
+    - text
+id: taxonomy_term.areas_study.default
+targetEntityType: taxonomy_term
+bundle: areas_study
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

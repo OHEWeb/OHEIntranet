@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.media.medium
     - field.field.media.document.field_media_file
+    - field.field.media.document.field_topic
+    - field.field.media.document.field_year
     - media.type.document
   module:
     - file
@@ -31,6 +33,9 @@ content:
     region: content
 hidden:
   created: true
+  field_topic: true
+  field_year: true
+  langcode: true
   name: true
   search_api_excerpt: true
   thumbnail: true

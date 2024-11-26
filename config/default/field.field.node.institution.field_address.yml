@@ -1,0 +1,25 @@
+uuid: 053263ea-1f9f-48e4-b51c-52ede16622fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_address
+    - node.type.institution
+  module:
+    - address
+id: node.institution.field_address
+field_name: field_address
+entity_type: node
+bundle: institution
+label: Address
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_countries: {  }
+  langcode_override: null
+  field_overrides: {  }
+  fields: {  }
+field_type: address

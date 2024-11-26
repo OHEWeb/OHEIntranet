@@ -1,0 +1,30 @@
+uuid: 4c81018a-5006-4cd7-8b09-59fdd9717915
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+    - image_style_quality
+name: 400x244_1_5x
+label: '400x244 1.5x'
+effects:
+  d8377f10-db38-4cdd-8701-abff40ce1ff4:
+    uuid: d8377f10-db38-4cdd-8701-abff40ce1ff4
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 366
+      crop_type: focal_point
+  ce60dc4a-a328-4fae-a739-9c0d1f46d4b9:
+    uuid: ce60dc4a-a328-4fae-a739-9c0d1f46d4b9
+    id: image_style_quality
+    weight: 1
+    data:
+      quality: 40
+  d5c53c7b-678a-4a0d-a714-0873c04bdb33:
+    uuid: d5c53c7b-678a-4a0d-a714-0873c04bdb33
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

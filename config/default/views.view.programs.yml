@@ -1,0 +1,36 @@
+uuid: 2f85cb5b-9eff-4bca-88f0-a6c2efc1a768
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: programs
+label: Programs
+module: views
+description: 'Lists of programs.'
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Default
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }

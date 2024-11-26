@@ -1,0 +1,10 @@
+uuid: 980264f8-c566-4e8e-bb5b-30508c581451
+langcode: en
+status: true
+dependencies: {  }
+id: quick_action_item
+label: 'Quick Action'
+icon_uuid: null
+icon_default: null
+description: 'Add a quick action to to a quick action group'
+behavior_plugins: {  }

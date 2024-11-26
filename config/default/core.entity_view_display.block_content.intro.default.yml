@@ -1,0 +1,47 @@
+uuid: c3f0f328-7a7a-4371-b4c1-b830be2c6680
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.intro
+    - field.field.block_content.intro.body
+    - field.field.block_content.intro.field_image
+    - field.field.block_content.intro.field_link
+  module:
+    - link
+    - text
+id: block_content.intro.default
+targetEntityType: block_content
+bundle: intro
+mode: default
+content:
+  body:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,23 @@
+uuid: bc6a5197-2f0e-4b8b-b665-8d58d859face
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_button
+    - paragraphs.paragraphs_type.featured_content
+  module:
+    - link
+id: paragraph.featured_content.field_button
+field_name: field_button
+entity_type: paragraph
+bundle: featured_content
+label: Button
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

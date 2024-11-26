@@ -1,0 +1,19 @@
+uuid: 100a18b4-bebb-481b-970a-800bdecd5abe
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.quick_action_item
+id: paragraph.quick_action_item.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: quick_action_item
+label: 'Additional Text'
+description: 'Add some additional context for the action. One to two short sentences work best. Try to use the same amount of text for each action in the group.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

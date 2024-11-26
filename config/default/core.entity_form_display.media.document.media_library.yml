@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_form_mode.media.media_library
     - field.field.media.document.field_media_file
+    - field.field.media.document.field_topic
+    - field.field.media.document.field_year
     - media.type.document
   module:
     - file
@@ -22,8 +24,17 @@ content:
     settings:
       progress_indicator: throbber
     third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
 hidden:
   created: true
+  field_topic: true
+  field_year: true
   name: true
   path: true
   status: true

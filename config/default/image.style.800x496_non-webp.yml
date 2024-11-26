@@ -1,0 +1,17 @@
+uuid: a808c599-d9ee-4f6b-b027-41e87582269b
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 800x496_non-webp
+label: '800x496 Non-WebP'
+effects:
+  8edb47db-f296-4817-bbce-4dc7a6e93767:
+    uuid: 8edb47db-f296-4817-bbce-4dc7a6e93767
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 800
+      height: 496
+      crop_type: focal_point

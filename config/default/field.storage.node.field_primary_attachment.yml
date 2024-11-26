@@ -1,0 +1,20 @@
+uuid: e807b34d-e8fe-4570-8414-f29da0f1aa3f
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - node
+id: node.field_primary_attachment
+field_name: field_primary_attachment
+entity_type: node
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

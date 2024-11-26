@@ -1,0 +1,30 @@
+uuid: c027a05d-9b4c-4ee6-9407-9cc55ea94a09
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_financial_aid
+    - node.type.institution
+    - paragraphs.paragraphs_type.financial_aid_contact
+  module:
+    - entity_reference_revisions
+id: node.institution.field_financial_aid
+field_name: field_financial_aid
+entity_type: node
+bundle: institution
+label: 'Financial Aid'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      financial_aid_contact: financial_aid_contact
+    negate: 0
+    target_bundles_drag_drop:
+      financial_aid_contact:
+        enabled: true
+field_type: entity_reference_revisions

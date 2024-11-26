@@ -7,12 +7,14 @@ dependencies:
     - field.field.node.event.field_address
     - field.field.node.event.field_category
     - field.field.node.event.field_dates
-    - field.field.node.event.field_image
     - field.field.node.event.field_list_widget
     - field.field.node.event.field_meta_description
+    - field.field.node.event.field_paragraphs
     - node.type.event
   module:
+    - address
     - citizen_custom
+    - entity_reference_revisions
     - layout_builder
     - layout_discovery
     - system
@@ -41,6 +43,38 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
+          ccb8469a-c624-4574-8866-98d97d35b8f7:
+            uuid: ccb8469a-c624-4574-8866-98d97d35b8f7
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_address'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: address_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          e5fcded0-8f84-4e4f-9ce5-3f3b692a008a:
+            uuid: e5fcded0-8f84-4e4f-9ce5-3f3b692a008a
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_paragraphs'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: above
+                settings:
+                  view_mode: default
+                  link: ''
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: two_column_quad_split
@@ -48,25 +82,6 @@ third_party_settings:
           label: ''
           context_mapping: {  }
         components:
-          a3062c30-d7fe-4624-a105-4e42f0cb8a4b:
-            uuid: a3062c30-d7fe-4624-a105-4e42f0cb8a4b
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_image'
-              label: 'Event Image'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_entity_view
-                label: hidden
-                settings:
-                  view_mode: views_card
-                third_party_settings: {  }
-            weight: 0
-            additional: {  }
           62ca981d-bd3d-498f-ab2d-fc4a19a8329e:
             uuid: 62ca981d-bd3d-498f-ab2d-fc4a19a8329e
             region: first
@@ -144,6 +159,13 @@ targetEntityType: node
 bundle: event
 mode: default
 content:
+  field_address:
+    type: address_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
   field_list_widget:
     type: entity_reference_label
     label: above
@@ -152,6 +174,15 @@ content:
     third_party_settings: {  }
     weight: 101
     region: content
+  field_paragraphs:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
   links:
     settings: {  }
     third_party_settings: {  }
@@ -159,9 +190,8 @@ content:
     region: content
 hidden:
   body: true
-  field_address: true
   field_category: true
   field_dates: true
-  field_image: true
   field_meta_description: true
+  langcode: true
   search_api_excerpt: true

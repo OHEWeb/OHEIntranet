@@ -1,0 +1,8 @@
+uuid: c25f91e3-b18e-414f-a3b6-e009b9f92021
+langcode: en
+status: true
+dependencies: {  }
+id: menu_button
+label: 'Menu Button'
+revision: false
+description: 'Add button content for the mega menu.'

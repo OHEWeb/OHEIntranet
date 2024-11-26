@@ -1,0 +1,10 @@
+uuid: e9f73ea8-3f53-4d45-8425-40f7b10974fd
+langcode: en
+status: true
+dependencies: {  }
+id: stat_item
+label: Stat
+icon_uuid: null
+icon_default: null
+description: 'Add a statistic to a stats group'
+behavior_plugins: {  }

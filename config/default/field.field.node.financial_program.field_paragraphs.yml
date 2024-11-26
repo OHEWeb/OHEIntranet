@@ -1,0 +1,154 @@
+uuid: 3c49edd3-6adb-4e65-b9f5-6dc59d9d79d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_paragraphs
+    - node.type.financial_program
+    - paragraphs.paragraphs_type.accordion_item
+    - paragraphs.paragraphs_type.accordions
+    - paragraphs.paragraphs_type.block_placer
+    - paragraphs.paragraphs_type.button
+    - paragraphs.paragraphs_type.callout_box
+    - paragraphs.paragraphs_type.contact
+    - paragraphs.paragraphs_type.content_placer
+    - paragraphs.paragraphs_type.custom_embed
+    - paragraphs.paragraphs_type.featured_content
+    - paragraphs.paragraphs_type.financial_aid_contact
+    - paragraphs.paragraphs_type.form_placer
+    - paragraphs.paragraphs_type.gallery
+    - paragraphs.paragraphs_type.gallery_item
+    - paragraphs.paragraphs_type.horizontal_rule
+    - paragraphs.paragraphs_type.image
+    - paragraphs.paragraphs_type.layout_section
+    - paragraphs.paragraphs_type.layout_section_simple
+    - paragraphs.paragraphs_type.links_files
+    - paragraphs.paragraphs_type.portal
+    - paragraphs.paragraphs_type.portals
+    - paragraphs.paragraphs_type.president_contact
+    - paragraphs.paragraphs_type.quick_action_item
+    - paragraphs.paragraphs_type.quick_actions
+    - paragraphs.paragraphs_type.quote
+    - paragraphs.paragraphs_type.section_leadin
+    - paragraphs.paragraphs_type.social_media
+    - paragraphs.paragraphs_type.stat_item
+    - paragraphs.paragraphs_type.stats
+    - paragraphs.paragraphs_type.student_record_contact
+    - paragraphs.paragraphs_type.subscribe
+    - paragraphs.paragraphs_type.text
+    - paragraphs.paragraphs_type.video
+  module:
+    - entity_reference_revisions
+id: node.financial_program.field_paragraphs
+field_name: field_paragraphs
+entity_type: node
+bundle: financial_program
+label: Sections
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      accordions: accordions
+      accordion_item: accordion_item
+      block_placer: block_placer
+      button: button
+      callout_box: callout_box
+      contact: contact
+      content_placer: content_placer
+      custom_embed: custom_embed
+      featured_content: featured_content
+      financial_aid_contact: financial_aid_contact
+      form_placer: form_placer
+      gallery: gallery
+      gallery_item: gallery_item
+      horizontal_rule: horizontal_rule
+      image: image
+      layout_section: layout_section
+      layout_section_simple: layout_section_simple
+      links_files: links_files
+      portal: portal
+      portals: portals
+      president_contact: president_contact
+      quick_actions: quick_actions
+      quick_action_item: quick_action_item
+      quote: quote
+      section_leadin: section_leadin
+      social_media: social_media
+      stats: stats
+      stat_item: stat_item
+      subscribe: subscribe
+      text: text
+      video: video
+      student_record_contact: student_record_contact
+    negate: 0
+    target_bundles_drag_drop:
+      accordion_item:
+        enabled: true
+      accordions:
+        enabled: true
+      block_placer:
+        enabled: true
+      button:
+        enabled: true
+      callout_box:
+        enabled: true
+      contact:
+        enabled: true
+      content_placer:
+        enabled: true
+      custom_embed:
+        enabled: true
+      featured_content:
+        enabled: true
+      financial_aid_contact:
+        enabled: true
+      form_placer:
+        enabled: true
+      gallery:
+        enabled: true
+      gallery_item:
+        enabled: true
+      horizontal_rule:
+        enabled: true
+      image:
+        enabled: true
+      layout_section:
+        enabled: true
+      layout_section_simple:
+        enabled: true
+      links_files:
+        enabled: true
+      portal:
+        enabled: true
+      portals:
+        enabled: true
+      president_contact:
+        enabled: true
+      quick_action_item:
+        enabled: true
+      quick_actions:
+        enabled: true
+      quote:
+        enabled: true
+      section_leadin:
+        enabled: true
+      social_media:
+        enabled: true
+      stat_item:
+        enabled: true
+      stats:
+        enabled: true
+      student_record_contact:
+        enabled: true
+      subscribe:
+        enabled: true
+      text:
+        enabled: true
+      video:
+        enabled: true
+field_type: entity_reference_revisions

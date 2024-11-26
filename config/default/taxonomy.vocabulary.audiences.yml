@@ -1,0 +1,9 @@
+uuid: ec48c389-2333-4342-a10f-6f27d63d6a61
+langcode: en
+status: true
+dependencies: {  }
+name: Audiences
+vid: audiences
+description: 'Sets the audience for the content.'
+weight: 0
+new_revision: false

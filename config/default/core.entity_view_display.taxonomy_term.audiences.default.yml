@@ -1,0 +1,23 @@
+uuid: be30f715-c2e2-45b8-8d1d-a27be73d7085
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.audiences
+  module:
+    - text
+id: taxonomy_term.audiences.default
+targetEntityType: taxonomy_term
+bundle: audiences
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

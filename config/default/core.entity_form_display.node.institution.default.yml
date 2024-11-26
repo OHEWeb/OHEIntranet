@@ -1,0 +1,435 @@
+uuid: c5b5f89f-f094-49da-bcb3-dc993465f286
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.institution.field_address
+    - field.field.node.institution.field_apply
+    - field.field.node.institution.field_area_study
+    - field.field.node.institution.field_award_levels
+    - field.field.node.institution.field_campus
+    - field.field.node.institution.field_child_care
+    - field.field.node.institution.field_closed_date
+    - field.field.node.institution.field_college_navigator
+    - field.field.node.institution.field_county
+    - field.field.node.institution.field_evening_weekend
+    - field.field.node.institution.field_financial_aid
+    - field.field.node.institution.field_geographic_setting
+    - field.field.node.institution.field_has_online_courses
+    - field.field.node.institution.field_housing
+    - field.field.node.institution.field_image
+    - field.field.node.institution.field_is_title_iv
+    - field.field.node.institution.field_iseek_code
+    - field.field.node.institution.field_licensor
+    - field.field.node.institution.field_list_widget
+    - field.field.node.institution.field_logo
+    - field.field.node.institution.field_meta_description
+    - field.field.node.institution.field_net_price
+    - field.field.node.institution.field_ohe_license
+    - field.field.node.institution.field_online_only
+    - field.field.node.institution.field_phone
+    - field.field.node.institution.field_sara
+    - field.field.node.institution.field_scholarship
+    - field.field.node.institution.field_scholarship_link
+    - field.field.node.institution.field_self_loan
+    - field.field.node.institution.field_size
+    - field.field.node.institution.field_student_records
+    - field.field.node.institution.field_toll_free
+    - field.field.node.institution.field_type
+    - field.field.node.institution.field_website
+    - node.type.institution
+  module:
+    - datetime
+    - field_group
+    - link
+    - media_library
+    - path
+    - telephone
+third_party_settings:
+  field_group:
+    group_classifications:
+      children:
+        - field_type
+        - field_award_levels
+        - field_area_study
+      label: Classifications
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+      group_name: group_classifications
+      entity_type: node
+      bundle: institution
+      mode: default
+      context: form
+    group_general_information:
+      children:
+        - field_address
+        - field_phone
+        - field_toll_free
+        - field_website
+        - field_campus
+        - field_geographic_setting
+        - field_size
+        - field_housing
+        - field_county
+      label: 'General Information'
+      region: content
+      parent_name: ''
+      weight: 8
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+      group_name: group_general_information
+      entity_type: node
+      bundle: institution
+      mode: default
+      context: form
+    group_licenses_codes_offerings:
+      children:
+        - field_ohe_license
+        - field_is_title_iv
+        - field_licensor
+        - field_online_only
+        - field_has_online_courses
+        - field_evening_weekend
+        - field_sara
+        - field_child_care
+        - field_self_loan
+      label: 'Licenses, Codes & Offerings'
+      region: content
+      parent_name: ''
+      weight: 22
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+      group_name: group_licenses_codes_offerings
+      entity_type: node
+      bundle: institution
+      mode: default
+      context: form
+id: node.institution.default
+targetEntityType: node
+bundle: institution
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_address:
+    type: ''
+    weight: 8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_apply:
+    type: link_default
+    weight: 55
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_area_study:
+    type: entity_reference_autocomplete
+    weight: 7
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_award_levels:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_campus:
+    type: string_textfield
+    weight: 13
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_child_care:
+    type: boolean_checkbox
+    weight: 42
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_closed_date:
+    type: datetime_default
+    weight: 21
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_college_navigator:
+    type: link_default
+    weight: 54
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_county:
+    type: number
+    weight: 18
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_evening_weekend:
+    type: boolean_checkbox
+    weight: 39
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_financial_aid:
+    type: ''
+    weight: 57
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_geographic_setting:
+    type: options_select
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_has_online_courses:
+    type: boolean_checkbox
+    weight: 38
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_housing:
+    type: boolean_checkbox
+    weight: 16
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_image:
+    type: ''
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_is_title_iv:
+    type: boolean_checkbox
+    weight: 29
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_iseek_code:
+    type: number
+    weight: 53
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_licensor:
+    type: string_textfield
+    weight: 33
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_list_widget:
+    type: options_select
+    weight: 60
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_logo:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_meta_description:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_net_price:
+    type: link_default
+    weight: 56
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_ohe_license:
+    type: string_textfield
+    weight: 22
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_online_only:
+    type: boolean_checkbox
+    weight: 37
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_phone:
+    type: telephone_default
+    weight: 9
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_sara:
+    type: boolean_checkbox
+    weight: 40
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_scholarship:
+    type: options_select
+    weight: 51
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_scholarship_link:
+    type: link_default
+    weight: 52
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_self_loan:
+    type: boolean_checkbox
+    weight: 44
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_size:
+    type: options_select
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_student_records:
+    type: ''
+    weight: 58
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_toll_free:
+    type: telephone_default
+    weight: 10
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_type:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_website:
+    type: link_default
+    weight: 12
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  promote:
+    type: boolean_checkbox
+    weight: 15
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  sticky:
+    type: boolean_checkbox
+    weight: 16
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden: {  }

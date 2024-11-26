@@ -3,15 +3,13 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.portal.field_headline
     - field.field.paragraph.portal.field_image
     - field.field.paragraph.portal.field_link
-    - field.field.paragraph.portal.field_long_text
+    - field.field.paragraph.portal.field_text_plain
     - paragraphs.paragraphs_type.portal
   module:
     - link
     - media_library
-    - text
 _core:
   default_config_hash: '-y1GlASxPh2SdCRxQyGfiuL7b97Kd9RkULom--gH8vE'
 id: paragraph.portal.default
@@ -19,14 +17,6 @@ targetEntityType: paragraph
 bundle: portal
 mode: default
 content:
-  field_headline:
-    type: string_textfield
-    weight: 1
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   field_image:
     type: media_library_widget
     weight: 0
@@ -42,9 +32,9 @@ content:
       placeholder_url: ''
       placeholder_title: ''
     third_party_settings: {  }
-  field_long_text:
-    type: text_textarea
-    weight: 3
+  field_text_plain:
+    type: string_textarea
+    weight: 2
     region: content
     settings:
       rows: 5

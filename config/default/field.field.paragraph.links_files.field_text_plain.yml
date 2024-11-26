@@ -1,0 +1,19 @@
+uuid: 4de855c3-f24c-4429-87b4-f6a4431ed7aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.links_files
+id: paragraph.links_files.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: links_files
+label: Intro
+description: 'Add some additional context for the links/files. One to two short sentences work best. T'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,21 @@
+uuid: bd17e754-c6ac-4e20-b73d-9f37c7e8d87c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_phone
+    - paragraphs.paragraphs_type.financial_aid_contact
+  module:
+    - telephone
+id: paragraph.financial_aid_contact.field_phone
+field_name: field_phone
+entity_type: paragraph
+bundle: financial_aid_contact
+label: Phone
+description: 'Suggested format:  (555) 555-5555'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

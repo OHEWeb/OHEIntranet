@@ -1,0 +1,24 @@
+uuid: 40514c86-5fda-497b-a61a-d1e2ef70a89f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_list_widget
+    - node.type.institution
+    - taxonomy.vocabulary.list_widget
+id: node.institution.field_list_widget
+field_name: field_list_widget
+entity_type: node
+bundle: institution
+label: 'List Widget'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      list_widget: list_widget
+field_type: entity_reference

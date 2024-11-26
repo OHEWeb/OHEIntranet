@@ -1,0 +1,19 @@
+uuid: be1cc380-0a14-4120-868c-d077b1bd092e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.quick_actions
+id: paragraph.quick_actions.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: quick_actions
+label: Intro
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

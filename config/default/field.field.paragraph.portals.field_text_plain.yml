@@ -1,0 +1,19 @@
+uuid: 2031ac4d-354f-4f87-a585-6ab62ce0c278
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.portals
+id: paragraph.portals.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: portals
+label: Intro
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

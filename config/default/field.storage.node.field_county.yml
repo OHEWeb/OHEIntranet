@@ -1,0 +1,20 @@
+uuid: b829e7dc-bef6-4aed-9bea-8b3a7844fa25
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_county
+field_name: field_county
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

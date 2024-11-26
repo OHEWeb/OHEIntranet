@@ -1,0 +1,23 @@
+uuid: 0e03e138-d734-44f5-a595-ff4ce3d27952
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_county
+    - node.type.institution
+id: node.institution.field_county
+field_name: field_county
+entity_type: node
+bundle: institution
+label: County
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
     - field.field.paragraph.portals.field_portals
+    - field.field.paragraph.portals.field_text_plain
     - field.field.paragraph.portals.field_widget_title
     - paragraphs.paragraphs_type.portals
   module:
@@ -31,5 +32,6 @@ content:
     weight: 0
     region: content
 hidden:
+  field_text_plain: true
   field_widget_title: true
   search_api_excerpt: true

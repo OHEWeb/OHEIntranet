@@ -1,0 +1,87 @@
+uuid: 0efa47e3-7b12-4c3a-b5b7-f304b4045121
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.featured_content.field_accordion_items
+    - field.field.paragraph.featured_content.field_button
+    - field.field.paragraph.featured_content.field_image
+    - field.field.paragraph.featured_content.field_image_alignment
+    - field.field.paragraph.featured_content.field_links
+    - field.field.paragraph.featured_content.field_text_plain
+    - field.field.paragraph.featured_content.field_widget_title
+    - paragraphs.paragraphs_type.featured_content
+  module:
+    - entity_reference_revisions
+    - link
+    - options
+id: paragraph.featured_content.default
+targetEntityType: paragraph
+bundle: featured_content
+mode: default
+content:
+  field_accordion_items:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_button:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_image:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image_alignment:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_links:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_widget_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  search_api_excerpt: true

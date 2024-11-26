@@ -1,0 +1,23 @@
+uuid: c5363cbe-6ac9-475d-8230-cfc377ac33a6
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: leadin_big_desk
+label: 'Lead-in Big Desk'
+effects:
+  5dc4bd3a-d6ff-43b9-b3c5-c1a436a2ff7a:
+    uuid: 5dc4bd3a-d6ff-43b9-b3c5-c1a436a2ff7a
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1200
+      height: 400
+      crop_type: focal_point
+  2cb13da2-2f78-4c1f-ac4e-20e75a91bd8d:
+    uuid: 2cb13da2-2f78-4c1f-ac4e-20e75a91bd8d
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

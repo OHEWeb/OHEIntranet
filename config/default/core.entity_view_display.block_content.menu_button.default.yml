@@ -1,0 +1,38 @@
+uuid: bccafa72-2749-4e44-8e8e-d1cf4cb35ced
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.menu_button
+    - field.field.block_content.menu_button.field_additional_text
+    - field.field.block_content.menu_button.field_link
+  module:
+    - link
+id: block_content.menu_button.default
+targetEntityType: block_content
+bundle: menu_button
+mode: default
+content:
+  field_additional_text:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

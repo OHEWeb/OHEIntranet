@@ -1,0 +1,21 @@
+uuid: d10fb595-8ba3-4601-83ab-e8b41be14a94
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media.lead_in
+    - field.field.media.image.field_media_image
+    - media.type.image
+id: media.image.media.lead_in
+targetEntityType: media
+bundle: image
+mode: media.lead_in
+content: {  }
+hidden:
+  created: true
+  field_media_image: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

@@ -1,0 +1,24 @@
+uuid: 187e6113-7b8d-42c3-9bfd-fcb6d0b4d8d9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.grant_scholarship
+  module:
+    - text
+id: node.grant_scholarship.body
+field_name: body
+entity_type: node
+bundle: grant_scholarship
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

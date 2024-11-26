@@ -1,0 +1,24 @@
+uuid: a0e39727-d186-420e-ae80-37f0a8a582e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.section_leadin
+id: paragraph.section_leadin.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: section_leadin
+label: Image
+description: '<strong>Optimal image size:</strong>1200x800px.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

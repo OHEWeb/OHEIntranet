@@ -1,0 +1,9 @@
+uuid: ccf3bdc6-ff4a-48d6-b138-b359766883f0
+langcode: en
+status: true
+dependencies: {  }
+name: 'Report Types'
+vid: report_types
+description: 'Group reports by type.'
+weight: 0
+new_revision: false

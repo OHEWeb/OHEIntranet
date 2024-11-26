@@ -3,7 +3,8 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.layout_section.field_section_title
+    - field.field.paragraph.layout_section.field_anchor
+    - field.field.paragraph.layout_section.field_column_seperator
     - field.field.paragraph.layout_section.field_style
     - paragraphs.paragraphs_type.layout_section
 id: paragraph.layout_section.default
@@ -11,13 +12,23 @@ targetEntityType: paragraph
 bundle: layout_section
 mode: default
 content:
-  field_section_title:
+  field_anchor:
     type: string
-    label: hidden
+    label: above
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 0
+    weight: 1
+    region: content
+  field_column_seperator:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   field_style: true

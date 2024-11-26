@@ -1,0 +1,10 @@
+uuid: 2af67702-5cc8-4fb5-ad29-d57c1fd99ed2
+langcode: en
+status: true
+dependencies: {  }
+id: callout_box
+label: 'Callout Box'
+icon_uuid: null
+icon_default: null
+description: 'Add highlight text with a call to action.'
+behavior_plugins: {  }

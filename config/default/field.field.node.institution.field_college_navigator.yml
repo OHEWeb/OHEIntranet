@@ -1,0 +1,23 @@
+uuid: 4c3f72e3-a666-4666-8035-9e7f1184c2b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_college_navigator
+    - node.type.institution
+  module:
+    - link
+id: node.institution.field_college_navigator
+field_name: field_college_navigator
+entity_type: node
+bundle: institution
+label: 'College Navigator URL'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

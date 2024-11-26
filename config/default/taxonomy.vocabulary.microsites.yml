@@ -1,0 +1,9 @@
+uuid: 2798bfec-79fd-4981-9676-5225aeeed842
+langcode: en
+status: true
+dependencies: {  }
+name: Microsites
+vid: microsites
+description: 'Assign nodes to microsites.'
+weight: 0
+new_revision: false

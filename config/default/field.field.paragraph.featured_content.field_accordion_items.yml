@@ -1,0 +1,30 @@
+uuid: 2542012b-5bf1-405f-88ab-ce246535c2eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_accordion_items
+    - paragraphs.paragraphs_type.accordion_item
+    - paragraphs.paragraphs_type.featured_content
+  module:
+    - entity_reference_revisions
+id: paragraph.featured_content.field_accordion_items
+field_name: field_accordion_items
+entity_type: paragraph
+bundle: featured_content
+label: Accordions
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      accordion_item: accordion_item
+    negate: 0
+    target_bundles_drag_drop:
+      accordion_item:
+        enabled: true
+field_type: entity_reference_revisions

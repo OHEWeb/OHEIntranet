@@ -1,0 +1,10 @@
+uuid: 0b77ab3b-e3d2-44dd-bb4e-239cbfadcab5
+langcode: en
+status: true
+dependencies: {  }
+id: section_leadin
+label: 'Section Leadin'
+icon_uuid: null
+icon_default: null
+description: 'Leadin with large image to be used at the start of most landing page sections.'
+behavior_plugins: {  }

@@ -1,0 +1,52 @@
+uuid: cb90db0e-7564-4efd-923a-5ddf771c68ff
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: reports
+label: Reports
+module: views
+description: 'Searchable report library.'
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Default
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  all_reports:
+    id: all_reports
+    display_title: 'All Reports'
+    display_plugin: embed
+    position: 1
+    display_options:
+      title: 'All Reports'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }

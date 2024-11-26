@@ -1,0 +1,52 @@
+uuid: 3d17d6b2-56b9-4f1d-afab-90a13da001b3
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: grants_scholarships
+label: 'Grants / Scholarships'
+module: views
+description: 'Lists of grants and scholarships.'
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Default
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }
+  all_grants_scholarships:
+    id: all_grants_scholarships
+    display_title: 'All Grants & Scholarships'
+    display_plugin: embed
+    position: 1
+    display_options:
+      title: 'All Grants & Scholarships'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+      tags: {  }

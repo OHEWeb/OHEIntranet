@@ -1,0 +1,23 @@
+uuid: 9febd7c2-e672-49a3-bb9a-07e5ee11e97b
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: leadin_desk
+label: 'Lead-in Desk'
+effects:
+  0923300a-59c6-4935-85bf-4be8a2ad2f99:
+    uuid: 0923300a-59c6-4935-85bf-4be8a2ad2f99
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 750
+      height: 400
+      crop_type: focal_point
+  6e870081-63a9-4932-9fc6-5abe2199327e:
+    uuid: 6e870081-63a9-4932-9fc6-5abe2199327e
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

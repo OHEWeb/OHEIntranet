@@ -1,0 +1,21 @@
+uuid: f124ed84-ae30-4841-a4f9-32f639ac5f9a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: financial_program
+label: 'Financial Aid Program'
+type: 'canonical_entities:node'
+pattern: 'program/[node:title]'
+selection_criteria:
+  -
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      financial_program: financial_program
+selection_logic: and
+weight: 0
+relationships: {  }

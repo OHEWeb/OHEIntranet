@@ -1,0 +1,23 @@
+uuid: c7eccdbe-911a-47b1-a82f-55b2bced3923
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: leadin_middesk
+label: 'Lead-in MidDesk'
+effects:
+  3e85c301-614b-4c30-b09d-9a36bdc1ddc0:
+    uuid: 3e85c301-614b-4c30-b09d-9a36bdc1ddc0
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 970
+      height: 400
+      crop_type: focal_point
+  89e608b2-12ba-47c7-a7f3-1ffcf7cb925e:
+    uuid: 89e608b2-12ba-47c7-a7f3-1ffcf7cb925e
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

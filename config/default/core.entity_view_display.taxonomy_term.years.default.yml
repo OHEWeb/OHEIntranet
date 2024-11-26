@@ -1,0 +1,23 @@
+uuid: 352a5e98-6052-45d3-a63c-98f60dd929ba
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.years
+  module:
+    - text
+id: taxonomy_term.years.default
+targetEntityType: taxonomy_term
+bundle: years
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

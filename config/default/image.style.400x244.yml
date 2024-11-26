@@ -1,0 +1,23 @@
+uuid: 9dd749dc-6fc3-469b-8983-493d8f34853a
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 400x244
+label: 400x244
+effects:
+  9a9c80ff-662f-4d26-abaa-00dff74acbc1:
+    uuid: 9a9c80ff-662f-4d26-abaa-00dff74acbc1
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 400
+      height: 244
+      crop_type: focal_point
+  81628901-b653-4a66-84d6-f1b2c9816bef:
+    uuid: 81628901-b653-4a66-84d6-f1b2c9816bef
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

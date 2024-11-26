@@ -1,0 +1,11 @@
+uuid: f3a757c6-a493-4847-986e-d75bde530446
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.media.lead_in
+label: Lead-in
+description: ''
+targetEntityType: media
+cache: true

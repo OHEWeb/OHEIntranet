@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.portals.field_portals
+    - field.field.paragraph.portals.field_text_plain
     - field.field.paragraph.portals.field_widget_title
     - paragraphs.paragraphs_type.portals
   module:
@@ -23,6 +24,13 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
     region: content
   field_widget_title:
     type: string

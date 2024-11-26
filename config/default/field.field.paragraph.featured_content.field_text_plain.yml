@@ -1,0 +1,19 @@
+uuid: 1db3e7a8-1baf-432a-8947-abe7136ba25d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.featured_content
+id: paragraph.featured_content.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: featured_content
+label: Intro
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

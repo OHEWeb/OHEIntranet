@@ -1,0 +1,21 @@
+uuid: deb386db-1f27-4fb8-9c4c-2fa87ceaa849
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_housing
+    - node.type.institution
+id: node.institution.field_housing
+field_name: field_housing
+entity_type: node
+bundle: institution
+label: 'Has Housing'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

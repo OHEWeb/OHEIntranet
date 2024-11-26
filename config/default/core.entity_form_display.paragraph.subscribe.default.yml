@@ -1,0 +1,43 @@
+uuid: 3e559b02-7301-429a-9a0e-1c7184bf48e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.subscribe.field_custom_embed
+    - field.field.paragraph.subscribe.field_text_plain
+    - field.field.paragraph.subscribe.field_widget_title
+    - paragraphs.paragraphs_type.subscribe
+  module:
+    - link
+id: paragraph.subscribe.default
+targetEntityType: paragraph
+bundle: subscribe
+mode: default
+content:
+  field_custom_embed:
+    type: link_default
+    weight: 2
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_text_plain:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_widget_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

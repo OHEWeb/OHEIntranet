@@ -1,0 +1,61 @@
+uuid: 63e906e8-092f-4da9-9038-374f6e269414
+langcode: en
+status: true
+dependencies:
+  module:
+    - content_moderation
+id: editorial
+label: Editorial
+type: content_moderation
+type_settings:
+  states:
+    archived:
+      label: Archived
+      weight: 0
+      published: true
+    draft:
+      label: Draft
+      weight: 0
+      published: true
+    published:
+      label: Published
+      weight: 0
+      published: true
+    review:
+      label: 'In review'
+      weight: 0
+      published: true
+  transitions:
+    archive:
+      label: Archive
+      from:
+        - draft
+        - review
+        - published
+        - archived
+      to: archived
+      weight: 0
+    create_new_draft:
+      label: 'Create New Draft'
+      from:
+        - draft
+        - published
+      to: draft
+      weight: 0
+    publish:
+      label: Publish
+      from:
+        - draft
+        - published
+      to: published
+      weight: 1
+    review:
+      label: 'Send to review'
+      from:
+        - draft
+        - review
+        - published
+        - archived
+      to: review
+      weight: 0
+  entity_types: {  }

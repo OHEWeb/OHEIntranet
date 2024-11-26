@@ -4,7 +4,9 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.links_files.field_file_multi
+    - field.field.paragraph.links_files.field_link
     - field.field.paragraph.links_files.field_link_multi
+    - field.field.paragraph.links_files.field_text_plain
     - field.field.paragraph.links_files.field_widget_title
     - paragraphs.paragraphs_type.links_files
   module:
@@ -30,6 +32,18 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
+  field_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
   field_link_multi:
     type: link
     label: hidden
@@ -41,6 +55,13 @@ content:
       target: '0'
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
     region: content
   field_widget_title:
     type: string

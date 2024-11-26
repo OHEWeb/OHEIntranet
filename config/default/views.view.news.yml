@@ -9,8 +9,6 @@ dependencies:
     - field.storage.node.field_meta_description
     - node.type.news
     - taxonomy.vocabulary.news_categories
-  content:
-    - 'taxonomy_term:news_categories:46c56633-3740-4c9e-9948-b4c3ddc1fc2c'
   module:
     - node
     - paragraphs
@@ -821,6 +819,25 @@ display:
       tags:
         - 'config:field.storage.node.body'
         - 'config:field.storage.node.field_meta_description'
+  home_news:
+    id: home_news
+    display_title: 'Home Page News'
+    display_plugin: embed
+    position: 3
+    display_options:
+      title: 'Home Page News'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.body'
   news_list:
     id: news_list
     display_title: 'News List'
@@ -1142,3 +1159,22 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
+  related_news:
+    id: related_news
+    display_title: 'Related News'
+    display_plugin: block
+    position: 4
+    display_options:
+      title: 'Related News'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.body'

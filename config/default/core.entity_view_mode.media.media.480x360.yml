@@ -1,0 +1,11 @@
+uuid: 837c3667-04f2-4c7d-bc69-1c2cfcff2af7
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.media.480x360
+label: 480x360
+description: ''
+targetEntityType: media
+cache: true

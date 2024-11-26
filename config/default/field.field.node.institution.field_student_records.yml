@@ -1,0 +1,30 @@
+uuid: 9dee4582-de1c-4b35-b97c-7568ae27d7f8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_student_records
+    - node.type.institution
+    - paragraphs.paragraphs_type.student_record_contact
+  module:
+    - entity_reference_revisions
+id: node.institution.field_student_records
+field_name: field_student_records
+entity_type: node
+bundle: institution
+label: 'Student Records'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      student_record_contact: student_record_contact
+    negate: 0
+    target_bundles_drag_drop:
+      student_record_contact:
+        enabled: true
+field_type: entity_reference_revisions

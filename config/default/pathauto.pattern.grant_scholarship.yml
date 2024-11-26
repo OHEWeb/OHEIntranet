@@ -1,0 +1,21 @@
+uuid: 1fa403ec-decc-4701-a105-66db1cf1ed4c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: grant_scholarship
+label: 'Grant / Scholarship'
+type: 'canonical_entities:node'
+pattern: 'grant-scholarship/[node:title]'
+selection_criteria:
+  -
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      grant_scholarship: grant_scholarship
+selection_logic: and
+weight: 0
+relationships: {  }

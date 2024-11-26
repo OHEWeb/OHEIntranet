@@ -1,0 +1,21 @@
+uuid: 36f16f0f-4bb4-411c-b593-18a1c195d376
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_child_care
+    - node.type.institution
+id: node.institution.field_child_care
+field_name: field_child_care
+entity_type: node
+bundle: institution
+label: 'Child Care'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

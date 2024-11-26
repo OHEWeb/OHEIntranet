@@ -1,0 +1,19 @@
+uuid: 200a9d77-6a80-405b-b7da-fce00395e1ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_meta_description
+    - node.type.institution
+id: node.institution.field_meta_description
+field_name: field_meta_description
+entity_type: node
+bundle: institution
+label: 'Meta Description'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

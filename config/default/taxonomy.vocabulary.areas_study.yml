@@ -1,0 +1,9 @@
+uuid: ee140d41-5e4b-42ef-87f2-d20601316bb6
+langcode: en
+status: true
+dependencies: {  }
+name: 'Areas of Study'
+vid: areas_study
+description: 'Programs offered by institutes.'
+weight: 0
+new_revision: false

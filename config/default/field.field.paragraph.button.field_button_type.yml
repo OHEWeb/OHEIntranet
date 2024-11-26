@@ -1,0 +1,21 @@
+uuid: 98351302-081e-466c-989b-7ed89964f6d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_button_type
+    - paragraphs.paragraphs_type.button
+  module:
+    - options
+id: paragraph.button.field_button_type
+field_name: field_button_type
+entity_type: paragraph
+bundle: button
+label: Type
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

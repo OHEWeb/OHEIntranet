@@ -1,0 +1,24 @@
+uuid: d70f9e5e-0b9a-4516-b976-3c6254d421f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.scholarship
+    - field.storage.node.field_scholarship
+    - node.type.institution
+id: node.institution.field_scholarship
+field_name: field_scholarship
+entity_type: node
+bundle: institution
+label: Scholarship
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:block_content'
+  handler_settings:
+    target_bundles:
+      scholarship: scholarship
+field_type: entity_reference

@@ -1,0 +1,21 @@
+uuid: f85d5426-1616-4f9d-9e4a-13be3a0d6877
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_self_loan
+    - node.type.institution
+id: node.institution.field_self_loan
+field_name: field_self_loan
+entity_type: node
+bundle: institution
+label: 'SELF Loan'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

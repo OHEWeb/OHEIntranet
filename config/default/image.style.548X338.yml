@@ -1,0 +1,23 @@
+uuid: 85790146-92a7-434b-a1f5-073a7e82bba2
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 548X338
+label: 548X338
+effects:
+  2378bbaa-2f97-4eb4-b952-b273b0e87984:
+    uuid: 2378bbaa-2f97-4eb4-b952-b273b0e87984
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 548
+      height: 338
+      crop_type: focal_point
+  fd52c962-017f-4638-8e0b-7a1ce19ce573:
+    uuid: fd52c962-017f-4638-8e0b-7a1ce19ce573
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

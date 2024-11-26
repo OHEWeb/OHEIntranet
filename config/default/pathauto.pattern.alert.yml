@@ -1,0 +1,21 @@
+uuid: 9e628fd8-f7ce-4487-9df4-e25230f0a22d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: alert
+label: Alert
+type: 'canonical_entities:node'
+pattern: 'alerts/[node-title]'
+selection_criteria:
+  -
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      alert: alert
+selection_logic: and
+weight: 0
+relationships: {  }

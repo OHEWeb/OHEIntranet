@@ -1,0 +1,19 @@
+uuid: 9eaf6dfc-3f3f-4ee9-b6a0-da770b4d0bb2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.stat_item
+id: paragraph.stat_item.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: stat_item
+label: 'Additional Text'
+description: 'When adding text to a stat try to keep the length the same for all stats in the stat group. Use one or two short phrases or sentences at most.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

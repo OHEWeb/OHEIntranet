@@ -1,0 +1,17 @@
+uuid: 8d3ed453-9e5f-48c6-a92b-69f3afc00699
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 480x360_non-webp
+label: '480x360 Non-WebP'
+effects:
+  cdfb994f-648d-456b-a200-d5d9b2ff086d:
+    uuid: cdfb994f-648d-456b-a200-d5d9b2ff086d
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 480
+      height: 360
+      crop_type: focal_point

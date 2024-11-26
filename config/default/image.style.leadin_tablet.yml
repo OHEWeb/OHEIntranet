@@ -1,0 +1,23 @@
+uuid: c4d538f6-501b-4550-a40f-a9abb012c75f
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: leadin_tablet
+label: 'Lead-in Tablet'
+effects:
+  37a93de8-ff69-456f-a24a-f0be6e78d839:
+    uuid: 37a93de8-ff69-456f-a24a-f0be6e78d839
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 400
+      crop_type: focal_point
+  b657c5d2-27eb-4ae5-b520-9c01cc96f549:
+    uuid: b657c5d2-27eb-4ae5-b520-9c01cc96f549
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

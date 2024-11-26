@@ -1,0 +1,19 @@
+uuid: 44cfd1dd-ee97-4959-a79d-f0b3ab05ddef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_contact
+    - paragraphs.paragraphs_type.financial_aid_contact
+id: paragraph.financial_aid_contact.field_contact
+field_name: field_contact
+entity_type: paragraph
+bundle: financial_aid_contact
+label: Contact
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

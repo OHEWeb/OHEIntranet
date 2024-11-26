@@ -1,0 +1,11 @@
+uuid: a6b4fd54-5330-49a1-84fd-2a20d451a408
+langcode: en
+status: true
+dependencies: {  }
+name: 'Competitive Grant'
+type: grant
+description: 'Used for scholarships, grants, loans.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

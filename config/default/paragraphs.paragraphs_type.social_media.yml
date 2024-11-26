@@ -1,0 +1,10 @@
+uuid: a4256b3d-795e-47df-b29e-0ab3d8bb179f
+langcode: en
+status: true
+dependencies: {  }
+id: social_media
+label: 'Social Media Links'
+icon_uuid: null
+icon_default: null
+description: 'Add a group of social links to the page.'
+behavior_plugins: {  }

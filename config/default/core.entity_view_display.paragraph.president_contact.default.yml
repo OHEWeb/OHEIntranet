@@ -1,0 +1,13 @@
+uuid: c0126738-231e-4580-878e-5eb2302572a6
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.president_contact
+id: paragraph.president_contact.default
+targetEntityType: paragraph
+bundle: president_contact
+mode: default
+content: {  }
+hidden:
+  search_api_excerpt: true

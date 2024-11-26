@@ -1,0 +1,67 @@
+uuid: 900421f4-70c1-4625-aad1-62b6f12adf5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.financial_program.body
+    - field.field.node.financial_program.field_meta_description
+    - field.field.node.financial_program.field_paragraphs
+    - field.field.node.financial_program.field_related_attachments
+    - field.field.node.financial_program.field_topic
+    - node.type.financial_program
+  module:
+    - entity_reference_revisions
+    - text
+    - user
+id: node.financial_program.default
+targetEntityType: node
+bundle: financial_program
+mode: default
+content:
+  body:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_meta_description:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_paragraphs:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_related_attachments:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_topic:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

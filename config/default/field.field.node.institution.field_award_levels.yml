@@ -1,0 +1,24 @@
+uuid: d32d4f6b-4e4c-4d7a-a220-b52c5800b113
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_award_levels
+    - node.type.institution
+    - taxonomy.vocabulary.award_levels
+id: node.institution.field_award_levels
+field_name: field_award_levels
+entity_type: node
+bundle: institution
+label: 'Award Levels'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      award_levels: award_levels
+field_type: entity_reference

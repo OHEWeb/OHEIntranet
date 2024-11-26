@@ -5,7 +5,9 @@ dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
     - field.field.paragraph.links_files.field_file_multi
+    - field.field.paragraph.links_files.field_link
     - field.field.paragraph.links_files.field_link_multi
+    - field.field.paragraph.links_files.field_text_plain
     - field.field.paragraph.links_files.field_widget_title
     - paragraphs.paragraphs_type.links_files
   module:
@@ -44,5 +46,7 @@ content:
     weight: 0
     region: content
 hidden:
+  field_link: true
+  field_text_plain: true
   field_widget_title: true
   search_api_excerpt: true

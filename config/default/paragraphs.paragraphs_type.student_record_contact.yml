@@ -1,0 +1,10 @@
+uuid: 63501a0b-aee8-4ca0-bd15-b7398abaf954
+langcode: en
+status: true
+dependencies: {  }
+id: student_record_contact
+label: 'Student Record Contact'
+icon_uuid: null
+icon_default: null
+description: 'Contact info for instutitional student records.'
+behavior_plugins: {  }

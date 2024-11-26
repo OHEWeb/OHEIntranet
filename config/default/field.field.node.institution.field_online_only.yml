@@ -1,0 +1,21 @@
+uuid: 506222ea-3e90-4e6a-b6ac-8c62c50fa891
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_online_only
+    - node.type.institution
+id: node.institution.field_online_only
+field_name: field_online_only
+entity_type: node
+bundle: institution
+label: 'Online only'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

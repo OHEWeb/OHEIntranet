@@ -1,0 +1,21 @@
+uuid: 21e3c465-a596-4065-a58b-e0785641d7cc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_column_seperator
+    - paragraphs.paragraphs_type.layout_section
+id: paragraph.layout_section.field_column_seperator
+field_name: field_column_seperator
+entity_type: paragraph
+bundle: layout_section
+label: 'Add Column seperator'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

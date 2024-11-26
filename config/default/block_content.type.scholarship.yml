@@ -1,0 +1,8 @@
+uuid: f25240ec-332c-495b-82c5-0e6b96010a35
+langcode: en
+status: true
+dependencies: {  }
+id: scholarship
+label: Scholarship
+revision: false
+description: 'Add scholarship data for different types of institutions'

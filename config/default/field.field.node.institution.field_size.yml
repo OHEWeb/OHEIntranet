@@ -1,0 +1,21 @@
+uuid: 5d7a3b98-1bb0-4cd5-b73b-0447f3942106
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_size
+    - node.type.institution
+  module:
+    - options
+id: node.institution.field_size
+field_name: field_size
+entity_type: node
+bundle: institution
+label: 'Student Body Size'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

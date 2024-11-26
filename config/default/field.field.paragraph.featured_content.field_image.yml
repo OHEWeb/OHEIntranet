@@ -1,0 +1,24 @@
+uuid: dcc38bfe-d67c-4802-ae2a-da14a9c336ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.featured_content
+id: paragraph.featured_content.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: featured_content
+label: Image
+description: '<strong>Optimal image size:</strong> 960x720px'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

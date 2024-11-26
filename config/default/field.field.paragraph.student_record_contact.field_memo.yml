@@ -1,0 +1,19 @@
+uuid: b081fa6b-c669-465f-8f81-23ee03ad2e25
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_memo
+    - paragraphs.paragraphs_type.student_record_contact
+id: paragraph.student_record_contact.field_memo
+field_name: field_memo
+entity_type: paragraph
+bundle: student_record_contact
+label: Memo
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

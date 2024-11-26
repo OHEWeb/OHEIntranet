@@ -1,0 +1,11 @@
+uuid: 55a3745d-fd55-4bd7-a431-903dae43c099
+langcode: en
+status: true
+dependencies: {  }
+name: 'Grant / Scholarship'
+type: grant_scholarship
+description: 'Add a node for a public grant or scholarship available to students.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

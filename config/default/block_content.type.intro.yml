@@ -1,0 +1,8 @@
+uuid: fca2a52a-d44e-4bd4-bf81-db3d5b1e7244
+langcode: en
+status: true
+dependencies: {  }
+id: intro
+label: Intro
+revision: false
+description: 'An intro block for landing pages.'

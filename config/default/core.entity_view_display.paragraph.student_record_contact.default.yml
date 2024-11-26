@@ -1,0 +1,57 @@
+uuid: e82872a9-c24f-4225-bd8d-0ab31d306f8d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.student_record_contact.field_address
+    - field.field.paragraph.student_record_contact.field_contact
+    - field.field.paragraph.student_record_contact.field_memo
+    - field.field.paragraph.student_record_contact.field_phone
+    - field.field.paragraph.student_record_contact.field_widget_title
+    - paragraphs.paragraphs_type.student_record_contact
+  module:
+    - address
+id: paragraph.student_record_contact.default
+targetEntityType: paragraph
+bundle: student_record_contact
+mode: default
+content:
+  field_address:
+    type: address_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_contact:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_memo:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_phone:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_widget_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

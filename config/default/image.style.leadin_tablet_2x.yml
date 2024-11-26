@@ -1,0 +1,30 @@
+uuid: 9aa86520-6b43-4bf5-9b3c-d24171f12d15
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+    - image_style_quality
+name: leadin_tablet_2x
+label: 'Lead-in Tablet 2x'
+effects:
+  b33196ce-80a9-443a-b0dd-d17522aaddb9:
+    uuid: b33196ce-80a9-443a-b0dd-d17522aaddb9
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1200
+      height: 800
+      crop_type: focal_point
+  40d31723-1d50-4d67-8e45-a281f7ad5d4c:
+    uuid: 40d31723-1d50-4d67-8e45-a281f7ad5d4c
+    id: image_style_quality
+    weight: 1
+    data:
+      quality: 30
+  4b29f436-fa7e-4856-944f-8ebdce0084b5:
+    uuid: 4b29f436-fa7e-4856-944f-8ebdce0084b5
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

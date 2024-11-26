@@ -1,0 +1,23 @@
+uuid: dc083d39-8d9b-4027-b062-8d3fd5ff0f8b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_iseek_code
+    - node.type.institution
+id: node.institution.field_iseek_code
+field_name: field_iseek_code
+entity_type: node
+bundle: institution
+label: 'Iseek URL Code'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

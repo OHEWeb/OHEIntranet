@@ -3,14 +3,18 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.content_placer.field_bio_affiliation
     - field.field.paragraph.content_placer.field_bios_list_type
     - field.field.paragraph.content_placer.field_content_type
     - field.field.paragraph.content_placer.field_events_category
     - field.field.paragraph.content_placer.field_events_list_type
+    - field.field.paragraph.content_placer.field_institutes_list_type
     - field.field.paragraph.content_placer.field_limit_list
     - field.field.paragraph.content_placer.field_link
+    - field.field.paragraph.content_placer.field_microsite
     - field.field.paragraph.content_placer.field_news_category
     - field.field.paragraph.content_placer.field_news_list_type
+    - field.field.paragraph.content_placer.field_text_plain
     - field.field.paragraph.content_placer.field_widget_title
     - paragraphs.paragraphs_type.content_placer
   module:
@@ -21,6 +25,14 @@ targetEntityType: paragraph
 bundle: content_placer
 mode: default
 content:
+  field_bio_affiliation:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
   field_bios_list_type:
     type: list_key
     label: hidden
@@ -51,6 +63,13 @@ content:
     third_party_settings: {  }
     weight: 6
     region: content
+  field_institutes_list_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
   field_limit_list:
     type: number_integer
     label: hidden
@@ -72,6 +91,14 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
+  field_microsite:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
   field_news_category:
     type: entity_reference_entity_id
     label: hidden
@@ -85,6 +112,13 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 4
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
     region: content
   field_widget_title:
     type: string
