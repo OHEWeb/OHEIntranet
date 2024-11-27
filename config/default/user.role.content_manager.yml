@@ -1,0 +1,176 @@
+uuid: 35655d5b-c90c-48bd-9145-3b731cc5da1e
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.basic
+    - block_content.type.newsletter
+    - block_content.type.social_media_links
+    - filter.format.webform_default
+    - media.type.document
+    - media.type.image
+    - media.type.remote_video
+    - node.type.bios
+    - node.type.event
+    - node.type.landing_page
+    - node.type.news
+    - node.type.page
+    - taxonomy.vocabulary.affiliations
+    - taxonomy.vocabulary.areas_study
+    - taxonomy.vocabulary.audiences
+    - taxonomy.vocabulary.award_levels
+    - taxonomy.vocabulary.event_categories
+    - taxonomy.vocabulary.microsites
+    - taxonomy.vocabulary.news_categories
+    - taxonomy.vocabulary.report_types
+    - taxonomy.vocabulary.topics
+    - taxonomy.vocabulary.years
+  module:
+    - addanother
+    - block_content
+    - citizen_custom
+    - filter
+    - help
+    - media
+    - menu_admin_per_menu
+    - node
+    - path
+    - responsive_preview
+    - shortcut
+    - system
+    - taxonomy
+    - webform
+id: content_manager
+label: 'Content Manager'
+weight: -6
+is_admin: null
+permissions:
+  - 'access administration pages'
+  - 'access block library'
+  - 'access content overview'
+  - 'access help pages'
+  - 'access media overview'
+  - 'access responsive preview'
+  - 'access taxonomy overview'
+  - 'access user profiles'
+  - 'access webform overview'
+  - 'administer footer menu items'
+  - 'administer main menu items'
+  - 'administer secondary menu items'
+  - 'change own username'
+  - 'create basic block content'
+  - 'create bios content'
+  - 'create document media'
+  - 'create event content'
+  - 'create image media'
+  - 'create landing_page content'
+  - 'create media'
+  - 'create news content'
+  - 'create newsletter block content'
+  - 'create page content'
+  - 'create remote_video media'
+  - 'create social_media_links block content'
+  - 'create terms in affiliations'
+  - 'create terms in areas_study'
+  - 'create terms in audiences'
+  - 'create terms in award_levels'
+  - 'create terms in event_categories'
+  - 'create terms in news_categories'
+  - 'create terms in report_types'
+  - 'create terms in topics'
+  - 'create terms in years'
+  - 'create url aliases'
+  - 'create webform'
+  - 'delete all revisions'
+  - 'delete any basic block content'
+  - 'delete any basic block content revisions'
+  - 'delete any bios content'
+  - 'delete any event content'
+  - 'delete any landing_page content'
+  - 'delete any news content'
+  - 'delete any newsletter block content'
+  - 'delete any newsletter block content revisions'
+  - 'delete any page content'
+  - 'delete any social_media_links block content'
+  - 'delete any social_media_links block content revisions'
+  - 'delete bios revisions'
+  - 'delete event revisions'
+  - 'delete landing_page revisions'
+  - 'delete news revisions'
+  - 'delete own bios content'
+  - 'delete own event content'
+  - 'delete own landing_page content'
+  - 'delete own news content'
+  - 'delete own page content'
+  - 'delete own webform'
+  - 'delete own webform submission'
+  - 'delete page revisions'
+  - 'delete terms in affiliations'
+  - 'delete terms in areas_study'
+  - 'delete terms in audiences'
+  - 'delete terms in award_levels'
+  - 'delete terms in event_categories'
+  - 'delete terms in microsites'
+  - 'delete terms in news_categories'
+  - 'delete terms in report_types'
+  - 'delete terms in topics'
+  - 'delete terms in years'
+  - 'edit any basic block content'
+  - 'edit any bios content'
+  - 'edit any document media'
+  - 'edit any event content'
+  - 'edit any image media'
+  - 'edit any landing_page content'
+  - 'edit any news content'
+  - 'edit any newsletter block content'
+  - 'edit any page content'
+  - 'edit any remote_video media'
+  - 'edit any social_media_links block content'
+  - 'edit any webform'
+  - 'edit layout paragraphs plugin config'
+  - 'edit own bios content'
+  - 'edit own document media'
+  - 'edit own event content'
+  - 'edit own image media'
+  - 'edit own landing_page content'
+  - 'edit own news content'
+  - 'edit own page content'
+  - 'edit own remote_video media'
+  - 'edit own webform submission'
+  - 'edit terms in affiliations'
+  - 'edit terms in areas_study'
+  - 'edit terms in audiences'
+  - 'edit terms in award_levels'
+  - 'edit terms in event_categories'
+  - 'edit terms in microsites'
+  - 'edit terms in news_categories'
+  - 'edit terms in report_types'
+  - 'edit terms in topics'
+  - 'edit terms in years'
+  - 'revert all revisions'
+  - 'revert any basic block content revisions'
+  - 'revert any newsletter block content revisions'
+  - 'revert any social_media_links block content revisions'
+  - 'revert bios revisions'
+  - 'revert event revisions'
+  - 'revert landing_page revisions'
+  - 'revert news revisions'
+  - 'revert page revisions'
+  - 'switch shortcut sets'
+  - 'update any media'
+  - 'update media'
+  - 'use add another'
+  - 'use text format webform_default'
+  - 'view all revisions'
+  - 'view any basic block content history'
+  - 'view any newsletter block content history'
+  - 'view any social_media_links block content history'
+  - 'view any webform submission'
+  - 'view bios revisions'
+  - 'view event revisions'
+  - 'view landing_page revisions'
+  - 'view news revisions'
+  - 'view own unpublished content'
+  - 'view own webform submission'
+  - 'view page revisions'
+  - 'view the administration theme'

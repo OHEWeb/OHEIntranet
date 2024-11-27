@@ -6,6 +6,6 @@ _core:
   default_config_hash: '-Lma3MILScjvxF3nxwjTrAMiIH2J21qAWRpUHcWFtLg'
 id: administrator
 label: Administrator
-weight: 2
+weight: -8
 is_admin: true
 permissions: {  }

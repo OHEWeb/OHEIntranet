@@ -38,15 +38,19 @@ type_settings:
     create_new_draft:
       label: 'Create New Draft'
       from:
+        - archived
         - draft
         - published
+        - review
       to: draft
       weight: 0
     publish:
       label: Publish
       from:
+        - archived
         - draft
         - published
+        - review
       to: published
       weight: 1
     review:
@@ -59,3 +63,4 @@ type_settings:
       to: review
       weight: 0
   entity_types: {  }
+  default_moderation_state: draft
