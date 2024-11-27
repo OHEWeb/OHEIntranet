@@ -17,6 +17,16 @@ dependencies:
     - node.type.landing_page
     - node.type.news
     - node.type.page
+    - taxonomy.vocabulary.affiliations
+    - taxonomy.vocabulary.areas_study
+    - taxonomy.vocabulary.audiences
+    - taxonomy.vocabulary.award_levels
+    - taxonomy.vocabulary.event_categories
+    - taxonomy.vocabulary.microsites
+    - taxonomy.vocabulary.news_categories
+    - taxonomy.vocabulary.report_types
+    - taxonomy.vocabulary.topics
+    - taxonomy.vocabulary.years
   module:
     - addanother
     - block_content
@@ -39,7 +49,7 @@ _core:
   default_config_hash: JotecaDH6FqenwPpGTB370LYSGcRJAdLfXPZkjhsM64
 id: site_manager
 label: 'Site Manager'
-weight: 5
+weight: -7
 is_admin: null
 permissions:
   - 'access administration pages'
@@ -61,6 +71,7 @@ permissions:
   - 'administer users'
   - 'administer webform element access'
   - 'administer webform submission'
+  - 'assign content_manager role'
   - 'assign editor role'
   - 'assign site_manager role'
   - 'cancel account'
@@ -77,6 +88,15 @@ permissions:
   - 'create page content'
   - 'create remote_video media'
   - 'create social_media_links block content'
+  - 'create terms in affiliations'
+  - 'create terms in areas_study'
+  - 'create terms in audiences'
+  - 'create terms in award_levels'
+  - 'create terms in event_categories'
+  - 'create terms in news_categories'
+  - 'create terms in report_types'
+  - 'create terms in topics'
+  - 'create terms in years'
   - 'create url aliases'
   - 'create webform'
   - 'customize shortcut links'
@@ -107,6 +127,16 @@ permissions:
   - 'delete own webform'
   - 'delete own webform submission'
   - 'delete page revisions'
+  - 'delete terms in affiliations'
+  - 'delete terms in areas_study'
+  - 'delete terms in audiences'
+  - 'delete terms in award_levels'
+  - 'delete terms in event_categories'
+  - 'delete terms in microsites'
+  - 'delete terms in news_categories'
+  - 'delete terms in report_types'
+  - 'delete terms in topics'
+  - 'delete terms in years'
   - 'edit any basic block content'
   - 'edit any bios content'
   - 'edit any document media'
@@ -131,6 +161,16 @@ permissions:
   - 'edit own remote_video media'
   - 'edit own webform'
   - 'edit own webform submission'
+  - 'edit terms in affiliations'
+  - 'edit terms in areas_study'
+  - 'edit terms in audiences'
+  - 'edit terms in award_levels'
+  - 'edit terms in event_categories'
+  - 'edit terms in microsites'
+  - 'edit terms in news_categories'
+  - 'edit terms in report_types'
+  - 'edit terms in topics'
+  - 'edit terms in years'
   - 'revert all revisions'
   - 'revert any basic block content revisions'
   - 'revert any newsletter block content revisions'
