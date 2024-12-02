@@ -73,7 +73,7 @@ third_party_settings:
                 settings:
                   link: true
                 third_party_settings: {  }
-            weight: 2
+            weight: 3
             additional: {  }
           1a14102b-398d-445f-9df9-881f82696b77:
             uuid: 1a14102b-398d-445f-9df9-881f82696b77
@@ -89,95 +89,8 @@ third_party_settings:
                 settings:
                   link: true
                 third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          5c4895e2-b685-4fe7-85a4-c4c63042aab4:
-            uuid: 5c4895e2-b685-4fe7-85a4-c4c63042aab4
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_image'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
             weight: 4
             additional: {  }
-          8d238759-071c-4a35-a12a-9d519b899ff2:
-            uuid: 8d238759-071c-4a35-a12a-9d519b899ff2
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_affiliation'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 5
-            additional: {  }
-          8a2ee97c-c863-4632-bc29-7439d0411890:
-            uuid: 8a2ee97c-c863-4632-bc29-7439d0411890
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_microsite'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 6
-            additional: {  }
-          83ea2177-a7bb-4588-9c72-b09f79b775a7:
-            uuid: 83ea2177-a7bb-4588-9c72-b09f79b775a7
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_image'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 7
-            additional: {  }
-          14aa5c80-a270-4c64-a770-9a2ca494bf54:
-            uuid: 14aa5c80-a270-4c64-a770-9a2ca494bf54
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_affiliation'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 8
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Section 2'
-          context_mapping: {  }
-        components:
           309fb6a3-f256-4d0e-8b0a-c3eb31997687:
             uuid: 309fb6a3-f256-4d0e-8b0a-c3eb31997687
             region: content
@@ -197,6 +110,13 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 2
             additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: 'Section 2'
+          context_mapping: {  }
+        components:
           40c08fae-ad78-46b3-917b-973e2ba599ce:
             uuid: 40c08fae-ad78-46b3-917b-973e2ba599ce
             region: content
@@ -270,25 +190,6 @@ third_party_settings:
                 settings: {  }
                 third_party_settings: {  }
             weight: 6
-            additional: {  }
-          da69263f-8129-4557-ae64-9aac6a561d43:
-            uuid: da69263f-8129-4557-ae64-9aac6a561d43
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_image'
-              label: 'Bio Image'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_entity_view
-                label: hidden
-                settings:
-                  view_mode: square
-                third_party_settings: {  }
-            weight: 1
             additional: {  }
         third_party_settings: {  }
 _core:
