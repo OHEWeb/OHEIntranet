@@ -9,12 +9,12 @@ _core:
 id: events
 label: Events
 type: 'canonical_entities:node'
-pattern: 'events/[node:title]'
+pattern: '[node:field_microsite:entity:field_base_url]/events/[node:title]'
 selection_criteria:
-  6f90d8d3-3135-4107-9cbe-ccb2c1578810:
+  f2fcde80-f222-4f68-8591-60c604028351:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 6f90d8d3-3135-4107-9cbe-ccb2c1578810
+    uuid: f2fcde80-f222-4f68-8591-60c604028351
     context_mapping:
       node: node
     bundles:
