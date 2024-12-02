@@ -10,7 +10,22 @@ field_name: field_type
 entity_type: node
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: public
+      label: Public
+    -
+      value: private_non_profit
+      label: 'Private Non-Profit'
+    -
+      value: private_for_profit
+      label: 'Private For-Profit'
+    -
+      value: tribal_college
+      label: 'Tribal College'
+    -
+      value: career_school
+      label: 'Career School'
   allowed_values_function: ''
 module: options
 locked: false
