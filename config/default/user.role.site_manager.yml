@@ -12,6 +12,7 @@ dependencies:
     - media.type.document
     - media.type.image
     - media.type.remote_video
+    - node.type.alert
     - node.type.bios
     - node.type.event
     - node.type.landing_page
@@ -76,6 +77,7 @@ permissions:
   - 'assign site_manager role'
   - 'cancel account'
   - 'change own username'
+  - 'create alert content'
   - 'create basic block content'
   - 'create bios content'
   - 'create document media'
@@ -101,6 +103,7 @@ permissions:
   - 'create webform'
   - 'customize shortcut links'
   - 'delete all revisions'
+  - 'delete any alert content'
   - 'delete any basic block content'
   - 'delete any basic block content revisions'
   - 'delete any bios content'
@@ -118,6 +121,7 @@ permissions:
   - 'delete event revisions'
   - 'delete landing_page revisions'
   - 'delete news revisions'
+  - 'delete own alert content'
   - 'delete own bios content'
   - 'delete own event content'
   - 'delete own files'
@@ -137,6 +141,7 @@ permissions:
   - 'delete terms in report_types'
   - 'delete terms in topics'
   - 'delete terms in years'
+  - 'edit any alert content'
   - 'edit any basic block content'
   - 'edit any bios content'
   - 'edit any document media'
@@ -151,6 +156,7 @@ permissions:
   - 'edit any webform'
   - 'edit any webform submission'
   - 'edit layout paragraphs plugin config'
+  - 'edit own alert content'
   - 'edit own bios content'
   - 'edit own document media'
   - 'edit own event content'
@@ -171,6 +177,7 @@ permissions:
   - 'edit terms in report_types'
   - 'edit terms in topics'
   - 'edit terms in years'
+  - 'revert alert revisions'
   - 'revert all revisions'
   - 'revert any basic block content revisions'
   - 'revert any newsletter block content revisions'
@@ -187,6 +194,7 @@ permissions:
   - 'use text format limited_html'
   - 'use text format support_html'
   - 'use text format webform_default'
+  - 'view alert revisions'
   - 'view all media revisions'
   - 'view all revisions'
   - 'view any basic block content history'

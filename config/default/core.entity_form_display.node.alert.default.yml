@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.alert.field_dates
     - node.type.alert
   module:
+    - smart_date
     - text
 id: node.alert.default
 targetEntityType: node
@@ -24,10 +25,18 @@ content:
       show_summary: false
     third_party_settings: {  }
   field_dates:
-    type: ''
+    type: smartdate_datelist
     weight: 0
     region: content
-    settings: {  }
+    settings:
+      increment: 15
+      date_order: YMD
+      time_type: '24'
+      show_extra: false
+      hide_date: true
+      allday: true
+      remove_seconds: false
+      duration_overlay: true
     third_party_settings: {  }
   langcode:
     type: language_select

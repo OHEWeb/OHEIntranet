@@ -1,0 +1,11 @@
+uuid: cbb0f54c-e292-43ba-b794-6a8163b4cba4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.alert
+id: node.alert
+target_entity_type_id: node
+target_bundle: alert
+default_langcode: site_default
+language_alterable: false
