@@ -13,6 +13,7 @@ dependencies:
   module:
     - entity_reference_revisions
     - layout_builder
+    - layout_discovery
     - options
     - text
     - user
@@ -119,16 +120,6 @@ third_party_settings:
                   link: true
                 third_party_settings: {  }
             weight: 5
-            additional: {  }
-          f422f95c-6ce5-4dc5-8f20-ff664ff0d13c:
-            uuid: f422f95c-6ce5-4dc5-8f20-ff664ff0d13c
-            region: content
-            configuration:
-              id: 'extra_field_block:node:grant_scholarship:links'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 6
             additional: {  }
         third_party_settings: {  }
 id: node.grant_scholarship.default
