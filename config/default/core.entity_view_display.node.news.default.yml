@@ -44,39 +44,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          36408302-7cf0-47fb-98bc-067e526e9495:
-            uuid: 36408302-7cf0-47fb-98bc-067e526e9495
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_caption'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: string
-                label: above
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          4a9bec69-8c18-4f44-9d4a-60b2fe0fe5b4:
-            uuid: 4a9bec69-8c18-4f44-9d4a-60b2fe0fe5b4
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_paragraphs'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
-                settings:
-                  view_mode: default
-                  link: ''
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
           1eb82c46-fd94-4fa7-afc9-2f7ee63e28be:
             uuid: 1eb82c46-fd94-4fa7-afc9-2f7ee63e28be
             region: content
@@ -92,88 +59,6 @@ third_party_settings:
                   link: true
                 third_party_settings: {  }
             weight: 3
-            additional: {  }
-          9dfce14a-353b-4991-8ec3-445ed8ea8b73:
-            uuid: 9dfce14a-353b-4991-8ec3-445ed8ea8b73
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_caption'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: string
-                label: above
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
-          2ca34abc-7123-4168-bcf6-bba8f6c93a91:
-            uuid: 2ca34abc-7123-4168-bcf6-bba8f6c93a91
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_paragraphs'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
-                settings:
-                  view_mode: default
-                  link: ''
-                third_party_settings: {  }
-            weight: 5
-            additional: {  }
-          c44d6176-278a-413f-a841-2377d7bee548:
-            uuid: c44d6176-278a-413f-a841-2377d7bee548
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_microsite'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 6
-            additional: {  }
-          573ad130-f181-430d-8d54-3d108af6398b:
-            uuid: 573ad130-f181-430d-8d54-3d108af6398b
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_caption'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: string
-                label: above
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 7
-            additional: {  }
-          71b299b6-84dc-4100-b41c-7a525f0b3298:
-            uuid: 71b299b6-84dc-4100-b41c-7a525f0b3298
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_paragraphs'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
-                settings:
-                  view_mode: default
-                  link: ''
-                third_party_settings: {  }
-            weight: 8
             additional: {  }
         third_party_settings: {  }
       -
@@ -229,7 +114,7 @@ third_party_settings:
                     granularity: 2
                     refresh: 60
                 third_party_settings: {  }
-            weight: 1
+            weight: 2
             additional: {  }
           e90b7d2e-11d6-4920-aa46-7e39a29b35b7:
             uuid: e90b7d2e-11d6-4920-aa46-7e39a29b35b7
@@ -276,6 +161,46 @@ third_party_settings:
                 type: text_default
                 label: hidden
                 settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          36408302-7cf0-47fb-98bc-067e526e9495:
+            uuid: 36408302-7cf0-47fb-98bc-067e526e9495
+            region: first
+            configuration:
+              id: 'field_block:node:news:field_caption'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: string
+                label: above
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          4a9bec69-8c18-4f44-9d4a-60b2fe0fe5b4:
+            uuid: 4a9bec69-8c18-4f44-9d4a-60b2fe0fe5b4
+            region: content
+            configuration:
+              id: 'field_block:node:news:field_paragraphs'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: above
+                settings:
+                  view_mode: default
+                  link: ''
                 third_party_settings: {  }
             weight: 0
             additional: {  }

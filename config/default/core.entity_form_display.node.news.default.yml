@@ -26,7 +26,7 @@ mode: default
 content:
   body:
     type: text_textarea_with_summary
-    weight: 5
+    weight: 3
     region: content
     settings:
       rows: 9
@@ -39,7 +39,7 @@ content:
         hide_guidelines: '1'
   field_caption:
     type: string_textfield
-    weight: 1
+    weight: 5
     region: content
     settings:
       size: 60
@@ -47,13 +47,13 @@ content:
     third_party_settings: {  }
   field_category:
     type: options_select
-    weight: 4
+    weight: 7
     region: content
     settings: {  }
     third_party_settings: {  }
   field_image:
     type: media_library_widget
-    weight: 0
+    weight: 4
     region: content
     settings:
       media_types: {  }
@@ -68,28 +68,21 @@ content:
     third_party_settings: {  }
   field_microsite:
     type: options_select
-    weight: 0
+    weight: 1
     region: content
     settings: {  }
     third_party_settings: {  }
   field_paragraphs:
     type: layout_paragraphs
-    weight: 2
+    weight: 6
     region: content
     settings:
       view_mode: default
-      preview_view_mode: default
+      preview_view_mode: preview
       form_display_mode: default
       nesting_depth: 0
       require_layouts: 0
       empty_message: ''
-    third_party_settings: {  }
-  langcode:
-    type: language_select
-    weight: 2
-    region: content
-    settings:
-      include_locked: true
     third_party_settings: {  }
   status:
     type: boolean_checkbox
@@ -100,7 +93,7 @@ content:
     third_party_settings: {  }
   title:
     type: string_textfield
-    weight: 1
+    weight: 0
     region: content
     settings:
       size: 60
@@ -109,6 +102,7 @@ content:
 hidden:
   created: true
   field_list_widget: true
+  langcode: true
   path: true
   promote: true
   sticky: true
