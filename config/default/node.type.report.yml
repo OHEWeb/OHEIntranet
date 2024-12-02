@@ -1,11 +1,17 @@
 uuid: b2de8d78-9904-4997-9861-3d47a1340956
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
 name: 'Research, Data and Report'
 type: report
 description: 'Used for financial and data reporting.'
 help: null
 new_revision: true
 preview_mode: 1
-display_submitted: true
+display_submitted: false

@@ -19,6 +19,7 @@ dependencies:
     - node.type.landing_page
     - node.type.news
     - node.type.page
+    - node.type.report
     - taxonomy.vocabulary.affiliations
     - taxonomy.vocabulary.areas_study
     - taxonomy.vocabulary.audiences
@@ -77,6 +78,7 @@ permissions:
   - 'create newsletter block content'
   - 'create page content'
   - 'create remote_video media'
+  - 'create report content'
   - 'create social_media_links block content'
   - 'create terms in affiliations'
   - 'create terms in areas_study'
@@ -103,6 +105,7 @@ permissions:
   - 'delete any newsletter block content'
   - 'delete any newsletter block content revisions'
   - 'delete any page content'
+  - 'delete any report content'
   - 'delete any social_media_links block content'
   - 'delete any social_media_links block content revisions'
   - 'delete bios revisions'
@@ -122,9 +125,11 @@ permissions:
   - 'delete own landing_page content'
   - 'delete own news content'
   - 'delete own page content'
+  - 'delete own report content'
   - 'delete own webform'
   - 'delete own webform submission'
   - 'delete page revisions'
+  - 'delete report revisions'
   - 'delete terms in affiliations'
   - 'delete terms in areas_study'
   - 'delete terms in audiences'
@@ -149,6 +154,7 @@ permissions:
   - 'edit any newsletter block content'
   - 'edit any page content'
   - 'edit any remote_video media'
+  - 'edit any report content'
   - 'edit any social_media_links block content'
   - 'edit any webform'
   - 'edit layout paragraphs plugin config'
@@ -164,6 +170,7 @@ permissions:
   - 'edit own news content'
   - 'edit own page content'
   - 'edit own remote_video media'
+  - 'edit own report content'
   - 'edit own webform submission'
   - 'edit terms in affiliations'
   - 'edit terms in areas_study'
@@ -188,6 +195,7 @@ permissions:
   - 'revert landing_page revisions'
   - 'revert news revisions'
   - 'revert page revisions'
+  - 'revert report revisions'
   - 'switch shortcut sets'
   - 'update any media'
   - 'update media'
@@ -209,4 +217,5 @@ permissions:
   - 'view own unpublished content'
   - 'view own webform submission'
   - 'view page revisions'
+  - 'view report revisions'
   - 'view the administration theme'
