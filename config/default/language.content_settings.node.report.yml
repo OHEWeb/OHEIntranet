@@ -1,0 +1,11 @@
+uuid: faa28fee-811c-42e7-a316-aefdc9445b9a
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.report
+id: node.report
+target_entity_type_id: node
+target_bundle: report
+default_langcode: site_default
+language_alterable: false

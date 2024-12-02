@@ -15,6 +15,7 @@ dependencies:
   module:
     - entity_reference_revisions
     - layout_builder
+    - layout_discovery
     - text
     - user
 third_party_settings:
@@ -153,16 +154,6 @@ third_party_settings:
                   link: true
                 third_party_settings: {  }
             weight: 7
-            additional: {  }
-          334cb573-e659-4de8-930c-a55e4d3a33a6:
-            uuid: 334cb573-e659-4de8-930c-a55e4d3a33a6
-            region: content
-            configuration:
-              id: 'extra_field_block:node:report:links'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 8
             additional: {  }
         third_party_settings: {  }
 id: node.report.default
