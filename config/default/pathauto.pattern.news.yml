@@ -9,12 +9,12 @@ _core:
 id: news
 label: News
 type: 'canonical_entities:node'
-pattern: 'news/[node:title]'
+pattern: '[node:field_microsite:entity:field_base_url]/news/[node:title]'
 selection_criteria:
-  13832724-317c-4c16-a873-78b6362d3d94:
+  ac3ae539-9879-4b63-8082-07a1e6ab216a:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 13832724-317c-4c16-a873-78b6362d3d94
+    uuid: ac3ae539-9879-4b63-8082-07a1e6ab216a
     context_mapping:
       node: node
     bundles:
