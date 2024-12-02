@@ -10,6 +10,7 @@ dependencies:
     - media.type.remote_video
     - node.type.bios
     - node.type.event
+    - node.type.grant
     - node.type.landing_page
     - node.type.news
     - node.type.page
@@ -50,6 +51,7 @@ permissions:
   - 'create bios content'
   - 'create document media'
   - 'create event content'
+  - 'create grant content'
   - 'create image media'
   - 'create landing_page content'
   - 'create media'
@@ -61,16 +63,19 @@ permissions:
   - 'delete all revisions'
   - 'delete any bios content'
   - 'delete any event content'
+  - 'delete any grant content'
   - 'delete any landing_page content'
   - 'delete any news content'
   - 'delete any page content'
   - 'delete bios revisions'
   - 'delete event revisions'
+  - 'delete grant revisions'
   - 'delete landing_page revisions'
   - 'delete news revisions'
   - 'delete own bios content'
   - 'delete own event content'
   - 'delete own files'
+  - 'delete own grant content'
   - 'delete own landing_page content'
   - 'delete own news content'
   - 'delete own page content'
@@ -80,6 +85,7 @@ permissions:
   - 'edit any bios content'
   - 'edit any document media'
   - 'edit any event content'
+  - 'edit any grant content'
   - 'edit any image media'
   - 'edit any landing_page content'
   - 'edit any news content'
@@ -90,6 +96,7 @@ permissions:
   - 'edit own bios content'
   - 'edit own document media'
   - 'edit own event content'
+  - 'edit own grant content'
   - 'edit own image media'
   - 'edit own landing_page content'
   - 'edit own news content'
@@ -99,6 +106,7 @@ permissions:
   - 'revert all revisions'
   - 'revert bios revisions'
   - 'revert event revisions'
+  - 'revert grant revisions'
   - 'revert landing_page revisions'
   - 'revert news revisions'
   - 'revert page revisions'
@@ -112,6 +120,7 @@ permissions:
   - 'view any webform submission'
   - 'view bios revisions'
   - 'view event revisions'
+  - 'view grant revisions'
   - 'view landing_page revisions'
   - 'view news revisions'
   - 'view own unpublished content'

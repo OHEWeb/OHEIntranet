@@ -1,0 +1,11 @@
+uuid: ec52ed3c-c36d-4a08-80eb-69e5cba8edc0
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant
+id: node.grant
+target_entity_type_id: node
+target_bundle: grant
+default_langcode: site_default
+language_alterable: false
