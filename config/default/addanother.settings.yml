@@ -16,6 +16,7 @@ button:
   bios: false
   alert: false
   grant: false
+  financial_program: false
 message:
   page: false
   event: false
@@ -28,6 +29,7 @@ message:
   bios: false
   alert: false
   grant: false
+  financial_program: false
 tab:
   page: true
   event: true
@@ -40,6 +42,7 @@ tab:
   bios: true
   alert: true
   grant: true
+  financial_program: true
 tab_edit:
   page: false
   event: false
@@ -52,3 +55,4 @@ tab_edit:
   bios: false
   alert: false
   grant: false
+  financial_program: false
