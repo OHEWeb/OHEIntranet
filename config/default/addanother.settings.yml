@@ -17,6 +17,7 @@ button:
   alert: false
   grant: false
   financial_program: false
+  grant_scholarship: false
 message:
   page: false
   event: false
@@ -30,6 +31,7 @@ message:
   alert: false
   grant: false
   financial_program: false
+  grant_scholarship: false
 tab:
   page: true
   event: true
@@ -43,6 +45,7 @@ tab:
   alert: true
   grant: true
   financial_program: true
+  grant_scholarship: true
 tab_edit:
   page: false
   event: false
@@ -56,3 +59,4 @@ tab_edit:
   alert: false
   grant: false
   financial_program: false
+  grant_scholarship: false

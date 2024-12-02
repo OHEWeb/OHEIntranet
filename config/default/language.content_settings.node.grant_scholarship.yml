@@ -1,0 +1,11 @@
+uuid: 969962ec-7423-455a-979e-fa1eaa925d3d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.grant_scholarship
+id: node.grant_scholarship
+target_entity_type_id: node
+target_bundle: grant_scholarship
+default_langcode: site_default
+language_alterable: false
