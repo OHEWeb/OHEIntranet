@@ -9,12 +9,12 @@ _core:
 id: landing_page
 label: 'Landing Page'
 type: 'canonical_entities:node'
-pattern: '[node:menu-link:parents:join:/]/[node:title]'
+pattern: '[node:field_microsite:entity:field_base_url]/[node:menu-link:parents:join:/]/[node:title]'
 selection_criteria:
-  34874229-2c1f-42d4-ad61-d184b4f45cdc:
+  57c2f0f3-bc76-4f5d-978d-03554b7c3427:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 34874229-2c1f-42d4-ad61-d184b4f45cdc
+    uuid: 57c2f0f3-bc76-4f5d-978d-03554b7c3427
     context_mapping:
       node: node
     bundles:

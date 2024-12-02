@@ -6,11 +6,8 @@ dependencies:
     - menu_ui
 third_party_settings:
   menu_ui:
-    available_menus:
-      - footer
-      - main
-      - secondary
-    parent: 'footer:'
+    available_menus: {  }
+    parent: ''
 _core:
   default_config_hash: N5hiZ0hjQuWJ6-q3E9mEiuVCbwSlH2hWpUMHM51iAms
 name: 'Landing Page'
