@@ -15,6 +15,7 @@ dependencies:
     - node.type.financial_program
     - node.type.grant
     - node.type.grant_scholarship
+    - node.type.institution
     - node.type.landing_page
     - node.type.news
     - node.type.page
@@ -69,6 +70,7 @@ permissions:
   - 'create grant content'
   - 'create grant_scholarship content'
   - 'create image media'
+  - 'create institution content'
   - 'create landing_page content'
   - 'create media'
   - 'create news content'
@@ -95,6 +97,7 @@ permissions:
   - 'delete any financial_program content'
   - 'delete any grant content'
   - 'delete any grant_scholarship content'
+  - 'delete any institution content'
   - 'delete any landing_page content'
   - 'delete any news content'
   - 'delete any newsletter block content'
@@ -107,6 +110,7 @@ permissions:
   - 'delete financial_program revisions'
   - 'delete grant revisions'
   - 'delete grant_scholarship revisions'
+  - 'delete institution revisions'
   - 'delete landing_page revisions'
   - 'delete news revisions'
   - 'delete own bios content'
@@ -114,6 +118,7 @@ permissions:
   - 'delete own financial_program content'
   - 'delete own grant content'
   - 'delete own grant_scholarship content'
+  - 'delete own institution content'
   - 'delete own landing_page content'
   - 'delete own news content'
   - 'delete own page content'
@@ -138,6 +143,7 @@ permissions:
   - 'edit any grant content'
   - 'edit any grant_scholarship content'
   - 'edit any image media'
+  - 'edit any institution content'
   - 'edit any landing_page content'
   - 'edit any news content'
   - 'edit any newsletter block content'
@@ -153,6 +159,7 @@ permissions:
   - 'edit own grant content'
   - 'edit own grant_scholarship content'
   - 'edit own image media'
+  - 'edit own institution content'
   - 'edit own landing_page content'
   - 'edit own news content'
   - 'edit own page content'
@@ -177,6 +184,7 @@ permissions:
   - 'revert financial_program revisions'
   - 'revert grant revisions'
   - 'revert grant_scholarship revisions'
+  - 'revert institution revisions'
   - 'revert landing_page revisions'
   - 'revert news revisions'
   - 'revert page revisions'
@@ -195,6 +203,7 @@ permissions:
   - 'view financial_program revisions'
   - 'view grant revisions'
   - 'view grant_scholarship revisions'
+  - 'view institution revisions'
   - 'view landing_page revisions'
   - 'view news revisions'
   - 'view own unpublished content'

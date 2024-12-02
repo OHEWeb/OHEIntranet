@@ -10,7 +10,13 @@ field_name: field_gs_type
 entity_type: node
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: scholarship
+      label: Scholarship
+    -
+      value: grant
+      label: Grant
   allowed_values_function: ''
 module: options
 locked: false

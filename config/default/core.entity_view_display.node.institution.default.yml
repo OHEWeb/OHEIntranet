@@ -43,6 +43,7 @@ dependencies:
     - datetime
     - entity_reference_revisions
     - layout_builder
+    - layout_discovery
     - link
     - options
     - user
@@ -633,16 +634,6 @@ third_party_settings:
                   link: true
                 third_party_settings: {  }
             weight: 33
-            additional: {  }
-          cdb6c602-2f46-46f0-aee7-be9bd9602a31:
-            uuid: cdb6c602-2f46-46f0-aee7-be9bd9602a31
-            region: content
-            configuration:
-              id: 'extra_field_block:node:institution:links'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 34
             additional: {  }
         third_party_settings: {  }
 id: node.institution.default
