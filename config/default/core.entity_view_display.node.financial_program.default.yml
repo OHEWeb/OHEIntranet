@@ -12,6 +12,7 @@ dependencies:
   module:
     - entity_reference_revisions
     - layout_builder
+    - layout_discovery
     - text
     - user
 third_party_settings:
@@ -102,16 +103,6 @@ third_party_settings:
                   link: true
                 third_party_settings: {  }
             weight: 4
-            additional: {  }
-          1a7bd186-3878-42ed-b3f9-e3db6d887826:
-            uuid: 1a7bd186-3878-42ed-b3f9-e3db6d887826
-            region: content
-            configuration:
-              id: 'extra_field_block:node:financial_program:links'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 5
             additional: {  }
         third_party_settings: {  }
 id: node.financial_program.default

@@ -1,11 +1,17 @@
 uuid: 20c7a225-3e45-4b43-bbe0-f5b041266b3c
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
 name: 'Financial Aid Program'
 type: financial_program
 description: 'Add educational programs.'
 help: null
 new_revision: true
 preview_mode: 1
-display_submitted: true
+display_submitted: false

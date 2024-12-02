@@ -1,0 +1,11 @@
+uuid: 7279d3fb-cb4b-419c-94d3-4fe0d5f3f5c4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.financial_program
+id: node.financial_program
+target_entity_type_id: node
+target_bundle: financial_program
+default_langcode: site_default
+language_alterable: false
