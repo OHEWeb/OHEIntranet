@@ -7,11 +7,12 @@ dependencies:
 id: grant
 label: 'Competitive Grant'
 type: 'canonical_entities:node'
-pattern: '/competitive-grants/[node:title]'
+pattern: 'competitive-grants/[node:title]'
 selection_criteria:
-  -
+  c85c9fee-0661-43f8-b5b8-07fb82b9b501:
     id: 'entity_bundle:node'
     negate: false
+    uuid: c85c9fee-0661-43f8-b5b8-07fb82b9b501
     context_mapping:
       node: node
     bundles:

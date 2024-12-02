@@ -12,6 +12,7 @@ dependencies:
   module:
     - entity_reference_revisions
     - layout_builder
+    - layout_discovery
     - text
     - user
 third_party_settings:
@@ -102,16 +103,6 @@ third_party_settings:
                   link: true
                 third_party_settings: {  }
             weight: 4
-            additional: {  }
-          f7619c75-9770-4c48-8041-1fae05fdc0d2:
-            uuid: f7619c75-9770-4c48-8041-1fae05fdc0d2
-            region: content
-            configuration:
-              id: 'extra_field_block:node:grant:links'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 5
             additional: {  }
         third_party_settings: {  }
 id: node.grant.default
