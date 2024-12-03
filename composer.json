@@ -88,7 +88,9 @@
         "drush-ops/behat-drush-endpoint": "^9.4",
         "drush/drush": "^12",
         "justinrainbow/json-schema": "^6.0",
-        "oomphinc/composer-installers-extender": "^2.0"
+        "mikehaertl/phpwkhtmltopdf": "~2.1",
+        "oomphinc/composer-installers-extender": "^2.0",
+        "tecnickcom/tcpdf": "~6"
     },
     "require-dev": {
         "acquia/coding-standards": "^3.0.0",
