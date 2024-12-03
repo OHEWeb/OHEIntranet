@@ -25,18 +25,24 @@ content:
       show_summary: false
     third_party_settings: {  }
   field_dates:
-    type: smartdate_datelist
+    type: smartdate_inline
     weight: 0
     region: content
     settings:
-      increment: 15
-      date_order: YMD
-      time_type: '24'
+      modal: false
+      default_duration: 60
+      default_duration_increments: |-
+        30
+        60|1 hour
+        90
+        120|2 hours
+        custom
       show_extra: false
       hide_date: true
       allday: true
       remove_seconds: false
       duration_overlay: true
+      separator: to
     third_party_settings: {  }
   langcode:
     type: language_select

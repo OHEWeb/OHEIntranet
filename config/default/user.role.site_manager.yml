@@ -112,6 +112,7 @@ permissions:
   - 'create url aliases'
   - 'create webform'
   - 'customize shortcut links'
+  - 'delete alert revisions'
   - 'delete all revisions'
   - 'delete any alert content'
   - 'delete any basic block content'
