@@ -10,7 +10,16 @@ field_name: field_geographic_setting
 entity_type: node
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: small_town_rural
+      label: 'Small Town/Rural'
+    -
+      value: suburban
+      label: Suburban
+    -
+      value: urban
+      label: Urban
   allowed_values_function: ''
 module: options
 locked: false

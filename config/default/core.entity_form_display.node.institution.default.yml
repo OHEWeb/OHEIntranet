@@ -42,9 +42,9 @@ dependencies:
     - address
     - datetime
     - field_group
-    - layout_paragraphs
     - link
     - media_library
+    - paragraphs
     - telephone
 third_party_settings:
   field_group:
@@ -191,16 +191,22 @@ content:
       display_label: true
     third_party_settings: {  }
   field_financial_aid:
-    type: layout_paragraphs
+    type: paragraphs
     weight: 14
     region: content
     settings:
-      view_mode: default
-      preview_view_mode: default
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
       form_display_mode: default
-      nesting_depth: 0
-      require_layouts: 0
-      empty_message: ''
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
     third_party_settings: {  }
   field_geographic_setting:
     type: options_select
@@ -250,12 +256,6 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {  }
-  field_list_widget:
-    type: options_select
-    weight: 16
-    region: content
-    settings: {  }
     third_party_settings: {  }
   field_logo:
     type: media_library_widget
@@ -337,16 +337,22 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_student_records:
-    type: layout_paragraphs
+    type: paragraphs
     weight: 15
     region: content
     settings:
-      view_mode: default
-      preview_view_mode: default
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
       form_display_mode: default
-      nesting_depth: 0
-      require_layouts: 0
-      empty_message: ''
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
     third_party_settings: {  }
   field_toll_free:
     type: telephone_default
@@ -371,7 +377,7 @@ content:
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 18
+    weight: 17
     region: content
     settings:
       display_label: true
@@ -385,12 +391,13 @@ content:
       placeholder: ''
     third_party_settings: {  }
   url_redirects:
-    weight: 17
+    weight: 16
     region: content
     settings: {  }
     third_party_settings: {  }
 hidden:
   created: true
+  field_list_widget: true
   langcode: true
   path: true
   promote: true
