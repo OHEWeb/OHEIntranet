@@ -17,6 +17,7 @@
         "bower-asset/lazysizes": "^5.1",
         "composer/installers": "^2.1",
         "cweagans/composer-patches": "^1.6",
+        "dompdf/dompdf": "^3.0",
         "drupal/addanother": "^1.0",
         "drupal/address": "^2.0",
         "drupal/admin_toolbar": "^3.0",
