@@ -110,6 +110,25 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 2
             additional: {  }
+          2cae58d9-3860-478e-b25d-c64c76a39be0:
+            uuid: 2cae58d9-3860-478e-b25d-c64c76a39be0
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_list_widget'
+              label: 'List Widget'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
