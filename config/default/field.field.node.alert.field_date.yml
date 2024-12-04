@@ -1,24 +1,19 @@
-uuid: e450a7af-1c84-44dd-b8ea-02827928381d
+uuid: 46ee9c68-fc56-4b58-9726-197c6c284ba7
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.node.field_dates
+    - field.storage.node.field_date
     - node.type.alert
   module:
     - smart_date
-    - smart_date_recur
-third_party_settings:
-  smart_date_recur:
-    allow_recurring: false
-    month_limit: 12
-id: node.alert.field_dates
-field_name: field_dates
+id: node.alert.field_date
+field_name: field_date
 entity_type: node
 bundle: alert
 label: 'Display Range'
 description: ''
-required: true
+required: false
 translatable: false
 default_value:
   -
