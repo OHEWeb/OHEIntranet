@@ -7,7 +7,7 @@ dependencies:
     - node.type.institution
     - taxonomy.vocabulary.list_widget
   content:
-    - 'taxonomy_term:list_widget:d1affd9e-37fa-4577-a020-199aef30ff93'
+    - 'taxonomy_term:list_widget:fd37b11a-dd98-4ab3-bb05-0a64006916cb'
 id: node.institution.field_list_widget
 field_name: field_list_widget
 entity_type: node
@@ -18,7 +18,7 @@ required: true
 translatable: false
 default_value:
   -
-    target_uuid: d1affd9e-37fa-4577-a020-199aef30ff93
+    target_uuid: fd37b11a-dd98-4ab3-bb05-0a64006916cb
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'
