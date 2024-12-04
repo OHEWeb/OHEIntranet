@@ -4,7 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.alert.body
-    - field.field.node.alert.field_dates
+    - field.field.node.alert.field_date
     - node.type.alert
   module:
     - layout_builder
@@ -22,11 +22,29 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          a0f67fc6-c26c-49f9-905b-f2aa6a59f7db:
-            uuid: a0f67fc6-c26c-49f9-905b-f2aa6a59f7db
+          0fde1fc4-a78a-49f1-82f4-e4ffe97e510b:
+            uuid: 0fde1fc4-a78a-49f1-82f4-e4ffe97e510b
             region: content
             configuration:
-              id: 'field_block:node:alert:field_dates'
+              id: 'field_block:node:alert:body'
+              label: Text
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: text_default
+                label: above
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          c0ce6c76-3bd5-4665-aa48-670df1470e11:
+            uuid: c0ce6c76-3bd5-4665-aa48-670df1470e11
+            region: content
+            configuration:
+              id: 'field_block:node:alert:field_date'
               label_display: '0'
               context_mapping:
                 entity: layout_builder.entity
@@ -50,25 +68,7 @@ third_party_settings:
                     decimals: 2
                     suffix: h
                 third_party_settings: {  }
-            weight: 0
-            additional: {  }
-          0fde1fc4-a78a-49f1-82f4-e4ffe97e510b:
-            uuid: 0fde1fc4-a78a-49f1-82f4-e4ffe97e510b
-            region: content
-            configuration:
-              id: 'field_block:node:alert:body'
-              label: Text
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: text_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 1
+            weight: 2
             additional: {  }
         third_party_settings: {  }
 id: node.alert.default
@@ -83,7 +83,7 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-  field_dates:
+  field_date:
     type: smartdate_default
     label: above
     settings:
@@ -103,7 +103,7 @@ content:
         decimals: 2
         suffix: h
     third_party_settings: {  }
-    weight: 0
+    weight: 102
     region: content
   layout_builder__layout:
     settings: {  }
