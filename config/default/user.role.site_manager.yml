@@ -28,15 +28,16 @@ dependencies:
     - taxonomy.vocabulary.audiences
     - taxonomy.vocabulary.award_levels
     - taxonomy.vocabulary.event_categories
-    - taxonomy.vocabulary.microsites
     - taxonomy.vocabulary.news_categories
     - taxonomy.vocabulary.report_types
     - taxonomy.vocabulary.topics
     - taxonomy.vocabulary.years
+    - workflows.workflow.editorial
   module:
     - addanother
     - block_content
     - citizen_custom
+    - content_moderation
     - contextual
     - file
     - filter
@@ -48,6 +49,7 @@ dependencies:
     - redirect
     - responsive_preview
     - shortcut
+    - smart_date_recur
     - system
     - taxonomy
     - webform
@@ -69,6 +71,7 @@ permissions:
   - 'access taxonomy overview'
   - 'access user profiles'
   - 'access webform overview'
+  - 'administer ancillary menu items'
   - 'administer footer menu items'
   - 'administer main menu items'
   - 'administer redirects'
@@ -81,6 +84,7 @@ permissions:
   - 'assign editor role'
   - 'assign site_manager role'
   - 'cancel account'
+  - 'cancel smart date recur instances'
   - 'change own username'
   - 'create alert content'
   - 'create basic block content'
@@ -111,7 +115,6 @@ permissions:
   - 'create terms in years'
   - 'create url aliases'
   - 'create webform'
-  - 'customize shortcut links'
   - 'delete alert revisions'
   - 'delete all revisions'
   - 'delete any alert content'
@@ -162,7 +165,6 @@ permissions:
   - 'delete terms in audiences'
   - 'delete terms in award_levels'
   - 'delete terms in event_categories'
-  - 'delete terms in microsites'
   - 'delete terms in news_categories'
   - 'delete terms in report_types'
   - 'delete terms in topics'
@@ -208,11 +210,12 @@ permissions:
   - 'edit terms in audiences'
   - 'edit terms in award_levels'
   - 'edit terms in event_categories'
-  - 'edit terms in microsites'
   - 'edit terms in news_categories'
   - 'edit terms in report_types'
   - 'edit terms in topics'
   - 'edit terms in years'
+  - 'make smart dates recur'
+  - 'reschedule smart date recur instances'
   - 'revert alert revisions'
   - 'revert all revisions'
   - 'revert any basic block content revisions'
@@ -232,6 +235,10 @@ permissions:
   - 'update any media'
   - 'update media'
   - 'use add another'
+  - 'use editorial transition archive'
+  - 'use editorial transition create_new_draft'
+  - 'use editorial transition publish'
+  - 'use editorial transition review'
   - 'use text format limited_html'
   - 'use text format support_html'
   - 'use text format webform_default'
