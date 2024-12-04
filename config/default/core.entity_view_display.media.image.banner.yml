@@ -5,7 +5,6 @@ dependencies:
   config:
     - core.entity_view_mode.media.banner
     - field.field.media.image.field_media_image
-    - lazy.settings
     - media.type.image
     - responsive_image.styles.banner
   module:
@@ -24,16 +23,16 @@ bundle: image
 mode: banner
 content:
   field_media_image:
-    type: lazy_responsive_image
+    type: responsive_image
     label: hidden
     settings:
       responsive_image_style: banner
       image_link: ''
       image_loading:
-        attribute: lazy
+        attribute: eager
     third_party_settings:
       lazy:
-        lazy_image: '1'
+        lazy_image: '0'
         placeholder_style: ''
         data_uri: false
     weight: 0
