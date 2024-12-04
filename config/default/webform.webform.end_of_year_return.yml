@@ -3,6 +3,7 @@ langcode: en
 status: open
 dependencies:
   module:
+    - citizen_forms
     - webform_entity_print
 third_party_settings:
   webform_entity_print:
@@ -253,5 +254,14 @@ access:
     roles: {  }
     users: {  }
     permissions: {  }
-handlers: {  }
+handlers:
+  save_and_print_pdf:
+    id: save_and_print
+    handler_id: save_and_print_pdf
+    label: 'Save and Print (PDF)'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings: {  }
 variants: {  }
