@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for entity_print templates.
+ */
+function citizen_forms_theme_suggestions_entity_print_alter(array &$suggestions, array $variables): void {
+  // Check if this is for a Webform submission.
+  if (isset($variables['content'][0]['#webform_submission'])) {
+    /** @var \Drupal\webform\WebformSubmissionInterface $webform_submission */
+    $webform_submission = $variables['content'][0]['#webform_submission'];
+    $webform_id = $webform_submission->getWebform()->id();
+
+    // Match the Webform ID to the custom template.
+    if ($webform_id === 'end_of_year_return') {
+      $suggestions[] = 'entity_print__webform_submission__end_of_year_return';
+    }
+  }
+}
