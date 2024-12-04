@@ -4,9 +4,12 @@ status: true
 dependencies:
   config:
     - field.field.media.image.field_media_image
+    - lazy.settings
     - media.type.image
+    - responsive_image.styles.large
   module:
-    - image
+    - lazy
+    - responsive_image
 _core:
   default_config_hash: 1iCnAlf6G1vE96vB1vuUJGlz4MdnNTVZm8NhaG1lxTg
 id: media.image.default
@@ -15,14 +18,18 @@ bundle: image
 mode: default
 content:
   field_media_image:
-    type: image
+    type: lazy_responsive_image
     label: hidden
     settings:
+      responsive_image_style: large
       image_link: ''
-      image_style: ''
       image_loading:
         attribute: lazy
-    third_party_settings: {  }
+    third_party_settings:
+      lazy:
+        lazy_image: '0'
+        placeholder_style: ''
+        data_uri: false
     weight: 0
     region: content
 hidden:

@@ -6,39 +6,44 @@ dependencies:
     - image.style.400x244
     - image.style.400x244_1_5x
     - image.style.400x244_2x
+    - image.style.548X338
+    - image.style.548X338_1_5x
+    - image.style.548X338_2x
     - image.style.548X338_non-webp
+  theme:
+    - citizen_dart
 id: 548x338
 label: 548x338
 image_style_mappings:
   -
     image_mapping_type: image_style
+    image_mapping: 548X338
+    breakpoint_id: citizen_dart.tab
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: 548X338_1_5x
+    breakpoint_id: citizen_dart.tab
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: 548X338_2x
+    breakpoint_id: citizen_dart.tab
+    multiplier: 2x
+  -
+    image_mapping_type: image_style
     image_mapping: 400x244
-    breakpoint_id: 'Citizen Patterns.mobile'
+    breakpoint_id: citizen_dart.mobile
     multiplier: 1x
   -
     image_mapping_type: image_style
     image_mapping: 400x244_1_5x
-    breakpoint_id: 'Citizen Patterns.mobile'
+    breakpoint_id: citizen_dart.mobile
     multiplier: 1.5x
   -
     image_mapping_type: image_style
     image_mapping: 400x244_2x
-    breakpoint_id: 'Citizen Patterns.mobile'
+    breakpoint_id: citizen_dart.mobile
     multiplier: 2x
-  -
-    image_mapping_type: image_style
-    image_mapping: 548x338
-    breakpoint_id: 'Citizen Patterns.tablet'
-    multiplier: 1x
-  -
-    image_mapping_type: image_style
-    image_mapping: 548x338_1_5x
-    breakpoint_id: 'Citizen Patterns.tablet'
-    multiplier: 1.5x
-  -
-    image_mapping_type: image_style
-    image_mapping: 548x338_2x
-    breakpoint_id: 'Citizen Patterns.tablet'
-    multiplier: 2x
-breakpoint_group: 'Citizen Patterns'
+breakpoint_group: citizen_dart
 fallback_image_style: 548X338_non-webp
