@@ -30,67 +30,67 @@ settings:
   handler: 'default:paragraph'
   handler_settings:
     target_bundles:
+      layout_section_simple: layout_section_simple
       accordions: accordions
       button: button
       callout_box: callout_box
       contact: contact
       custom_embed: custom_embed
       horizontal_rule: horizontal_rule
-      layout_section_simple: layout_section_simple
       links_files: links_files
       text: text
     negate: 0
     target_bundles_drag_drop:
       accordion_item:
-        weight: -65
+        weight: -64
         enabled: false
       accordions:
-        weight: -64
+        weight: -63
         enabled: true
       block_placer:
-        weight: -63
+        weight: -62
         enabled: false
       button:
-        weight: -62
-        enabled: true
-      callout_box:
         weight: -61
         enabled: true
-      contact:
+      callout_box:
         weight: -60
         enabled: true
-      content_placer:
+      contact:
         weight: -59
+        enabled: true
+      content_placer:
+        weight: -58
         enabled: false
       custom_embed:
-        weight: -58
+        weight: -57
         enabled: true
       featured_content:
-        weight: -57
-        enabled: false
-      financial_aid_contact:
         weight: -56
         enabled: false
-      form_placer:
+      financial_aid_contact:
         weight: -55
         enabled: false
-      gallery:
+      form_placer:
         weight: -54
         enabled: false
-      gallery_item:
+      gallery:
         weight: -53
         enabled: false
-      horizontal_rule:
+      gallery_item:
         weight: -52
+        enabled: false
+      horizontal_rule:
+        weight: -51
         enabled: true
       image:
-        weight: -51
-        enabled: false
-      layout_section:
         weight: -50
         enabled: false
-      layout_section_simple:
+      layout_section:
         weight: -49
+        enabled: false
+      layout_section_simple:
+        weight: -65
         enabled: true
       links_files:
         weight: -48
