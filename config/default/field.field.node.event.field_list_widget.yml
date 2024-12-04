@@ -7,7 +7,7 @@ dependencies:
     - node.type.event
     - taxonomy.vocabulary.list_widget
   content:
-    - 'taxonomy_term:list_widget:72bd8e3a-5f7a-43b2-9f4b-49cffa1aa5f8'
+    - 'taxonomy_term:list_widget:ac7a94e1-04df-4c7e-b0ef-3ed2df69a126'
 id: node.event.field_list_widget
 field_name: field_list_widget
 entity_type: node
@@ -18,7 +18,7 @@ required: true
 translatable: true
 default_value:
   -
-    target_uuid: 72bd8e3a-5f7a-43b2-9f4b-49cffa1aa5f8
+    target_uuid: ac7a94e1-04df-4c7e-b0ef-3ed2df69a126
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'
