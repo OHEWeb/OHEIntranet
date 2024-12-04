@@ -7,7 +7,7 @@ dependencies:
     - node.type.bios
     - taxonomy.vocabulary.list_widget
   content:
-    - 'taxonomy_term:list_widget:ef873c4d-0c9d-40c8-9db5-ac0af7169292'
+    - 'taxonomy_term:list_widget:87554791-0711-488b-8d20-50b05ec8f0d5'
 id: node.bios.field_list_widget
 field_name: field_list_widget
 entity_type: node
@@ -18,7 +18,7 @@ required: true
 translatable: true
 default_value:
   -
-    target_uuid: ef873c4d-0c9d-40c8-9db5-ac0af7169292
+    target_uuid: 87554791-0711-488b-8d20-50b05ec8f0d5
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'
