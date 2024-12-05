@@ -10,7 +10,13 @@ field_name: field_image_alignment
 entity_type: paragraph
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: left
+      label: Left
+    -
+      value: right
+      label: Right
   allowed_values_function: ''
 module: options
 locked: false

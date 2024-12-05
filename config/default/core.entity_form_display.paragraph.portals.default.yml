@@ -18,7 +18,7 @@ mode: default
 content:
   field_portals:
     type: paragraphs
-    weight: 1
+    weight: 2
     region: content
     settings:
       title: Paragraph
@@ -37,7 +37,7 @@ content:
     third_party_settings: {  }
   field_text_plain:
     type: string_textarea
-    weight: 0
+    weight: 1
     region: content
     settings:
       rows: 5

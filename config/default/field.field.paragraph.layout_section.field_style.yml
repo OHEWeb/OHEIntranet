@@ -11,7 +11,7 @@ field_name: field_style
 entity_type: paragraph
 bundle: layout_section
 label: Style
-description: ''
+description: 'Layout section styles should not be used if a layout section leadin is used. Blue - Left will extend the light blue background all the way to the left. Blue - Right will extend it all the way to the right.'
 required: false
 translatable: false
 default_value: {  }
