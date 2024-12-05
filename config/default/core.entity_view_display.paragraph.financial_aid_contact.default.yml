@@ -11,6 +11,7 @@ dependencies:
     - paragraphs.paragraphs_type.financial_aid_contact
   module:
     - datetime
+    - telephone
 id: paragraph.financial_aid_contact.default
 targetEntityType: paragraph
 bundle: financial_aid_contact
@@ -41,16 +42,18 @@ content:
     weight: 5
     region: content
   field_phone:
-    type: basic_string
+    type: telephone_link
     label: above
-    settings: {  }
+    settings:
+      title: ''
     third_party_settings: {  }
     weight: 1
     region: content
   field_toll_free:
-    type: basic_string
+    type: telephone_link
     label: above
-    settings: {  }
+    settings:
+      title: ''
     third_party_settings: {  }
     weight: 3
     region: content

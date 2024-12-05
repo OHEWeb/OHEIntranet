@@ -1,0 +1,31 @@
+uuid: 0a04fa1c-3484-4f0d-81cb-ae8554570913
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.stat_item.field_number
+    - field.field.paragraph.stat_item.field_text_plain
+    - paragraphs.paragraphs_type.stat_item
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.stat_item.preview
+targetEntityType: paragraph
+bundle: stat_item
+mode: preview
+content:
+  field_number:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_text_plain: true
+  search_api_excerpt: true

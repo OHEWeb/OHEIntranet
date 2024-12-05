@@ -1,0 +1,24 @@
+uuid: 0fe80176-3f08-4d5b-97d8-4af0415cde45
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - paragraphs.paragraphs_type.president_contact
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.president_contact.preview
+targetEntityType: paragraph
+bundle: president_contact
+mode: preview
+content:
+  search_api_excerpt:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

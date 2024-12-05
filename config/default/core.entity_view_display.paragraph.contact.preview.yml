@@ -1,0 +1,48 @@
+uuid: dd1e46fe-de91-4641-b660-01dfdeca254a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.contact.field_address
+    - field.field.paragraph.contact.field_email
+    - field.field.paragraph.contact.field_name
+    - field.field.paragraph.contact.field_phone
+    - field.field.paragraph.contact.field_toll_free
+    - field.field.paragraph.contact.field_website
+    - field.field.paragraph.contact.field_widget_title
+    - paragraphs.paragraphs_type.contact
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.contact.preview
+targetEntityType: paragraph
+bundle: contact
+mode: preview
+content:
+  field_name:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_widget_title:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_address: true
+  field_email: true
+  field_phone: true
+  field_toll_free: true
+  field_website: true
+  search_api_excerpt: true

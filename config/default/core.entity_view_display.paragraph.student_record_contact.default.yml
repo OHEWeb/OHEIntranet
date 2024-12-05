@@ -11,6 +11,7 @@ dependencies:
     - paragraphs.paragraphs_type.student_record_contact
   module:
     - address
+    - telephone
 id: paragraph.student_record_contact.default
 targetEntityType: paragraph
 bundle: student_record_contact
@@ -36,14 +37,15 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 3
     region: content
   field_phone:
-    type: basic_string
+    type: telephone_link
     label: above
-    settings: {  }
+    settings:
+      title: ''
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   field_widget_title:
     type: string

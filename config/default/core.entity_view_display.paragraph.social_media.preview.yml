@@ -1,0 +1,45 @@
+uuid: 8d54ec18-0d9a-4c2f-8a4e-9a626b3562c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.social_media.field_platforms
+    - field.field.paragraph.social_media.field_text_plain
+    - field.field.paragraph.social_media.field_widget_title
+    - paragraphs.paragraphs_type.social_media
+  module:
+    - layout_builder
+    - link
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.social_media.preview
+targetEntityType: paragraph
+bundle: social_media
+mode: preview
+content:
+  field_platforms:
+    type: link
+    label: inline
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_widget_title:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_text_plain: true
+  search_api_excerpt: true
