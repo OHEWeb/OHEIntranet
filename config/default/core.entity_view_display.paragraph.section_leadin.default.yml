@@ -4,9 +4,9 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.section_leadin.field_image
+    - field.field.paragraph.section_leadin.field_leadin_portals
+    - field.field.paragraph.section_leadin.field_leadin_quick_actions
     - field.field.paragraph.section_leadin.field_leadin_type
-    - field.field.paragraph.section_leadin.field_portals
-    - field.field.paragraph.section_leadin.field_quick_actions
     - field.field.paragraph.section_leadin.field_text_plain
     - field.field.paragraph.section_leadin.field_widget_title
     - paragraphs.paragraphs_type.section_leadin
@@ -26,30 +26,30 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
+  field_leadin_portals:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_leadin_quick_actions:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 6
+    region: content
   field_leadin_type:
     type: list_default
     label: above
     settings: {  }
     third_party_settings: {  }
     weight: 2
-    region: content
-  field_portals:
-    type: entity_reference_revisions_entity_view
-    label: above
-    settings:
-      view_mode: default
-      link: ''
-    third_party_settings: {  }
-    weight: 5
-    region: content
-  field_quick_actions:
-    type: entity_reference_revisions_entity_view
-    label: above
-    settings:
-      view_mode: default
-      link: ''
-    third_party_settings: {  }
-    weight: 4
     region: content
   field_text_plain:
     type: basic_string

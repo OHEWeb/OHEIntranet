@@ -10,7 +10,16 @@ field_name: field_layout
 entity_type: paragraph
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: two_column
+      label: 'Two Column'
+    -
+      value: three_column
+      label: 'Three Column'
+    -
+      value: four_column
+      label: 'Four Column'
   allowed_values_function: ''
 module: options
 locked: false

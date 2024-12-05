@@ -9,7 +9,7 @@ id: paragraph.layout_section.field_column_seperator
 field_name: field_column_seperator
 entity_type: paragraph
 bundle: layout_section
-label: 'Add Column seperator'
+label: 'Add Column Separator'
 description: ''
 required: false
 translatable: false

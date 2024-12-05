@@ -14,7 +14,7 @@ entity_type: paragraph
 bundle: gallery
 label: 'Gallery Items'
 description: ''
-required: false
+required: true
 translatable: false
 default_value: {  }
 default_value_callback: ''
@@ -34,11 +34,26 @@ settings:
       block_placer:
         weight: 23
         enabled: false
+      button:
+        weight: 36
+        enabled: false
+      callout_box:
+        weight: 37
+        enabled: false
+      contact:
+        weight: 38
+        enabled: false
       content_placer:
         weight: 24
         enabled: false
       custom_embed:
         weight: 25
+        enabled: false
+      featured_content:
+        weight: 41
+        enabled: false
+      financial_aid_contact:
+        weight: 42
         enabled: false
       form_placer:
         weight: 26
@@ -58,14 +73,11 @@ settings:
       layout_section:
         weight: 30
         enabled: false
-      layout_section_single:
-        weight: 31
+      layout_section_simple:
+        weight: 49
         enabled: false
       links_files:
         weight: 32
-        enabled: false
-      map:
-        weight: 33
         enabled: false
       portal:
         weight: 34
@@ -73,8 +85,35 @@ settings:
       portals:
         weight: 35
         enabled: false
+      president_contact:
+        weight: 53
+        enabled: false
+      quick_action_item:
+        weight: 55
+        enabled: false
+      quick_actions:
+        weight: 54
+        enabled: false
       quote:
         weight: 36
+        enabled: false
+      section_leadin:
+        weight: 57
+        enabled: false
+      social_media:
+        weight: 58
+        enabled: false
+      stat_item:
+        weight: 60
+        enabled: false
+      stats:
+        weight: 59
+        enabled: false
+      student_record_contact:
+        weight: 61
+        enabled: false
+      subscribe:
+        weight: 62
         enabled: false
       text:
         weight: 37

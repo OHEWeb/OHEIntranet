@@ -13,7 +13,7 @@ settings:
   allowed_values:
     -
       value: all_upcoming_events
-      label: 'All Events'
+      label: 'All Upcoming Events'
     -
       value: custom
       label: Custom

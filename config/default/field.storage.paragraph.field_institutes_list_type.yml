@@ -10,7 +10,25 @@ field_name: field_institutes_list_type
 entity_type: paragraph
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: institutes_search
+      label: 'Institutes Search'
+    -
+      value: licensed_institutions
+      label: 'Licensed Institutions'
+    -
+      value: campus_directory
+      label: 'Campus Directory'
+    -
+      value: scholarships_offered
+      label: 'Scholarships Offered'
+    -
+      value: potentially_registered_colleges
+      label: 'Potentially Registered Colleges'
+    -
+      value: approved_degrees
+      label: 'Approved Degrees'
   allowed_values_function: ''
 module: options
 locked: false
