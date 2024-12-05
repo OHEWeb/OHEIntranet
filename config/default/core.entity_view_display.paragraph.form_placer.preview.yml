@@ -23,7 +23,7 @@ mode: preview
 content:
   field_form:
     type: webform_entity_reference_link
-    label: hidden
+    label: inline
     settings:
       label: '[webform:title]'
       dialog: ''

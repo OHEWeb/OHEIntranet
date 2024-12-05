@@ -1,0 +1,46 @@
+uuid: e7498f65-0ba9-4210-9420-1b1baf6de828
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.section_leadin.field_image
+    - field.field.paragraph.section_leadin.field_leadin_portals
+    - field.field.paragraph.section_leadin.field_leadin_quick_actions
+    - field.field.paragraph.section_leadin.field_leadin_type
+    - field.field.paragraph.section_leadin.field_text_plain
+    - field.field.paragraph.section_leadin.field_widget_title
+    - paragraphs.paragraphs_type.section_leadin
+  module:
+    - layout_builder
+    - options
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.section_leadin.preview
+targetEntityType: paragraph
+bundle: section_leadin
+mode: preview
+content:
+  field_leadin_type:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_widget_title:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_image: true
+  field_leadin_portals: true
+  field_leadin_quick_actions: true
+  field_text_plain: true
+  search_api_excerpt: true

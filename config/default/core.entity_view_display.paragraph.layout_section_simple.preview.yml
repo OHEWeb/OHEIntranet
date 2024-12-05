@@ -1,0 +1,31 @@
+uuid: 98e9e494-1767-494a-b239-11af82f45ebc
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.layout_section_simple.field_column_seperator
+    - field.field.paragraph.layout_section_simple.field_style
+    - paragraphs.paragraphs_type.layout_section_simple
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.layout_section_simple.preview
+targetEntityType: paragraph
+bundle: layout_section_simple
+mode: preview
+content:
+  field_style:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_column_seperator: true
+  search_api_excerpt: true

@@ -14,6 +14,7 @@ dependencies:
   module:
     - address
     - link
+    - telephone
 id: paragraph.contact.default
 targetEntityType: paragraph
 bundle: contact
@@ -42,16 +43,18 @@ content:
     weight: 1
     region: content
   field_phone:
-    type: basic_string
+    type: telephone_link
     label: above
-    settings: {  }
+    settings:
+      title: ''
     third_party_settings: {  }
     weight: 3
     region: content
   field_toll_free:
-    type: basic_string
+    type: telephone_link
     label: above
-    settings: {  }
+    settings:
+      title: ''
     third_party_settings: {  }
     weight: 4
     region: content

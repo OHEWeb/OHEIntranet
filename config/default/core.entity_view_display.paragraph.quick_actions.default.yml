@@ -10,42 +10,29 @@ dependencies:
     - paragraphs.paragraphs_type.quick_actions
   module:
     - entity_reference_revisions
-    - options
 id: paragraph.quick_actions.default
 targetEntityType: paragraph
 bundle: quick_actions
 mode: default
 content:
-  field_layout:
-    type: list_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
-    region: content
   field_quick_actions:
     type: entity_reference_revisions_entity_view
-    label: above
+    label: hidden
     settings:
-      view_mode: default
+      view_mode: preview
       link: ''
-    third_party_settings: {  }
-    weight: 3
-    region: content
-  field_text_plain:
-    type: basic_string
-    label: above
-    settings: {  }
     third_party_settings: {  }
     weight: 1
     region: content
   field_widget_title:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content
 hidden:
+  field_layout: true
+  field_text_plain: true
   search_api_excerpt: true

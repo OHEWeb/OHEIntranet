@@ -25,10 +25,12 @@ mode: preview
 content:
   field_image:
     type: media_thumbnail
-    label: hidden
+    label: inline
     settings:
       image_link: ''
       image_style: paragraph_preview
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
     weight: 0
     region: content
