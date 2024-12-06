@@ -78,6 +78,8 @@ permissions:
   - 'administer footer menu items'
   - 'administer gr-main menu items'
   - 'administer main menu items'
+  - 'administer mgc-main menu items'
+  - 'administer p20-main menu items'
   - 'administer redirects'
   - 'administer secondary menu items'
   - 'administer self-main menu items'
