@@ -8,7 +8,8 @@
         // Hide select and limit fields that are not the content type (taxonomy)
         // field. These get displayed later depending on which content type is
         // selected.
-        hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context);
+        console.log('what');
+        hideAllBut('.field--widget-options-select:not(.field--name-field-microsite), .field--name-field-limit-list', contentTypeField, context);
         const contentTypeSelect = contentTypeField.querySelector("select");
         // Store the "machine name" of the currently selected Content type.
         let typeName = getTypeString(contentTypeSelect);
@@ -32,7 +33,7 @@
         contentTypeField.addEventListener("change", event => {
           // Re-hide any fields that may have been unhidden since the last
           // change.
-          hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context, true);
+          hideAllBut('.field--widget-options-select:not(.field--name-field-microsite), .field--name-field-limit-list, .field--name-field-microsite', contentTypeField, context, true);
 
           typeName = getTypeString(event.target);
           if (typeName) {
