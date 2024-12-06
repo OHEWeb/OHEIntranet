@@ -13,22 +13,25 @@ settings:
   allowed_values:
     -
       value: institutes_search
-      label: 'Institutes Search'
+      label: 'College Search'
     -
       value: licensed_institutions
-      label: 'Licensed Institutions'
+      label: 'Licensed/Registered Institutions'
     -
       value: campus_directory
-      label: 'Campus Directory'
+      label: 'Title IV Schools'
     -
       value: scholarships_offered
-      label: 'Scholarships Offered'
+      label: 'Childcare Grant Schools'
     -
       value: potentially_registered_colleges
-      label: 'Potentially Registered Colleges'
+      label: SARA
     -
       value: approved_degrees
-      label: 'Approved Degrees'
+      label: SELF
+    -
+      value: closed
+      label: Closed
   allowed_values_function: ''
 module: options
 locked: false
