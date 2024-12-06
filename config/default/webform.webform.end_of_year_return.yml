@@ -8,8 +8,8 @@ dependencies:
 third_party_settings:
   webform_entity_print:
     template:
-      header: '<div class="page" title="Page 1"><div class="layoutArea"><div class="column"><p><span style="color:rgb(0.000000%, 21.961000%, 39.608000%);font-family:&apos;TimesNewRomanPS&apos;;font-size:19.000000pt;"><strong>MN Office of Higher Education Refund Return Form </strong></span><span style="color:rgb(0.000000%, 21.961000%, 39.608000%);font-family:&apos;TimesNewRomanPS&apos;;font-size:10.000000pt;"><strong>for Returning End of Year Balances or Returning Individual Student Refunds</strong></span></p><p><span style="font-family:&apos;TimesNewRomanPS&apos;;font-size:13.000000pt;"><strong>Returning End of Year Balance or Interim Excess</strong></span></p></div></div></div>'
-      footer: '<div class="page" title="Page 1"><div class="layoutArea"><div class="column"><p><span style="font-family:&apos;TimesNewRomanPSMT&apos;;font-size:10.000000pt;">Return refund with form to:</span></p><p><span style="color:rgb(0.000000%, 21.961000%, 39.608000%);font-family:&apos;TimesNewRomanPSMT&apos;;font-size:10.000000pt;">Minnesota Office of Higher Education Administrative Services Division</span><br><span style="color:rgb(0.000000%, 21.961000%, 39.608000%);font-family:&apos;TimesNewRomanPSMT&apos;;font-size:10.000000pt;">PO Box 64449</span><br><span style="color:rgb(0.000000%, 21.961000%, 39.608000%);font-family:&apos;TimesNewRomanPSMT&apos;;font-size:10.000000pt;">St. Paul, MN 55164-0449</span></p></div></div></div>'
+      header: ''
+      footer: ''
       css: ''
     export_types:
       pdf:
@@ -257,11 +257,19 @@ access:
 handlers:
   save_and_print_pdf:
     id: save_and_print
-    handler_id: save_and_print_pdf
+    handler_id: null
     label: 'Save and Print (PDF)'
     notes: ''
     status: true
     conditions: {  }
-    weight: 0
-    settings: {  }
+    weight: null
+    settings:
+      id: save_and_print
+      handler_id: save_and_print_pdf
+      label: 'Save and Print (PDF)'
+      notes: ''
+      status: true
+      conditions: {  }
+      weight: 0
+      settings: {  }
 variants: {  }
