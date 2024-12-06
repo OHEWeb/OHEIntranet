@@ -4,24 +4,16 @@ status: true
 dependencies:
   config:
     - block_content.type.intro
-    - field.field.block_content.intro.body
     - field.field.block_content.intro.field_image
     - field.field.block_content.intro.field_link
+    - field.field.block_content.intro.field_long_text
   module:
     - link
-    - text
 id: block_content.intro.default
 targetEntityType: block_content
 bundle: intro
 mode: default
 content:
-  body:
-    type: text_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 0
-    region: content
   field_image:
     type: entity_reference_label
     label: above
@@ -41,6 +33,13 @@ content:
       target: ''
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_long_text:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
     region: content
 hidden:
   langcode: true

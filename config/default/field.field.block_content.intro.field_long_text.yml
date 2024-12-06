@@ -1,0 +1,19 @@
+uuid: d62df048-8f8b-4298-bf2e-3013ff9abd2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.intro
+    - field.storage.block_content.field_long_text
+id: block_content.intro.field_long_text
+field_name: field_long_text
+entity_type: block_content
+bundle: intro
+label: Intro
+description: 'Do not enter more than one or two short sentences.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
