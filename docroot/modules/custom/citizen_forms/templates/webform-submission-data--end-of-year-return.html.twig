@@ -1,0 +1,54 @@
+{#
+/**
+ * @file
+ * Custom theme implementation for webform submission data for the End of Year Return webform.
+ *
+ * Available variables:
+ * - webform_submission: The webform submission.
+ * - webform: The webform.
+ * - data: The webform submission submitted fields values
+ */
+#}
+{%
+  set classes = [
+  'webform-submission-data',
+  'webform-submission-data--webform-end-of-year-return',
+  view_mode ? 'webform-submission-data--view-mode-' ~ view_mode|clean_class,
+]
+%}
+<div{{ attributes.addClass(classes) }}>
+  <div class="page">
+    <h1>MN Office of Higher Education Refund Return Form</h1>
+    <p>for Returning End of Year Balances or Returning Individual Student Refunds</p>
+
+    <h2>Returning End of Year Balance or Interim Excess</h2>
+
+    <p>
+      <strong>School Name:</strong> {{ data.school_name }} ({{ data.fice_code }})<br>
+      <strong>Academic Year:</strong> {{ data.academic_year }}<br>
+      <strong>Aid Program:</strong> {{ data.aid_program }}<br>
+      <strong>Amount:</strong> {{ data.amount }}<br>
+      <strong>Date Completed:</strong> {{ "now"|date("m/d/Y") }}
+    </p>
+
+    <h2>Submitted by:</h2>
+    <p>
+      {{ data.name }}<br>
+      {{ data.email }}<br>
+      {{ data.phone }}
+    </p>
+
+    <h2>Return refund with form to:</h2>
+    <p>
+      Minnesota Office of Higher Education<br>
+      Administrative Services Division<br>
+      PO Box 64449<br>
+      St. Paul, MN 55164-0449
+    </p>
+
+    <footer>
+      <p>Page: 1 of 1</p>
+    </footer>
+  </div>
+
+</div>

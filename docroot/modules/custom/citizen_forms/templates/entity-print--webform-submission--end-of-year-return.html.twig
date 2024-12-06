@@ -1,65 +1,12 @@
-{% extends "entity-print.html.twig" %}
-
-{% block content %}
-  <div class="webform-print">
-    <h1 class="print-title">TEST TEST TEST TEST</h1> <!-- Test Indicator -->
-
-    <h1 class="print-title">MN Office of Higher Education</h1>
-    <h2>Refund Return Form</h2>
-    <h2>For Returning End of Year Balances or Returning Individual Student Refunds</h2>
-
-    <table>
-      <tr>
-        <th>School Name</th>
-        <td>
-          {{ webform_submission.data['school_name'] }}
-          {% if webform_submission.data['fice_code'] %}
-            ({{ webform_submission.data['fice_code'] }})
-          {% endif %}
-        </td>
-      </tr>
-      <tr>
-        <th>Academic Year</th>
-        <td>{{ webform_submission.data['academic_year'] }}</td>
-      </tr>
-      <tr>
-        <th>Aid Program</th>
-        <td>{{ webform_submission.data['aid_program'] }}</td>
-      </tr>
-      <tr>
-        <th>Amount</th>
-        <td>${{ webform_submission.data['amount'] }}</td>
-      </tr>
-      <tr>
-        <th>Date Completed</th>
-        <td>{{ "now"|date("m/d/Y") }}</td>
-      </tr>
-    </table>
-
-    <h3>Submitted By</h3>
-    <table>
-      <tr>
-        <th>Name</th>
-        <td>{{ webform_submission.data['name'] }}</td>
-      </tr>
-      <tr>
-        <th>Email</th>
-        <td>{{ webform_submission.data['email'] }}</td>
-      </tr>
-      <tr>
-        <th>Phone</th>
-        <td>{{ webform_submission.data['phone'] }}</td>
-      </tr>
-    </table>
-
-    <div class="footer">
-      <p>Return refund with form to:</p>
-      <address>
-        Minnesota Office of Higher Education<br>
-        Administrative Services Division<br>
-        PO Box 64449<br>
-        St. Paul, MN 55164-0449
-      </address>
-    </div>
-  </div>
-{% endblock %}
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  {{ entity_print_css }}
+</head>
+<body>
+<div class="page">
+  {{ content }}
+</div>
+</body>
+</html>

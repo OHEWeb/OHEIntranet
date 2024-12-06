@@ -1,69 +1,40 @@
 <?php
 
-/**
- * Implements hook_theme_suggestions_HOOK_alter() for entity_print templates.
- */
-function citizen_forms_theme_suggestions_entity_print_alter(array &$suggestions, array $variables): void {
-  // Check if this is for a Webform submission.
-  if (isset($variables['content'][0]['#webform_submission'])) {
-    /** @var \Drupal\webform\WebformSubmissionInterface $webform_submission */
-//    $webform_submission = $variables['content'][0]['#webform_submission'];
-//    $webform_id = $webform_submission->getWebform()->id();
-//
-//    // Match the Webform ID to the custom template.
-//    if ($webform_id === 'end_of_year_return') {
-//      $suggestions[] = 'entity_print__webform_submission__end_of_year_return';
-//    }
-    $foo = 1;
-  }
-}
+use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Implements hook_theme().
  */
-function citizen_forms_theme() {
-  $path_resolver = \Drupal::service('extension.path.resolver');
-  $module_path = $path_resolver->getPath('module', 'citizen_forms');
-
-  $themes = [];
-  $webforms = [
-    'end_of_year_return',
-    // Add more Webform IDs here as needed.
-    'student_refund', // Example of another form.
+function citizen_forms_theme($existing, $type, $theme, $path) {
+  return [
+    'entity_print__webform_submission__end_of_year_return' => [
+      'path' => $path . '/templates',
+      'template' => 'entity-print--webform-submission--end-of-year-return',
+      'variables' => [
+        'title' => '',
+        'content' => NULL,
+        'entity_print_css' => NULL,
+      ],
+    ],
+    'webform_submission_data__end_of_year_return' => [
+      'path' => $path . '/templates',
+      'template' => 'webform-submission-data--end-of-year-return',
+      'variables' => [
+        'data' => [],
+      ],
+    ],
   ];
+}
 
-  foreach ($webforms as $webform_id) {
-    switch ($webform_id) {
-      case 'end_of_year_return':
-        $themes['entity_print__webform__end_of_year_return'] = [
-          'path' => $module_path . '/templates',
-          'template' => 'entity-print--webform--end-of-year-return',
-          'variables' => [
-            'title' => '',
-            'content' => NULL,
-            'entity_print_css' => NULL,
-            'webform_submission' => NULL,
-          ],
-        ];
-        break;
-
-      case 'student_refund':
-        $themes['entity_print__webform__student_refund'] = [
-          'path' => $module_path . '/templates',
-          'template' => 'entity-print--webform--student-refund',
-          'variables' => [
-            'title' => '',
-            'content' => NULL,
-            'entity_print_css' => NULL,
-            'webform_submission' => NULL,
-          ],
-        ];
-        break;
-
-      // Add more cases here for additional forms.
-    }
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function citizen_forms_preprocess_webform_submission_data__end_of_year_return(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  $variables['webform_submission'] = $variables['elements']['#webform_submission'];
+  if ($variables['webform_submission'] instanceof WebformSubmissionInterface) {
+    $variables['webform'] = $variables['webform_submission']->getWebform();
+    $variables['data'] = $variables["webform_submission"]->getData();
   }
-
-  return $themes;
 }
 
