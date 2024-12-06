@@ -4,9 +4,9 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.media.full
-    - core.entity_view_mode.media.large_embed
-    - core.entity_view_mode.media.medium_embed
-    - core.entity_view_mode.media.small_embed
+    - core.entity_view_mode.media.large
+    - core.entity_view_mode.media.medium
+    - core.entity_view_mode.media.small
   module:
     - editor
     - lazy
@@ -86,6 +86,7 @@ filters:
       local_settings:
         protocol_style: full
         local_paths: ''
+        keep_language_prefix: true
   filter_url:
     id: filter_url
     provider: filter
@@ -118,9 +119,9 @@ filters:
       allowed_view_modes:
         default: default
         full: full
-        large_embed: large_embed
-        medium_embed: medium_embed
-        small_embed: small_embed
+        large: large
+        medium: medium
+        small: small
       allowed_media_types:
         document: document
         image: image
