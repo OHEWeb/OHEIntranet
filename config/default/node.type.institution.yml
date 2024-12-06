@@ -1,11 +1,17 @@
 uuid: 7ca2147e-ce18-4343-be80-e69326c5ae0b
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
 name: Institution
 type: institution
 description: 'Add institutional information'
 help: null
 new_revision: true
 preview_mode: 1
-display_submitted: true
+display_submitted: false
