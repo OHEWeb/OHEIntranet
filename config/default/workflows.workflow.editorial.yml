@@ -2,6 +2,19 @@ uuid: 63e906e8-092f-4da9-9038-374f6e269414
 langcode: en
 status: true
 dependencies:
+  config:
+    - node.type.alert
+    - node.type.bios
+    - node.type.event
+    - node.type.financial_program
+    - node.type.grant
+    - node.type.grant_scholarship
+    - node.type.institution
+    - node.type.landing_page
+    - node.type.news
+    - node.type.page
+    - node.type.report
+    - node.type.support_book
   module:
     - content_moderation
 id: editorial
@@ -62,5 +75,18 @@ type_settings:
         - archived
       to: review
       weight: 0
-  entity_types: {  }
+  entity_types:
+    node:
+      - alert
+      - bios
+      - event
+      - financial_program
+      - grant
+      - grant_scholarship
+      - institution
+      - landing_page
+      - news
+      - page
+      - report
+      - support_book
   default_moderation_state: draft
