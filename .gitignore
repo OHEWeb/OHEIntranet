@@ -110,6 +110,8 @@ local.drush.yml
 local.site.yml
 local.services.yml
 *.local
+*-local.env
+*-local.yml
 local.blt.yml
 
 # oauth keys
