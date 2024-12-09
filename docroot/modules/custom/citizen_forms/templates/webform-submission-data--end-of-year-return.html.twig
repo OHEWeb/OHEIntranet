@@ -17,82 +17,96 @@
 ]
 %}
 <div{{ attributes.addClass(classes) }}>
+  <style>
+    /* Global font styles */
+    body {
+      font-family: 'Times New Roman', serif;
+    }
+
+    /* Page layout */
+    .page {
+      margin: 7px;
+    }
+
+    /* Header styling */
+    .header-title {
+      font-size: 25px;
+      font-weight: bold;
+      color: #003865;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 45px;
+      color: #003865;
+      text-align: center;
+    }
+
+    /* Section headings */
+    h2 {
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Standard paragraph spacing */
+    p {
+      margin: 10px 0;
+    }
+
+    /* Refund block styling */
+    .refund-block {
+      margin-bottom: 40px;
+    }
+
+    .submitted-block {
+      margin-bottom: 410px;
+    }
+
+    .address-title {
+      font-size: 13px;
+      margin-top: 0;
+      text-align: left;
+      line-height: 1.0;
+    }
+
+    /* Address block styling */
+    .address-block {
+      font-size: 13px;
+      margin-top: 0;
+      text-align: left;
+      line-height: 1.0;
+      color: #003865;
+    }
+
+    /* Footer styling */
+    footer {
+      text-align: left;
+      margin-top: 55px;
+      font-size: 16px;
+    }
+  </style>
+
   <div class="page">
-    <style>
-      /* Reset unwanted Gin or global styles */
-      html, body, p, h1, h2 {
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      /* Apply 20px padding to .page */
-      .page {
-        padding: 20px;
-      }
-
-      /* Header Styles */
-      .header-title {
-        color: #003865;
-        font-size: 24px;
-        font-family: serif;
-        font-weight: bold;
-        text-align: center;
-        margin-bottom: 5px;
-      }
-
-      .header-subtitle {
-        color: #003865;
-        font-size: 18px;
-        font-family: serif;
-        text-align: center;
-        margin-bottom: 20px;
-      }
-
-      /* Section Styles */
-      .custom-section {
-        margin-bottom: 20px;
-        font-family: serif;
-      }
-
-      .section-title {
-        font-size: 20px;
-        margin-bottom: 10px;
-        font-family: serif;
-      }
-
-      /* Return Address Styles */
-      .return-address p {
-        color: #003865;
-        font-size: 16px;
-        line-height: 1.5;
-        font-family: serif;
-      }
-
-      /* Footer Styles */
-      footer p {
-        font-size: 14px;
-        text-align: center;
-        margin-top: 20px;
-      }
-    </style>
-
-    <!-- Custom Content -->
     <h1 class="header-title">MN Office of Higher Education Refund Return Form</h1>
     <p class="header-subtitle">for Returning End of Year Balances or Returning Individual Student Refunds</p>
 
-    <div class="custom-section">
-      <h2 class="section-title">Returning End of Year Balance or Interim Excess</h2>
-      <p>
-        <strong>School Name:</strong> {{ data.school_name }} ({{ data.fice_code }})<br>
-        <strong>Academic Year:</strong> {{ data.academic_year }}<br>
-        <strong>Aid Program:</strong> {{ data.aid_program }}<br>
-        <strong>Amount:</strong> {{ data.amount }}<br>
-        <strong>Date Completed:</strong> {{ "now"|date("m/d/Y") }}
-      </p>
-    </div>
+    <h2>Returning End of Year Balance or Interim Excess</h2>
+    <p class="refund-block">
+      <strong>School Name:</strong> {{ data.school_name }} ({{ data.fice_code }})<br>
+      <strong>Academic Year:</strong> {{ data.academic_year }}<br>
+      <strong>Aid Program:</strong> {{ data.aid_program }}<br>
+      <strong>Amount:</strong> ${{ data.amount }}<br>
+      <strong>Date Completed:</strong> {{ "now"|date("m/d/Y") }}
+    </p>
 
-    <div class="custom-section submitted-by">
-      <h2 class="section-title">Submitted by:</h2>
+    <div class="submitted-block">
+      <h2>Submitted by:</h2>
       <p>
         {{ data.name }}<br>
         {{ data.email }}<br>
@@ -100,18 +114,15 @@
       </p>
     </div>
 
-    <div class="return-address">
-      <h2 class="section-title">Return refund with form to:</h2>
-      <p>
-        Minnesota Office of Higher Education<br>
-        Administrative Services Division<br>
-        PO Box 64449<br>
-        St. Paul, MN 55164-0449
-      </p>
+    <div class="address-title">Return refund with form to:</div>
+    <div class="address-block">
+      Minnesota Office of Higher Education<br>
+      Administrative Services Division<br>
+      PO Box 64449<br>
+      St. Paul, MN 55164-0449
     </div>
-
-    <footer>
-      <p>Page: 1 of 1</p>
-    </footer>
   </div>
+  <footer>
+    Page: 1 of 1
+  </footer>
 </div>
