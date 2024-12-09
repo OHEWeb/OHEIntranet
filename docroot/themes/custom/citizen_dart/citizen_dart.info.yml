@@ -11,6 +11,7 @@ ckeditor5-stylesheets:
   - dist/cke.css
 base theme: stable9
 regions:
+  alerts: Alerts
   header: Header
   content: Content
   prefooter: Pre-Footer

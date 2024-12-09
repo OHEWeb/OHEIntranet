@@ -8,8 +8,8 @@ dependencies:
     - citizen_dart
 id: citizen_dart_alerts
 theme: citizen_dart
-region: content
-weight: -6
+region: alerts
+weight: -7
 provider: null
 plugin: alerts
 settings:
