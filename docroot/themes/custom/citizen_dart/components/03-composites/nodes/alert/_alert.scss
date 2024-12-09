@@ -1,0 +1,17 @@
+/* ============
+   Alert
+================ */
+
+@use '../../../00-base' as *;
+
+.node-alert {
+  .breadcrumb {
+    padding: 0;
+  }
+
+  .block-field.block-body,
+  .block-field.block-field-date {
+    @include auto;
+    max-width: $textMax;
+  }
+}

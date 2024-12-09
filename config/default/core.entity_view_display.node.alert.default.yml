@@ -22,6 +22,58 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
+          c0ce6c76-3bd5-4665-aa48-670df1470e11:
+            uuid: c0ce6c76-3bd5-4665-aa48-670df1470e11
+            region: content
+            configuration:
+              id: 'field_block:node:alert:field_date'
+              label: 'Display Range'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: smartdate_default
+                label: above
+                settings:
+                  timezone_override: ''
+                  format: number_date_short
+                  force_chronological: false
+                  add_classes: false
+                  time_wrapper: false
+                  localize: false
+                  parts:
+                    start: start
+                    end: end
+                    duration: '0'
+                  duration:
+                    separator: ' | '
+                    unit: ''
+                    decimals: 2
+                    suffix: h
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          d76a6fc3-0960-4070-b1f7-921c1f145d0e:
+            uuid: d76a6fc3-0960-4070-b1f7-921c1f145d0e
+            region: content
+            configuration:
+              id: 'field_block:node:alert:title'
+              label: Title
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
           0fde1fc4-a78a-49f1-82f4-e4ffe97e510b:
             uuid: 0fde1fc4-a78a-49f1-82f4-e4ffe97e510b
             region: content
@@ -35,40 +87,10 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: text_default
-                label: above
+                label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          c0ce6c76-3bd5-4665-aa48-670df1470e11:
-            uuid: c0ce6c76-3bd5-4665-aa48-670df1470e11
-            region: content
-            configuration:
-              id: 'field_block:node:alert:field_date'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: smartdate_default
-                label: above
-                settings:
-                  timezone_override: ''
-                  format_type: medium
-                  format: default
-                  force_chronological: false
-                  add_classes: false
-                  time_wrapper: true
-                  localize: false
-                  parts:
-                    - start
-                    - end
-                  duration:
-                    separator: ' | '
-                    unit: ''
-                    decimals: 2
-                    suffix: h
-                third_party_settings: {  }
-            weight: 2
+            weight: 5
             additional: {  }
         third_party_settings: {  }
 id: node.alert.default
@@ -82,6 +104,11 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 1
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   field_date:
     type: smartdate_default
