@@ -1,0 +1,20 @@
+uuid: 52a23ed0-809a-46f1-892c-9accb6c81861
+langcode: en
+status: true
+dependencies:
+  module:
+    - citizen_custom
+  theme:
+    - citizen_dart
+id: citizen_dart_alerts
+theme: citizen_dart
+region: content
+weight: -6
+provider: null
+plugin: alerts
+settings:
+  id: alerts
+  label: Alerts
+  label_display: '0'
+  provider: citizen_custom
+visibility: {  }
