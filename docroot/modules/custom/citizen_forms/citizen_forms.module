@@ -62,8 +62,11 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
         ->getStorage('node')
         ->loadMultiple($nids);
 
-      foreach ($nodes as $node) {
-        $options[$node->id()] = $node->getTitle(); // Use node ID as key and title as label.
+      if ($nodes) {
+        $school_options = [];
+        foreach ($nodes as $node) {
+          $school_options[$node->getTitle()] = $node->getTitle(); // Use node ID as key and title as label.
+        }
       }
     }
 
@@ -89,13 +92,13 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
 
       foreach ($aid_nodes as $node) {
         $title = $node->getTitle();
-        $aid_program_options[$node->id()] = $title;
+        $aid_program_options[$title] = $title;
       }
     }
 
     // Update the school_name field options.
     if (isset($form['elements']['school_name'])) {
-      $form['elements']['school_name']['#options'] = $options;
+      $form['elements']['school_name']['#options'] = $school_options;
     }
 
     // Update the aid_program field options.
