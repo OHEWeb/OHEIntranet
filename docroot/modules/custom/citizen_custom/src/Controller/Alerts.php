@@ -23,6 +23,7 @@ class Alerts extends ControllerBase {
       '#theme' => 'alerts_ajax',
       '#nids' => $this->getCurrentAlertsNids(),
     ];
+
     $html = \Drupal::service('renderer')->renderRoot($build);
     $response->setContent($html);
 
@@ -40,13 +41,13 @@ class Alerts extends ControllerBase {
     $now = $now->format('U');
 
     $date_range_condition = $query->andConditionGroup()
-      ->condition('field_dates.value', $now, '<=')
-      ->condition('field_dates.end_value', $now, '>=');
+      ->condition('field_date.value', $now, '<=')
+      ->condition('field_date.end_value', $now, '>=');
 
     $query->condition('type', 'alert')
       ->condition('status', 1)
       ->condition($date_range_condition)
-      ->sort('field_dates.value', 'DESC')
+      ->sort('field_date.value', 'DESC')
       ->accessCheck(FALSE);
 
     // Render arrays expect 0-indexed arrays, while entityQuery returns an array
