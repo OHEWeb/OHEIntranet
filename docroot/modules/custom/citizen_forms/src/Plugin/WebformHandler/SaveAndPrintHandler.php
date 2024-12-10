@@ -2,6 +2,7 @@
 
 namespace Drupal\citizen_forms\Plugin\WebformHandler;
 
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\PageCache\ResponsePolicy\KillSwitch;
 use Drupal\entity_print\Plugin\EntityPrintPluginManager;
@@ -47,6 +48,13 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   protected KillSwitch $killSwitch;
 
   /**
+   * The Entity Type Manager service.
+   *
+   * @var \Drupal\Core\Entity\EntityTypeManagerInterface
+   */
+  protected $entityTypeManager;
+
+  /**
    * Constructs the SaveAndPrintHandler.
    *
    * @param array $configuration
@@ -61,6 +69,8 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    *   The Entity Print plugin manager.
    * @param \Drupal\Core\PageCache\ResponsePolicy\KillSwitch $kill_switch
    *   The Page Cache Kill Switch service.
+   * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entity_type_manager
+   *   The Entity Type Manager service.
    */
   public function __construct(
     array $configuration,
@@ -69,11 +79,13 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     PrintBuilderInterface $print_builder,
     EntityPrintPluginManager $print_plugin_manager,
     KillSwitch $kill_switch,
+    EntityTypeManagerInterface $entity_type_manager,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->printBuilder = $print_builder;
     $this->printPluginManager = $print_plugin_manager;
     $this->killSwitch = $kill_switch;
+    $this->entityTypeManager = $entity_type_manager;
   }
 
   /**
@@ -86,7 +98,8 @@ class SaveAndPrintHandler extends WebformHandlerBase {
       $plugin_definition,
       $container->get('entity_print.print_builder'),
       $container->get('plugin.manager.entity_print.print_engine'),
-      $container->get('page_cache_kill_switch')
+      $container->get('page_cache_kill_switch'),
+      $container->get('entity_type.manager')
     );
   }
 
@@ -94,6 +107,9 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
+    // Update the submission data.
+    $this->updateSubmissionData($webform_submission);
+
     // Prepare the entities for printing.
     $entities = [$webform_submission];
 
@@ -107,6 +123,46 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     // Prevent further processing after sending the response.
     $this->killSwitch->trigger();
     exit;
+  }
+
+  /**
+   * Updates the webform submission data with the school name and FICE code.
+   *
+   * @param \Drupal\webform\WebformSubmissionInterface $webform_submission
+   *   The webform submission.
+   */
+  protected function updateSubmissionData(WebformSubmissionInterface $webform_submission): void {
+    $data = $webform_submission->getData();
+
+    // Check if the submission belongs to the target webform.
+    if ($webform_submission->getWebform()->id() === 'end_of_year_return' && !empty($data['school_name'])) {
+      // Load the Institution node associated with the school_name selection.
+      $node = $this->entityTypeManager
+        ->getStorage('node')
+        ->load($data['school_name']);
+
+      if ($node) {
+        // Replace school_name with the node title.
+        $data['school_name'] = $node->getTitle();
+
+        // Add the FICE code to the submission data.
+        $fice_code = $node->get('field_fice_code')->value;
+        if ($fice_code) {
+          $data['fice_code'] = $fice_code;
+        }
+      }
+      // Load the Financial Aid Program node associated with the aid_program selection.
+      $node = $this->entityTypeManager
+        ->getStorage('node')
+        ->load($data['aid_program']);
+
+      if ($node) {
+        // Replace school_name with the node title.
+        $data['aid_program'] = $node->getTitle();
+      }
+      // Save the updated data back to the submission.
+      $webform_submission->setData($data);
+    }
   }
 
 }

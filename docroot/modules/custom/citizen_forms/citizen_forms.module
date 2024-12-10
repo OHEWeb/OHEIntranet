@@ -38,3 +38,69 @@ function citizen_forms_preprocess_webform_submission_data__end_of_year_return(ar
   }
 }
 
+/**
+ * Implements hook_form_alter().
+ */
+function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  // Check if this is the specific webform we are targeting.
+  if ($form_id === 'webform_submission_end_of_year_return_add_form') {
+    // Prepare the options for the school_name dropdown.
+    $options = [];
+
+    $query = \Drupal::entityTypeManager()
+      ->getStorage('node')
+      ->getQuery()
+      ->condition('type', 'institution') // Ensure this matches the Institution content type.
+      ->condition('status', 1) // Only include published nodes.
+      ->condition('field_include_in_fa_forms', 1)
+      ->sort('title', 'ASC')
+      ->accessCheck(TRUE); // Enforce access permissions.
+
+    $nids = $query->execute();
+    if (!empty($nids)) {
+      $nodes = \Drupal::entityTypeManager()
+        ->getStorage('node')
+        ->loadMultiple($nids);
+
+      foreach ($nodes as $node) {
+        $options[$node->id()] = $node->getTitle(); // Use node ID as key and title as label.
+      }
+    }
+
+    // Prepare the options for the aid_program dropdown.
+    $aid_program_options = [];
+
+    // Query to get Financial Aid Program nodes.
+    $aid_query = \Drupal::entityTypeManager()
+      ->getStorage('node')
+      ->getQuery()
+      ->condition('type', 'financial_program') // Only load Financial Aid Program nodes.
+      ->condition('status', 1) // Only published nodes.
+      ->condition('field_include_in_fa_forms', 1) // Only include nodes with this field checked.
+      ->sort('title', 'ASC');
+
+    $aid_query->accessCheck(TRUE);
+
+    $aid_nids = $aid_query->execute();
+    if (!empty($aid_nids)) {
+      $aid_nodes = \Drupal::entityTypeManager()
+        ->getStorage('node')
+        ->loadMultiple($aid_nids);
+
+      foreach ($aid_nodes as $node) {
+        $title = $node->getTitle();
+        $aid_program_options[$node->id()] = $title;
+      }
+    }
+
+    // Update the school_name field options.
+    if (isset($form['elements']['school_name'])) {
+      $form['elements']['school_name']['#options'] = $options;
+    }
+
+    // Update the aid_program field options.
+    if (isset($form['elements']['aid_program'])) {
+      $form['elements']['aid_program']['#options'] = $aid_program_options;
+    }
+  }
+}

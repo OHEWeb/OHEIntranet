@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.financial_program.body
+    - field.field.node.financial_program.field_include_in_fa_forms
     - field.field.node.financial_program.field_meta_description
     - field.field.node.financial_program.field_paragraphs
     - field.field.node.financial_program.field_related_attachments
@@ -104,6 +105,24 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 4
             additional: {  }
+          237c0767-c0b2-434d-90d8-fe4f6855626d:
+            uuid: 237c0767-c0b2-434d-90d8-fe4f6855626d
+            region: content
+            configuration:
+              id: 'field_block:node:financial_program:field_include_in_fa_forms'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: boolean
+                label: above
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
         third_party_settings: {  }
 id: node.financial_program.default
 targetEntityType: node
@@ -116,6 +135,16 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_include_in_fa_forms:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 102
     region: content
   field_meta_description:
     type: basic_string
@@ -160,5 +189,8 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   langcode: true
   search_api_excerpt: true

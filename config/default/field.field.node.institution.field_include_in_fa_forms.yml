@@ -1,0 +1,23 @@
+uuid: c81dc447-4e82-4cbd-91ba-0371ad631c8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_include_in_fa_forms
+    - node.type.institution
+id: node.institution.field_include_in_fa_forms
+field_name: field_include_in_fa_forms
+entity_type: node
+bundle: institution
+label: 'Include in FA Forms'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

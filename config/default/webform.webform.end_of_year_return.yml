@@ -31,9 +31,7 @@ elements: |-
     '#type': select
     '#title': 'Select School Name'
     '#options':
-      'ACADEMY COLLEGE': 'Academy College'
-      'MINNESOTA SCHOOL OF BARBERING': 'Minnesota School of Barbering'
-      'ST. OLAF COLLEGE': 'St. Olaf College'
+      _none: Select
   academic_year:
     '#type': select
     '#title': 'Select Academic Year'
@@ -46,12 +44,11 @@ elements: |-
     '#type': select
     '#title': 'Select Aid Program'
     '#options':
-      'State Grant': 'State Grant'
-      'ID Grant': 'ID Grant'
-      'MN Dream Act': 'MN Dream Act'
+      _none: Select
   amount:
     '#type': number
     '#title': Amount
+    '#field_prefix': $
     '#step': 0.01
   markup:
     '#type': webform_markup
@@ -265,11 +262,91 @@ handlers:
     weight: null
     settings:
       id: save_and_print
-      handler_id: save_and_print_pdf
+      handler_id: null
       label: 'Save and Print (PDF)'
       notes: ''
       status: true
       conditions: {  }
-      weight: 0
-      settings: {  }
+      weight: null
+      settings:
+        id: save_and_print
+        label: 'Save and Print (PDF)'
+        notes: ''
+        handler_id: null
+        status: 1
+        conditions: {  }
+        weight: ''
+        settings:
+          id: save_and_print
+          label: 'Save and Print (PDF)'
+          notes: ''
+          handler_id: null
+          status: 1
+          conditions: {  }
+          weight: ''
+          settings:
+            id: save_and_print
+            label: 'Save and Print (PDF)'
+            notes: ''
+            handler_id: null
+            status: 1
+            conditions: {  }
+            weight: ''
+            settings:
+              id: save_and_print
+              handler_id: null
+              label: 'Save and Print (PDF)'
+              notes: ''
+              status: true
+              conditions: {  }
+              weight: null
+              settings:
+                id: save_and_print
+                label: 'Save and Print (PDF)'
+                notes: ''
+                handler_id: null
+                status: 1
+                conditions: {  }
+                weight: ''
+                settings:
+                  id: save_and_print
+                  label: 'Save and Print (PDF)'
+                  notes: ''
+                  handler_id: null
+                  status: 1
+                  conditions: {  }
+                  weight: ''
+                  settings:
+                    id: save_and_print
+                    label: 'Save and Print (PDF)'
+                    notes: ''
+                    handler_id: null
+                    status: 1
+                    conditions: {  }
+                    weight: ''
+                    settings:
+                      id: save_and_print
+                      label: 'Save and Print (PDF)'
+                      notes: ''
+                      handler_id: null
+                      status: 1
+                      conditions: {  }
+                      weight: ''
+                      settings:
+                        id: save_and_print
+                        handler_id: null
+                        label: 'Save and Print (PDF)'
+                        notes: ''
+                        status: true
+                        conditions: {  }
+                        weight: null
+                        settings:
+                          id: save_and_print
+                          handler_id: save_and_print_pdf
+                          label: 'Save and Print (PDF)'
+                          notes: ''
+                          status: true
+                          conditions: {  }
+                          weight: 0
+                          settings: {  }
 variants: {  }

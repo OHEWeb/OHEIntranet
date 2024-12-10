@@ -1,0 +1,19 @@
+uuid: 4243d8ed-1d1f-44c0-8bae-a4a5c54b5175
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_fice_code
+    - node.type.institution
+id: node.institution.field_fice_code
+field_name: field_fice_code
+entity_type: node
+bundle: institution
+label: 'FICE Code'
+description: 'Enter the FICE code in the format 123456-00. The code must contain exactly six digits, a hyphen, and two digits (e.g., 013505-00).'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

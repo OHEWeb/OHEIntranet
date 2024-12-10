@@ -13,11 +13,13 @@ dependencies:
     - field.field.node.institution.field_college_navigator
     - field.field.node.institution.field_county
     - field.field.node.institution.field_evening_weekend
+    - field.field.node.institution.field_fice_code
     - field.field.node.institution.field_financial_aid
     - field.field.node.institution.field_geographic_setting
     - field.field.node.institution.field_has_online_courses
     - field.field.node.institution.field_housing
     - field.field.node.institution.field_image
+    - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
     - field.field.node.institution.field_licensor
@@ -190,6 +192,14 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
+  field_fice_code:
+    type: string_textfield
+    weight: 31
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_financial_aid:
     type: layout_paragraphs
     weight: 14
@@ -228,6 +238,13 @@ content:
     region: content
     settings:
       media_types: {  }
+    third_party_settings: {  }
+  field_include_in_fa_forms:
+    type: boolean_checkbox
+    weight: 32
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_is_title_iv:
     type: boolean_checkbox
