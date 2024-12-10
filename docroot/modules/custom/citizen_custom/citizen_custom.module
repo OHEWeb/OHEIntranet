@@ -45,6 +45,13 @@ function citizen_custom_theme() {
         'data' => [],
       ],
     ],
+    'alerts_ajax' => [
+      'render element' => 'children',
+      'template' => 'alerts-ajax',
+      'variables' => [
+        'nids' => [],
+      ],
+    ],
   ];
 }
 

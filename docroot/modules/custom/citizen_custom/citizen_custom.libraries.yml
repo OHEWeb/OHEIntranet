@@ -10,3 +10,8 @@ admin-global:
     - core/once
     - core/drupal
     - core/drupalSettings
+ajax-alerts:
+  dependencies:
+    - core/js-cookie
+  js:
+    js/alerts-ajax.js: {}
