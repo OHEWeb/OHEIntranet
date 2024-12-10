@@ -18,9 +18,8 @@ class AlertsBlock extends BlockBase {
   /**
    * {@inheritdoc}
    *
-   * This block only outputs an empty div.
-   * The existence of this empty div will trigger an AJAX request to /ajax/announcements on page load that fills it with relevant announcements.
-   * I did it this way primarily to work around the cache, because it's ok if the empty div gets cached.
+   * This block only outputs an empty div, which is then filled via
+   * /js/alerts-ajax.js using src/Controller/Alerts to get all alert nodes.
    */
   public function build() {
     return [

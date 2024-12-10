@@ -1,3 +1,8 @@
-{% for nid in nids %}
-  {{ drupal_entity('node', nid, 'teaser') }}
-{% endfor %}
+{% if nids %}
+  {% for nid in nids %}
+    <div class="alert-container" data-alert-id="{{ nid }}">
+      <a class="alerts-close" href="#">Close</a>
+      {{ drupal_entity('node', nid, 'teaser') }}
+    </div>
+  {% endfor %}
+{% endif %}
