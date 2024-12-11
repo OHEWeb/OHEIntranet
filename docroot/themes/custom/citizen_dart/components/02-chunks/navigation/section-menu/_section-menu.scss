@@ -3,7 +3,7 @@
 ===================== */
 @use '../../../00-base' as *;
 
-#block-section-menu {
+.section-menu {
 
   @include onlyMobile {
     margin-bottom: $spaceLg;
@@ -46,18 +46,13 @@
       &:focus {
         color: $menuBlockTitleHover;
       }
-
-      @include desk {
-        display: none;
-        pointer-events: none;
-      }
     }
   }
 }
 
 /* TOP LEVEL SECTION MENU
 -------------------------- */
-#section-menu-wrapper {
+.section-menu-wrapper {
   display: none;
   background: $menuBack;
   padding-top: $spaceSm;
@@ -68,10 +63,6 @@
     padding-left: $siteMarginMobile;
     padding-right: $siteMarginMobile;
     @include edgeToEdge;
-  }
-
-  @include desk {
-    display: block !important;
   }
 
   .nav-toggle-container {
