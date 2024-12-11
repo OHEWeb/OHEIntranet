@@ -4,9 +4,13 @@
 @use '../../../00-base' as *;
 
 .breadcrumb {
-  max-width: $contentStop;
   @include auto;
+  height: max-content;
+  max-width: $contentStop;
+  overflow-x: auto;
   padding: $spaceMd 0 0;
+  scrollbar-width: none;
+  white-space: nowrap;
 
   ol {
     @include listReset;
