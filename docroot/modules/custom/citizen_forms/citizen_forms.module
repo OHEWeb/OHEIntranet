@@ -105,5 +105,10 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
     if (isset($form['elements']['aid_program'])) {
       $form['elements']['aid_program']['#options'] = $aid_program_options;
     }
+    // Change "Save and Print (PDF)" submit button behavior to match "Save" draft button.
+    $form["actions"]["submit"]["#submit"][2] = "::rebuild";
+//    $form["actions"]["submit"]["#validate"] = [];
+//    $form["actions"]["submit"]["#validate"][] = "::draft";
   }
+
 }

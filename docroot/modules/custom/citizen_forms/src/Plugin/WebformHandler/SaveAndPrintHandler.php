@@ -124,37 +124,28 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     // Get the triggered button value.
     $triggering_element = $form_state->getTriggeringElement();
     $button_id = $triggering_element['#id'];
-
-    // If the button value is 'save_draft', save the submission as a draft.
-    if ($button_id === 'edit-actions-draft' || $button_id === 'edit-actions-submit') {
-      // Update the submission data.
-      $this->updateSubmissionData($webform_submission);
-
-      // If the button value is 'save_and_print', process the PDF generation.
-      if ($button_id === 'edit-actions-submit') {
-
-        // Prepare the entities for printing.
-        $entities = [$webform_submission];
-
-        // Load the default print engine (e.g., dompdf).
-        /** @var \Drupal\entity_print\Plugin\PrintEngineInterface $print_engine */
-        $print_engine = $this->printPluginManager->createInstance('dompdf');
-
-        // Deliver the printable PDF.
-        $this->printBuilder->deliverPrintable($entities, $print_engine, TRUE);
-
-        // Prevent further processing after sending the response.
-//                $this->killSwitch->trigger();
-//                exit;
-      }
-    }
-
+    // Update the submission data.
+    $this->updateSubmissionData($webform_submission);
     // Set as draft.
     $webform_submission->set('in_draft', TRUE);
     // Get submission form.
     $webform_submission_form = $webform_submission->getWebform();
     // Save the draft.
     $webform_submission_form->save();
+
+    // If the button id is 'edit-actions-submit', process the PDF generation.
+    if ($button_id === 'edit-actions-submit') {
+      // Prepare the entities for printing.
+      $entities = [$webform_submission];
+
+      // Load the default print engine (e.g., dompdf).
+      /** @var \Drupal\entity_print\Plugin\PrintEngineInterface $print_engine */
+      $print_engine = $this->printPluginManager->createInstance('dompdf');
+
+      // Deliver the printable PDF.
+      $this->printBuilder->deliverPrintable($entities, $print_engine, TRUE);
+
+    }
 
   }
 
@@ -195,15 +186,6 @@ class SaveAndPrintHandler extends WebformHandlerBase {
             $data['fice_code'] = $fice_code;
           }
         }
-        // // Load the Financial Aid Program node associated with the aid_program selection.
-        //      $node = $this->entityTypeManager
-        //        ->getStorage('node')
-        //        ->load($data['aid_program']);
-        //
-        //      if ($node) {
-        //        // Replace school_name with the node title.
-        //        $data['aid_program'] = $node->getTitle();
-        //      }
         // Save the updated data back to the submission.
         $webform_submission->setData($data);
       }
