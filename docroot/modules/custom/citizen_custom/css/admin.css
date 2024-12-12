@@ -228,6 +228,10 @@ button.disabled:hover {
   border-radius: 5px;
 }
 
+.layout-paragraphs-component-form[data-drupal-selector=edit-layout-paragraphs-component-form-contact] .form-item--field-address-0-address-country-code {
+  display: none;
+}
+
 .paragraph--type--layout-section.paragraph--view-mode--preview .js-lpb-component.paragraph--view-mode--preview .field a {
   pointer-events: none;
   color: #676767;
