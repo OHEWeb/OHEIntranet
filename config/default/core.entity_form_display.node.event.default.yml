@@ -12,11 +12,14 @@ dependencies:
     - field.field.node.event.field_microsite
     - field.field.node.event.field_paragraphs
     - node.type.event
+    - workflows.workflow.editorial
   module:
     - address
     - allowed_formats
+    - content_moderation
     - field_group
     - layout_paragraphs
+    - path
     - smart_date
     - smart_date_recur
     - text
@@ -125,6 +128,18 @@ content:
       require_layouts: 1
       empty_message: ''
     third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 8
@@ -144,7 +159,6 @@ hidden:
   created: true
   field_list_widget: true
   langcode: true
-  path: true
   promote: true
   sticky: true
   uid: true

@@ -121,6 +121,16 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 5
             additional: {  }
+          67498c3b-1cb0-4c9e-917d-6dc84af6c29f:
+            uuid: 67498c3b-1cb0-4c9e-917d-6dc84af6c29f
+            region: content
+            configuration:
+              id: 'extra_field_block:node:grant_scholarship:content_moderation_control'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 6
+            additional: {  }
         third_party_settings: {  }
 id: node.grant_scholarship.default
 targetEntityType: node
@@ -133,6 +143,11 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 3
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   field_gs_type:
     type: list_default

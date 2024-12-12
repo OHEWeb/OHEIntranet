@@ -60,6 +60,16 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 4
             additional: {  }
+          f738f411-ad5c-40a1-8204-0480f7ff3a75:
+            uuid: f738f411-ad5c-40a1-8204-0480f7ff3a75
+            region: content
+            configuration:
+              id: 'extra_field_block:node:event:content_moderation_control'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 5
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: two_column_quad_split
@@ -183,6 +193,11 @@ targetEntityType: node
 bundle: event
 mode: default
 content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
   field_address:
     type: address_default
     label: above

@@ -10,6 +10,7 @@ dependencies:
     - paragraphs.paragraphs_type.button
     - paragraphs.paragraphs_type.callout_box
     - paragraphs.paragraphs_type.contact
+    - paragraphs.paragraphs_type.content_placer
     - paragraphs.paragraphs_type.custom_embed
     - paragraphs.paragraphs_type.featured_content
     - paragraphs.paragraphs_type.form_placer
@@ -49,6 +50,7 @@ settings:
       button: button
       callout_box: callout_box
       contact: contact
+      content_placer: content_placer
       custom_embed: custom_embed
       form_placer: form_placer
       featured_content: featured_content
@@ -84,31 +86,31 @@ settings:
         weight: -59
         enabled: true
       content_placer:
-        weight: -44
-        enabled: false
-      custom_embed:
         weight: -58
         enabled: true
+      custom_embed:
+        weight: -57
+        enabled: true
       featured_content:
-        weight: -56
+        weight: -55
         enabled: true
       financial_aid_contact:
         weight: -40
         enabled: false
       form_placer:
-        weight: -57
+        weight: -56
         enabled: true
       gallery:
-        weight: -55
+        weight: -54
         enabled: true
       gallery_item:
         weight: -43
         enabled: false
       horizontal_rule:
-        weight: -54
+        weight: -53
         enabled: true
       image:
-        weight: -53
+        weight: -52
         enabled: true
       layout_section:
         weight: -42
@@ -117,13 +119,13 @@ settings:
         weight: -65
         enabled: true
       links_files:
-        weight: -52
+        weight: -51
         enabled: true
       portal:
         weight: -41
         enabled: false
       portals:
-        weight: -51
+        weight: -50
         enabled: true
       president_contact:
         weight: -39
@@ -132,22 +134,22 @@ settings:
         weight: -38
         enabled: false
       quick_actions:
-        weight: -50
+        weight: -49
         enabled: true
       quote:
-        weight: -49
+        weight: -48
         enabled: true
       section_leadin:
         weight: -37
         enabled: false
       social_media:
-        weight: -48
+        weight: -47
         enabled: true
       stat_item:
         weight: -36
         enabled: false
       stats:
-        weight: -47
+        weight: -46
         enabled: true
       student_record_contact:
         weight: -35
@@ -156,9 +158,9 @@ settings:
         weight: -34
         enabled: false
       text:
-        weight: -46
+        weight: -45
         enabled: true
       video:
-        weight: -45
+        weight: -44
         enabled: true
 field_type: entity_reference_revisions
