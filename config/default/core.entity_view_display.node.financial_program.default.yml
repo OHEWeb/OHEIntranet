@@ -104,6 +104,16 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 4
             additional: {  }
+          5d150dc2-a396-4e28-a6b4-250b75d6976a:
+            uuid: 5d150dc2-a396-4e28-a6b4-250b75d6976a
+            region: content
+            configuration:
+              id: 'extra_field_block:node:financial_program:content_moderation_control'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 5
+            additional: {  }
         third_party_settings: {  }
 id: node.financial_program.default
 targetEntityType: node
@@ -116,6 +126,11 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 2
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   field_meta_description:
     type: basic_string

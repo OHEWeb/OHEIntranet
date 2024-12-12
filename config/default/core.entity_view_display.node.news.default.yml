@@ -60,6 +60,16 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 3
             additional: {  }
+          8e4b4d71-e8a9-4e6f-a6db-34817e94a2fe:
+            uuid: 8e4b4d71-e8a9-4e6f-a6db-34817e94a2fe
+            region: content
+            configuration:
+              id: 'extra_field_block:node:news:content_moderation_control'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 4
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: two_column_quad_split
@@ -210,6 +220,11 @@ targetEntityType: node
 bundle: news
 mode: default
 content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
   field_caption:
     type: string
     label: above
