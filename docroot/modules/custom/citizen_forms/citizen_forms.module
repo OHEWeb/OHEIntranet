@@ -1,5 +1,6 @@
 <?php
 
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
@@ -42,8 +43,14 @@ function citizen_forms_preprocess_webform_submission_data__end_of_year_return(ar
  * Implements hook_form_alter().
  */
 function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  // Define webforms targeted
+  $target_webforms = [
+    'webform_submission_end_of_year_return_add_form',
+    'webform_submission_student_refund_add_form',
+  ];
+
   // Check if this is the specific webform we are targeting.
-  if ($form_id === 'webform_submission_end_of_year_return_add_form') {
+  if (in_array($form_id, $target_webforms)) {
     // Prepare the options for the school_name dropdown.
     $school_options = [];
 
@@ -142,6 +149,42 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
     // Attach the JavaScript library for handling the PDF download.
     $form['#attached']['library'][] = 'citizen_forms/citizen_forms';
 
+    // Wrap Save and Save and Print (PDF) buttons in a button-row div.
+    if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
+      $form['actions']['button_row'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['button-row']],
+        'draft' => $form['actions']['draft'], // Move Save button into the container.
+        'submit' => $form['actions']['submit'], // Move Save and Print (PDF) button into the container.
+      ];
+      unset($form['actions']['draft'], $form['actions']['submit']);
+    }
+
+    // Add a Reset button.
+    $form['actions']['reset'] = [
+      '#type' => 'submit',
+      '#value' => t('Reset'),
+      '#button_type' => 'secondary',
+      '#submit' => ['citizen_forms_reset_handler'],
+    ];
+  }
+}
+
+/**
+ * Custom submit handler for the Reset button.
+ */
+function citizen_forms_reset_handler(array &$form, FormStateInterface $form_state) {
+  // Clear the webform data.
+  $submission = $form_state->getFormObject()->getEntity();
+  if ($submission) {
+    $submission->delete();
   }
 
+  $form_state->setUserInput([]);
+
+  $form_state->setRebuild(FALSE);
+
+
+  // Redirect to the selection page.
+  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
 }

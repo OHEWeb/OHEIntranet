@@ -11,7 +11,8 @@
 
       if (pdfDownloadUrl) {
         // Add click event listener to the "Save and Print (PDF)" button.
-        const printButton = document.querySelector('#edit-actions-submit');
+        const printButton = context.querySelector('#edit-actions-submit') ||
+          context.querySelector('#edit-submit');
         if (printButton) {
           printButton.addEventListener('click', function (event) {
             event.preventDefault(); // Prevent default form submission.
@@ -25,6 +26,20 @@
             console.log('PDF download triggered.');
           });
         }
+      }
+
+      // Update button labels
+      const draftButton = document.querySelector('#edit-draft');
+      const submitButton = document.querySelector('#edit-submit');
+
+      if (draftButton) {
+        draftButton.value = 'Save'; // Update the "Save Draft" button label
+        console.log('Updated Save Draft button label to "Save".');
+      }
+
+      if (submitButton) {
+        submitButton.value = 'Save and Print (PDF)'; // Update the "Submit" button label
+        console.log('Updated Submit button label to "Save and Print (PDF)".');
       }
     },
   };
