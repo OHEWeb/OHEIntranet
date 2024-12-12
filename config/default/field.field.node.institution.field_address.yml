@@ -44,11 +44,13 @@ settings:
     familyName:
       override: hidden
     organization:
-      override: optional
+      override: hidden
     addressLine1:
       override: optional
     addressLine2:
       override: optional
+    addressLine3:
+      override: hidden
     postalCode:
       override: optional
     sortingCode:
