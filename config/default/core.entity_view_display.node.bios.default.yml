@@ -129,6 +129,16 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 5
             additional: {  }
+          4bc1da8e-626f-42fa-87df-8341adbc97b8:
+            uuid: 4bc1da8e-626f-42fa-87df-8341adbc97b8
+            region: content
+            configuration:
+              id: 'extra_field_block:node:bios:content_moderation_control'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 6
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
@@ -224,6 +234,11 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 101
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   field_affiliation:
     type: entity_reference_label
