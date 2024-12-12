@@ -128,7 +128,9 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
           'entity_type' => 'webform_submission',
           'entity_id' => $submission_id,
         ],
-        ['absolute' => TRUE]
+        [
+          'query' => ['view_mode' => 'html'], // Add the query string here.
+        ]
       );
 
       // Set the hidden element value.
