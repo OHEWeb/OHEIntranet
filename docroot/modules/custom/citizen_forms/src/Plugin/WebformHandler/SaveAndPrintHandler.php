@@ -9,6 +9,7 @@ use Drupal\Core\PageCache\ResponsePolicy\KillSwitch;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\entity_print\Plugin\EntityPrintPluginManager;
 use Drupal\entity_print\PrintBuilderInterface;
+use Drupal\webform\Annotation\WebformHandler;
 use Drupal\webform\Plugin\WebformHandlerBase;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -134,48 +135,12 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
-    // Get the triggered button value.
-    $triggering_element = $form_state->getTriggeringElement();
-    $button_id = $triggering_element['#id'];
     // Update the submission data.
     $this->updateSubmissionData($webform_submission);
-
-//    // If the button id is 'edit-actions-submit', process the PDF generation.
-//    if ($button_id === 'edit-actions-submit') {
-//      // Add the `pdfDownloadUrl` to `drupalSettings` for this request.
-//      $form['#attached']['drupalSettings']['citizenForms'] = [
-//        'pdfDownloadUrl' => $this->urlGenerator->generate(
-//          'citizen_forms.pdf_download',
-//          [
-//            'webform_submission' => $webform_submission->id(),
-//          ]
-//        ),
-//      ];
-//    }
     // Set as draft.
     $webform_submission->set('in_draft', TRUE);
     // Save the draft.
     $webform_submission->getWebform()->save();
-
-//    // Get the submission ID.
-//    $submission_id = $webform_submission->id();
-
-//    // Generate the Webform Entity Print route for PDF download.
-//    $pdf_url = $this->urlGenerator->generateFromRoute(
-//      'entity_print.view',
-//      [
-//        'export_type' => 'pdf',
-//        'entity_type' => 'webform_submission',
-//        'entity_id' => $submission_id,
-//      ],
-//      ['absolute' => TRUE]
-//    );
-//
-//    // Pass the URL to drupalSettings for JavaScript.
-//    $form['#attached']['drupalSettings']['citizenForms'] = [
-//      'pdfDownloadUrl' => $pdf_url,
-//    ];
-
   }
 
   /**
@@ -189,7 +154,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
 
     // Check if the submission belongs to the target webform.
     if ($webform_submission->getWebform()->id() === 'end_of_year_return' && !empty($data['school_name'])) {
-      $query = \Drupal::entityTypeManager()
+      $query = $this->entityTypeManager
         ->getStorage('node')
         ->getQuery()
       // Ensure this matches the Institution content type.

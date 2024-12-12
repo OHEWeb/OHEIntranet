@@ -45,7 +45,7 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
   // Check if this is the specific webform we are targeting.
   if ($form_id === 'webform_submission_end_of_year_return_add_form') {
     // Prepare the options for the school_name dropdown.
-    $options = [];
+    $school_options = [];
 
     $query = \Drupal::entityTypeManager()
       ->getStorage('node')
@@ -63,7 +63,6 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
         ->loadMultiple($nids);
 
       if ($nodes) {
-        $school_options = [];
         foreach ($nodes as $node) {
           $school_options[$node->getTitle()] = $node->getTitle(); // Use node ID as key and title as label.
         }
@@ -107,8 +106,6 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
     }
     // Change "Save and Print (PDF)" submit button behavior to match "Save" draft button.
     $form["actions"]["submit"]["#submit"][2] = "::rebuild";
-//    $form["actions"]["submit"]["#validate"] = [];
-//    $form["actions"]["submit"]["#validate"][] = "::draft";
 
     // Check if the hidden field already exists.
     if (!isset($form['elements']['pdf_download_url'])) {
@@ -142,16 +139,6 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
     }
     // Attach the JavaScript library for handling the PDF download.
     $form['#attached']['library'][] = 'citizen_forms/citizen_forms';
-
-//    // Attach the Webform Entity Print route to drupalSettings.
-//    if ($form_state->getValue('webform_submission_id')) {
-//      $form['#attached']['drupalSettings']['citizenForms'] = [
-//        'pdfDownloadUrl' => \Drupal::service('url_generator')->generateFromRoute(
-//          'entity.print.webform_submission.pdf',
-//          ['webform_submission' => $form_state->getValue('webform_submission_id')]
-//        ),
-//      ];
-//    }
 
   }
 

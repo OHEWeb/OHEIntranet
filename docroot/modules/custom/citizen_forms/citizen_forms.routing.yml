@@ -1,7 +1,0 @@
-citizen_forms.pdf_download:
-  path: '/citizen-forms/pdf-download/{webform_submission}'
-  defaults:
-    _controller: '\Drupal\citizen_forms\Controller\PDFController::download'
-  requirements:
-    _permission: 'access content'
-    webform_submission: \d+
