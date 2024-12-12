@@ -1,0 +1,7 @@
+citizen_forms:
+  version: 1.x
+  js:
+    js/citizen_forms.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery

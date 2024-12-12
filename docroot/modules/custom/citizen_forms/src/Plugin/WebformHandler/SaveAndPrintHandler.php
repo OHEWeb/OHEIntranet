@@ -12,6 +12,7 @@ use Drupal\entity_print\PrintBuilderInterface;
 use Drupal\webform\Plugin\WebformHandlerBase;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Webform submit handler to print pdf file.
@@ -64,6 +65,13 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   protected $messenger;
 
   /**
+   * The URL Generator service.
+   *
+   * @var \Symfony\Component\Routing\Generator\UrlGenerator
+   */
+  protected UrlGeneratorInterface $urlGenerator;
+
+  /**
    * Constructs the SaveAndPrintHandler.
    *
    * @param array $configuration
@@ -82,6 +90,8 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    *   The Entity Type Manager service.
    * @param \Drupal\Core\Messenger\MessengerInterface $messenger
    *   The Messenger service.
+   * @param \Symfony\Component\Routing\Generator\UrlGenerator $url_generator
+   *   The route provider service.
    */
   public function __construct(
     array $configuration,
@@ -92,6 +102,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     KillSwitch $kill_switch,
     EntityTypeManagerInterface $entity_type_manager,
     MessengerInterface $messenger,
+    UrlGeneratorInterface $url_generator,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->printBuilder = $print_builder;
@@ -99,6 +110,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     $this->killSwitch = $kill_switch;
     $this->entityTypeManager = $entity_type_manager;
     $this->messenger = $messenger;
+    $this->urlGenerator = $url_generator;
   }
 
   /**
@@ -114,6 +126,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
       $container->get('page_cache_kill_switch'),
       $container->get('entity_type.manager'),
       $container->get('messenger'),
+      $container->get('url_generator'),
     );
   }
 
@@ -126,26 +139,42 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     $button_id = $triggering_element['#id'];
     // Update the submission data.
     $this->updateSubmissionData($webform_submission);
+
+//    // If the button id is 'edit-actions-submit', process the PDF generation.
+//    if ($button_id === 'edit-actions-submit') {
+//      // Add the `pdfDownloadUrl` to `drupalSettings` for this request.
+//      $form['#attached']['drupalSettings']['citizenForms'] = [
+//        'pdfDownloadUrl' => $this->urlGenerator->generate(
+//          'citizen_forms.pdf_download',
+//          [
+//            'webform_submission' => $webform_submission->id(),
+//          ]
+//        ),
+//      ];
+//    }
     // Set as draft.
     $webform_submission->set('in_draft', TRUE);
-    // Get submission form.
-    $webform_submission_form = $webform_submission->getWebform();
     // Save the draft.
-    $webform_submission_form->save();
+    $webform_submission->getWebform()->save();
 
-    // If the button id is 'edit-actions-submit', process the PDF generation.
-    if ($button_id === 'edit-actions-submit') {
-      // Prepare the entities for printing.
-      $entities = [$webform_submission];
+//    // Get the submission ID.
+//    $submission_id = $webform_submission->id();
 
-      // Load the default print engine (e.g., dompdf).
-      /** @var \Drupal\entity_print\Plugin\PrintEngineInterface $print_engine */
-      $print_engine = $this->printPluginManager->createInstance('dompdf');
-
-      // Deliver the printable PDF.
-      $this->printBuilder->deliverPrintable($entities, $print_engine, TRUE);
-
-    }
+//    // Generate the Webform Entity Print route for PDF download.
+//    $pdf_url = $this->urlGenerator->generateFromRoute(
+//      'entity_print.view',
+//      [
+//        'export_type' => 'pdf',
+//        'entity_type' => 'webform_submission',
+//        'entity_id' => $submission_id,
+//      ],
+//      ['absolute' => TRUE]
+//    );
+//
+//    // Pass the URL to drupalSettings for JavaScript.
+//    $form['#attached']['drupalSettings']['citizenForms'] = [
+//      'pdfDownloadUrl' => $pdf_url,
+//    ];
 
   }
 
