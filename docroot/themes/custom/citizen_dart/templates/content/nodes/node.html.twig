@@ -80,7 +80,9 @@
 
 <article{{ attributes.addClass(classes) }}>
 	{% block nodeMeta %}
+
 	  {{ title_prefix }}
+
 	  {% if not page and (view_mode != 'full') %}
 	    {% block nodeTitle %}
 	      <h2{{ title_attributes }}>
@@ -88,7 +90,9 @@
 	      </h2>
 	    {% endblock %}
 	  {%- endif -%}
+
 	  {{ title_suffix }}
+
 	  {%- if display_submitted -%}
 	    <footer>
 	      {% block footerContent %}
@@ -101,6 +105,7 @@
 	    </footer>
 	  {%- endif -%}
 	{% endblock %}
+
   <div class="main-node-content">
     {% block node %}
 		  {%- if content._layout_builder -%}
@@ -124,4 +129,5 @@
 		  {%- endif -%}
     {% endblock %}
   </div>
+
 </article>
