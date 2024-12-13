@@ -163,11 +163,11 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   protected function handleStudentRefund(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
     // Ensure students data is available.
     $data = $webform_submission->getData();
-    if (empty($data['students'])) {
-      $this->messenger->addError($this->t('No students have been added to the refund. Please add at least one student.'));
-      $form_state->setRebuild();
-      return;
-    }
+//    if (empty($data['students'])) {
+//      $this->messenger->addError($this->t('No students have been added to the refund. Please add at least one student.'));
+//      $form_state->setRebuild();
+//      return;
+//    }
 
     // Validate the total amount matches the sum of student amounts.
     $total_amount = array_sum(array_column($data['students'], 'amount'));

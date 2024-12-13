@@ -44,7 +44,7 @@ function citizen_forms_preprocess_webform_submission_data__end_of_year_return(ar
  * Implements hook_form_alter().
  */
 function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_id): void {
-  // Define webforms targeted
+  // Define webforms targeted.
   $target_webforms = [
     'webform_submission_end_of_year_return_add_form',
     'webform_submission_student_refund_add_form',
@@ -77,11 +77,7 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
     ];
 
     if ($form_id === 'webform_submission_student_refund_add_form') {
-      $form['#attached']['library'][] = 'citizen_forms/citizen_forms_student_refund';
-      citizen_forms_add_student_refund_buttons($form);
-      if (isset($form['actions']['draft'])) {
-        $form['actions']['draft']['#value'] = citizen_forms_has_student_rows($form_state) ? 'Save' : 'Save and Add Students';
-      }
+      citizen_forms_customize_student_refund_form($form, $form_state);
     }
   }
 }
@@ -368,4 +364,177 @@ function citizen_forms_has_student_rows(FormStateInterface $form_state): bool {
     }
   }
   return FALSE;
+}
+
+/**
+ * Customize the Student Refund webform.
+ */
+function citizen_forms_customize_student_refund_form(array &$form, FormStateInterface $form_state): void {
+  // Attach JavaScript library for Student Refund form.
+  $form['#attached']['library'][] = 'citizen_forms/citizen_forms_student_refund';
+
+  // Add the student data fieldset and related buttons.
+  citizen_forms_add_student_refund_buttons($form);
+
+  // Customize the "Save" button's label based on student data presence.
+  if (isset($form['actions']['draft'])) {
+    $form['actions']['draft']['#value'] = citizen_forms_has_student_rows($form_state) ? 'Save' : 'Save and Add Students';
+  }
+
+  // Initialize the student data table and hidden input for storing rows.
+  $form['student_data_table'] = citizen_forms_get_student_data_table();
+  $form['student_data_json'] = citizen_forms_get_student_data_hidden_input();
+
+  // Add the student data fieldset for input.
+  $form['student_data'] = citizen_forms_get_student_data_fieldset();
+}
+
+/**
+ * Get the student data table definition.
+ */
+function citizen_forms_get_student_data_table(): array {
+  return [
+    '#type' => 'table',
+    '#header' => [
+      t('Student Name'),
+      t('MNAid ID or SSN'),
+      t('Amount'),
+      t('Term'),
+      t('Reason'),
+      t('Disbursement Enrollment Level'),
+      t('Current Enrollment Level'),
+      t('Actions'),
+    ],
+    '#empty' => t('No students added yet.'),
+    '#attributes' => [
+      'id' => 'student-data-table',
+    ],
+  ];
+}
+
+/**
+ * Get the student data hidden input definition.
+ */
+function citizen_forms_get_student_data_hidden_input(): array {
+  return [
+    '#type' => 'hidden',
+    '#attributes' => [
+      'id' => 'student-data-json',
+    ],
+  ];
+}
+
+/**
+ * Get the student data fieldset definition.
+ */
+function citizen_forms_get_student_data_fieldset(): array {
+  return [
+    '#type' => 'fieldset',
+    '#title' => t('Student Data'),
+    'student_name' => [
+      '#type' => 'textfield',
+      '#title' => t('Student Name'),
+      '#required' => TRUE,
+    ],
+    'mnaid_id_or_ssn' => [
+      '#type' => 'textfield',
+      '#title' => t('MNAid ID or SSN'),
+      '#required' => TRUE,
+    ],
+    'student_amount' => [
+      '#type' => 'number',
+      '#title' => t('Amount'),
+      '#required' => TRUE,
+    ],
+    'term' => [
+      '#type' => 'select',
+      '#title' => t('Term'),
+      '#options' => [
+        'Summer 1' => t('Summer 1'),
+        'Fall' => t('Fall'),
+        'Winter' => t('Winter'),
+        'Spring' => t('Spring'),
+        'Summer 2' => t('Summer 2'),
+      ],
+      '#required' => TRUE,
+    ],
+    'reason' => [
+      '#type' => 'textfield',
+      '#title' => t('Reason'),
+      '#required' => TRUE,
+    ],
+    'disbursement_enrollment_level' => [
+      '#type' => 'select',
+      '#title' => t('Disbursement Enrollment Level'),
+      '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
+      '#required' => TRUE,
+    ],
+    'current_enrollment_level' => [
+      '#type' => 'select',
+      '#title' => t('Current Enrollment Level'),
+      '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
+      '#required' => TRUE,
+    ],
+    'actions' => [
+      '#type' => 'actions',
+      'add' => [
+        '#type' => 'submit',
+        '#value' => t('Add Student'),
+        '#ajax' => [
+          'callback' => 'citizen_forms_add_student_ajax_callback',
+          'wrapper' => 'student-data-table',
+        ],
+      ],
+      'cancel' => [
+        '#type' => 'button',
+        '#value' => t('Cancel'),
+        '#attributes' => [
+          'onclick' => 'Drupal.behaviors.citizenForms.clearStudentDataForm(); return false;',
+        ],
+      ],
+    ],
+  ];
+}
+function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterface $form_state) {
+  $response = new AjaxResponse();
+
+  // Get the student data.
+  $student_data = $form_state->getValues();
+  $student_row = [
+    'student_name' => $student_data['student_name'],
+    'mnaid_id_or_ssn' => $student_data['mnaid_id_or_ssn'],
+    'student_amount' => $student_data['student_amount'],
+    'term' => $student_data['term'],
+    'reason' => $student_data['reason'],
+    'disbursement_enrollment_level' => $student_data['disbursement_enrollment_level'],
+    'current_enrollment_level' => $student_data['current_enrollment_level'],
+  ];
+
+  // Update the hidden JSON field.
+  $existing_data = json_decode($form_state->getValue('student_data_json'), TRUE) ?? [];
+  $existing_data[] = $student_row;
+  $form_state->setValue('student_data_json', json_encode($existing_data));
+
+  // Render the updated table.
+  $rows = [];
+  foreach ($existing_data as $index => $row) {
+    $rows[] = [
+      'data' => array_values($row),
+      'actions' => [
+        'data' => [
+          '#type' => 'button',
+          '#value' => t('Delete'),
+          '#attributes' => [
+            'class' => ['delete-student-row'],
+            'data-row-index' => $index,
+          ],
+        ],
+      ],
+    ];
+  }
+
+  $form['student_data_table']['#rows'] = $rows;
+  $response->addCommand(new ReplaceCommand('#student-data-table', $form['student_data_table']));
+
+  return $response;
 }

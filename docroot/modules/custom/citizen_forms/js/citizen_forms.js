@@ -62,3 +62,26 @@
     },
   };
 })(Drupal, drupalSettings);
+
+(function (Drupal) {
+  Drupal.behaviors.citizenForms = {
+    attach: function (context) {
+      document.querySelector('.delete-student-row').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const index = button.dataset.rowIndex;
+          const studentDataJson = document.getElementById('student-data-json');
+          const data = JSON.parse(studentDataJson.value);
+          data.splice(index, 1);
+          studentDataJson.value = JSON.stringify(data);
+          Drupal.ajax({ url: window.location.href }).execute();
+        });
+      });
+    },
+
+    clearStudentDataForm: function () {
+      document.querySelectorAll('#edit-student-data input').forEach((input) => {
+        input.value = '';
+      });
+    },
+  };
+})(Drupal);
