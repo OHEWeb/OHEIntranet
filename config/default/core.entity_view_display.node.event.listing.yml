@@ -1,6 +1,6 @@
 uuid: 14350c4f-da30-474c-9202-54540a3eeb51
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - core.entity_view_mode.node.listing
