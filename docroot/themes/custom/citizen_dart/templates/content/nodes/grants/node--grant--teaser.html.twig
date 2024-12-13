@@ -71,16 +71,4 @@
  */
 #}
 
-{% extends 'node--teaser.html.twig' %}
-
-{% block nodeMeta %}{% endblock %}
-
-{% block node %}
-  <h3{{ title_attributes.addClass("node-field-title") }}>
-    <a href="{{- url -}}" rel="bookmark">{{- label.0['#context'].value -}}</a>
-  </h3>
-
-  {% block nodeContent %}
-    {{- content -}}
-  {% endblock %}
-{% endblock %}
+{% extends 'node--teaser-simple.html.twig' %}

@@ -6,15 +6,16 @@
 
 .node-grant {
 
+  #node-section-1,
+  #node-section-3 {
+    @include auto;
+    max-width: $contentStop;
+  }
+
   #node-section-2 {
     @include auto;
     @include clearFix;
     max-width: $textMax;
-  }
-
-  #node-section-3 {
-    @include auto;
-    max-width: $contentStop;
   }
 
 }
