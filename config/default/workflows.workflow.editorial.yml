@@ -93,4 +93,4 @@ type_settings:
       - page
       - report
       - support_book
-  default_moderation_state: published
+  default_moderation_state: draft
