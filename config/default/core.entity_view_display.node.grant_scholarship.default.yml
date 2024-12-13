@@ -15,6 +15,7 @@ dependencies:
     - layout_builder
     - layout_discovery
     - options
+    - system
     - text
     - user
 third_party_settings:
@@ -27,100 +28,6 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          208a3f6a-1cd7-4d05-88c0-75b1a3483109:
-            uuid: 208a3f6a-1cd7-4d05-88c0-75b1a3483109
-            region: content
-            configuration:
-              id: 'field_block:node:grant_scholarship:field_meta_description'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional: {  }
-          1008ab6b-7f4b-452f-837e-1133d599a4b6:
-            uuid: 1008ab6b-7f4b-452f-837e-1133d599a4b6
-            region: content
-            configuration:
-              id: 'field_block:node:grant_scholarship:field_gs_type'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: list_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          b6c2b8cd-ce67-4070-8dcf-16430600e526:
-            uuid: b6c2b8cd-ce67-4070-8dcf-16430600e526
-            region: content
-            configuration:
-              id: 'field_block:node:grant_scholarship:field_topic'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
-          49cf2ffb-477a-4f09-b513-b9e47c4725f2:
-            uuid: 49cf2ffb-477a-4f09-b513-b9e47c4725f2
-            region: content
-            configuration:
-              id: 'field_block:node:grant_scholarship:body'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: text_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          c2d5914f-e4e6-4ec1-b0a6-d53614b9f5e8:
-            uuid: c2d5914f-e4e6-4ec1-b0a6-d53614b9f5e8
-            region: content
-            configuration:
-              id: 'field_block:node:grant_scholarship:field_paragraphs'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
-                settings:
-                  view_mode: default
-                  link: ''
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
-          9e296a44-0e35-45d4-9b18-b3c40b43dc17:
-            uuid: 9e296a44-0e35-45d4-9b18-b3c40b43dc17
-            region: content
-            configuration:
-              id: 'field_block:node:grant_scholarship:field_related_attachments'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 5
-            additional: {  }
           67498c3b-1cb0-4c9e-917d-6dc84af6c29f:
             uuid: 67498c3b-1cb0-4c9e-917d-6dc84af6c29f
             region: content
@@ -129,7 +36,107 @@ third_party_settings:
               label_display: '0'
               context_mapping:
                 entity: layout_builder.entity
+            weight: 7
+            additional: {  }
+          3037146e-527c-4ff9-849d-426953914767:
+            uuid: 3037146e-527c-4ff9-849d-426953914767
+            region: content
+            configuration:
+              id: system_breadcrumb_block
+              label: Breadcrumbs
+              label_display: '0'
+              provider: system
+              context_mapping: {  }
             weight: 6
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          49cf2ffb-477a-4f09-b513-b9e47c4725f2:
+            uuid: 49cf2ffb-477a-4f09-b513-b9e47c4725f2
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:body'
+              label: Body
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          e61ff9c9-b06a-4a77-bc7f-7c2076908c06:
+            uuid: e61ff9c9-b06a-4a77-bc7f-7c2076908c06
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:title'
+              label: Title
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          9e296a44-0e35-45d4-9b18-b3c40b43dc17:
+            uuid: 9e296a44-0e35-45d4-9b18-b3c40b43dc17
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:field_related_attachments'
+              label: 'Related Attachments'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: hidden
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          c2d5914f-e4e6-4ec1-b0a6-d53614b9f5e8:
+            uuid: c2d5914f-e4e6-4ec1-b0a6-d53614b9f5e8
+            region: content
+            configuration:
+              id: 'field_block:node:grant_scholarship:field_paragraphs'
+              label: Sections
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: layout_paragraphs
+                label: hidden
+                settings:
+                  view_mode: default
+                third_party_settings: {  }
+            weight: 0
             additional: {  }
         third_party_settings: {  }
 id: node.grant_scholarship.default
