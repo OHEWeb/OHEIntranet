@@ -1,6 +1,7 @@
 <?php
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\webform\Entity\WebformSubmission;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
@@ -42,7 +43,7 @@ function citizen_forms_preprocess_webform_submission_data__end_of_year_return(ar
 /**
  * Implements hook_form_alter().
  */
-function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id): void {
+function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_id): void {
   // Define webforms targeted
   $target_webforms = [
     'webform_submission_end_of_year_return_add_form',
@@ -74,6 +75,14 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
       '#button_type' => 'secondary',
       '#submit' => ['citizen_forms_reset_handler'],
     ];
+
+    if ($form_id === 'webform_submission_student_refund_add_form') {
+      $form['#attached']['library'][] = 'citizen_forms/citizen_forms_student_refund';
+      citizen_forms_add_student_refund_buttons($form);
+      if (isset($form['actions']['draft'])) {
+        $form['actions']['draft']['#value'] = citizen_forms_has_student_rows($form_state) ? 'Save' : 'Save and Add Students';
+      }
+    }
   }
 }
 
@@ -94,7 +103,9 @@ function citizen_forms_update_school_name_options(&$form): void {
   $school_options = [];
 
   if (!empty($nids)) {
-    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    $nodes = \Drupal::entityTypeManager()
+      ->getStorage('node')
+      ->loadMultiple($nids);
     foreach ($nodes as $node) {
       $school_options[$node->getTitle()] = $node->getTitle();
     }
@@ -122,7 +133,9 @@ function citizen_forms_update_aid_program_options(&$form): void {
   $aid_program_options = [];
 
   if (!empty($nids)) {
-    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    $nodes = \Drupal::entityTypeManager()
+      ->getStorage('node')
+      ->loadMultiple($nids);
     foreach ($nodes as $node) {
       $title = $node->getTitle();
       $aid_program_options[$title] = $title;
@@ -159,7 +172,7 @@ function citizen_forms_update_academic_year_options(&$form): void {
 /**
  * Adds a hidden field for the PDF download URL.
  */
-function citizen_forms_add_pdf_download_url(&$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+function citizen_forms_add_pdf_download_url(&$form, FormStateInterface $form_state): void {
   if (!isset($form['elements']['pdf_download_url'])) {
     $form['elements']['pdf_download_url'] = [
       '#type' => 'hidden',
@@ -220,4 +233,139 @@ function citizen_forms_reset_handler(array &$form, FormStateInterface $form_stat
 
   // Redirect to the selection page.
   $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
+}
+
+/**
+ * Adds custom submit and cancel buttons to the Student Refund form.
+ *
+ * @param array $form
+ *   The form array being altered.
+ */
+function citizen_forms_add_student_refund_buttons(array &$form): void {
+  // Add the Submit button.
+  $form['fieldset']['actions']['submit'] = [
+    '#type' => 'submit',
+    '#value' => t('Submit'),
+    '#button_type' => 'primary',
+    '#attributes' => [
+      'class' => ['student-refund-submit'],
+    ],
+    '#submit' => ['citizen_forms_student_refund_submit_handler'],
+  ];
+
+  // Add the Cancel button.
+  $form['fieldset']['actions']['cancel'] = [
+    '#type' => 'button',
+    '#value' => t('Cancel'),
+    '#attributes' => [
+      'class' => ['student-refund-cancel'],
+    ],
+    '#ajax' => [
+      'callback' => 'citizen_forms_student_refund_cancel_handler',
+      'event' => 'click',
+    ],
+  ];
+
+  // Add a class to the student fieldset to hide it by default.
+  if (isset($form['elements']['student_data'])) {
+    // re-enable after testing
+//    $form['elements']['student_data']['#attributes']['class'][] = 'student-data';
+  }
+}
+
+function citizen_forms_student_submit_callback(array &$form, FormStateInterface $form_state): array {
+  $student_data = $form_state->getValue('student_data');
+
+  // Validate and process the student data.
+  if (!empty($student_data)) {
+    // Add student data to the table storage.
+    $existing_data = $form_state->get('student_table_data') ?? [];
+    $existing_data[] = $student_data;
+    $form_state->set('student_table_data', $existing_data);
+  }
+
+  // Return the updated student table.
+  return [
+    '#type' => 'markup',
+    '#markup' => citizen_forms_render_student_table($form_state),
+  ];
+}
+
+function citizen_forms_student_cancel_callback(array &$form, FormStateInterface $form_state): array {
+  // Clear the fieldset data.
+  $form_state->setValue('student_data', []);
+
+  // Return an empty response (or optionally hide the fieldset via JS).
+  return [
+    '#type' => 'markup',
+    '#markup' => '',
+  ];
+}
+
+function citizen_forms_render_student_table(FormStateInterface $form_state): array {
+  $table_data = $form_state->get('student_table_data') ?? [];
+
+  // Build the student data table.
+  $rows = [];
+  foreach ($table_data as $row) {
+    $rows[] = [
+      'data' => [
+        ['data' => $row['student_name']],
+        ['data' => $row['student_id']],
+        ['data' => $row['amount']],
+        ['data' => $row['term']],
+        ['data' => $row['reason']],
+        ['data' => $row['enrollment_level']],
+        ['data' => $row['current_enrollment']],
+        ['data' => t('Edit')],
+        ['data' => t('Delete')],
+      ],
+    ];
+  }
+
+  return [
+    '#type' => 'table',
+    '#header' => [
+      t('Name'),
+      t('ID'),
+      t('Amount'),
+      t('Term'),
+      t('Reason'),
+      t('Enrollment Level'),
+      t('Current Enrollment'),
+      t('Edit'),
+      t('Delete'),
+    ],
+    '#rows' => $rows,
+    '#attributes' => ['id' => 'student-data-table'],
+  ];
+}
+
+/**
+ * Checks if a webform submission has student rows.
+ *
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state object.
+ *
+ * @return bool
+ *   TRUE if there are student rows, FALSE otherwise.
+ */
+function citizen_forms_has_student_rows(FormStateInterface $form_state): bool {
+  $form_object = $form_state->getFormObject();
+  if ($form_object && $form_object->getEntity()) {
+    // Get the submission object from the form state.
+    $submission = $form_object->getEntity();
+
+    // Check if it's a webform submission entity.
+    if ($submission instanceof WebformSubmission) {
+      // Get the submission data.
+      $submission_data = $submission->getData();
+
+      // Check if the student_data key exists and contains rows.
+      if (!empty($submission_data['student_data']) && is_array($submission_data['student_data'])) {
+        return TRUE;
+      }
+    }
+  }
+  return FALSE;
 }

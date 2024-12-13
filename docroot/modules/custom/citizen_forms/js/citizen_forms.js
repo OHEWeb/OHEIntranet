@@ -44,3 +44,21 @@
     },
   };
 })(Drupal, drupalSettings);
+
+(function (Drupal, drupalSettings) {
+  Drupal.behaviors.citizenForms = {
+    attach: function (context, settings) {
+      const addStudentsButton = document.querySelector('#edit-draft');
+      const studentFieldset = document.querySelector('.student-data');
+
+      if (addStudentsButton && studentFieldset) {
+        addStudentsButton.addEventListener('click', function (event) {
+          if (addStudentsButton.value === 'Save and Add Students') {
+            event.preventDefault(); // Prevent default form submission.
+            studentFieldset.style.display = 'block'; // Show the student fieldset.
+          }
+        });
+      }
+    },
+  };
+})(Drupal, drupalSettings);

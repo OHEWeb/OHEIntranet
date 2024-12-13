@@ -68,7 +68,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   /**
    * The URL Generator service.
    *
-   * @var \Symfony\Component\Routing\Generator\UrlGenerator
+   * @var \Symfony\Component\Routing\Generator\UrlGeneratorInterface
    */
   protected UrlGeneratorInterface $urlGenerator;
 
@@ -91,8 +91,8 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    *   The Entity Type Manager service.
    * @param \Drupal\Core\Messenger\MessengerInterface $messenger
    *   The Messenger service.
-   * @param \Symfony\Component\Routing\Generator\UrlGenerator $url_generator
-   *   The route provider service.
+   * @param \Symfony\Component\Routing\Generator\UrlGeneratorInterface $url_generator
+   *   The URL Generator service.
    */
   public function __construct(
     array $configuration,
@@ -103,7 +103,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     KillSwitch $kill_switch,
     EntityTypeManagerInterface $entity_type_manager,
     MessengerInterface $messenger,
-    UrlGeneratorInterface $url_generator,
+    UrlGeneratorInterface $url_generator
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->printBuilder = $print_builder;
@@ -135,55 +135,87 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
-    // Update the submission data.
+    // Update submission data for both forms.
     $this->updateSubmissionData($webform_submission);
-    // Set as draft.
+
+    $webform_id = $webform_submission->getWebform()->id();
+
+    if ($webform_id === 'end_of_year_return') {
+      $this->handleEndOfYearReturn($form, $form_state, $webform_submission);
+    }
+    elseif ($webform_id === 'student_refund') {
+      $this->handleStudentRefund($form, $form_state, $webform_submission);
+    }
+  }
+
+  /**
+   * Handles the End of Year Return form-specific logic.
+   */
+  protected function handleEndOfYearReturn(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
+    // Logic specific to End of Year Return form.
     $webform_submission->set('in_draft', TRUE);
-    // Save the draft.
     $webform_submission->getWebform()->save();
   }
 
   /**
-   * Updates the webform submission data with the school name and FICE code.
-   *
-   * @param \Drupal\webform\WebformSubmissionInterface $webform_submission
-   *   The webform submission.
+   * Handles the Student Refund form-specific logic.
+   */
+  protected function handleStudentRefund(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
+    // Ensure students data is available.
+    $data = $webform_submission->getData();
+    if (empty($data['students'])) {
+      $this->messenger->addError($this->t('No students have been added to the refund. Please add at least one student.'));
+      $form_state->setRebuild();
+      return;
+    }
+
+    // Validate the total amount matches the sum of student amounts.
+    $total_amount = array_sum(array_column($data['students'], 'amount'));
+    if ($total_amount != $data['amount']) {
+      $this->messenger->addError($this->t('The total student amount does not match the refund amount.'));
+      $form_state->setRebuild();
+      return;
+    }
+
+    // Save the form as a draft.
+    $webform_submission->set('in_draft', TRUE);
+    $webform_submission->getWebform()->save();
+  }
+
+  /**
+   * Updates the webform submission data with additional information.
    */
   protected function updateSubmissionData(WebformSubmissionInterface $webform_submission): void {
     $data = $webform_submission->getData();
 
-    // Check if the submission belongs to the target webform.
-    if ($webform_submission->getWebform()->id() === 'end_of_year_return' && !empty($data['school_name'])) {
+    // Check if the submission belongs to the target webforms.
+    $webform_id = $webform_submission->getWebform()->id();
+    if (in_array($webform_id, ['end_of_year_return', 'student_refund'], TRUE) && !empty($data['school_name'])) {
       $query = $this->entityTypeManager
         ->getStorage('node')
         ->getQuery()
-      // Ensure this matches the Institution content type.
         ->condition('type', 'institution')
-      // Only include published nodes.
         ->condition('status', 1)
         ->condition('field_include_in_fa_forms', 1)
         ->condition('title', $data['school_name'])
-      // Enforce access permissions.
         ->accessCheck(TRUE);
 
       $nid = $query->execute();
       if (!empty($nid)) {
-        // Load the Institution node associated with the school_name selection.
         $node = $this->entityTypeManager
           ->getStorage('node')
           ->load(reset($nid));
 
         if ($node) {
-          // Add the FICE code to the submission data.
           $fice_code = $node->get('field_fice_code')->value;
           if ($fice_code) {
             $data['fice_code'] = $fice_code;
           }
         }
+
         // Save the updated data back to the submission.
         $webform_submission->setData($data);
       }
     }
   }
-
 }

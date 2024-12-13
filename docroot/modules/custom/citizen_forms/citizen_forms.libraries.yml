@@ -9,3 +9,9 @@ citizen_forms:
     - core/drupal
     - core/jquery
 
+citizen_forms_student_refund:
+  css:
+    theme:
+      css/citizen_forms_student_refund.css: {}
+  dependencies:
+    - core/drupal
