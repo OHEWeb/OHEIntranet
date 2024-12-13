@@ -13,6 +13,7 @@ dependencies:
     - entity_reference_revisions
     - layout_builder
     - layout_discovery
+    - system
     - text
     - user
 third_party_settings:
@@ -25,85 +26,6 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          144fc0b8-4a7b-4ba2-bf12-1c62fb47f734:
-            uuid: 144fc0b8-4a7b-4ba2-bf12-1c62fb47f734
-            region: content
-            configuration:
-              id: 'field_block:node:financial_program:field_meta_description'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional: {  }
-          da310f3c-b273-4584-bf9a-b0f2adc3d056:
-            uuid: da310f3c-b273-4584-bf9a-b0f2adc3d056
-            region: content
-            configuration:
-              id: 'field_block:node:financial_program:field_topic'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          040fc541-92c9-40c1-9205-3d0fb1f35ea7:
-            uuid: 040fc541-92c9-40c1-9205-3d0fb1f35ea7
-            region: content
-            configuration:
-              id: 'field_block:node:financial_program:body'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: text_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
-          a6419724-44b2-41b8-868c-c44d7688ab94:
-            uuid: a6419724-44b2-41b8-868c-c44d7688ab94
-            region: content
-            configuration:
-              id: 'field_block:node:financial_program:field_paragraphs'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
-                settings:
-                  view_mode: default
-                  link: ''
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          72a1bae9-572e-4430-89fb-22cb0123572e:
-            uuid: 72a1bae9-572e-4430-89fb-22cb0123572e
-            region: content
-            configuration:
-              id: 'field_block:node:financial_program:field_related_attachments'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
           5d150dc2-a396-4e28-a6b4-250b75d6976a:
             uuid: 5d150dc2-a396-4e28-a6b4-250b75d6976a
             region: content
@@ -112,7 +34,107 @@ third_party_settings:
               label_display: '0'
               context_mapping:
                 entity: layout_builder.entity
+            weight: 6
+            additional: {  }
+          3bef7220-27a8-45bd-a19b-17c89ac2ee2b:
+            uuid: 3bef7220-27a8-45bd-a19b-17c89ac2ee2b
+            region: content
+            configuration:
+              id: system_breadcrumb_block
+              label: Breadcrumbs
+              label_display: '0'
+              provider: system
+              context_mapping: {  }
             weight: 5
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          040fc541-92c9-40c1-9205-3d0fb1f35ea7:
+            uuid: 040fc541-92c9-40c1-9205-3d0fb1f35ea7
+            region: content
+            configuration:
+              id: 'field_block:node:financial_program:body'
+              label: Body
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          4013ad01-652a-4af6-997a-3308449dfc64:
+            uuid: 4013ad01-652a-4af6-997a-3308449dfc64
+            region: content
+            configuration:
+              id: 'field_block:node:financial_program:title'
+              label: Title
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          a6419724-44b2-41b8-868c-c44d7688ab94:
+            uuid: a6419724-44b2-41b8-868c-c44d7688ab94
+            region: content
+            configuration:
+              id: 'field_block:node:financial_program:field_paragraphs'
+              label: Sections
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_revisions_entity_view
+                label: hidden
+                settings:
+                  view_mode: default
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          72a1bae9-572e-4430-89fb-22cb0123572e:
+            uuid: 72a1bae9-572e-4430-89fb-22cb0123572e
+            region: content
+            configuration:
+              id: 'field_block:node:financial_program:field_related_attachments'
+              label: 'Related Files'
+              label_display: visible
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: hidden
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 1
             additional: {  }
         third_party_settings: {  }
 id: node.financial_program.default
