@@ -111,6 +111,28 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
     if (isset($form['elements']['aid_program'])) {
       $form['elements']['aid_program']['#options'] = $aid_program_options;
     }
+
+    // Dynamically calculate academic years.
+    $current_date = new \DateTime();
+    $current_year = (int) $current_date->format('Y');
+    $current_month = (int) $current_date->format('n');
+
+    // Academic year starts in July.
+    $start_year = $current_month >= 7 ? $current_year : $current_year - 1;
+
+    // Generate the list of academic years (4 years including the current academic year).
+    $academic_years = [];
+    for ($i = 3; $i >= 0; $i--) { // Reverse the loop to ensure oldest to newest order.
+      $start = $start_year - $i;
+      $end = $start + 1;
+      $academic_years["{$start}-{$end}"] = "{$start}-{$end}";
+    }
+
+    // Update the `academic_year` field options.
+    if (isset($form['elements']['academic_year'])) {
+      $form['elements']['academic_year']['#options'] = $academic_years;
+    }
+
     // Change "Save and Print (PDF)" submit button behavior to match "Save" draft button.
     $form["actions"]["submit"]["#submit"][2] = "::rebuild";
 
