@@ -27,4 +27,9 @@
       margin-bottom: $spaceSm;
     }
   }
+  #node-section-1 {
+    @include auto;
+    max-width: $contentStop;
+
+  }
 }
