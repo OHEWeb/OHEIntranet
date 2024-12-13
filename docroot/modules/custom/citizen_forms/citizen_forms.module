@@ -42,114 +42,135 @@ function citizen_forms_preprocess_webform_submission_data__end_of_year_return(ar
 /**
  * Implements hook_form_alter().
  */
-function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id): void {
   // Define webforms targeted
   $target_webforms = [
     'webform_submission_end_of_year_return_add_form',
     'webform_submission_student_refund_add_form',
   ];
 
-  // Check if this is the specific webform we are targeting.
   if (in_array($form_id, $target_webforms)) {
-    // Prepare the options for the school_name dropdown.
-    $school_options = [];
+    // Update the form fields dynamically.
+    citizen_forms_update_school_name_options($form);
+    citizen_forms_update_aid_program_options($form);
+    citizen_forms_update_academic_year_options($form);
 
-    $query = \Drupal::entityTypeManager()
-      ->getStorage('node')
-      ->getQuery()
-      ->condition('type', 'institution') // Ensure this matches the Institution content type.
-      ->condition('status', 1) // Only include published nodes.
-      ->condition('field_include_in_fa_forms', 1)
-      ->sort('title', 'ASC')
-      ->accessCheck(TRUE); // Enforce access permissions.
-
-    $nids = $query->execute();
-    if (!empty($nids)) {
-      $nodes = \Drupal::entityTypeManager()
-        ->getStorage('node')
-        ->loadMultiple($nids);
-
-      if ($nodes) {
-        foreach ($nodes as $node) {
-          $school_options[$node->getTitle()] = $node->getTitle(); // Use node ID as key and title as label.
-        }
-      }
-    }
-
-    // Prepare the options for the aid_program dropdown.
-    $aid_program_options = [];
-
-    // Query to get Financial Aid Program nodes.
-    $aid_query = \Drupal::entityTypeManager()
-      ->getStorage('node')
-      ->getQuery()
-      ->condition('type', 'financial_program') // Only load Financial Aid Program nodes.
-      ->condition('status', 1) // Only published nodes.
-      ->condition('field_include_in_fa_forms', 1) // Only include nodes with this field checked.
-      ->sort('title', 'ASC');
-
-    $aid_query->accessCheck(TRUE);
-
-    $aid_nids = $aid_query->execute();
-    if (!empty($aid_nids)) {
-      $aid_nodes = \Drupal::entityTypeManager()
-        ->getStorage('node')
-        ->loadMultiple($aid_nids);
-
-      foreach ($aid_nodes as $node) {
-        $title = $node->getTitle();
-        $aid_program_options[$title] = $title;
-      }
-    }
-
-    // Update the school_name field options.
-    if (isset($form['elements']['school_name'])) {
-      $form['elements']['school_name']['#options'] = $school_options;
-    }
-
-    // Update the aid_program field options.
-    if (isset($form['elements']['aid_program'])) {
-      $form['elements']['aid_program']['#options'] = $aid_program_options;
-    }
-
-    // Dynamically calculate academic years.
-    $current_date = new \DateTime();
-    $current_year = (int) $current_date->format('Y');
-    $current_month = (int) $current_date->format('n');
-
-    // Academic year starts in July.
-    $start_year = $current_month >= 7 ? $current_year : $current_year - 1;
-
-    // Generate the list of academic years (4 years including the current academic year).
-    $academic_years = [];
-    for ($i = 3; $i >= 0; $i--) { // Reverse the loop to ensure oldest to newest order.
-      $start = $start_year - $i;
-      $end = $start + 1;
-      $academic_years["{$start}-{$end}"] = "{$start}-{$end}";
-    }
-
-    // Update the `academic_year` field options.
-    if (isset($form['elements']['academic_year'])) {
-      $form['elements']['academic_year']['#options'] = $academic_years;
-    }
-
-    // Change "Save and Print (PDF)" submit button behavior to match "Save" draft button.
+    // Update the "Save and Print (PDF)" button behavior.
     $form["actions"]["submit"]["#submit"][2] = "::rebuild";
 
-    // Check if the hidden field already exists.
-    if (!isset($form['elements']['pdf_download_url'])) {
-      // Check for existing data in the webform submission.
-      $existing_value = $form_state->get('pdf_download_url') ?? '';
-      $form['elements']['pdf_download_url'] = [
-        '#type' => 'hidden',
-        '#value' => $existing_value,
-      ];
-    }
+    // Add the hidden field for PDF download URL.
+    citizen_forms_add_pdf_download_url($form, $form_state);
 
-    // Update the value of pdf_download_url dynamically if a submission exists.
-    $submission_id = $form_state->getFormObject()->getEntity()->id();
+    // Attach JavaScript library.
+    $form['#attached']['library'][] = 'citizen_forms/citizen_forms';
+
+    // Group Save and Save and Print (PDF) buttons together.
+    citizen_forms_group_action_buttons($form);
+
+    // Add the Reset button.
+    $form['actions']['reset'] = [
+      '#type' => 'submit',
+      '#value' => t('Reset'),
+      '#button_type' => 'secondary',
+      '#submit' => ['citizen_forms_reset_handler'],
+    ];
+  }
+}
+
+/**
+ * Updates the options for the school_name dropdown.
+ */
+function citizen_forms_update_school_name_options(&$form): void {
+  $query = \Drupal::entityTypeManager()
+    ->getStorage('node')
+    ->getQuery()
+    ->condition('type', 'institution')
+    ->condition('status', 1)
+    ->condition('field_include_in_fa_forms', 1)
+    ->sort('title', 'ASC')
+    ->accessCheck(TRUE);
+
+  $nids = $query->execute();
+  $school_options = [];
+
+  if (!empty($nids)) {
+    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    foreach ($nodes as $node) {
+      $school_options[$node->getTitle()] = $node->getTitle();
+    }
+  }
+
+  if (isset($form['elements']['school_name'])) {
+    $form['elements']['school_name']['#options'] = $school_options;
+  }
+}
+
+/**
+ * Updates the options for the aid_program dropdown.
+ */
+function citizen_forms_update_aid_program_options(&$form): void {
+  $query = \Drupal::entityTypeManager()
+    ->getStorage('node')
+    ->getQuery()
+    ->condition('type', 'financial_program')
+    ->condition('status', 1)
+    ->condition('field_include_in_fa_forms', 1)
+    ->sort('title', 'ASC')
+    ->accessCheck(TRUE);
+
+  $nids = $query->execute();
+  $aid_program_options = [];
+
+  if (!empty($nids)) {
+    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    foreach ($nodes as $node) {
+      $title = $node->getTitle();
+      $aid_program_options[$title] = $title;
+    }
+  }
+
+  if (isset($form['elements']['aid_program'])) {
+    $form['elements']['aid_program']['#options'] = $aid_program_options;
+  }
+}
+
+/**
+ * Updates the options for the academic_year dropdown dynamically.
+ */
+function citizen_forms_update_academic_year_options(&$form): void {
+  $current_date = new \DateTime();
+  $current_year = (int) $current_date->format('Y');
+  $current_month = (int) $current_date->format('n');
+
+  $start_year = $current_month >= 7 ? $current_year : $current_year - 1;
+  $academic_years = [];
+
+  for ($i = 3; $i >= 0; $i--) {
+    $start = $start_year - $i;
+    $end = $start + 1;
+    $academic_years["{$start}-{$end}"] = "{$start}-{$end}";
+  }
+
+  if (isset($form['elements']['academic_year'])) {
+    $form['elements']['academic_year']['#options'] = $academic_years;
+  }
+}
+
+/**
+ * Adds a hidden field for the PDF download URL.
+ */
+function citizen_forms_add_pdf_download_url(&$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  if (!isset($form['elements']['pdf_download_url'])) {
+    $form['elements']['pdf_download_url'] = [
+      '#type' => 'hidden',
+      '#value' => $form_state->get('pdf_download_url') ?? '',
+    ];
+  }
+
+  $submission = $form_state->getFormObject()->getEntity();
+  if ($submission) {
+    $submission_id = $submission->id();
     if ($submission_id) {
-      // Generate the PDF download URL.
       $pdf_download_url = \Drupal::urlGenerator()->generateFromRoute(
         'entity_print.view',
         [
@@ -158,37 +179,28 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
           'entity_id' => $submission_id,
         ],
         [
-          'query' => ['view_mode' => 'html'], // Add the query string here.
+          'query' => ['view_mode' => 'html'],
         ]
       );
 
-      // Set the hidden element value.
       $form['elements']['pdf_download_url']['#value'] = $pdf_download_url;
-
-      // Attach the URL to drupalSettings for JavaScript access.
       $form['#attached']['drupalSettings']['citizenForms']['pdfDownloadUrl'] = $pdf_download_url;
     }
-    // Attach the JavaScript library for handling the PDF download.
-    $form['#attached']['library'][] = 'citizen_forms/citizen_forms';
+  }
+}
 
-    // Wrap Save and Save and Print (PDF) buttons in a button-row div.
-    if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
-      $form['actions']['button_row'] = [
-        '#type' => 'container',
-        '#attributes' => ['class' => ['button-row']],
-        'draft' => $form['actions']['draft'], // Move Save button into the container.
-        'submit' => $form['actions']['submit'], // Move Save and Print (PDF) button into the container.
-      ];
-      unset($form['actions']['draft'], $form['actions']['submit']);
-    }
-
-    // Add a Reset button.
-    $form['actions']['reset'] = [
-      '#type' => 'submit',
-      '#value' => t('Reset'),
-      '#button_type' => 'secondary',
-      '#submit' => ['citizen_forms_reset_handler'],
+/**
+ * Groups the Save and Save and Print (PDF) buttons together in a row.
+ */
+function citizen_forms_group_action_buttons(&$form): void {
+  if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
+    $form['actions']['button_row'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['button-row']],
+      'draft' => $form['actions']['draft'],
+      'submit' => $form['actions']['submit'],
     ];
+    unset($form['actions']['draft'], $form['actions']['submit']);
   }
 }
 
@@ -205,7 +217,6 @@ function citizen_forms_reset_handler(array &$form, FormStateInterface $form_stat
   $form_state->setUserInput([]);
 
   $form_state->setRebuild(FALSE);
-
 
   // Redirect to the selection page.
   $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
