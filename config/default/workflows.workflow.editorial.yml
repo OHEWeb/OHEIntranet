@@ -25,19 +25,23 @@ type_settings:
     archived:
       label: Archived
       weight: 0
-      published: true
+      published: false
+      default_revision: false
     draft:
       label: Draft
       weight: 0
-      published: true
+      published: false
+      default_revision: false
     published:
       label: Published
       weight: 0
       published: true
+      default_revision: true
     review:
       label: 'In review'
       weight: 0
-      published: true
+      published: false
+      default_revision: false
   transitions:
     archive:
       label: Archive
