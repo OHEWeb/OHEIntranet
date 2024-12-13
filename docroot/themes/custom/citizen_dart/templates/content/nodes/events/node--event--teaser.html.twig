@@ -73,4 +73,19 @@
 
 {% extends 'node--teaser.html.twig' %}
 
-{% block nodeDate %}{% endblock %}
+{% block nodeMeta %}
+  {{ content.field_dates }}
+{% endblock %}
+
+{% block node %}
+  <h2{{ title_attributes.addClass("node-field-title") }}>
+    <a href="{{- url -}}" rel="bookmark">{{- label.0['#context'].value -}}</a>
+  </h2>
+  {% if date_times %}
+    <div class="field-dates-times">
+    {% for time in date_times %}
+      <div class="field-date-time">{{ time }}</div>
+    {% endfor %}
+  {% endif %}
+  {{- content|without('field_dates') -}}
+{% endblock %}
