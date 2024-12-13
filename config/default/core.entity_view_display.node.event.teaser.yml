@@ -28,44 +28,45 @@ targetEntityType: node
 bundle: event
 mode: teaser
 content:
-  content_moderation_control:
-    settings: {  }
-    third_party_settings: {  }
-    weight: -20
-    region: content
   field_dates:
-    type: smartdate_default
+    type: smartdate_custom
     label: hidden
     settings:
-      timezone_override: ''
-      format_type: medium
-      format: compact
-      force_chronological: false
-      add_classes: false
-      time_wrapper: true
-      localize: false
-      parts:
-        start: start
-        end: end
-        duration: '0'
-      duration:
-        separator: ' | '
-        unit: ''
-        decimals: 2
-        suffix: h
+      separator: ''
+      time_diff:
+        future_format: '@interval hence'
+        past_format: '@interval ago'
+        granularity: '2'
+        refresh: '60'
+        enabled: 0
+        description: ''
+      date_format: 'M j'
+      custom_date_format: ''
+      timezone: ''
+      tooltip:
+        date_format: long
+        custom_date_format: ''
+      join: ''
+      time_format: ''
+      time_hour_format: ''
+      allday_label: 'All day'
+      date_first: '1'
+      site_time_toggle: '1'
+      ampm_reduce: 0
     third_party_settings: {  }
-    weight: 1
+    weight: 0
     region: content
   field_meta_description:
     type: basic_string
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 1
     region: content
 hidden:
   addtoany: true
   body: true
+  content_moderation_control: true
   field_address: true
   field_category: true
   field_list_widget: true
