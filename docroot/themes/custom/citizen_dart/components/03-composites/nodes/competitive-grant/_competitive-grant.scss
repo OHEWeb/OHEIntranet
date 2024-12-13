@@ -1,0 +1,20 @@
+/* =============
+   COMPETITIVE GRANT NODE
+================== */
+
+@use '../../../00-base' as *;
+
+.node-grant {
+
+  #node-section-2 {
+    @include auto;
+    @include clearFix;
+    max-width: $textMax;
+  }
+
+  #node-section-3 {
+    @include auto;
+    max-width: $contentStop;
+  }
+
+}
