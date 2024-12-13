@@ -13,6 +13,7 @@ dependencies:
     - entity_reference_revisions
     - layout_builder
     - layout_discovery
+    - system
     - text
     - user
 third_party_settings:
@@ -25,85 +26,6 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          04159bee-24d9-4e44-b0f8-fa67a134b74f:
-            uuid: 04159bee-24d9-4e44-b0f8-fa67a134b74f
-            region: content
-            configuration:
-              id: 'field_block:node:grant:field_meta_description'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional: {  }
-          f0f12c80-feb2-47be-9abf-2a1db1ef594d:
-            uuid: f0f12c80-feb2-47be-9abf-2a1db1ef594d
-            region: content
-            configuration:
-              id: 'field_block:node:grant:field_topic'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          3474b78c-d4d2-4106-8f4e-8c2944422312:
-            uuid: 3474b78c-d4d2-4106-8f4e-8c2944422312
-            region: content
-            configuration:
-              id: 'field_block:node:grant:body'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: text_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
-          b4c630ae-8c56-4c26-b318-b9e8a1d6990c:
-            uuid: b4c630ae-8c56-4c26-b318-b9e8a1d6990c
-            region: content
-            configuration:
-              id: 'field_block:node:grant:field_paragraphs'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
-                settings:
-                  view_mode: default
-                  link: ''
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          29dea671-89ca-488a-b3cc-e14106b3411b:
-            uuid: 29dea671-89ca-488a-b3cc-e14106b3411b
-            region: content
-            configuration:
-              id: 'field_block:node:grant:field_related_attachments'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
           99b03849-aec7-4950-80e3-315c9fb3a4e6:
             uuid: 99b03849-aec7-4950-80e3-315c9fb3a4e6
             region: content
@@ -112,7 +34,107 @@ third_party_settings:
               label_display: '0'
               context_mapping:
                 entity: layout_builder.entity
-            weight: 5
+            weight: 3
+            additional: {  }
+          d4507ca4-342d-4189-88ed-1d0675170995:
+            uuid: d4507ca4-342d-4189-88ed-1d0675170995
+            region: content
+            configuration:
+              id: system_breadcrumb_block
+              label: Breadcrumbs
+              label_display: '0'
+              provider: system
+              context_mapping: {  }
+            weight: 2
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          3474b78c-d4d2-4106-8f4e-8c2944422312:
+            uuid: 3474b78c-d4d2-4106-8f4e-8c2944422312
+            region: content
+            configuration:
+              id: 'field_block:node:grant:body'
+              label: Body
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          d197ebb3-9cfc-4731-ba55-7a64de54e117:
+            uuid: d197ebb3-9cfc-4731-ba55-7a64de54e117
+            region: content
+            configuration:
+              id: 'field_block:node:grant:title'
+              label: Title
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          b4c630ae-8c56-4c26-b318-b9e8a1d6990c:
+            uuid: b4c630ae-8c56-4c26-b318-b9e8a1d6990c
+            region: content
+            configuration:
+              id: 'field_block:node:grant:field_paragraphs'
+              label: Sections
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: layout_paragraphs
+                label: hidden
+                settings:
+                  view_mode: default
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          29dea671-89ca-488a-b3cc-e14106b3411b:
+            uuid: 29dea671-89ca-488a-b3cc-e14106b3411b
+            region: content
+            configuration:
+              id: 'field_block:node:grant:field_related_attachments'
+              label: 'Related Files'
+              label_display: visible
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: hidden
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 0
             additional: {  }
         third_party_settings: {  }
 id: node.grant.default
