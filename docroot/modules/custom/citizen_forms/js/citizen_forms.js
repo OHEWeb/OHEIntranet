@@ -6,67 +6,47 @@
 (function (Drupal, drupalSettings) {
   Drupal.behaviors.citizenForms = {
     attach: function (context, settings) {
-      // Get the PDF download URL from Drupal settings.
+      // Handle PDF download.
       const pdfDownloadUrl = drupalSettings.citizenForms?.pdfDownloadUrl;
-
       if (pdfDownloadUrl) {
-        // Add click event listener to the "Save and Print (PDF)" button.
         const printButton = context.querySelector('#edit-actions-submit') ||
           context.querySelector('#edit-submit');
         if (printButton) {
           printButton.addEventListener('click', function (event) {
-            event.preventDefault(); // Prevent default form submission.
-
-            // Trigger the download of the PDF.
+            event.preventDefault();
             const link = document.createElement('a');
             link.href = pdfDownloadUrl;
             link.download = 'submission.pdf';
             link.click();
-
             console.log('PDF download triggered.');
           });
         }
       }
 
-      // Update button labels
+      // Update button labels.
       const draftButton = document.querySelector('#edit-draft');
       const submitButton = document.querySelector('#edit-submit');
-
       if (draftButton) {
-        draftButton.value = 'Save'; // Update the "Save Draft" button label
-        console.log('Updated Save Draft button label to "Save".');
+        draftButton.value = 'Save';
       }
-
       if (submitButton) {
-        submitButton.value = 'Save and Print (PDF)'; // Update the "Submit" button label
-        console.log('Updated Submit button label to "Save and Print (PDF)".');
+        submitButton.value = 'Save and Print (PDF)';
       }
-    },
-  };
-})(Drupal, drupalSettings);
 
-(function (Drupal, drupalSettings) {
-  Drupal.behaviors.citizenForms = {
-    attach: function (context, settings) {
-      const addStudentsButton = document.querySelector('#edit-draft');
+      // Handle "Save and Add Students" button.
+      const addStudentsButton = document.querySelector('.student-refund-submit');
       const studentFieldset = document.querySelector('.student-data');
-
       if (addStudentsButton && studentFieldset) {
         addStudentsButton.addEventListener('click', function (event) {
-          if (addStudentsButton.value === 'Save and Add Students') {
-            event.preventDefault(); // Prevent default form submission.
-            studentFieldset.style.display = 'block'; // Show the student fieldset.
+          if (addStudentsButton.classList.contains('save-add-students')) {
+            event.preventDefault();
+            studentFieldset.style.display = 'block';
           }
         });
       }
-    },
-  };
-})(Drupal, drupalSettings);
 
-(function (Drupal) {
-  Drupal.behaviors.citizenForms = {
-    attach: function (context) {
-      document.querySelector('.delete-student-row').forEach(function (button) {
+      // Handle delete student row functionality.
+      document.querySelectorAll('.delete-student-row').forEach(function (button) {
         button.addEventListener('click', function () {
           const index = button.dataset.rowIndex;
           const studentDataJson = document.getElementById('student-data-json');
@@ -76,12 +56,35 @@
           Drupal.ajax({ url: window.location.href }).execute();
         });
       });
+
+      // Handle visibility of student data fieldset on load.
+      if (studentFieldset) {
+        const isVisible = drupalSettings.citizenForms?.showStudentData || false;
+        studentFieldset.style.display = isVisible ? 'block' : 'none';
+      }
+
+      // Handle "Cancel" button for the student data form.
+      const cancelButton = document.querySelector('.student-data-cancel');
+      if (cancelButton) {
+        cancelButton.addEventListener('click', function (event) {
+          event.preventDefault(); // Prevent default behavior.
+          Drupal.behaviors.citizenForms.clearStudentDataForm();
+          if (studentFieldset) {
+            studentFieldset.style.display = 'none'; // Hide the fieldset.
+          }
+          console.log('Student data form cleared and hidden.');
+        });
+      }
     },
 
+    // Clear student data form fields.
     clearStudentDataForm: function () {
       document.querySelectorAll('#edit-student-data input').forEach((input) => {
         input.value = '';
       });
+      document.querySelectorAll('#edit-student-data select').forEach((select) => {
+        select.value = ''; // Reset dropdowns.
+      });
     },
   };
-})(Drupal);
+})(Drupal, drupalSettings);
