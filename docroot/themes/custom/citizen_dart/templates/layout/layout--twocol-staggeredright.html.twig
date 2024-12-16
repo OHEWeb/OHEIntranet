@@ -1,0 +1,76 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a one-column layout.
+ *
+ * Available variables:
+ * - content: The content for this layout.
+ * - attributes: HTML attributes for the layout <div>.
+ *
+ * @ingroup themeable
+ */
+#}
+{%
+  set classes = [
+    'layout',
+    'layout--twocol-staggered',
+    'clearfix'
+  ]
+%}
+{% if content %}
+  <div{{ attributes.addClass(classes) }}>
+    <div class="layout--twocol-staggered-left-col">
+      {% if content.content %}
+        <div {{ region_attributes.content.addClass('layout__region', 'layout__region--content', 'layout--staggered-full-region') }}>
+          {{ content.content }}
+        </div>
+      {% endif %}
+      {% if content.second %}
+        <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', 'layout--staggered-quarter-region') }}>
+          {{ content.second }}
+        </div>
+      {% endif %}
+      {% if content.third %}
+        <div {{ region_attributes.third.addClass('layout__region', 'layout__region--third', 'layout--staggered-threequarter-region') }}>
+          {{ content.third }}
+        </div>
+      {% endif %}
+      {% if content.fourth %}
+        <div {{ region_attributes.fourth.addClass('layout__region', 'layout__region--fourth', 'layout--staggered-full-region') }}>
+          {{ content.fourth }}
+        </div>
+      {% endif %}
+      {% if content.fifth %}
+        <div {{ region_attributes.fifth.addClass('layout__region', 'layout__region--fifth', 'layout--staggered-full-region') }}>
+          {{ content.fifth }}
+        </div>
+      {% endif %}
+      {% if content.sixth %}
+        <div {{ region_attributes.sixth.addClass('layout__region', 'layout__region--sixth', 'layout--staggered-half-region') }}>
+          {{ content.sixth }}
+        </div>
+      {% endif %}
+      {% if content.seventh %}
+        <div {{ region_attributes.seventh.addClass('layout__region', 'layout__region--seventh', 'layout--staggered-half-region') }}>
+          {{ content.seventh }}
+        </div>
+      {% endif %}
+      {% if content.eighth %}
+        <div {{ region_attributes.eighth.addClass('layout__region', 'layout__region--eighth', 'layout--staggered-half-region') }}>
+          {{ content.eighth }}
+        </div>
+      {% endif %}
+      {% if content.ninth %}
+        <div {{ region_attributes.ninth.addClass('layout__region', 'layout__region--ninth', 'layout--staggered-half-region') }}>
+          {{ content.ninth }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if content.sidebar %}
+      <div {{ region_attributes.sidebar.addClass('layout__region', 'layout__region--sidebar', 'layout--twocol-staggered-right-col') }}>
+        {{ content.sidebar }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
