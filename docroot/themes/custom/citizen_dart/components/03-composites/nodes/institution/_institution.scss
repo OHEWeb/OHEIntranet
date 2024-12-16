@@ -11,10 +11,33 @@
     max-width: $contentStop;
   }
 
+  .block-title {
+    margin: 0;
+    text-align: left;
+  }
+
   #node-section-2 {
-    @include auto;
-    @include clearFix;
-    max-width: $textMax;
+    .layout__region.layout--staggered-quarter-region,
+    .layout__region.layout--staggered-threequarter-region,
+    .layout__region.layout--staggered-full-region,
+    .layout__region.layout--staggered-half-region {
+      > * {
+        margin-bottom: 1rem;
+      }
+    }
+
+    h4 {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  .field-multi-item div {
+    margin-right: 15px;
+  }
+
+  .layout--twocol-staggered-container {
+    columns: 2;
   }
 
 }
