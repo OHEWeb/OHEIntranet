@@ -170,12 +170,13 @@ class SaveAndPrintHandler extends WebformHandlerBase {
 //    }
 
     // Validate the total amount matches the sum of student amounts.
-    $total_amount = array_sum(array_column($data['students'], 'amount'));
-    if ($total_amount != $data['amount']) {
-      $this->messenger->addError($this->t('The total student amount does not match the refund amount.'));
-      $form_state->setRebuild();
-      return;
-    }
+    // todo uncomment and fix after callback works
+//    $total_amount = array_sum(array_column($data['students'], 'amount'));
+//    if ($total_amount != $data['amount']) {
+//      $this->messenger->addError($this->t('The total student amount does not match the refund amount.'));
+//      $form_state->setRebuild();
+//      return;
+//    }
 
     // Save the form as a draft.
     $webform_submission->set('in_draft', TRUE);
