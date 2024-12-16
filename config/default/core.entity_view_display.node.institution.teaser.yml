@@ -1,0 +1,139 @@
+uuid: 409c4486-84ad-4bce-b29b-45100df30e65
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.institution.field_address
+    - field.field.node.institution.field_apply
+    - field.field.node.institution.field_area_study
+    - field.field.node.institution.field_award_levels
+    - field.field.node.institution.field_campus
+    - field.field.node.institution.field_child_care
+    - field.field.node.institution.field_closed_date
+    - field.field.node.institution.field_college_navigator
+    - field.field.node.institution.field_county
+    - field.field.node.institution.field_evening_weekend
+    - field.field.node.institution.field_financial_aid
+    - field.field.node.institution.field_geographic_setting
+    - field.field.node.institution.field_has_online_courses
+    - field.field.node.institution.field_housing
+    - field.field.node.institution.field_image
+    - field.field.node.institution.field_is_title_iv
+    - field.field.node.institution.field_iseek_code
+    - field.field.node.institution.field_licensor
+    - field.field.node.institution.field_list_widget
+    - field.field.node.institution.field_logo
+    - field.field.node.institution.field_meta_description
+    - field.field.node.institution.field_net_price
+    - field.field.node.institution.field_ohe_license
+    - field.field.node.institution.field_online_only
+    - field.field.node.institution.field_phone
+    - field.field.node.institution.field_sara
+    - field.field.node.institution.field_scholarship
+    - field.field.node.institution.field_scholarship_link
+    - field.field.node.institution.field_self_loan
+    - field.field.node.institution.field_size
+    - field.field.node.institution.field_student_records
+    - field.field.node.institution.field_toll_free
+    - field.field.node.institution.field_type
+    - field.field.node.institution.field_website
+    - node.type.institution
+  module:
+    - address
+    - layout_builder
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.institution.teaser
+targetEntityType: node
+bundle: institution
+mode: teaser
+content:
+  field_address:
+    type: address_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_evening_weekend:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_has_online_courses:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_logo:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: thumbnail_cropped
+      link: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_online_only:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+hidden:
+  content_moderation_control: true
+  field_apply: true
+  field_area_study: true
+  field_award_levels: true
+  field_campus: true
+  field_child_care: true
+  field_closed_date: true
+  field_college_navigator: true
+  field_county: true
+  field_financial_aid: true
+  field_geographic_setting: true
+  field_housing: true
+  field_image: true
+  field_is_title_iv: true
+  field_iseek_code: true
+  field_licensor: true
+  field_list_widget: true
+  field_meta_description: true
+  field_net_price: true
+  field_ohe_license: true
+  field_phone: true
+  field_sara: true
+  field_scholarship: true
+  field_scholarship_link: true
+  field_self_loan: true
+  field_size: true
+  field_student_records: true
+  field_toll_free: true
+  field_type: true
+  field_website: true
+  langcode: true
+  links: true
+  search_api_excerpt: true
