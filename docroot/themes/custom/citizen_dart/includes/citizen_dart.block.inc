@@ -38,4 +38,28 @@ function citizen_dart_preprocess_block(&$variables) {
       }
     }
   }
+
+  // Add custom variable to field blocks if they are empty.
+  if (isset($variables['elements']['#base_plugin_id']) && $variables['elements']['#base_plugin_id'] === 'field_block') {
+    $has_content = FALSE;
+    foreach ($variables['elements']['content'] as $item_key => $values) {
+      if (is_int($item_key)) {
+        foreach (array_keys($values) as $render_key) {
+          // Empty blocks still get a "#cache" render array value, so if there's
+          // anything other than that, we can assume there is actual content in
+          // this field.
+          if ($render_key !== "#cache") {
+            $has_content = TRUE;
+            break;
+          }
+        }
+      }
+      if ($has_content) {
+        break;
+      }
+    }
+    if (!$has_content) {
+      $variables['empty_block'] = TRUE;
+    }
+  }
 }

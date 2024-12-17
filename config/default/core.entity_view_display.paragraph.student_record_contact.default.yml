@@ -37,15 +37,15 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   field_phone:
     type: telephone_link
-    label: hidden
+    label: inline
     settings:
       title: ''
     third_party_settings: {  }
-    weight: 4
+    weight: 3
     region: content
   field_widget_title:
     type: string
@@ -56,4 +56,7 @@ content:
     weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   search_api_excerpt: true

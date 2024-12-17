@@ -1,0 +1,76 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a one-column layout.
+ *
+ * Available variables:
+ * - content: The content for this layout.
+ * - attributes: HTML attributes for the layout <div>.
+ *
+ * @ingroup themeable
+ */
+#}
+{%
+  set classes = [
+    'layout',
+    'layout--twocol-staggered',
+    'clearfix'
+  ]
+%}
+{% if content %}
+  <div{{ attributes.addClass(classes) }}>
+    <div class="layout--twocol-staggered-left-col">
+      {% if content.content %}
+        <div {{ region_attributes.content.addClass('layout__region', 'layout__region--content', 'layout--staggered-full-region') }}>
+          {{ content.content }}
+        </div>
+      {% endif %}
+      {% if content.second %}
+        <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', 'layout--staggered-quarter-region') }}>
+          {{ content.second }}
+        </div>
+      {% endif %}
+      {% if content.third %}
+        <div {{ region_attributes.third.addClass('layout__region', 'layout__region--third', 'layout--staggered-threequarter-region') }}>
+          {{ content.third }}
+        </div>
+      {% endif %}
+      {% if content.fourth %}
+        <div {{ region_attributes.fourth.addClass('layout__region', 'layout__region--fourth', 'layout--staggered-full-region') }}>
+          {{ content.fourth }}
+        </div>
+      {% endif %}
+      {% if content.fifth %}
+        <div {{ region_attributes.fifth.addClass('layout__region', 'layout__region--fifth', 'layout--staggered-full-region') }}>
+          {{ content.fifth }}
+        </div>
+      {% endif %}
+      {% if content.sixth %}
+        <div {{ region_attributes.sixth.addClass('layout__region', 'layout__region--sixth', 'layout--staggered-full-region') }}>
+          <h4>{{ "General Contact Information:"|t }}</h4>
+          <div class="layout--twocol-staggered-container">
+            {{ content.sixth }}
+          </div>
+        </div>
+      {% endif %}
+      {% if content.eighth %}
+        <div {{ region_attributes.eighth.addClass('layout__region', 'layout__region--eighth', 'layout--staggered-half-region') }}>
+          <h4>{{ "Scholarships"|t }}</h4>
+          {{ content.eighth }}
+        </div>
+      {% endif %}
+      {% if content.ninth %}
+        <div {{ region_attributes.ninth.addClass('layout__region', 'layout__region--ninth', 'layout--staggered-half-region') }}>
+          <h4>{{ "Additional:"|t }}</h4>
+          {{ content.ninth }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if content.sidebar %}
+      <div {{ region_attributes.sidebar.addClass('layout__region', 'layout__region--sidebar', 'layout--twocol-staggered-right-col') }}>
+        {{ content.sidebar }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

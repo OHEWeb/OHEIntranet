@@ -34,6 +34,9 @@ function citizen_dart_preprocess_field(&$variables) {
 function citizen_dart_theme_suggestions_field_alter(array &$suggestions, array $variables) {
   // Field suggestions based on node view modes.
   if (isset($variables['element']['#view_mode'])) {
+    if (isset($variables['element']['#bundle'])) {
+      $suggestions[] = 'field__' . $variables['element']['#field_name'] . '__' . $variables['element']['#bundle'] . '__' . $variables['element']['#view_mode'];
+    }
     $suggestions[] = 'field__' . $variables['element']['#field_name'] . '__' . $variables['element']['#view_mode'];
   }
 }
