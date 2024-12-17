@@ -136,7 +136,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    */
   public function submitForm(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
     // Update submission data for both forms.
-    $this->updateSubmissionData($webform_submission);
+    $this->updateSubmissionData($form, $form_state, $webform_submission);
 
     $webform_id = $webform_submission->getWebform()->id();
 
@@ -186,7 +186,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   /**
    * Updates the webform submission data with additional information.
    */
-  protected function updateSubmissionData(WebformSubmissionInterface $webform_submission): void {
+  protected function updateSubmissionData(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
     $data = $webform_submission->getData();
 
     // Check if the submission belongs to the target webforms.
@@ -211,6 +211,31 @@ class SaveAndPrintHandler extends WebformHandlerBase {
           $fice_code = $node->get('field_fice_code')->value;
           if ($fice_code) {
             $data['fice_code'] = $fice_code;
+          }
+        }
+
+        if ($webform_id === 'student_refund') {
+          // Extract student data from the form state.
+          $submitted_data = $form_state->getValues();
+          $submitted_student_data = [
+            'student_name' => $submitted_data['student_name'] ?? '',
+            'mnaid_id_or_ssn' => $submitted_data['mnaid_id_or_ssn'] ?? '',
+            'student_amount' => $submitted_data['student_amount'] ?? '',
+            'term' => $submitted_data['term'] ?? '',
+            'reason' => $submitted_data['reason'] ?? '',
+            'disbursement_enrollment_level' => $submitted_data['disbursement_enrollment_level'] ?? '',
+            'current_enrollment_level' => $submitted_data['current_enrollment_level'] ?? '',
+          ];
+
+          if ((!empty($submitted_student_data['student_name']) && !empty($submitted_student_data['student_amount']))) {
+
+            // Merge the new student data into the student_data_json.
+            $existing_students = isset($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
+            $existing_students[] = $submitted_student_data;
+
+            // Update the 'student_data_json' and 'students' fields.
+            $data['student_data_json'] = json_encode($existing_students);
+            $data['students'] = $existing_students;
           }
         }
 
