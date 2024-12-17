@@ -62,81 +62,6 @@ elements: |-
   fice_code:
     '#type': hidden
     '#title': 'FICE Code'
-  student_data:
-    '#type': fieldset
-    '#title': 'Add/Edit Student'
-    student_name:
-      '#type': textfield
-      '#title': 'Student Name'
-    mnaid_id_or_ssn:
-      '#type': textfield
-      '#title': 'MNAid ID # (Preferred) or last 4 of SSN'
-    student_amount:
-      '#type': number
-      '#title': Amount
-      '#field_prefix': $
-    term:
-      '#type': select
-      '#title': Term
-      '#options':
-        'Summer 1': 'Summer 1'
-        Fall: Fall
-        Winter: Winter
-        Spring: Spring
-        'Summer 2': 'Summer 2'
-    reason:
-      '#type': select
-      '#title': Reason
-      '#options':
-        'Not enrolled': 'Not enrolled'
-        'Total withdrawal from school after disbursement': 'Total withdrawal from school after disbursement'
-        'Withdrew from class but still enrolled': 'Withdrew from class but still enrolled'
-        'Changed enrollment level, refunding full difference in awards': 'Changed enrollment level, refunding full difference in awards'
-        'Change in other aid, refunding the full difference in awards': 'Change in other aid, refunding the full difference in awards'
-        'Uncashed overage check': 'Uncashed overage check'
-        Other: Other
-    disbursement_enrollment_level:
-      '#type': select
-      '#title': 'Enrollment Level at Disbursement'
-      '#options':
-        0: '0'
-        1: '1'
-        2: '2'
-        3: '3'
-        4: '4'
-        5: '5'
-        6: '6'
-        7: '7'
-        8: '8'
-        9: '9'
-        10: '10'
-        11: '11'
-        12: '12'
-        13: '13'
-        14: '14'
-        15: '15'
-        15+: 15+
-    current_enrollment_level:
-      '#type': select
-      '#title': 'Current Enrollment Level'
-      '#options':
-        0: '0'
-        1: '1'
-        2: '2'
-        3: '3'
-        4: '4'
-        5: '5'
-        6: '6'
-        7: '7'
-        8: '8'
-        9: '9'
-        10: '10'
-        11: '11'
-        12: '12'
-        13: '13'
-        14: '14'
-        15: '15'
-        15+: 15+
   actions:
     '#type': webform_actions
     '#title': 'Submit button(s)'
@@ -335,5 +260,445 @@ handlers:
     status: true
     conditions: {  }
     weight: null
-    settings: {  }
+    settings:
+      id: save_and_print
+      handler_id: null
+      label: 'Save and Print (PDF)'
+      notes: ''
+      status: true
+      conditions: {  }
+      weight: null
+      settings:
+        id: save_and_print
+        handler_id: null
+        label: 'Save and Print (PDF)'
+        notes: ''
+        status: true
+        conditions: {  }
+        weight: null
+        settings:
+          id: save_and_print
+          handler_id: null
+          label: 'Save and Print (PDF)'
+          notes: ''
+          status: true
+          conditions: {  }
+          weight: null
+          settings:
+            id: save_and_print
+            handler_id: null
+            label: 'Save and Print (PDF)'
+            notes: ''
+            status: true
+            conditions: {  }
+            weight: null
+            settings:
+              id: save_and_print
+              handler_id: null
+              label: 'Save and Print (PDF)'
+              notes: ''
+              status: true
+              conditions: {  }
+              weight: null
+              settings:
+                id: save_and_print
+                handler_id: null
+                label: 'Save and Print (PDF)'
+                notes: ''
+                status: true
+                conditions: {  }
+                weight: null
+                settings:
+                  id: save_and_print
+                  handler_id: null
+                  label: 'Save and Print (PDF)'
+                  notes: ''
+                  status: true
+                  conditions: {  }
+                  weight: null
+                  settings:
+                    id: save_and_print
+                    handler_id: null
+                    label: 'Save and Print (PDF)'
+                    notes: ''
+                    status: true
+                    conditions: {  }
+                    weight: null
+                    settings:
+                      id: save_and_print
+                      handler_id: null
+                      label: 'Save and Print (PDF)'
+                      notes: ''
+                      status: true
+                      conditions: {  }
+                      weight: null
+                      settings:
+                        id: save_and_print
+                        handler_id: null
+                        label: 'Save and Print (PDF)'
+                        notes: ''
+                        status: true
+                        conditions: {  }
+                        weight: null
+                        settings:
+                          id: save_and_print
+                          handler_id: null
+                          label: 'Save and Print (PDF)'
+                          notes: ''
+                          status: true
+                          conditions: {  }
+                          weight: null
+                          settings:
+                            id: save_and_print
+                            handler_id: null
+                            label: 'Save and Print (PDF)'
+                            notes: ''
+                            status: true
+                            conditions: {  }
+                            weight: null
+                            settings:
+                              id: save_and_print
+                              handler_id: null
+                              label: 'Save and Print (PDF)'
+                              notes: ''
+                              status: true
+                              conditions: {  }
+                              weight: null
+                              settings:
+                                id: save_and_print
+                                handler_id: null
+                                label: 'Save and Print (PDF)'
+                                notes: ''
+                                status: true
+                                conditions: {  }
+                                weight: null
+                                settings:
+                                  id: save_and_print
+                                  handler_id: null
+                                  label: 'Save and Print (PDF)'
+                                  notes: ''
+                                  status: true
+                                  conditions: {  }
+                                  weight: null
+                                  settings:
+                                    id: save_and_print
+                                    handler_id: null
+                                    label: 'Save and Print (PDF)'
+                                    notes: ''
+                                    status: true
+                                    conditions: {  }
+                                    weight: null
+                                    settings:
+                                      id: save_and_print
+                                      handler_id: null
+                                      label: 'Save and Print (PDF)'
+                                      notes: ''
+                                      status: true
+                                      conditions: {  }
+                                      weight: null
+                                      settings:
+                                        id: save_and_print
+                                        handler_id: null
+                                        label: 'Save and Print (PDF)'
+                                        notes: ''
+                                        status: true
+                                        conditions: {  }
+                                        weight: null
+                                        settings:
+                                          id: save_and_print
+                                          handler_id: null
+                                          label: 'Save and Print (PDF)'
+                                          notes: ''
+                                          status: true
+                                          conditions: {  }
+                                          weight: null
+                                          settings:
+                                            id: save_and_print
+                                            handler_id: null
+                                            label: 'Save and Print (PDF)'
+                                            notes: ''
+                                            status: true
+                                            conditions: {  }
+                                            weight: null
+                                            settings:
+                                              id: save_and_print
+                                              handler_id: null
+                                              label: 'Save and Print (PDF)'
+                                              notes: ''
+                                              status: true
+                                              conditions: {  }
+                                              weight: null
+                                              settings:
+                                                id: save_and_print
+                                                handler_id: null
+                                                label: 'Save and Print (PDF)'
+                                                notes: ''
+                                                status: true
+                                                conditions: {  }
+                                                weight: null
+                                                settings:
+                                                  id: save_and_print
+                                                  handler_id: null
+                                                  label: 'Save and Print (PDF)'
+                                                  notes: ''
+                                                  status: true
+                                                  conditions: {  }
+                                                  weight: null
+                                                  settings:
+                                                    id: save_and_print
+                                                    handler_id: null
+                                                    label: 'Save and Print (PDF)'
+                                                    notes: ''
+                                                    status: true
+                                                    conditions: {  }
+                                                    weight: null
+                                                    settings:
+                                                      id: save_and_print
+                                                      handler_id: null
+                                                      label: 'Save and Print (PDF)'
+                                                      notes: ''
+                                                      status: true
+                                                      conditions: {  }
+                                                      weight: null
+                                                      settings:
+                                                        id: save_and_print
+                                                        handler_id: null
+                                                        label: 'Save and Print (PDF)'
+                                                        notes: ''
+                                                        status: true
+                                                        conditions: {  }
+                                                        weight: null
+                                                        settings:
+                                                          id: save_and_print
+                                                          handler_id: null
+                                                          label: 'Save and Print (PDF)'
+                                                          notes: ''
+                                                          status: true
+                                                          conditions: {  }
+                                                          weight: null
+                                                          settings:
+                                                            id: save_and_print
+                                                            handler_id: null
+                                                            label: 'Save and Print (PDF)'
+                                                            notes: ''
+                                                            status: true
+                                                            conditions: {  }
+                                                            weight: null
+                                                            settings:
+                                                              id: save_and_print
+                                                              handler_id: null
+                                                              label: 'Save and Print (PDF)'
+                                                              notes: ''
+                                                              status: true
+                                                              conditions: {  }
+                                                              weight: null
+                                                              settings:
+                                                                id: save_and_print
+                                                                handler_id: null
+                                                                label: 'Save and Print (PDF)'
+                                                                notes: ''
+                                                                status: true
+                                                                conditions: {  }
+                                                                weight: null
+                                                                settings:
+                                                                  id: save_and_print
+                                                                  handler_id: null
+                                                                  label: 'Save and Print (PDF)'
+                                                                  notes: ''
+                                                                  status: true
+                                                                  conditions: {  }
+                                                                  weight: null
+                                                                  settings:
+                                                                    id: save_and_print
+                                                                    handler_id: null
+                                                                    label: 'Save and Print (PDF)'
+                                                                    notes: ''
+                                                                    status: true
+                                                                    conditions: {  }
+                                                                    weight: null
+                                                                    settings:
+                                                                      id: save_and_print
+                                                                      handler_id: null
+                                                                      label: 'Save and Print (PDF)'
+                                                                      notes: ''
+                                                                      status: true
+                                                                      conditions: {  }
+                                                                      weight: null
+                                                                      settings:
+                                                                        id: save_and_print
+                                                                        handler_id: null
+                                                                        label: 'Save and Print (PDF)'
+                                                                        notes: ''
+                                                                        status: true
+                                                                        conditions: {  }
+                                                                        weight: null
+                                                                        settings:
+                                                                          id: save_and_print
+                                                                          handler_id: null
+                                                                          label: 'Save and Print (PDF)'
+                                                                          notes: ''
+                                                                          status: true
+                                                                          conditions: {  }
+                                                                          weight: null
+                                                                          settings:
+                                                                            id: save_and_print
+                                                                            handler_id: null
+                                                                            label: 'Save and Print (PDF)'
+                                                                            notes: ''
+                                                                            status: true
+                                                                            conditions: {  }
+                                                                            weight: null
+                                                                            settings:
+                                                                              id: save_and_print
+                                                                              handler_id: null
+                                                                              label: 'Save and Print (PDF)'
+                                                                              notes: ''
+                                                                              status: true
+                                                                              conditions: {  }
+                                                                              weight: null
+                                                                              settings:
+                                                                                id: save_and_print
+                                                                                handler_id: null
+                                                                                label: 'Save and Print (PDF)'
+                                                                                notes: ''
+                                                                                status: true
+                                                                                conditions: {  }
+                                                                                weight: null
+                                                                                settings:
+                                                                                  id: save_and_print
+                                                                                  handler_id: null
+                                                                                  label: 'Save and Print (PDF)'
+                                                                                  notes: ''
+                                                                                  status: true
+                                                                                  conditions: {  }
+                                                                                  weight: null
+                                                                                  settings:
+                                                                                    id: save_and_print
+                                                                                    handler_id: null
+                                                                                    label: 'Save and Print (PDF)'
+                                                                                    notes: ''
+                                                                                    status: true
+                                                                                    conditions: {  }
+                                                                                    weight: null
+                                                                                    settings:
+                                                                                      id: save_and_print
+                                                                                      handler_id: null
+                                                                                      label: 'Save and Print (PDF)'
+                                                                                      notes: ''
+                                                                                      status: true
+                                                                                      conditions: {  }
+                                                                                      weight: null
+                                                                                      settings:
+                                                                                        id: save_and_print
+                                                                                        handler_id: null
+                                                                                        label: 'Save and Print (PDF)'
+                                                                                        notes: ''
+                                                                                        status: true
+                                                                                        conditions: {  }
+                                                                                        weight: null
+                                                                                        settings:
+                                                                                          id: save_and_print
+                                                                                          handler_id: null
+                                                                                          label: 'Save and Print (PDF)'
+                                                                                          notes: ''
+                                                                                          status: true
+                                                                                          conditions: {  }
+                                                                                          weight: null
+                                                                                          settings:
+                                                                                            id: save_and_print
+                                                                                            handler_id: null
+                                                                                            label: 'Save and Print (PDF)'
+                                                                                            notes: ''
+                                                                                            status: true
+                                                                                            conditions: {  }
+                                                                                            weight: null
+                                                                                            settings:
+                                                                                              id: save_and_print
+                                                                                              handler_id: null
+                                                                                              label: 'Save and Print (PDF)'
+                                                                                              notes: ''
+                                                                                              status: true
+                                                                                              conditions: {  }
+                                                                                              weight: null
+                                                                                              settings:
+                                                                                                id: save_and_print
+                                                                                                handler_id: null
+                                                                                                label: 'Save and Print (PDF)'
+                                                                                                notes: ''
+                                                                                                status: true
+                                                                                                conditions: {  }
+                                                                                                weight: null
+                                                                                                settings:
+                                                                                                  id: save_and_print
+                                                                                                  handler_id: null
+                                                                                                  label: 'Save and Print (PDF)'
+                                                                                                  notes: ''
+                                                                                                  status: true
+                                                                                                  conditions: {  }
+                                                                                                  weight: null
+                                                                                                  settings:
+                                                                                                    id: save_and_print
+                                                                                                    handler_id: null
+                                                                                                    label: 'Save and Print (PDF)'
+                                                                                                    notes: ''
+                                                                                                    status: true
+                                                                                                    conditions: {  }
+                                                                                                    weight: null
+                                                                                                    settings:
+                                                                                                      id: save_and_print
+                                                                                                      handler_id: null
+                                                                                                      label: 'Save and Print (PDF)'
+                                                                                                      notes: ''
+                                                                                                      status: true
+                                                                                                      conditions: {  }
+                                                                                                      weight: null
+                                                                                                      settings:
+                                                                                                        id: save_and_print
+                                                                                                        handler_id: null
+                                                                                                        label: 'Save and Print (PDF)'
+                                                                                                        notes: ''
+                                                                                                        status: true
+                                                                                                        conditions: {  }
+                                                                                                        weight: null
+                                                                                                        settings:
+                                                                                                          id: save_and_print
+                                                                                                          handler_id: null
+                                                                                                          label: 'Save and Print (PDF)'
+                                                                                                          notes: ''
+                                                                                                          status: true
+                                                                                                          conditions: {  }
+                                                                                                          weight: null
+                                                                                                          settings:
+                                                                                                            id: save_and_print
+                                                                                                            handler_id: null
+                                                                                                            label: 'Save and Print (PDF)'
+                                                                                                            notes: ''
+                                                                                                            status: true
+                                                                                                            conditions: {  }
+                                                                                                            weight: null
+                                                                                                            settings:
+                                                                                                              id: save_and_print
+                                                                                                              handler_id: null
+                                                                                                              label: 'Save and Print (PDF)'
+                                                                                                              notes: ''
+                                                                                                              status: true
+                                                                                                              conditions: {  }
+                                                                                                              weight: null
+                                                                                                              settings:
+                                                                                                                id: save_and_print
+                                                                                                                handler_id: null
+                                                                                                                label: 'Save and Print (PDF)'
+                                                                                                                notes: ''
+                                                                                                                status: true
+                                                                                                                conditions: {  }
+                                                                                                                weight: null
+                                                                                                                settings:
+                                                                                                                  id: save_and_print
+                                                                                                                  handler_id: null
+                                                                                                                  label: 'Save and Print (PDF)'
+                                                                                                                  notes: ''
+                                                                                                                  status: true
+                                                                                                                  conditions: {  }
+                                                                                                                  weight: null
+                                                                                                                  settings: {  }
 variants: {  }
