@@ -1,0 +1,13 @@
+uuid: c41268e3-8ac3-4ca1-937c-87b9cbfc6ab2
+langcode: en
+status: true
+dependencies:
+  theme:
+    - citizen_dart
+  menu:
+    - mgc-main
+id: mgc-main__citizen_dart
+menu: mgc-main
+theme: citizen_dart
+block_config: '{"animation":"none","duration":400,"delay":200,"style":"","auto-arrow":"1","always-show-submenu":"1","number-columns":null}'
+menu_config: '{"menu_link_content:53f89080-7d4c-46e1-982d-0155ac663e41":{"rows_content":[],"submenu_config":{"width":"","class":"","group":"0"},"item_config":{"class":"","xicon":"","caption":"","alignsub":"","group":"0","hidewcol":"0","hidesub":"0","label":""}}}'
