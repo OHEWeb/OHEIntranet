@@ -219,5 +219,5 @@ function citizen_forms_reset_handler(array &$form, FormStateInterface $form_stat
   $form_state->setRebuild(FALSE);
 
   // Redirect to the selection page.
-  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
+//  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
 }
