@@ -85,7 +85,7 @@
           <div class="field-multi-item">
         {%- endif -%}
         {% block fieldLabel %}
-          {%- if label_display != inline -%}
+          {%- if label_display != 'inline' -%}
             {%- for item in items -%}
               <div{{- item.attributes -}}>
                 {{- item.content -}}
