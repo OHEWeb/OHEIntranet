@@ -1,0 +1,41 @@
+uuid: f51ae097-7f03-443a-8442-18d1f9b8df3d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.gallery_item.field_caption
+    - field.field.paragraph.gallery_item.field_image
+    - image.style.paragraph_preview
+    - paragraphs.paragraphs_type.gallery_item
+  module:
+    - layout_builder
+    - lazy
+    - media
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.gallery_item.preview
+targetEntityType: paragraph
+bundle: gallery_item
+mode: preview
+content:
+  field_image:
+    type: media_thumbnail
+    label: inline
+    settings:
+      image_link: ''
+      image_style: paragraph_preview
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      lazy:
+        lazy_image: '0'
+        placeholder_style: ''
+        data_uri: false
+    weight: 0
+    region: content
+hidden:
+  field_caption: true
+  search_api_excerpt: true

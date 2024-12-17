@@ -1,0 +1,10 @@
+{#
+/**
+ * Renders a container to insert Alerts into via AJAX. This behavior is set by
+ * citizen_custom/src/Plugin/Block/AlertsBlock.php, and the contents rendered by
+ * citizen_custom/templates/alerts-ajax.html.twig.
+ */
+#}
+
+{{ attach_library('citizen_custom/ajax-alerts') }}
+<div class="block-alerts"></div>

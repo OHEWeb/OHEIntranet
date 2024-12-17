@@ -1,0 +1,124 @@
+uuid: b45ff6dc-5b0c-479c-bc8c-c0564598305c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_leadin_portals
+    - paragraphs.paragraphs_type.portal
+    - paragraphs.paragraphs_type.section_leadin
+  module:
+    - entity_reference_revisions
+id: paragraph.section_leadin.field_leadin_portals
+field_name: field_leadin_portals
+entity_type: paragraph
+bundle: section_leadin
+label: Portals
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      portal: portal
+    negate: 0
+    target_bundles_drag_drop:
+      accordion_item:
+        weight: 34
+        enabled: false
+      accordions:
+        weight: 33
+        enabled: false
+      block_placer:
+        weight: 35
+        enabled: false
+      button:
+        weight: 36
+        enabled: false
+      callout_box:
+        weight: 37
+        enabled: false
+      contact:
+        weight: 38
+        enabled: false
+      content_placer:
+        weight: 39
+        enabled: false
+      custom_embed:
+        weight: 40
+        enabled: false
+      featured_content:
+        weight: 41
+        enabled: false
+      financial_aid_contact:
+        weight: 42
+        enabled: false
+      form_placer:
+        weight: 43
+        enabled: false
+      gallery:
+        weight: 44
+        enabled: false
+      gallery_item:
+        weight: 45
+        enabled: false
+      horizontal_rule:
+        weight: 46
+        enabled: false
+      image:
+        weight: 47
+        enabled: false
+      layout_section:
+        weight: 48
+        enabled: false
+      layout_section_simple:
+        weight: 49
+        enabled: false
+      links_files:
+        weight: 50
+        enabled: false
+      portal:
+        weight: 51
+        enabled: true
+      portals:
+        weight: 52
+        enabled: false
+      president_contact:
+        weight: 53
+        enabled: false
+      quick_action_item:
+        weight: 55
+        enabled: false
+      quick_actions:
+        weight: 54
+        enabled: false
+      quote:
+        weight: 56
+        enabled: false
+      section_leadin:
+        weight: 57
+        enabled: false
+      social_media:
+        weight: 58
+        enabled: false
+      stat_item:
+        weight: 60
+        enabled: false
+      stats:
+        weight: 59
+        enabled: false
+      student_record_contact:
+        weight: 61
+        enabled: false
+      subscribe:
+        weight: 62
+        enabled: false
+      text:
+        weight: 63
+        enabled: false
+      video:
+        weight: 64
+        enabled: false
+field_type: entity_reference_revisions

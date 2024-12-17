@@ -1,0 +1,57 @@
+uuid: 8e92ea26-1be0-467a-9602-8f7f64452d33
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.quick_actions.field_layout
+    - field.field.paragraph.quick_actions.field_quick_actions
+    - field.field.paragraph.quick_actions.field_text_plain
+    - field.field.paragraph.quick_actions.field_widget_title
+    - paragraphs.paragraphs_type.quick_actions
+  module:
+    - entity_reference_revisions
+    - layout_builder
+    - options
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.quick_actions.preview
+targetEntityType: paragraph
+bundle: quick_actions
+mode: preview
+content:
+  field_layout:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_quick_actions:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_widget_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

@@ -10,7 +10,28 @@ field_name: field_institutes_list_type
 entity_type: paragraph
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: institutes_search
+      label: 'College Search'
+    -
+      value: licensed_institutions
+      label: 'Licensed/Registered Institutions'
+    -
+      value: campus_directory
+      label: 'Title IV Schools'
+    -
+      value: scholarships_offered
+      label: 'Childcare Grant Schools'
+    -
+      value: potentially_registered_colleges
+      label: SARA
+    -
+      value: approved_degrees
+      label: SELF
+    -
+      value: closed
+      label: Closed
   allowed_values_function: ''
 module: options
 locked: false

@@ -2,29 +2,25 @@
 
   Drupal.behaviors.sectionMenu = {
     attach: function (context) {
-      once('section-menu', '#block-section-menu', context).forEach(sectionMenu => {
-        const sectionMenuWrapper = sectionMenu.querySelector('#section-menu-wrapper');
+      once('section-menu', '.section-menu', context).forEach(sectionMenu => {
+        const sectionMenuWrapper = sectionMenu.querySelector('.section-menu-wrapper');
         const menuNavigation = sectionMenu.querySelector(".menu-main-navigation");
 
         sectionMenu.querySelector('.section-menu-toggle').addEventListener('click', event => {
           event.preventDefault();
-          // Only allow the menu to be expanded or collapsed when at mobile
-          // sizes.
-          if (window.outerWidth < 980) {
-            if (event.target.classList.contains('active-nav')) {
-              event.target.setAttribute('aria-expanded', false);
-              event.target.classList.remove('active-nav');
-              event.target.querySelector('.material-icons').innerHTML = 'menu';
-              menuNavigation.classList.remove('accordion-open');
-              slideUp(sectionMenuWrapper, 200);
-            }
-            else {
-              event.target.setAttribute('aria-expanded', true);
-              event.target.classList.add('active-nav');
-              event.target.querySelector('.material-icons').innerHTML = 'close';
-              menuNavigation.classList.add('accordion-open');
-              slideDown(sectionMenuWrapper, 200);
-            }
+          if (event.target.classList.contains('active-nav')) {
+            event.target.setAttribute('aria-expanded', false);
+            event.target.classList.remove('active-nav');
+            event.target.querySelector('.material-icons').innerHTML = 'menu';
+            menuNavigation.classList.remove('accordion-open');
+            slideUp(sectionMenuWrapper, 200);
+          }
+          else {
+            event.target.setAttribute('aria-expanded', true);
+            event.target.classList.add('active-nav');
+            event.target.querySelector('.material-icons').innerHTML = 'close';
+            menuNavigation.classList.add('accordion-open');
+            slideDown(sectionMenuWrapper, 200);
           }
         });
 
@@ -32,7 +28,7 @@
 
         // Must wait for document loading to be complete to come after theme.
         window.onload = () => {
-          context.querySelectorAll('#section-menu-wrapper ul li').forEach(menuList => {
+          context.querySelectorAll('.section-menu-wrapper ul li').forEach(menuList => {
             // Find nested lists and set their parents and expanders.
             const childList = menuList.querySelector("ul");
             if (childList && !menuList.querySelector(".expander")) {
@@ -71,7 +67,7 @@
               const activeList = activeItem.parentNode.querySelector("ul");
               if (activeList) {
                 slideDown(activeList, 200);
-                parentsUntil(activeList, '#section-menu-wrapper > ul', (element) => {
+                parentsUntil(activeList, '.section-menu-wrapper > ul', (element) => {
                   element.classList.add('active-trail', 'expanded');
                   const parentExpander = element.querySelector(":scope > .expander");
                   const parentList = element.querySelector(':scope > li > ul');

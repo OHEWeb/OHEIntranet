@@ -18,11 +18,6 @@ image_style_mappings:
   -
     image_mapping_type: image_style
     image_mapping: medium_non_crop
-    breakpoint_id: citizen_dart.desk
-    multiplier: 1x
-  -
-    image_mapping_type: image_style
-    image_mapping: medium_non_crop
     breakpoint_id: citizen_dart.tab
     multiplier: 1x
   -

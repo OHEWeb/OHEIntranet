@@ -1,0 +1,36 @@
+uuid: 016f4991-2d3a-4b50-950f-c5bad54893a5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.callout_box.field_button
+    - field.field.paragraph.callout_box.field_callout_text
+    - paragraphs.paragraphs_type.callout_box
+  module:
+    - layout_builder
+    - link
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.callout_box.preview
+targetEntityType: paragraph
+bundle: callout_box
+mode: preview
+content:
+  field_button:
+    type: link
+    label: inline
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_callout_text: true
+  search_api_excerpt: true

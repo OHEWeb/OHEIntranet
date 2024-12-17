@@ -12,11 +12,14 @@ dependencies:
     - field.field.node.event.field_microsite
     - field.field.node.event.field_paragraphs
     - node.type.event
+    - workflows.workflow.editorial
   module:
     - address
     - allowed_formats
+    - content_moderation
     - field_group
     - layout_paragraphs
+    - path
     - smart_date
     - smart_date_recur
     - text
@@ -83,7 +86,7 @@ content:
         120|2 hours
         custom
       show_extra: false
-      hide_date: true
+      hide_date: false
       allday: true
       remove_seconds: false
       duration_overlay: true
@@ -99,12 +102,6 @@ content:
           WEEKLY: WEEKLY
           MONTHLY: MONTHLY
           YEARLY: YEARLY
-  field_list_widget:
-    type: options_select
-    weight: 8
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_meta_description:
     type: string_textarea
     weight: 2
@@ -128,12 +125,24 @@ content:
       preview_view_mode: preview
       form_display_mode: default
       nesting_depth: 0
-      require_layouts: 0
+      require_layouts: 1
       empty_message: ''
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 9
+    region: content
+    settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 9
+    weight: 8
     region: content
     settings:
       display_label: true
@@ -148,8 +157,8 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_list_widget: true
   langcode: true
-  path: true
   promote: true
   sticky: true
   uid: true

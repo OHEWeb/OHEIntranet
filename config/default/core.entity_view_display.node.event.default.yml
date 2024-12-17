@@ -44,21 +44,15 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          89d2fcfa-774d-44af-992c-a3e0fac1cfc0:
-            uuid: 89d2fcfa-774d-44af-992c-a3e0fac1cfc0
+          f738f411-ad5c-40a1-8204-0480f7ff3a75:
+            uuid: f738f411-ad5c-40a1-8204-0480f7ff3a75
             region: content
             configuration:
-              id: 'field_block:node:event:field_microsite'
+              id: 'extra_field_block:node:event:content_moderation_control'
               label_display: '0'
               context_mapping:
                 entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 4
+            weight: 5
             additional: {  }
         third_party_settings: {  }
       -
@@ -138,21 +132,6 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 1
             additional: {  }
-          ccb8469a-c624-4574-8866-98d97d35b8f7:
-            uuid: ccb8469a-c624-4574-8866-98d97d35b8f7
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_address'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: address_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
@@ -165,15 +144,17 @@ third_party_settings:
             region: content
             configuration:
               id: 'field_block:node:event:field_paragraphs'
+              label: Sections
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
+                type: layout_paragraphs
+                label: hidden
                 settings:
                   view_mode: default
-                  link: ''
                 third_party_settings: {  }
             weight: 0
             additional: {  }
@@ -183,6 +164,11 @@ targetEntityType: node
 bundle: event
 mode: default
 content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
   field_address:
     type: address_default
     label: above

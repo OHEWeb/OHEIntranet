@@ -36,14 +36,13 @@
 
 {% set attributes = attributes|without('role', 'aria-labelledby', 'id') %}
 
-<nav aria-label="{{ "Section Menu"|t }}" id="block-section-menu"{{ attributes }} class="block--system-menu section-menu">
+<nav aria-label="{{ "Section Menu"|t }}" {{ attributes.addClass("block--system-menu section-menu") }}>
   {{ title_prefix }}
-  <h2 id="section-menu-title" class="block-title{% if not configuration.label_display %} visually-hidden{% endif %}"><a href="#" class="section-menu-toggle" aria-label="{{ "Mobile Section Menu Toggle"|t }}"><span class="material-icons">menu</span>{{ configuration.label }}</a></h2>
+  <h2 class="section-menu-title block-title{% if not configuration.label_display %} visually-hidden{% endif %}"><a href="#" class="section-menu-toggle" aria-label="{{ "Mobile Section Menu Toggle"|t }}"><span class="material-icons">menu</span>{{ configuration.label }}</a></h2>
   {{ title_suffix }}
-  <div id="section-menu-wrapper">
+  <div class="section-menu-wrapper">
     {% block sectionMenu %}
       {{ content }}
     {% endblock %}
   </div>
 </nav>
-

@@ -1,0 +1,8 @@
+uuid: 304a031e-4d08-4331-b55d-3b299796e87e
+langcode: en
+status: true
+dependencies: {  }
+id: self-main
+label: 'SELF Main'
+description: 'Main menu links for the SELF microsite.'
+locked: false

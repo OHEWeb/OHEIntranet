@@ -1,0 +1,28 @@
+uuid: 46ee9c68-fc56-4b58-9726-197c6c284ba7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date
+    - node.type.alert
+  module:
+    - smart_date
+id: node.alert.field_date
+field_name: field_date
+entity_type: node
+bundle: alert
+label: 'Display Range'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    default_duration: 60
+    default_duration_increments: "30\r\n60|1 hour\r\n90\r\n120|2 hours\r\ncustom"
+    default_date_type: ''
+    default_date: ''
+    min: ''
+    max: ''
+default_value_callback: ''
+settings: {  }
+field_type: smartdate

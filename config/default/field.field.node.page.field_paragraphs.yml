@@ -6,14 +6,24 @@ dependencies:
     - field.storage.node.field_paragraphs
     - node.type.page
     - paragraphs.paragraphs_type.accordions
+    - paragraphs.paragraphs_type.block_placer
+    - paragraphs.paragraphs_type.button
+    - paragraphs.paragraphs_type.callout_box
+    - paragraphs.paragraphs_type.contact
+    - paragraphs.paragraphs_type.content_placer
     - paragraphs.paragraphs_type.custom_embed
+    - paragraphs.paragraphs_type.featured_content
     - paragraphs.paragraphs_type.form_placer
     - paragraphs.paragraphs_type.gallery
     - paragraphs.paragraphs_type.horizontal_rule
     - paragraphs.paragraphs_type.image
     - paragraphs.paragraphs_type.layout_section_simple
     - paragraphs.paragraphs_type.links_files
+    - paragraphs.paragraphs_type.portals
+    - paragraphs.paragraphs_type.quick_actions
     - paragraphs.paragraphs_type.quote
+    - paragraphs.paragraphs_type.social_media
+    - paragraphs.paragraphs_type.stats
     - paragraphs.paragraphs_type.text
     - paragraphs.paragraphs_type.video
   module:
@@ -34,74 +44,123 @@ settings:
   handler: 'default:paragraph'
   handler_settings:
     target_bundles:
+      layout_section_simple: layout_section_simple
       accordions: accordions
+      block_placer: block_placer
+      button: button
+      callout_box: callout_box
+      contact: contact
+      content_placer: content_placer
       custom_embed: custom_embed
       form_placer: form_placer
+      featured_content: featured_content
       gallery: gallery
       horizontal_rule: horizontal_rule
       image: image
       links_files: links_files
+      portals: portals
+      quick_actions: quick_actions
       quote: quote
+      social_media: social_media
+      stats: stats
       text: text
       video: video
-      layout_section_simple: layout_section_simple
     negate: 0
     target_bundles_drag_drop:
       accordion_item:
-        weight: -38
+        weight: -63
         enabled: false
       accordions:
-        weight: -39
+        weight: -64
         enabled: true
       block_placer:
-        weight: -36
-        enabled: false
-      content_placer:
-        weight: -27
-        enabled: false
-      custom_embed:
-        weight: -37
+        weight: -62
         enabled: true
+      button:
+        weight: -61
+        enabled: true
+      callout_box:
+        weight: -60
+        enabled: true
+      contact:
+        weight: -59
+        enabled: true
+      content_placer:
+        weight: -58
+        enabled: true
+      custom_embed:
+        weight: -57
+        enabled: true
+      featured_content:
+        weight: -55
+        enabled: true
+      financial_aid_contact:
+        weight: -40
+        enabled: false
       form_placer:
-        weight: -35
+        weight: -56
         enabled: true
       gallery:
-        weight: -34
+        weight: -54
         enabled: true
       gallery_item:
-        weight: -26
+        weight: -43
         enabled: false
       horizontal_rule:
-        weight: -33
+        weight: -53
         enabled: true
       image:
-        weight: -32
+        weight: -52
         enabled: true
       layout_section:
-        weight: -25
+        weight: -42
         enabled: false
       layout_section_simple:
-        weight: -24
+        weight: -65
         enabled: true
-      layout_section_single:
-        weight: -23
-        enabled: false
       links_files:
-        weight: -31
+        weight: -51
         enabled: true
       portal:
-        weight: -22
+        weight: -41
         enabled: false
       portals:
-        weight: -21
-        enabled: false
-      quote:
-        weight: -30
+        weight: -50
         enabled: true
+      president_contact:
+        weight: -39
+        enabled: false
+      quick_action_item:
+        weight: -38
+        enabled: false
+      quick_actions:
+        weight: -49
+        enabled: true
+      quote:
+        weight: -48
+        enabled: true
+      section_leadin:
+        weight: -37
+        enabled: false
+      social_media:
+        weight: -47
+        enabled: true
+      stat_item:
+        weight: -36
+        enabled: false
+      stats:
+        weight: -46
+        enabled: true
+      student_record_contact:
+        weight: -35
+        enabled: false
+      subscribe:
+        weight: -34
+        enabled: false
       text:
-        weight: -29
+        weight: -45
         enabled: true
       video:
-        weight: -28
+        weight: -44
         enabled: true
 field_type: entity_reference_revisions

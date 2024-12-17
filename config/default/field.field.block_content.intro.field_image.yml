@@ -11,7 +11,7 @@ field_name: field_image
 entity_type: block_content
 bundle: intro
 label: Image
-description: ''
+description: '<strong>Optimal image size:</strong> 1200x1008px'
 required: true
 translatable: false
 default_value: {  }
@@ -21,4 +21,9 @@ settings:
   handler_settings:
     target_bundles:
       image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
 field_type: entity_reference

@@ -10,7 +10,13 @@ field_name: field_leadin_type
 entity_type: paragraph
 type: list_string
 settings:
-  allowed_values: {  }
+  allowed_values:
+    -
+      value: quick_actions
+      label: 'Quick Actions'
+    -
+      value: portals
+      label: Portals
   allowed_values_function: ''
 module: options
 locked: false

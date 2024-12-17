@@ -22,7 +22,7 @@ mode: preview
 content:
   field_quote:
     type: basic_string
-    label: hidden
+    label: inline
     settings: {  }
     third_party_settings: {  }
     weight: 0

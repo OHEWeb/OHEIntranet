@@ -1,0 +1,8 @@
+uuid: 3df867bc-f4d5-46b6-aedc-24e4265d57c0
+langcode: en
+status: true
+dependencies: {  }
+id: node__alert
+label: 'Content: Alert'
+tags:
+  robots: 'noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate'

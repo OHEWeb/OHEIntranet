@@ -15,11 +15,6 @@ image_style_mappings:
   -
     image_mapping_type: image_style
     image_mapping: 360x360
-    breakpoint_id: citizen_dart.desk
-    multiplier: 1x
-  -
-    image_mapping_type: image_style
-    image_mapping: 360x360
     breakpoint_id: citizen_dart.mobile
     multiplier: 1x
   -

@@ -183,7 +183,11 @@
         "patchLevel": {
             "drupal/core": "-p2"
         },
-        "patches": {}
+        "patches": {
+          "drupal/core": {
+            "Media library won't allow media in two fields with the same name on nodes": "https://www.drupal.org/files/issues/2023-02-28/3345064.patch"
+          }
+        }
     },
     "repositories": [
         {

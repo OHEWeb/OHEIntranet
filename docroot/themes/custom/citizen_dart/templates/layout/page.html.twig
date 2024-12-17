@@ -45,6 +45,9 @@
 #}
 
 <div class="layout-container">
+  {% block pageAlerts %}
+    {{ page.alerts }}
+  {% endblock %}
 	{% block pageHeader %}
 		<header role="banner" class="site-header">
 			<a href="#main-navigation" class="visually-hidden focusable">

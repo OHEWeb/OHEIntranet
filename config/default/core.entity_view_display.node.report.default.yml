@@ -155,6 +155,16 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 7
             additional: {  }
+          4d4573f4-400e-40e7-b22d-c5c7f57dd162:
+            uuid: 4d4573f4-400e-40e7-b22d-c5c7f57dd162
+            region: content
+            configuration:
+              id: 'extra_field_block:node:report:content_moderation_control'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 8
+            additional: {  }
         third_party_settings: {  }
 id: node.report.default
 targetEntityType: node
@@ -167,6 +177,11 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 4
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   field_meta_description:
     type: basic_string

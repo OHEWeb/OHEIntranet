@@ -22,7 +22,7 @@ mode: preview
 content:
   field_block:
     type: entity_reference_label
-    label: hidden
+    label: inline
     settings:
       link: false
     third_party_settings: {  }

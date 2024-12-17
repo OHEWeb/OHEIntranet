@@ -23,7 +23,7 @@ mode: preview
 content:
   field_widget_title:
     type: string
-    label: hidden
+    label: inline
     settings:
       link_to_entity: false
     third_party_settings: {  }

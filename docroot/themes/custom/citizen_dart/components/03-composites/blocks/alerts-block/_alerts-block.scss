@@ -1,0 +1,16 @@
+/* =================
+   ALERTS BLOCK
+=================== */
+@use '../../../00-base' as *;
+
+.block-alerts {
+  .alert-container {
+    max-height: 200px;
+    opacity: 1;
+    transition:  opacity 200ms ease-in-out, max-height 200ms ease-in-out 200ms;
+    &.hide {
+      max-height: 0;
+      opacity: 0;
+    }
+  }
+}

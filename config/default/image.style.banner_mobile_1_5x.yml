@@ -16,7 +16,7 @@ effects:
     weight: 1
     data:
       width: 600
-      height: 450
+      height: 1080
       crop_type: focal_point
   b8506c35-06e1-43c4-9330-25ee8d59cc4c:
     uuid: b8506c35-06e1-43c4-9330-25ee8d59cc4c

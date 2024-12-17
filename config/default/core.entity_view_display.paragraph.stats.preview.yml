@@ -1,0 +1,42 @@
+uuid: ce091644-1a6d-4339-8d1f-bc9411f05aa8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.stats.field_button
+    - field.field.paragraph.stats.field_stats
+    - field.field.paragraph.stats.field_widget_title
+    - paragraphs.paragraphs_type.stats
+  module:
+    - entity_reference_revisions
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.stats.preview
+targetEntityType: paragraph
+bundle: stats
+mode: preview
+content:
+  field_stats:
+    type: entity_reference_revisions_entity_view
+    label: inline
+    settings:
+      view_mode: preview
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_widget_title:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_button: true
+  search_api_excerpt: true

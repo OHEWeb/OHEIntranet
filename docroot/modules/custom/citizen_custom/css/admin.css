@@ -136,12 +136,28 @@ button.disabled:hover {
   background-image: url('../icons/paragraphs/block-placer.svg');
 }
 
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-button>a:before {
+  background-image: url('../icons/paragraphs/button.svg');
+}
+
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-callout_box>a:before {
+  background-image: url('../icons/paragraphs/callout-box.svg');
+}
+
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-contact>a:before {
+  background-image: url('../icons/paragraphs/contact.svg');
+}
+
 .lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-content_placer>a:before {
   background-image: url('../icons/paragraphs/content-placer.svg');
 }
 
 .lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-custom_embed>a:before {
   background-image: url('../icons/paragraphs/custom-embed.svg');
+}
+
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-featured_content>a:before {
+  background-image: url('../icons/paragraphs/featured-content.svg');
 }
 
 .lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-form_placer>a:before {
@@ -172,8 +188,28 @@ button.disabled:hover {
   background-image: url('../icons/paragraphs/portals.svg');
 }
 
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-quick_actions>a:before {
+  background-image: url('../icons/paragraphs/quick-actions.svg');
+}
+
 .lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-quote>a:before {
   background-image: url('../icons/paragraphs/quote.svg');
+}
+
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-section_leadin>a:before {
+  background-image: url('../icons/paragraphs/section-leadin.svg');
+}
+
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-social_media>a:before {
+  background-image: url('../icons/paragraphs/social-media.svg');
+}
+
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-stats>a:before {
+  background-image: url('../icons/paragraphs/stats.svg');
+}
+
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-subscribe>a:before {
+  background-image: url('../icons/paragraphs/subscribe.svg');
 }
 
 .lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-text>a:before {
@@ -190,6 +226,10 @@ button.disabled:hover {
   min-height: 30px;
   border: 1px solid #000;
   border-radius: 5px;
+}
+
+.layout-paragraphs-component-form[data-drupal-selector=edit-layout-paragraphs-component-form-contact] .form-item--field-address-0-address-country-code {
+  display: none;
 }
 
 .paragraph--type--layout-section.paragraph--view-mode--preview .js-lpb-component.paragraph--view-mode--preview .field a {
