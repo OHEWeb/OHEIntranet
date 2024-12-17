@@ -1,5 +1,7 @@
 _core:
   default_config_hash: 4JgD6tv0zwCdtLA1bu0gbOWgnAtZGUIxAOb_Hvh-Nmg
+mode: simple
 ignored_config_entities:
-  - 'webform.webform.*'
   - geolocation_google_maps.settings
+  - 'webform.webform.*'
+  - ~webform.webform.end_of_year_return

@@ -17,6 +17,7 @@
         "bower-asset/lazysizes": "^5.1",
         "composer/installers": "^2.1",
         "cweagans/composer-patches": "^1.6",
+        "dompdf/dompdf": "^3.0",
         "drupal/addanother": "^1.0",
         "drupal/address": "^2.0",
         "drupal/admin_toolbar": "^3.0",
@@ -43,6 +44,7 @@
         "drupal/easy_breadcrumb": "^2.0",
         "drupal/embed": "^1.6",
         "drupal/entity": "^1.1",
+        "drupal/entity_print": "^2.15",
         "drupal/entity_reference_revisions": "^1.8",
         "drupal/entity_usage": "^2.0@beta",
         "drupal/extlink": "^2.0",
@@ -86,7 +88,9 @@
         "drush-ops/behat-drush-endpoint": "^9.4",
         "drush/drush": "^12",
         "justinrainbow/json-schema": "^6.0",
-        "oomphinc/composer-installers-extender": "^2.0"
+        "mikehaertl/phpwkhtmltopdf": "~2.1",
+        "oomphinc/composer-installers-extender": "^2.0",
+        "tecnickcom/tcpdf": "~6"
     },
     "require-dev": {
         "acquia/coding-standards": "^3.0.0",

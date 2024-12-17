@@ -1,0 +1,14 @@
+uuid: ad700dd1-2091-4a3d-b18b-4c7091be54b1
+langcode: en
+status: true
+dependencies:
+  module:
+    - entity_print
+_core:
+  default_config_hash: 6NB9jXZ4gususWz-ipY5EZ46XPzh04FnTKeMR1k9SgY
+id: webform_submission_print_download_action
+label: 'Download PDF'
+type: webform_submission
+plugin: entity_print_download_action
+configuration:
+  export_type: pdf
