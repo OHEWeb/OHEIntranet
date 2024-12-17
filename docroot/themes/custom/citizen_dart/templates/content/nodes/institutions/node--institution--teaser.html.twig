@@ -75,5 +75,22 @@
 
 {% block nodeMeta %}
 {% endblock %}
-{% block nodeDate %}
+
+{% block node %}
+  <div class="teaser-left">
+    <h2{{ title_attributes.addClass("node-field-title") }}>
+      <a href="{{- url -}}" rel="bookmark">{{- label.0['#context'].value -}}</a>
+    </h2>
+    {% if content.field_address.0.locality['#value'] and content.field_address.0.administrative_area['#value'] %}
+      <div class="field field-address address">
+        <div class="address-wrapper">
+          {{ content.field_address.0.locality['#value'] }}, {{ content.field_address.0.administrative_area['#value'] }}
+        </div>
+      </div>
+    {% endif %}
+    {{- content|without("field_logo", "field_address") -}}
+  </div>
+  <div class="teaser-right">
+    {{- content.field_logo -}}
+  </div>
 {% endblock %}

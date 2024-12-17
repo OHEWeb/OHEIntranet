@@ -83,6 +83,9 @@ content:
     region: content
 hidden:
   content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_apply: true
   field_area_study: true
   field_award_levels: true
@@ -92,11 +95,13 @@ hidden:
   field_college_navigator: true
   field_county: true
   field_evening_weekend: true
+  field_fice_code: true
   field_financial_aid: true
   field_geographic_setting: true
   field_has_online_courses: true
   field_housing: true
   field_image: true
+  field_include_in_fa_forms: true
   field_is_title_iv: true
   field_iseek_code: true
   field_licensor: true

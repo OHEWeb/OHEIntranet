@@ -720,40 +720,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 2
             additional: {  }
-          22133b39-9219-469c-8a0c-144de618688a:
-            uuid: 22133b39-9219-469c-8a0c-144de618688a
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_fice_code'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: string
-                label: above
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 34
-            additional: {  }
-          1c610158-cd71-411d-bd8e-a520362a6851:
-            uuid: 1c610158-cd71-411d-bd8e-a520362a6851
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_include_in_fa_forms'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 35
-            additional: {  }
         third_party_settings: {  }
 id: node.institution.default
 targetEntityType: node

@@ -4,7 +4,7 @@
 
 @use '../../../00-base' as *;
 
-.node-institution {
+.node-institution.node-full {
 
   #node-section-1 {
     @include auto;
@@ -40,4 +40,17 @@
     columns: 2;
   }
 
+}
+
+.node-institution.node-teaser,
+.node-institution.node-listing {
+  @include auto;
+  border-top: 1px solid $horizontalRule;
+  max-width: $textMax;
+  padding: 3rem 0;
+
+  .main-node-content {
+    @include safeFlex(row, wrap, justify, center);
+    width: 100%;
+  }
 }
