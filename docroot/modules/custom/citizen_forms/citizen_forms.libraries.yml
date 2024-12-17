@@ -1,0 +1,11 @@
+citizen_forms:
+  version: 1.x
+  js:
+    js/citizen_forms.js: {}
+  css:
+    theme:
+      css/reset_button.css: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+

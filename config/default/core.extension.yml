@@ -12,6 +12,7 @@ module:
   block_content: 0
   breakpoint: 0
   citizen_custom: 0
+  citizen_forms: 0
   ckeditor5: 0
   ckeditor5_fullscreen: 0
   ckeditor5_paste_filter: 0
@@ -30,6 +31,7 @@ module:
   editor: 0
   embed: 0
   entity: 0
+  entity_print: 0
   entity_reference_revisions: 0
   entity_usage: 0
   field: 0
@@ -101,6 +103,7 @@ module:
   views_ui: 0
   viewsreference: 0
   webform: 0
+  webform_entity_print: 0
   webform_ui: 0
   workflows: 0
   extlink: 1

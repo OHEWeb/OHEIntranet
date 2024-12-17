@@ -13,11 +13,13 @@ dependencies:
     - field.field.node.institution.field_college_navigator
     - field.field.node.institution.field_county
     - field.field.node.institution.field_evening_weekend
+    - field.field.node.institution.field_fice_code
     - field.field.node.institution.field_financial_aid
     - field.field.node.institution.field_geographic_setting
     - field.field.node.institution.field_has_online_courses
     - field.field.node.institution.field_housing
     - field.field.node.institution.field_image
+    - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
     - field.field.node.institution.field_licensor
@@ -718,6 +720,40 @@ third_party_settings:
               context_mapping: {  }
             weight: 2
             additional: {  }
+          22133b39-9219-469c-8a0c-144de618688a:
+            uuid: 22133b39-9219-469c-8a0c-144de618688a
+            region: content
+            configuration:
+              id: 'field_block:node:institution:field_fice_code'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: string
+                label: above
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 34
+            additional: {  }
+          1c610158-cd71-411d-bd8e-a520362a6851:
+            uuid: 1c610158-cd71-411d-bd8e-a520362a6851
+            region: content
+            configuration:
+              id: 'field_block:node:institution:field_include_in_fa_forms'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: boolean
+                label: above
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 35
+            additional: {  }
         third_party_settings: {  }
 id: node.institution.default
 targetEntityType: node
@@ -822,6 +858,14 @@ content:
     third_party_settings: {  }
     weight: 39
     region: content
+  field_fice_code:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
   field_financial_aid:
     type: entity_reference_revisions_entity_view
     label: above
@@ -865,6 +909,16 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_include_in_fa_forms:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 103
     region: content
   field_is_title_iv:
     type: boolean
@@ -1046,5 +1100,8 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   langcode: true
   search_api_excerpt: true

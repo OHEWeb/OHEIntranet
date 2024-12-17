@@ -1,0 +1,23 @@
+uuid: fa6297a0-b89f-4fa0-96d6-3aba39b59528
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_include_in_fa_forms
+    - node.type.financial_program
+id: node.financial_program.field_include_in_fa_forms
+field_name: field_include_in_fa_forms
+entity_type: node
+bundle: financial_program
+label: 'Include in FA Forms'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

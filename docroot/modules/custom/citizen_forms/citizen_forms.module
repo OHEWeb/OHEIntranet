@@ -1,0 +1,223 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\webform\WebformSubmissionInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function citizen_forms_theme($existing, $type, $theme, $path) {
+  return [
+    'entity_print__webform_submission__end_of_year_return' => [
+      'path' => $path . '/templates',
+      'template' => 'entity-print--webform-submission--end-of-year-return',
+      'variables' => [
+        'title' => '',
+        'content' => NULL,
+        'entity_print_css' => NULL,
+      ],
+    ],
+    'webform_submission_data__end_of_year_return' => [
+      'path' => $path . '/templates',
+      'template' => 'webform-submission-data--end-of-year-return',
+      'variables' => [
+        'data' => [],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function citizen_forms_preprocess_webform_submission_data__end_of_year_return(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  $variables['webform_submission'] = $variables['elements']['#webform_submission'];
+  if ($variables['webform_submission'] instanceof WebformSubmissionInterface) {
+    $variables['webform'] = $variables['webform_submission']->getWebform();
+    $variables['data'] = $variables["webform_submission"]->getData();
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id): void {
+  // Define webforms targeted
+  $target_webforms = [
+    'webform_submission_end_of_year_return_add_form',
+    'webform_submission_student_refund_add_form',
+  ];
+
+  if (in_array($form_id, $target_webforms)) {
+    // Update the form fields dynamically.
+    citizen_forms_update_school_name_options($form);
+    citizen_forms_update_aid_program_options($form);
+    citizen_forms_update_academic_year_options($form);
+
+    // Update the "Save and Print (PDF)" button behavior.
+    $form["actions"]["submit"]["#submit"][2] = "::rebuild";
+
+    // Add the hidden field for PDF download URL.
+    citizen_forms_add_pdf_download_url($form, $form_state);
+
+    // Attach JavaScript library.
+    $form['#attached']['library'][] = 'citizen_forms/citizen_forms';
+
+    // Group Save and Save and Print (PDF) buttons together.
+    citizen_forms_group_action_buttons($form);
+
+    // Add the Reset button.
+    $form['actions']['reset'] = [
+      '#type' => 'submit',
+      '#value' => t('Reset'),
+      '#button_type' => 'secondary',
+      '#submit' => ['citizen_forms_reset_handler'],
+    ];
+  }
+}
+
+/**
+ * Updates the options for the school_name dropdown.
+ */
+function citizen_forms_update_school_name_options(&$form): void {
+  $query = \Drupal::entityTypeManager()
+    ->getStorage('node')
+    ->getQuery()
+    ->condition('type', 'institution')
+    ->condition('status', 1)
+    ->condition('field_include_in_fa_forms', 1)
+    ->sort('title', 'ASC')
+    ->accessCheck(TRUE);
+
+  $nids = $query->execute();
+  $school_options = [];
+
+  if (!empty($nids)) {
+    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    foreach ($nodes as $node) {
+      $school_options[$node->getTitle()] = $node->getTitle();
+    }
+  }
+
+  if (isset($form['elements']['school_name'])) {
+    $form['elements']['school_name']['#options'] = $school_options;
+  }
+}
+
+/**
+ * Updates the options for the aid_program dropdown.
+ */
+function citizen_forms_update_aid_program_options(&$form): void {
+  $query = \Drupal::entityTypeManager()
+    ->getStorage('node')
+    ->getQuery()
+    ->condition('type', 'financial_program')
+    ->condition('status', 1)
+    ->condition('field_include_in_fa_forms', 1)
+    ->sort('title', 'ASC')
+    ->accessCheck(TRUE);
+
+  $nids = $query->execute();
+  $aid_program_options = [];
+
+  if (!empty($nids)) {
+    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    foreach ($nodes as $node) {
+      $title = $node->getTitle();
+      $aid_program_options[$title] = $title;
+    }
+  }
+
+  if (isset($form['elements']['aid_program'])) {
+    $form['elements']['aid_program']['#options'] = $aid_program_options;
+  }
+}
+
+/**
+ * Updates the options for the academic_year dropdown dynamically.
+ */
+function citizen_forms_update_academic_year_options(&$form): void {
+  $current_date = new \DateTime();
+  $current_year = (int) $current_date->format('Y');
+  $current_month = (int) $current_date->format('n');
+
+  $start_year = $current_month >= 7 ? $current_year : $current_year - 1;
+  $academic_years = [];
+
+  for ($i = 3; $i >= 0; $i--) {
+    $start = $start_year - $i;
+    $end = $start + 1;
+    $academic_years["{$start}-{$end}"] = "{$start}-{$end}";
+  }
+
+  if (isset($form['elements']['academic_year'])) {
+    $form['elements']['academic_year']['#options'] = $academic_years;
+  }
+}
+
+/**
+ * Adds a hidden field for the PDF download URL.
+ */
+function citizen_forms_add_pdf_download_url(&$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  if (!isset($form['elements']['pdf_download_url'])) {
+    $form['elements']['pdf_download_url'] = [
+      '#type' => 'hidden',
+      '#value' => $form_state->get('pdf_download_url') ?? '',
+    ];
+  }
+
+  $submission = $form_state->getFormObject()->getEntity();
+  if ($submission) {
+    $submission_id = $submission->id();
+    if ($submission_id) {
+      $pdf_download_url = \Drupal::urlGenerator()->generateFromRoute(
+        'entity_print.view',
+        [
+          'export_type' => 'pdf',
+          'entity_type' => 'webform_submission',
+          'entity_id' => $submission_id,
+        ],
+        [
+          'query' => ['view_mode' => 'html'],
+        ]
+      );
+
+      $form['elements']['pdf_download_url']['#value'] = $pdf_download_url;
+      $form['#attached']['drupalSettings']['citizenForms']['pdfDownloadUrl'] = $pdf_download_url;
+    }
+  }
+}
+
+/**
+ * Groups the Save and Save and Print (PDF) buttons together in a row.
+ */
+function citizen_forms_group_action_buttons(&$form): void {
+  if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
+    $form['actions']['button_row'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['button-row']],
+      'draft' => $form['actions']['draft'],
+      'submit' => $form['actions']['submit'],
+    ];
+    unset($form['actions']['draft'], $form['actions']['submit']);
+  }
+}
+
+/**
+ * Custom submit handler for the Reset button.
+ */
+function citizen_forms_reset_handler(array &$form, FormStateInterface $form_state) {
+  // Clear the webform data.
+  $submission = $form_state->getFormObject()->getEntity();
+  if ($submission) {
+    $submission->delete();
+  }
+
+  $form_state->setUserInput([]);
+
+  $form_state->setRebuild(FALSE);
+
+  // Redirect to the selection page.
+//  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
+}
