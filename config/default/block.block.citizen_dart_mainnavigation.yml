@@ -22,4 +22,4 @@ visibility:
   request_path:
     id: request_path
     negate: true
-    pages: "/get-ready\r\n/get-ready/*\r\n/mgc\r\n/mgc/*\r\n/p-20\r\n/p-20/*\r\n/self-loan\r\n/self-loan/*\r\n/self-refi\r\n/self-refi/*"
+    pages: "/get-ready\r\n/get-ready/*\r\n/mgc\r\n/mgc/*\r\n/p-20\r\n/p-20/*\r\n/self-loan\r\n/self-loan/*"
