@@ -24,11 +24,11 @@ function citizen_dart_theme_suggestions_block_alter(array &$suggestions, array $
  * Implements hook_preprocess_block().
  */
 function citizen_dart_preprocess_block(&$variables) {
-  // Remove contextual links from header blocks.
   if (isset($variables['elements']['#id'])) {
     $block_id = $variables['elements']['#id'];
     $block = Block::load($block_id);
     $region = $block->getRegion();
+    // Remove contextual links from header blocks.
     if ($region == 'header') {
       if (isset($variables['elements']['#contextual_links'])) {
         unset($variables['elements']['#contextual_links']);
@@ -36,6 +36,40 @@ function citizen_dart_preprocess_block(&$variables) {
       if (isset($variables['attributes']['class'][0])) {
         unset($variables['attributes']['class'][0]);
       }
+    }
+
+    // Do custom preprocessing based on block ID.
+    switch ($block_id) {
+
+      case 'citizen_dart_branding':
+        // To keep things really simple, we're going to hard-code the tids
+        // and set the logo variable based on those, so the terms can have their
+        // names or URLs changed but this functionality will remain.
+        $microsite_terms = [
+          76 => '/themes/custom/citizen_dart/logo-get-ready.png',
+          81 => '/themes/custom/citizen_dart/logo-self-loan.png',
+          91 => '/themes/custom/citizen_dart/logo-mgc.png',
+          96 => '/themes/custom/citizen_dart/logo-p-20.png',
+        ];
+        // Get the current route and see if the entity we're on has
+        // field_microsite, then use that to set the branding vars.
+        if ($node = \Drupal::routeMatch()->getParameter('node')) {
+          $term_field = $node->get('field_microsite');
+          if ($term_field && $term_field->first()) {
+            $microsite_id = $term_field->first()->target_id;
+            if ($microsite_terms[$microsite_id] && $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($microsite_id)) {
+              // Load the term so we can get the name and URL.
+              $variables['site_logo'] = $microsite_terms[$microsite_id];
+              $variables['logo_alt'] = t("@term Home", [
+                '@term' => $term->name->value,
+              ]);
+              $variables['site_link'] = '/' . $term->field_base_url->value;
+            }
+          }
+        }
+
+        break;
+
     }
   }
 
