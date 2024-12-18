@@ -1,0 +1,25 @@
+uuid: af37375b-c3fc-4ba5-9e1c-761178610885
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - tb_megamenu
+  theme:
+    - citizen_dart
+id: citizen_dart_getreadymain
+theme: citizen_dart
+region: header
+weight: 0
+provider: null
+plugin: 'tb_megamenu_menu_block:gr-main'
+settings:
+  id: 'tb_megamenu_menu_block:gr-main'
+  label: 'Get Ready Main'
+  label_display: '0'
+  provider: tb_megamenu
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/get-ready\r\n/get-ready/*"

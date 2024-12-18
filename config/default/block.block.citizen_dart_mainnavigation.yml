@@ -1,11 +1,10 @@
-uuid: c088c3bb-bb96-4ac5-9050-f30f0c54d280
+uuid: e2b6c53f-93eb-4343-9b70-1ac4cf86fee6
 langcode: en
 status: true
 dependencies:
-  config:
-    - system.menu.main
   module:
-    - menu_block
+    - system
+    - tb_megamenu
   theme:
     - citizen_dart
 id: citizen_dart_mainnavigation
@@ -13,21 +12,14 @@ theme: citizen_dart
 region: header
 weight: -5
 provider: null
-plugin: 'menu_block:main'
+plugin: 'tb_megamenu_menu_block:main'
 settings:
-  id: 'menu_block:main'
+  id: 'tb_megamenu_menu_block:main'
   label: 'Main navigation'
   label_display: '0'
-  provider: menu_block
-  follow: false
-  follow_parent: child
-  label_link: false
-  label_type: block
-  level: 1
-  depth: 3
-  expand_all_items: true
-  parent: 'main:'
-  render_parent: false
-  suggestion: main
-  hide_on_nonactive: false
-visibility: {  }
+  provider: tb_megamenu
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: "/get-ready\r\n/get-ready/*\r\n/mgc\r\n/mgc/*\r\n/p-20\r\n/p-20/*\r\n/self-loan\r\n/self-loan/*"
