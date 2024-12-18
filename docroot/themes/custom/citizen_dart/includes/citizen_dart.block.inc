@@ -52,13 +52,13 @@ function citizen_dart_preprocess_block(&$variables) {
           96 => '/themes/custom/citizen_dart/logo-p-20.png',
         ];
         // Get the current route and see if the entity we're on has
-        // field_microsite, then use that to set the branding vars.
+        // field_microsite.
         if ($node = \Drupal::routeMatch()->getParameter('node')) {
           $term_field = $node->get('field_microsite');
           if ($term_field && $term_field->first()) {
             $microsite_id = $term_field->first()->target_id;
+            // Load the term so we can get the name and URL.
             if ($microsite_terms[$microsite_id] && $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($microsite_id)) {
-              // Load the term so we can get the name and URL.
               $variables['site_logo'] = $microsite_terms[$microsite_id];
               $variables['logo_alt'] = t("@term Home", [
                 '@term' => $term->name->value,
