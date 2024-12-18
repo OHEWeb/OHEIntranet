@@ -14,7 +14,6 @@ dependencies:
     - system.menu.mgc-main
     - system.menu.p20-main
     - system.menu.self-main
-    - system.menu.self-refi-main
   module:
     - entity_reference_revisions
     - layout_builder
@@ -185,28 +184,6 @@ third_party_settings:
               suggestion: section_menu_self
               hide_on_nonactive: true
             weight: 3
-            additional: {  }
-          4ad649fa-2ffa-4140-9961-d3d1f4592e22:
-            uuid: 4ad649fa-2ffa-4140-9961-d3d1f4592e22
-            region: second
-            configuration:
-              id: 'menu_block:self-refi-main'
-              label: 'SELF Refi Main'
-              label_display: visible
-              provider: menu_block
-              context_mapping: {  }
-              follow: true
-              follow_parent: active
-              label_link: true
-              label_type: parent
-              level: 2
-              depth: 0
-              expand_all_items: false
-              parent: 'self-refi-main:'
-              render_parent: true
-              suggestion: section_menu_self_refi
-              hide_on_nonactive: true
-            weight: 4
             additional: {  }
         third_party_settings: {  }
       -

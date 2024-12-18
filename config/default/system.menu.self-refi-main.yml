@@ -1,8 +1,0 @@
-uuid: 3c2edbe6-0fc2-428f-b523-0d9cda7a5d12
-langcode: en
-status: true
-dependencies: {  }
-id: self-refi-main
-label: 'SELF Refi Main'
-description: 'Main menu links for the SEFL Refi microsite.'
-locked: false
