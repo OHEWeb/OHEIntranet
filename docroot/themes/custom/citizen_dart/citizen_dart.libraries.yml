@@ -33,6 +33,9 @@ fonts:
 forms:
   js:
     components/01-parts/forms/forms.js: {}
+form-placer:
+  js:
+    components/03-composites/paragraphs/form-placer/form-placer.js: {}
 galleries:
   js:
     components/03-composites/paragraphs/gallery/gallery.js: {}
