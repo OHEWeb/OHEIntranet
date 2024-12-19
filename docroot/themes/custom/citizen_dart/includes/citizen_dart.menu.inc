@@ -16,7 +16,8 @@ function citizen_dart_preprocess_menu(&$variables) {
       break;
 
     case 'secondary':
-      if ($node = \Drupal::routeMatch()->getParameter('node')) {
+      $node = \Drupal::routeMatch()->getParameter('node');
+      if ($node && $node->hasField('field_microsite')) {
         $term_field = $node->get('field_microsite');
         // Check if the current node has a microsite set.
         if (!$term_field || !$term_field->first()) {

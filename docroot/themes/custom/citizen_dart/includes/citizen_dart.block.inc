@@ -53,7 +53,8 @@ function citizen_dart_preprocess_block(&$variables) {
         ];
         // Get the current route and see if the entity we're on has
         // field_microsite.
-        if ($node = \Drupal::routeMatch()->getParameter('node')) {
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node && $node->hasField('field_microsite')) {
           $term_field = $node->get('field_microsite');
           if ($term_field && $term_field->first()) {
             $microsite_id = $term_field->first()->target_id;
