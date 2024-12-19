@@ -5,6 +5,7 @@
  * Custom hooks and preprocesses for Citizen Custom module.
  */
 
+use Drupal\Core\Block\BlockPluginInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\paragraphs\Entity\Paragraph;
@@ -53,6 +54,16 @@ function citizen_custom_theme() {
       ],
     ],
   ];
+}
+
+/**
+ * Implements hook_block_view_BASE_BLOCK_ID_alter().
+ */
+function citizen_custom_block_view_system_branding_block_alter(array &$build, BlockPluginInterface $block) {
+  // Ensure the Branding block is not cached so it can change logos and links
+  // based on route.
+  // @see /themes/custom/citizen_dart/includes/citizen_dart.block.inc:48.
+  $build['#cache']['max-age'] = 0;
 }
 
 /**
