@@ -6,6 +6,8 @@
  */
 
 use Drupal\block\Entity\Block;
+use Drupal\file\Entity\File;
+use Drupal\media\Entity\Media;
 
 /**
  * Implements hook_theme_suggestions_block_alter().
@@ -42,15 +44,6 @@ function citizen_dart_preprocess_block(&$variables) {
     switch ($block_id) {
 
       case 'citizen_dart_branding':
-        // To keep things really simple, we're going to hard-code the tids
-        // and set the logo variable based on those, so the terms can have their
-        // names or URLs changed but this functionality will remain.
-        $microsite_terms = [
-          76 => '/themes/custom/citizen_dart/logo-get-ready.png',
-          81 => '/themes/custom/citizen_dart/logo-self-loan.png',
-          91 => '/themes/custom/citizen_dart/logo-mgc.png',
-          96 => '/themes/custom/citizen_dart/logo-p-20.png',
-        ];
         // Get the current route and see if the entity we're on has
         // field_microsite.
         $node = \Drupal::routeMatch()->getParameter('node');
@@ -58,12 +51,27 @@ function citizen_dart_preprocess_block(&$variables) {
           $term_field = $node->get('field_microsite');
           if ($term_field && $term_field->first()) {
             $microsite_id = $term_field->first()->target_id;
-            // Load the term so we can get the name and URL.
-            if ($microsite_terms[$microsite_id] && $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($microsite_id)) {
-              $variables['site_logo'] = $microsite_terms[$microsite_id];
-              $variables['logo_alt'] = t("@term Home", [
-                '@term' => $term->name->value,
-              ]);
+            // Load the term so we can get the name, URL, and logo.
+            if ($term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($microsite_id)) {
+              $media_field = $term->get('field_image')->first();
+              if ($media_field) {
+                $media = Media::load($media_field->target_id);
+                $fid = $media->field_media_image->target_id;
+                $file = File::load($fid);
+                $variables['site_logo'] = $file->createFileUrl();
+                // Alt is a required field, but we should still check for it in
+                // case that changes in the future.
+                if (isset($media->field_media_image->alt)) {
+                  $variables['logo_alt'] = $media->field_media_image->alt;
+                }
+                else {
+                  $variables['logo_alt'] = $term->name->value;
+                }
+              }
+              else {
+                unset($variables['site_logo']);
+                $variables['microsite_name'] = $term->name->value;
+              }
               $variables['site_link'] = '/' . $term->field_base_url->value;
             }
           }
