@@ -81,6 +81,7 @@
     {% if loop.index == 1 %}
 
       {% if toc and toc|length > 1 %}
+        {{ attach_library('citizen_dart/toc') }}
         <div class="section-table-of-contents">
           <div class="toc-section-title">{% trans %}In This Section{% endtrans %}</div>
           <ul class="section-toc-wrapper">
