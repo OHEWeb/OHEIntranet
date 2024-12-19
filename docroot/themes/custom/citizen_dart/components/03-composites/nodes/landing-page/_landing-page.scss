@@ -4,12 +4,35 @@
 
 @use '../../../00-base' as *;
 
-.node-landing-page {
-  .block-field-image {
+.node-landing-page.node-full {
+
+  .section-column-wrapper {
+    @include auto;
+    @include safeFlex(row, nowrap, center, center);
+    gap: 10rem;
+    max-width: $contentStop;
+  }
+
+  &.has-image {
+    .section-column-wrapper {
+      @include auto;
+      @include safeFlex(row, nowrap, justify, center);
+    }
+
+    #node-section-1 {
+      max-width: $textMax;
+    }
+
+    .block-title,
+    .block-field.block-body {
+      text-align: left;
+      max-width: none;
+    }
   }
 
   .block-field.block-body {
     @include auto;
     max-width: $textMax;
+    text-align: center;
   }
 }

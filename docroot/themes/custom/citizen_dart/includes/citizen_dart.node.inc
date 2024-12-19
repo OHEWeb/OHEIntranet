@@ -5,6 +5,8 @@
  * Includes all preprocess and alter hooks related to nodes.
  */
 
+use Drupal\paragraphs\Entity\Paragraph;
+
 /**
  * Implements hook_preprocess_node().
  */
@@ -20,8 +22,22 @@ function citizen_dart_preprocess_node(&$variables) {
   switch ($variables['view_mode']) {
 
     case 'full':
-      if ($node_type === 'landing_page' && $node->get('field_image')->first()) {
-        $variables['attributes']['class'][] = 'has-image';
+      if ($node_type === 'landing_page') {
+        if ($node->get('field_image')->first()) {
+          $variables['attributes']['class'][] = 'has-image';
+        }
+        // Make list of anchors to put into the Table of Contents.
+        // @see templates/content/node/landing-pages/node--landing-page--full.
+        $paragraphs = $node->get('field_paragraphs');
+        if (count($paragraphs) > 0) {
+          $variables['toc'] = [];
+          foreach ($paragraphs as $layout_section) {
+            $paragraph = Paragraph::load($layout_section->target_id);
+            if ($paragraph->hasField('field_anchor') && $anchor = $paragraph->get('field_anchor')->first()) {
+              $variables['toc'][$layout_section->target_id] = $anchor->value;
+            }
+          }
+        }
       }
 
       break;

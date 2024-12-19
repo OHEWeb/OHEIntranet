@@ -45,7 +45,7 @@
 ]|sort|join(' ')|trim %}
 
 {% block widgetInner %}
-  <div class="{{ classes }}" {% if content.field_anchor.0 %}id="{{ content.field_anchor.0["#context"].value }}"{% endif %}>
+  <div class="{{ classes }}" {% if content.field_anchor.0 %}id="{{ content.field_anchor.0["#context"].value|clean_class }}-{{ paragraph.id.0.value }}"{% endif %}>
     {{- content|without('field_anchor', 'field_column_seperator') -}}
   </div>
 {% endblock %}
