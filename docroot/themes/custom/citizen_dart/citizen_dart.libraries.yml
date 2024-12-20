@@ -76,6 +76,9 @@ table:
   js:
     components/01-parts/tables/tables.js: {}
     components-addons/basictable/jquery.basictable.min.js: { minified: true }
+toc:
+  js:
+    components/02-chunks/navigation/toc/toc.js: {}
 views:
   js:
     components/03-composites/views/views.js: {}
