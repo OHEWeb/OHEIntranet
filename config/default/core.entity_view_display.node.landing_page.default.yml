@@ -28,26 +28,8 @@ third_party_settings:
         layout_id: layout_onecol
         layout_settings:
           label: ''
+          context_mapping: {  }
         components:
-          d966ac11-940d-40b2-a007-a271eea48262:
-            uuid: d966ac11-940d-40b2-a007-a271eea48262
-            region: content
-            configuration:
-              id: 'field_block:node:landing_page:field_image'
-              label: Banner
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_entity_view
-                label: hidden
-                settings:
-                  view_mode: media.480x360
-                third_party_settings: {  }
-            weight: 6
-            additional: {  }
           ab701efe-a35e-4a00-ab4b-8033dccc4554:
             uuid: ab701efe-a35e-4a00-ab4b-8033dccc4554
             region: content
@@ -92,6 +74,45 @@ third_party_settings:
                   link_to_entity: false
                 third_party_settings: {  }
             weight: 4
+            additional: {  }
+          d966ac11-940d-40b2-a007-a271eea48262:
+            uuid: d966ac11-940d-40b2-a007-a271eea48262
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:field_image'
+              label: Banner
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_entity_view
+                label: hidden
+                settings:
+                  view_mode: media.480x360
+                third_party_settings: {  }
+            weight: 8
+            additional: {  }
+          948e49b5-bcaf-49de-80df-b1439893777f:
+            uuid: 948e49b5-bcaf-49de-80df-b1439893777f
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:nid'
+              label: 'Table of Contents'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: number_integer
+                label: hidden
+                settings:
+                  thousand_separator: ''
+                  prefix_suffix: false
+                third_party_settings: {  }
+            weight: 7
             additional: {  }
         third_party_settings: {  }
       -
