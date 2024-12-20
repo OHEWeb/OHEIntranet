@@ -78,25 +78,24 @@
   {% endif %}
   <section id="node-section-{{ loop.index }}" class="node-section">
     {{- layoutSection -}}
-    {% if loop.index == 1 %}
-
-      {% if toc and toc|length > 1 %}
-        {{ attach_library('citizen_dart/toc') }}
-        <div class="section-table-of-contents">
-          <div class="toc-section-title">{% trans %}In This Section{% endtrans %}</div>
-          <ul class="section-toc-wrapper">
-            {% for tocID, tocLink in toc %}
-              <li class="toc-item">
-                <div class="toc-link">
-                  <a href="#{{ tocLink|clean_class }}-{{ tocID}}" class="toc-section-link">{{ tocLink }}</a>
-                </div>
-              </li>
-            {% endfor %}{# end tocLink #}
-          </ul>{# endtoc wrapper #}
-        </div>{# endtoc #}
-      {% endif %}{# end check if toc count #}
-    {% endif %}
   </section>
+  {% if loop.index == 1 %}
+    {% if toc and toc|length > 1 %}
+      {{ attach_library('citizen_dart/toc') }}
+      <div class="section-table-of-contents">
+        <div class="toc-section-title">{% trans %}In This Section{% endtrans %}</div>
+        <ul class="section-toc-wrapper">
+          {% for tocID, tocLink in toc %}
+            <li class="toc-item">
+              <div class="toc-link">
+                <a href="#{{ tocLink|clean_class }}-{{ tocID}}" class="toc-section-link">{{ tocLink }}</a>
+              </div>
+            </li>
+          {% endfor %}{# end tocLink #}
+        </ul>{# endtoc wrapper #}
+      </div>{# endtoc #}
+    {% endif %}{# end check if toc count #}
+  {% endif %}
   {% if loop.index == 2 %}
     </div>
   {% endif %}
