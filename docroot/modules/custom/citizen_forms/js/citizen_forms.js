@@ -6,6 +6,14 @@
 (function (Drupal, drupalSettings, jQuery) {
   Drupal.behaviors.citizenForms = {
     attach: function (context, settings) {
+      // Clear and hide the student data form fields on page load.
+      const studentFieldset = document.querySelector('.student-data');
+      if (studentFieldset) {
+        Drupal.behaviors.citizenForms.clearStudentDataForm();
+        studentFieldset.classList.add('student-data-hidden'); // Ensure it's hidden on load.
+        studentFieldset.classList.remove('student-data-visible'); // Optional: Enforce hidden behavior.
+      }
+
       // Handle PDF download.
       const pdfDownloadUrl = drupalSettings.citizenForms?.pdfDownloadUrl;
       if (pdfDownloadUrl) {
@@ -35,12 +43,25 @@
 
       // Handle "Save and Add Students" button.
       const addStudentsButton = document.querySelector('.student-refund-submit');
-      const studentFieldset = document.querySelector('.student-data');
       const studentDataJson = document.getElementById('student-data-json');
       if (addStudentsButton && studentFieldset && studentDataJson) {
         addStudentsButton.addEventListener('click', function (event) {
           if (addStudentsButton.classList.contains('save-add-students')) {
-            event.preventDefault();
+            // event.preventDefault();
+
+            // Show the student data input fields.
+            // studentFieldset.style.display = 'block';
+
+            // Submit the form programmatically.
+            // const form = addStudentsButton.closest('form'); // Assuming the button is inside the form.
+
+            // Add a hidden field to identify this submission as AJAX.
+            // const ajaxHiddenInput = document.createElement('input');
+            // ajaxHiddenInput.type = 'hidden';
+            // ajaxHiddenInput.name = 'ajax_trigger';
+            // ajaxHiddenInput.value = 'save_and_add_students';
+            // form.appendChild(ajaxHiddenInput);
+
             // Optional: Check for valid JSON data (if needed).
             try {
               const studentData = JSON.parse(studentDataJson.value || '[]');
@@ -49,7 +70,8 @@
               console.error('Invalid student data JSON:', e);
             }
 
-            studentFieldset.style.display = 'block';
+            // Submit the form normally so that Drupal processes it.
+            // form.submit();
           }
         });
 
@@ -74,13 +96,13 @@
           if (data && data[index]) {
             const studentData = data[index];
             // Populate input fields with the selected row's data.
-            document.querySelector('#edit-student-data input[name="student_name"]').value = studentData.student_name;
-            document.querySelector('#edit-student-data input[name="mnaid_id_or_ssn"]').value = studentData.mnaid_id_or_ssn;
-            document.querySelector('#edit-student-data input[name="student_amount"]').value = studentData.student_amount;
-            document.querySelector('#edit-student-data select[name="term"]').value = studentData.term;
-            document.querySelector('#edit-student-data select[name="reason"]').value = studentData.reason;
-            document.querySelector('#edit-student-data select[name="disbursement_enrollment_level"]').value = studentData.disbursement_enrollment_level;
-            document.querySelector('#edit-student-data select[name="current_enrollment_level"]').value = studentData.current_enrollment_level;
+            document.querySelector('#student-data-wrapper input[name="student_name"]').value = studentData.student_name;
+            document.querySelector('#student-data-wrapper input[name="mnaid_id_or_ssn"]').value = studentData.mnaid_id_or_ssn;
+            document.querySelector('#student-data-wrapper input[name="student_amount"]').value = studentData.student_amount;
+            document.querySelector('#student-data-wrapper select[name="term"]').value = studentData.term;
+            document.querySelector('#student-data-wrapper select[name="reason"]').value = studentData.reason;
+            document.querySelector('#student-data-wrapper select[name="disbursement_enrollment_level"]').value = studentData.disbursement_enrollment_level;
+            document.querySelector('#student-data-wrapper select[name="current_enrollment_level"]').value = studentData.current_enrollment_level;
 
             // Ensure the student data fieldset is visible.
             const studentFieldset = document.querySelector('.student-data');
@@ -103,11 +125,11 @@
         });
       });
 
-      // Handle visibility of student data fieldset on load.
-      if (studentFieldset) {
-        const isVisible = drupalSettings.citizenForms?.showStudentData || false;
-        studentFieldset.style.display = isVisible ? 'block' : 'none';
-      }
+      //Handle visibility of student data fieldset on load.
+      // if (studentFieldset) {
+      //   const isVisible = drupalSettings.citizenForms?.showStudentData || false;
+      //   studentFieldset.style.display = isVisible ? 'block' : 'none';
+      // }
 
       // Handle "Cancel" button for the student data form.
       const cancelButton = document.querySelector('.student-data-cancel');
@@ -116,39 +138,57 @@
           event.preventDefault(); // Prevent default behavior.
           Drupal.behaviors.citizenForms.clearStudentDataForm();
           if (studentFieldset) {
-            studentFieldset.style.display = 'none'; // Hide the fieldset.
+            studentFieldset.classList.add('student-data-hidden');
+            studentFieldset.classList.remove('student-data-visible');
           }
           console.log('Student data form cleared and hidden.');
+        });
+      }
+
+      // Handle the "Add Student" button.
+      const addStudentButton = document.querySelector('.add-student-button');
+      // const studentFieldset = document.querySelector('.student-data');
+
+      if (addStudentButton && studentFieldset) {
+        addStudentButton.addEventListener('click', function (event) {
+          event.preventDefault();
+
+          // Clear the student data input fields.
+          Drupal.behaviors.citizenForms.clearStudentDataForm();
+
+          // Show the student data fieldset.
+          studentFieldset.classList.remove('student-data-hidden');
+          studentFieldset.classList.add('student-data-visible');
         });
       }
     },
 
     // Clear student data form fields.
     clearStudentDataForm: function () {
-      document.querySelectorAll('#edit-student-data input').forEach((input) => {
+      document.querySelectorAll('#student-data-wrapper input').forEach((input) => {
         input.value = '';
       });
-      document.querySelectorAll('#edit-student-data select').forEach((select) => {
-        select.value = ''; // Reset dropdowns.
-
-        // If the select element is enhanced by Select2, update it.
+      document.querySelectorAll('#student-data-wrapper select').forEach((select) => {
         if (jQuery(select).data('select2')) {
-          jQuery(select).val('').trigger('change'); // Reset and notify Select2.
+          // Use jQuery for Select2 elements.
+          jQuery(select).val('').trigger('change');
+        } else {
+          // Use vanilla JS for standard selects.
+          select.value = '';
         }
-
-        // Reset button labels.
-        const submitButton = document.querySelector('.student-data-submit');
-        const cancelButton = document.querySelector('.student-data-cancel');
-
-        if (submitButton) {
-          submitButton.value = 'Submit'; // Ensure the "Submit" label is restored.
-        }
-
-        if (cancelButton) {
-          cancelButton.value = 'Cancel'; // Ensure the "Cancel" label is restored.
-        }
-
       });
+
+      // Reset button labels.
+      const submitButton = document.querySelector('.student-data-submit');
+      const cancelButton = document.querySelector('.student-data-cancel');
+
+      if (submitButton) {
+        submitButton.value = 'Submit'; // Ensure the "Submit" label is restored.
+      }
+
+      if (cancelButton) {
+        cancelButton.value = 'Cancel'; // Ensure the "Cancel" label is restored.
+      }
     },
   };
 })(Drupal, drupalSettings, jQuery);

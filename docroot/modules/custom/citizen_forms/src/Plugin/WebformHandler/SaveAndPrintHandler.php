@@ -154,7 +154,9 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   protected function handleEndOfYearReturn(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
     // Logic specific to End of Year Return form.
     $webform_submission->set('in_draft', TRUE);
-    $webform_submission->getWebform()->save();
+//    $webform = $webform_submission->getWebform();
+//    $webform->save();
+    $webform_submission->save();
   }
 
   /**
@@ -180,7 +182,20 @@ class SaveAndPrintHandler extends WebformHandlerBase {
 
     // Save the form as a draft.
     $webform_submission->set('in_draft', TRUE);
-    $webform_submission->getWebform()->save();
+//    $webform = $webform_submission->getWebform();
+//    $webform->save();
+    if ($form_state->getTriggeringElement()['#value'] == 'Submit') {
+      $webform_submission->save();
+    }
+
+
+//    $trigger = $form_state->getValue('ajax_trigger');
+//
+//    if ($trigger === 'save_and_add_students') {
+//      // Handle "Save and Add Students" specific logic.
+//      $this->messenger->addStatus($this->t('Form saved and student data input fields displayed.'));
+//    }
+
   }
 
   /**

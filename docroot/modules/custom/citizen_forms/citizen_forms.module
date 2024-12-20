@@ -231,7 +231,7 @@ function citizen_forms_reset_handler(array &$form, FormStateInterface $form_stat
   $form_state->setRebuild(FALSE);
 
   // Redirect to the selection page.
-  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
+//  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
 }
 
 function citizen_forms_render_student_table(FormStateInterface $form_state): array {
@@ -239,6 +239,23 @@ function citizen_forms_render_student_table(FormStateInterface $form_state): arr
 
   // Build the student data table.
   $rows = [];
+
+  // Add the "Add Student" button row.
+  $add_student_row = [
+    'data' => [
+      [
+        'data' => [
+          '#type' => 'button',
+          '#value' => t('Add Student'),
+          '#attributes' => [
+            'class' => ['add-student-button'],
+          ],
+        ],
+        'colspan' => 8, // Spanning all columns in the table.
+      ],
+    ],
+  ];
+
   foreach ($table_data as $index => $row) {
     $rows[] = [
       'data' => [
@@ -317,6 +334,8 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
   // Set form to use ajax
 //  $form['#attributes']['class'][] = 'use-ajax';
 
+  citizen_forms_get_student_data_json($form_state);
+
   // Add the 'student-refund-submit' class to the draft button.
   if (isset($form['actions']['button_row']['draft'])) {
     $form['actions']['button_row']['draft']['#attributes']['class'][] = 'student-refund-submit';
@@ -329,7 +348,18 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
   $form['student_data_json'] = citizen_forms_get_student_data_hidden_input($form_state);
 
   // Add the student data input fieldset.
-  $form['student_data'] = citizen_forms_get_student_data_fieldset();
+  $form['student_data'] = citizen_forms_get_student_data_fieldset($form_state);
+
+//  $form['ajax_trigger'] = [
+//    '#type' => 'hidden',
+//    '#value' => '',
+//  ];
+//
+//  if ($form_state->getValue('ajax_trigger') === 'save_and_add_students') {
+//    $form['student_data']['#attributes']['style'] = 'display: block;';
+//  } else {
+//    $form['student_data']['#attributes']['style'] = 'display: none;';
+//  }
 }
 
 /**
@@ -339,7 +369,28 @@ function citizen_forms_get_student_data_table(FormStateInterface $form_state): a
   $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
 
   $rows = [];
+
+  // Add the "Add Student" button row.
+  $add_student_row = [
+    'data' => [
+      [
+        'data' => [
+          '#type' => 'button',
+          '#value' => t('Add Student'),
+          '#attributes' => [
+            'class' => ['add-student-button'],
+          ],
+        ],
+        'colspan' => 8, // Spanning all columns in the table.
+      ],
+    ],
+  ];
+
+  // Add the button row first.
+  $rows[] = $add_student_row;
+
   foreach ($existing_data as $index => $row) {
+    $adjusted_index = $index + 1;
     $rows[] = [
       'data' => [
         ['data' => $row['student_name']],
@@ -357,10 +408,10 @@ function citizen_forms_get_student_data_table(FormStateInterface $form_state): a
             'edit' => [
               '#type' => 'submit',
               '#value' => t('Edit'),
-              '#name' => "edit-row-$index",
+              '#name' => "edit-row-$adjusted_index",
               '#attributes' => [
                 'class' => ['edit-student-row'],
-                'data-row-index' => $index,
+                'data-row-index' => $adjusted_index,
               ],
               '#ajax' => [
                 'callback' => 'citizen_forms_edit_student_ajax_callback',
@@ -370,10 +421,10 @@ function citizen_forms_get_student_data_table(FormStateInterface $form_state): a
             'delete' => [
               '#type' => 'submit',
               '#value' => t('Delete'),
-              '#name' => "delete-row-$index",
+              '#name' => "delete-row-$adjusted_index",
               '#attributes' => [
                 'class' => ['delete-student-row'],
-                'data-row-index' => $index,
+                'data-row-index' => $adjusted_index,
               ],
               '#ajax' => [
                 'callback' => 'citizen_forms_delete_student_ajax_callback',
@@ -401,7 +452,7 @@ function citizen_forms_get_student_data_table(FormStateInterface $form_state): a
     '#rows' => $rows,
     '#attributes' => [
       'id' => 'student-data-table',
-      'class' => empty($rows) ? ['hidden'] : [],
+      'class' => empty($existing_data) ? ['hidden'] : [],
     ],
     '#empty' => t('No students added yet.'),
   ];
@@ -421,13 +472,19 @@ function citizen_forms_get_student_data_hidden_input(FormStateInterface $form_st
 /**
  * Get the student data fieldset definition.
  */
-function citizen_forms_get_student_data_fieldset(): array {
+function citizen_forms_get_student_data_fieldset($form_state): array {
+  if (!empty($form_state->getUserInput()['op']) && $form_state->getUserInput()['op'] === 'Save and Add Students') {
+    $studentDataWrapperClass = 'student-data-visible';
+  } else {
+    $studentDataWrapperClass = 'student-data-hidden';
+  }
+
   return [
     '#type' => 'fieldset',
     '#title' => t('Add/Edit Students'),
     '#attributes' => [
       'id' => 'student-data-wrapper',
-      'class' => ['student-data'],
+      'class' => ['student-data', $studentDataWrapperClass],
       ],
     'student_name' => [
       '#type' => 'textfield',
@@ -661,5 +718,17 @@ function citizen_forms_add_student_table_buttons(array &$form, FormStateInterfac
       ],
       '#executes_submit_callback' => TRUE,
     ];
+  }
+}
+
+function citizen_forms_get_student_data_json(FormStateInterface $form_state) {
+  $webform_submission = $form_state->getFormObject()->getEntity();
+  if ($webform_submission instanceof \Drupal\webform\WebformSubmissionInterface) {
+    $data = $webform_submission->getData();
+
+    // Reload student_data_json from the submission if it exists.
+    if (!empty($data['student_data_json'])) {
+      $form_state->setValue('student_data_json', $data['student_data_json']);
+    }
   }
 }
