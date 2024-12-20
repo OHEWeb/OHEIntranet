@@ -8,6 +8,7 @@
 use Drupal\block\Entity\Block;
 use Drupal\file\Entity\File;
 use Drupal\media\Entity\Media;
+use Drupal\paragraphs\Entity\Paragraph;
 
 /**
  * Implements hook_theme_suggestions_block_alter().
@@ -82,8 +83,26 @@ function citizen_dart_preprocess_block(&$variables) {
     }
   }
 
+  if ($variables['elements']['#plugin_id'] == "field_block:node:landing_page:nid" && $variables['content'][0]) {
+    $node = $variables['content'][0]['#object'];
+    if ($node && $node->hasField('field_paragraphs')) {
+      // Make list of anchors to put into the Table of Contents.
+      // @see templates//field/landing-pages/node--nid--landing-page.
+      $paragraphs = $node->get('field_paragraphs');
+      if (count($paragraphs) > 0) {
+        $variables['toc'] = [];
+        foreach ($paragraphs as $layout_section) {
+          $paragraph = Paragraph::load($layout_section->target_id);
+          if ($paragraph->hasField('field_anchor') && $anchor = $paragraph->get('field_anchor')->first()) {
+            $variables['toc'][$layout_section->target_id] = $anchor->value;
+          }
+        }
+      }
+    }
+  }
+
   // Add custom variable to field blocks if they are empty.
-  if (isset($variables['elements']['#base_plugin_id']) && $variables['elements']['#base_plugin_id'] === 'field_block') {
+  if (!$variables['in_preview'] && isset($variables['elements']['#base_plugin_id']) && $variables['elements']['#base_plugin_id'] === 'field_block') {
     $has_content = FALSE;
     foreach ($variables['elements']['content'] as $item_key => $values) {
       if (is_int($item_key)) {

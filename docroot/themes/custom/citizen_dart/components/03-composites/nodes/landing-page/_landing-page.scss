@@ -6,7 +6,7 @@
 
 .node-landing-page.node-full {
 
-  .section-column-wrapper {
+  #node-section-1 .layout__region--content {
     @include auto;
     // The wrapper uses flex at low resolutions to use flex-order on the TOC and
     // place it last using CSS.
@@ -14,12 +14,12 @@
     max-width: $contentStop;
   }
 
-  .section-table-of-contents {
+  .block-field.block-nid {
     order: 999;
   }
 
   &.has-image {
-    .section-column-wrapper {
+    #node-section-1 .layout__region--content {
       @include auto;
 
       @include desk {
@@ -29,7 +29,7 @@
       }
     }
 
-    .section-table-of-contents {
+    .block-field.block-nid {
       break-after: column;
     }
 
@@ -38,10 +38,6 @@
       text-align: left;
       max-width: none;
     }
-  }
-
-  #node-section-2 .layout__region {
-    margin-bottom: $spaceSm;
   }
 
   .block-field.block-body {
