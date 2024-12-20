@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d9a9197c9772379ebeb82d9d8cb555de",
+    "content-hash": "614a7d41f9d55e12b445c06be5687d7c",
     "packages": [
         {
             "name": "acquia/drupal-environment-detector",
@@ -6857,17 +6857,17 @@
         },
         {
             "name": "drupal/tb_megamenu",
-            "version": "1.9.0",
+            "version": "3.0.0-alpha4",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/tb_megamenu.git",
-                "reference": "8.x-1.9"
+                "reference": "3.0.0-alpha4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/tb_megamenu-8.x-1.9.zip",
-                "reference": "8.x-1.9",
-                "shasum": "a7186e01527be01155833e857913586a14bfda21"
+                "url": "https://ftp.drupal.org/files/projects/tb_megamenu-3.0.0-alpha4.zip",
+                "reference": "3.0.0-alpha4",
+                "shasum": "3a944fbcaaf5f1b28e0206ccfeb54a1bd24ee72f"
             },
             "require": {
                 "drupal/core": "^8 || ^9 || ^10 || ^11"
@@ -6875,11 +6875,11 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.9",
-                    "datestamp": "1712869460",
+                    "version": "3.0.0-alpha4",
+                    "datestamp": "1713052614",
                     "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
+                        "status": "not-covered",
+                        "message": "Alpha releases are not covered by Drupal security advisories."
                     }
                 }
             },
@@ -16327,7 +16327,8 @@
         "drupal/config_sync_without_site_uuid": 10,
         "drupal/drupal-extension": 5,
         "drupal/entity_usage": 10,
-        "drupal/openai": 10
+        "drupal/openai": 10,
+        "drupal/tb_megamenu": 15
     },
     "prefer-stable": true,
     "prefer-lowest": false,
