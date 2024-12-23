@@ -183,7 +183,7 @@ third_party_settings:
               label_display: visible
               provider: menu_block
               context_mapping: {  }
-              follow: false
+              follow: true
               follow_parent: child
               label_link: false
               label_type: block
@@ -193,7 +193,7 @@ third_party_settings:
               parent: 'gr-main:'
               render_parent: false
               suggestion: section_menu_get_ready
-              hide_on_nonactive: false
+              hide_on_nonactive: true
             weight: 6
             additional: {  }
         third_party_settings: {  }
