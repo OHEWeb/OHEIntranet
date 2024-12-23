@@ -6,12 +6,21 @@
 (function (Drupal, drupalSettings, jQuery) {
   Drupal.behaviors.citizenForms = {
     attach: function (context, settings) {
-      // Clear and hide the student data form fields on page load.
+      // Clear and hide or show the student data form fields on page load.
       const studentFieldset = document.querySelector('.student-data');
-      if (studentFieldset) {
-        Drupal.behaviors.citizenForms.clearStudentDataForm();
-        studentFieldset.classList.add('student-data-hidden'); // Ensure it's hidden on load.
-        studentFieldset.classList.remove('student-data-visible'); // Optional: Enforce hidden behavior.
+      const saveAndAddClicked = document.querySelector('[name="save_and_add_students_clicked"]');
+
+      if (studentFieldset && saveAndAddClicked) {
+        if (saveAndAddClicked.value === '1') {
+          // Show the student data fields.
+          studentFieldset.classList.add('student-data-visible');
+          studentFieldset.classList.remove('student-data-hidden');
+        } else {
+          // Clear and hide the student data fields.
+          Drupal.behaviors.citizenForms.clearStudentDataForm();
+          studentFieldset.classList.add('student-data-hidden');
+          studentFieldset.classList.remove('student-data-visible');
+        }
       }
 
       // Handle PDF download.

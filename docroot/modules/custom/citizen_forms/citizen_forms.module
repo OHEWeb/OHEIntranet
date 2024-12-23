@@ -351,10 +351,21 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
   // Initialize hidden JSON field to store student rows.
   $form['student_data_json'] = citizen_forms_get_student_data_hidden_input($form_state);
 
-  // Add the student data input fieldset.
-  $form['student_data'] = citizen_forms_get_student_data_fieldset($form_state);
+  if (!empty($form_state->getUserInput()['op']) && $form_state->getUserInput()['op'] === 'Save and Add Students') {
+    $studentDataWrapperClass = 'student-data-visible';
+  } else {
+    $studentDataWrapperClass = 'student-data-hidden';
+  }
 
-//  $form['ajax_trigger'] = [
+  $form['save_and_add_students_clicked'] = [
+    '#type' => 'hidden',
+    '#value' => $studentDataWrapperClass === 'student-data-visible' ? '1' : '0', // Default value.
+  ];
+
+  // Add the student data input fieldset.
+  $form['student_data'] = citizen_forms_get_student_data_fieldset($form_state, $studentDataWrapperClass);
+
+  //  $form['ajax_trigger'] = [
 //    '#type' => 'hidden',
 //    '#value' => '',
 //  ];
@@ -476,12 +487,12 @@ function citizen_forms_get_student_data_hidden_input(FormStateInterface $form_st
 /**
  * Get the student data fieldset definition.
  */
-function citizen_forms_get_student_data_fieldset($form_state): array {
-  if (!empty($form_state->getUserInput()['op']) && $form_state->getUserInput()['op'] === 'Save and Add Students') {
-    $studentDataWrapperClass = 'student-data-visible';
-  } else {
-    $studentDataWrapperClass = 'student-data-hidden';
-  }
+function citizen_forms_get_student_data_fieldset($form_state, $studentDataWrapperClass): array {
+//  if (!empty($form_state->getUserInput()['op']) && $form_state->getUserInput()['op'] === 'Save and Add Students') {
+//    $studentDataWrapperClass = 'student-data-visible';
+//  } else {
+//    $studentDataWrapperClass = 'student-data-hidden';
+//  }
 
   return [
     '#type' => 'fieldset',
@@ -493,17 +504,17 @@ function citizen_forms_get_student_data_fieldset($form_state): array {
     'student_name' => [
       '#type' => 'textfield',
       '#title' => t('Student Name'),
-      '#required' => TRUE,
+      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'mnaid_id_or_ssn' => [
       '#type' => 'textfield',
       '#title' => t('MNAid ID or SSN'),
-      '#required' => TRUE,
+      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'student_amount' => [
       '#type' => 'number',
       '#title' => t('Amount'),
-      '#required' => TRUE,
+      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'term' => [
       '#type' => 'select',
@@ -515,7 +526,7 @@ function citizen_forms_get_student_data_fieldset($form_state): array {
         'Spring' => t('Spring'),
         'Summer 2' => t('Summer 2'),
       ],
-      '#required' => TRUE,
+      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'reason' => [
       '#type' => 'select',
@@ -529,19 +540,19 @@ function citizen_forms_get_student_data_fieldset($form_state): array {
         'Uncashed overage check' => t('Uncashed overage check'),
         'Other' => t('Other'),
       ],
-      '#required' => TRUE,
+      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'disbursement_enrollment_level' => [
       '#type' => 'select',
       '#title' => t('Disbursement Enrollment Level'),
       '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
-      '#required' => TRUE,
+      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'current_enrollment_level' => [
       '#type' => 'select',
       '#title' => t('Current Enrollment Level'),
       '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
-      '#required' => TRUE,
+      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'actions' => [
       '#type' => 'actions',
@@ -605,6 +616,11 @@ function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterfac
       $user_input['current_enrollment_level']
     );
     $form_state->setUserInput($user_input);
+
+    // Reset the save_and_add_students_clicked field to 0.
+    $form_state->setValue('save_and_add_students_clicked', '0');
+    $form['save_and_add_students_clicked']['#value'] = '0'; // Ensure the form reflects the updated value.
+    $response->addCommand(new ReplaceCommand('[name="save_and_add_students_clicked"]', $form['save_and_add_students_clicked']));
   }
 
   // Render the updated table.
