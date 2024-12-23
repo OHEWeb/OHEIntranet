@@ -71,8 +71,15 @@
  */
 #}
 
-{% extends 'node--teaser.html.twig' %}
+{% extends 'node--teaser-simple.html.twig' %}
 
-{% block nodeDate %}
-  <div class="date">{{ elements['#node'].created.value|date('F j, Y') }}</div>
+{% block node %}
+  {% include "themes/custom/citizen_dart/templates/custom/calendar-date.html.twig" with { date } %}
+  <h3{{ title_attributes.addClass("node-field-title") }}>
+    <a href="{{- url -}}" rel="bookmark">{{- label.0['#context'].value -}}</a>
+  </h3>
+
+  {% block nodeContent %}
+    {{- content -}}
+  {% endblock %}
 {% endblock %}

@@ -40,15 +40,13 @@
 {% extends "field.html.twig" %}
 
 {% block fieldMultiNo %}
-  <time datetime="{{- item['#value']|date("c") -}}">
-    <span class="date--date">{{- item['#value']|date("d") -}}</span>
-    <span class="date--month">{{- item['#value']|date("M") -}}</span>
-  </time>
+  {% include "themes/custom/citizen_dart/templates/custom/calendar-date.html.twig" with {
+    'date': item.content['#value']
+  } %}
 {% endblock %}
 
 {% block fieldSingleNo %}
-  <time datetime="{{- item['#value']|date("c") -}}">
-    <span class="date--date">{{- item['#value']|date("d") -}}</span>
-    <span class="date--month">{{- item['#value']|date("M") -}}</span>
-  </time>
+  {% include "themes/custom/citizen_dart/templates/custom/calendar-date.html.twig" with {
+    'date': item.content['#value']
+  } %}
 {% endblock %}
