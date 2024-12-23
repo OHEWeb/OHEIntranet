@@ -47,16 +47,6 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 5
             additional: {  }
-          4979f231-64ab-406c-9ae4-ce0badda84d6:
-            uuid: 4979f231-64ab-406c-9ae4-ce0badda84d6
-            region: content
-            configuration:
-              id: 'extra_field_block:node:landing_page:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 3
-            additional: {  }
           11fc59af-3b1c-416d-b540-331daaab65da:
             uuid: 11fc59af-3b1c-416d-b540-331daaab65da
             region: content

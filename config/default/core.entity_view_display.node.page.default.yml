@@ -45,16 +45,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 2
             additional: {  }
-          0ec1f862-116f-4704-8119-5be605f8264c:
-            uuid: 0ec1f862-116f-4704-8119-5be605f8264c
-            region: content
-            configuration:
-              id: 'extra_field_block:node:page:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 6
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: two_column_sidebar_right
