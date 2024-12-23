@@ -28,13 +28,15 @@ function citizen_dart_preprocess_block(&$variables) {
   if (isset($variables['elements']['#id'])) {
     $block_id = $variables['elements']['#id'];
     $block = Block::load($block_id);
-    $region = $block->getRegion();
-    if ($region == 'header') {
-      if (isset($variables['elements']['#contextual_links'])) {
-        unset($variables['elements']['#contextual_links']);
-      }
-      if (isset($variables['attributes']['class'][0])) {
-        unset($variables['attributes']['class'][0]);
+    if ($block) {
+      $region = $block->getRegion();
+      if ($region && $region == 'header') {
+        if (isset($variables['elements']['#contextual_links'])) {
+          unset($variables['elements']['#contextual_links']);
+        }
+        if (isset($variables['attributes']['class'][0])) {
+          unset($variables['attributes']['class'][0]);
+        }
       }
     }
   }
