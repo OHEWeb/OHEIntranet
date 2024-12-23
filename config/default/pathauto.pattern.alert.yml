@@ -7,11 +7,12 @@ dependencies:
 id: alert
 label: Alert
 type: 'canonical_entities:node'
-pattern: 'alerts/[node-title]'
+pattern: 'alerts/[node:title]'
 selection_criteria:
-  -
+  41dcf195-d375-4d75-ae29-1b23d5dd50ae:
     id: 'entity_bundle:node'
     negate: false
+    uuid: 41dcf195-d375-4d75-ae29-1b23d5dd50ae
     context_mapping:
       node: node
     bundles:
