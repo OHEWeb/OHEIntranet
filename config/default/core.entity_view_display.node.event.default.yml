@@ -44,16 +44,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          f738f411-ad5c-40a1-8204-0480f7ff3a75:
-            uuid: f738f411-ad5c-40a1-8204-0480f7ff3a75
-            region: content
-            configuration:
-              id: 'extra_field_block:node:event:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 5
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: two_column_quad_split
@@ -213,6 +203,9 @@ content:
     region: content
 hidden:
   body: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_category: true
   field_dates: true
   field_meta_description: true

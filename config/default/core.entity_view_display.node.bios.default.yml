@@ -43,16 +43,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          4bc1da8e-626f-42fa-87df-8341adbc97b8:
-            uuid: 4bc1da8e-626f-42fa-87df-8341adbc97b8
-            region: content
-            configuration:
-              id: 'extra_field_block:node:bios:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 6
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
@@ -278,6 +268,9 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_list_widget: true
   langcode: true
   search_api_excerpt: true

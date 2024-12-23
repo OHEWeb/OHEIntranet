@@ -65,16 +65,6 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          164e0174-c3c8-43e6-966f-7d819490d017:
-            uuid: 164e0174-c3c8-43e6-966f-7d819490d017
-            region: content
-            configuration:
-              id: 'extra_field_block:node:institution:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 5
-            additional: {  }
           8e0946c1-5622-4bd4-9b26-628120114caa:
             uuid: 8e0946c1-5622-4bd4-9b26-628120114caa
             region: content
