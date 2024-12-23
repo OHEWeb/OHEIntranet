@@ -11,6 +11,10 @@
 function citizen_dart_preprocess_menu(&$variables) {
   switch ($variables['menu_name']) {
     case 'main':
+    case 'gr-main':
+    case 'mgc-main':
+    case 'p20-main':
+    case 'self-main':
       _menu_item_classes_recursive($variables['items']);
 
       break;
