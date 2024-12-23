@@ -1,0 +1,25 @@
+uuid: 78c790ce-ff6d-4142-bcfa-8f2ecc9c3c45
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:menu_button:8a0b1fae-e6a9-4a7c-bb4b-ed5d7380e0a1'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_examplemenubutton
+theme: citizen_dart
+region: menublocks
+weight: 0
+provider: null
+plugin: 'block_content:8a0b1fae-e6a9-4a7c-bb4b-ed5d7380e0a1'
+settings:
+  id: 'block_content:8a0b1fae-e6a9-4a7c-bb4b-ed5d7380e0a1'
+  label: 'Example Menu Button'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }
