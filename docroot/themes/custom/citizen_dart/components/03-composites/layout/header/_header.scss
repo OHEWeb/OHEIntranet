@@ -35,6 +35,8 @@
 
       @include desk {
         max-width: 100%;
+        max-height: 92px;
+        width: auto;
       }
     }
   }

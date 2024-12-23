@@ -6,6 +6,9 @@
  */
 
 use Drupal\block\Entity\Block;
+use Drupal\file\Entity\File;
+use Drupal\media\Entity\Media;
+use Drupal\paragraphs\Entity\Paragraph;
 
 /**
  * Implements hook_theme_suggestions_block_alter().
@@ -24,7 +27,6 @@ function citizen_dart_theme_suggestions_block_alter(array &$suggestions, array $
  * Implements hook_preprocess_block().
  */
 function citizen_dart_preprocess_block(&$variables) {
-  // Remove contextual links from header blocks.
   if (isset($variables['elements']['#id'])) {
     $block_id = $variables['elements']['#id'];
     $block = Block::load($block_id);
@@ -39,10 +41,69 @@ function citizen_dart_preprocess_block(&$variables) {
         }
       }
     }
+
+    // Do custom preprocessing based on block ID.
+    switch ($block_id) {
+
+      case 'citizen_dart_branding':
+        // Get the current route and see if the entity we're on has
+        // field_microsite.
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node && $node->hasField('field_microsite')) {
+          $term_field = $node->get('field_microsite');
+          if ($term_field && $term_field->first()) {
+            $microsite_id = $term_field->first()->target_id;
+            // Load the term so we can get the name, URL, and logo.
+            if ($term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($microsite_id)) {
+              $media_field = $term->get('field_image')->first();
+              if ($media_field) {
+                $media = Media::load($media_field->target_id);
+                $fid = $media->field_media_image->target_id;
+                $file = File::load($fid);
+                $variables['site_logo'] = $file->createFileUrl();
+                // Alt is a required field, but we should still check for it in
+                // case that changes in the future.
+                if (isset($media->field_media_image->alt)) {
+                  $variables['logo_alt'] = $media->field_media_image->alt;
+                }
+                else {
+                  $variables['logo_alt'] = $term->name->value;
+                }
+              }
+              else {
+                unset($variables['site_logo']);
+                $variables['microsite_name'] = $term->name->value;
+              }
+              $variables['site_link'] = '/' . $term->field_base_url->value;
+            }
+          }
+        }
+
+        break;
+
+    }
+  }
+
+  if ($variables['elements']['#plugin_id'] == "field_block:node:landing_page:nid" && $variables['content'][0]) {
+    $node = $variables['content'][0]['#object'];
+    if ($node && $node->hasField('field_paragraphs')) {
+      // Make list of anchors to put into the Table of Contents.
+      // @see templates//field/landing-pages/node--nid--landing-page.
+      $paragraphs = $node->get('field_paragraphs');
+      if (count($paragraphs) > 0) {
+        $variables['toc'] = [];
+        foreach ($paragraphs as $layout_section) {
+          $paragraph = Paragraph::load($layout_section->target_id);
+          if ($paragraph->hasField('field_anchor') && $anchor = $paragraph->get('field_anchor')->first()) {
+            $variables['toc'][$layout_section->target_id] = $anchor->value;
+          }
+        }
+      }
+    }
   }
 
   // Add custom variable to field blocks if they are empty.
-  if (isset($variables['elements']['#base_plugin_id']) && $variables['elements']['#base_plugin_id'] === 'field_block') {
+  if (!$variables['in_preview'] && isset($variables['elements']['#base_plugin_id']) && $variables['elements']['#base_plugin_id'] === 'field_block') {
     $has_content = FALSE;
     foreach ($variables['elements']['content'] as $item_key => $values) {
       if (is_int($item_key)) {

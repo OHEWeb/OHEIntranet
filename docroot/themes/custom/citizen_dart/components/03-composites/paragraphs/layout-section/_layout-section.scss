@@ -17,5 +17,13 @@
     z-index: 4;
     max-width: $contentStop;
     @include auto;
+
+    &.column-separator {
+      .layout__region + .layout__region {
+        @include tab {
+          border-left: 1px solid $verticalRule;
+        }
+      }
+    }
   }
 }

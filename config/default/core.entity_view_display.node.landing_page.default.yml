@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.landing_page.field_microsite
     - field.field.node.landing_page.field_paragraphs
     - field.field.node.landing_page.field_topic
+    - field.field.node.landing_page.layout_builder__layout
     - node.type.landing_page
   module:
     - entity_reference_revisions
@@ -21,31 +22,40 @@ dependencies:
 third_party_settings:
   layout_builder:
     enabled: true
-    allow_custom: false
+    allow_custom: true
     sections:
       -
         layout_id: layout_onecol
         layout_settings:
           label: ''
+          context_mapping: {  }
         components:
-          d966ac11-940d-40b2-a007-a271eea48262:
-            uuid: d966ac11-940d-40b2-a007-a271eea48262
+          ab701efe-a35e-4a00-ab4b-8033dccc4554:
+            uuid: ab701efe-a35e-4a00-ab4b-8033dccc4554
             region: content
             configuration:
-              id: 'field_block:node:landing_page:field_image'
-              label: Banner
+              id: 'field_block:node:landing_page:body'
+              label: Body
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
-                view_mode: view_mode
               formatter:
-                type: entity_reference_entity_view
+                type: text_default
                 label: hidden
-                settings:
-                  view_mode: banner
+                settings: {  }
                 third_party_settings: {  }
-            weight: 2
+            weight: 5
+            additional: {  }
+          4979f231-64ab-406c-9ae4-ce0badda84d6:
+            uuid: 4979f231-64ab-406c-9ae4-ce0badda84d6
+            region: content
+            configuration:
+              id: 'extra_field_block:node:landing_page:content_moderation_control'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 3
             additional: {  }
           11fc59af-3b1c-416d-b540-331daaab65da:
             uuid: 11fc59af-3b1c-416d-b540-331daaab65da
@@ -63,88 +73,46 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          22001d29-3ec6-4cdf-8f31-86f4a5afed12:
-            uuid: 22001d29-3ec6-4cdf-8f31-86f4a5afed12
-            region: content
-            configuration:
-              id: 'field_block:node:landing_page:field_audience'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
             weight: 4
             additional: {  }
-          074f6308-36d0-41b7-8868-ab8f6fc9975d:
-            uuid: 074f6308-36d0-41b7-8868-ab8f6fc9975d
+          d966ac11-940d-40b2-a007-a271eea48262:
+            uuid: d966ac11-940d-40b2-a007-a271eea48262
             region: content
             configuration:
-              id: 'field_block:node:landing_page:field_topic'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 5
-            additional: {  }
-          1bc50c67-85ec-4d71-a334-f5e8f0e8bf6d:
-            uuid: 1bc50c67-85ec-4d71-a334-f5e8f0e8bf6d
-            region: content
-            configuration:
-              id: 'field_block:node:landing_page:field_microsite'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 7
-            additional: {  }
-          4979f231-64ab-406c-9ae4-ce0badda84d6:
-            uuid: 4979f231-64ab-406c-9ae4-ce0badda84d6
-            region: content
-            configuration:
-              id: 'extra_field_block:node:landing_page:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 8
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: ''
-        components:
-          ab701efe-a35e-4a00-ab4b-8033dccc4554:
-            uuid: ab701efe-a35e-4a00-ab4b-8033dccc4554
-            region: content
-            configuration:
-              id: 'field_block:node:landing_page:body'
-              label: Body
+              id: 'field_block:node:landing_page:field_image'
+              label: Banner
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: text_default
+                type: entity_reference_entity_view
                 label: hidden
-                settings: {  }
+                settings:
+                  view_mode: media.480x360
                 third_party_settings: {  }
-            weight: 0
+            weight: 8
+            additional: {  }
+          948e49b5-bcaf-49de-80df-b1439893777f:
+            uuid: 948e49b5-bcaf-49de-80df-b1439893777f
+            region: content
+            configuration:
+              id: 'field_block:node:landing_page:nid'
+              label: 'Table of Contents'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: number_integer
+                label: hidden
+                settings:
+                  thousand_separator: ''
+                  prefix_suffix: false
+                third_party_settings: {  }
+            weight: 7
             additional: {  }
         third_party_settings: {  }
       -

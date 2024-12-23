@@ -9,14 +9,27 @@
  * Implements hook_preprocess_node().
  */
 function citizen_dart_preprocess_node(&$variables) {
+  $node = $variables['node'];
+  $node_type = $node->getType();
+
   if (isset($variables['elements']['#date_delta'])) {
     // Pass on stored date delta from views_view_unformatted.
     $variables['content']['field_dates']['#date_delta'] = $variables['elements']['#date_delta'];
   }
 
   switch ($variables['view_mode']) {
+
+    case 'full':
+      if ($node_type === 'landing_page') {
+        if ($node->get('field_image')->first()) {
+          $variables['attributes']['class'][] = 'has-image';
+        }
+      }
+
+      break;
+
     case 'teaser':
-      if ($variables['node']->getType() === 'event' && $variables['content']['field_dates']) {
+      if ($node_type === 'event' && $variables['content']['field_dates']) {
         // Pull the time out of the first Event date to display on the teaser.
         // If we later decide to display all times/dates, we need to loop
         // through $dates->get($i) and do the same, with a day attached.
