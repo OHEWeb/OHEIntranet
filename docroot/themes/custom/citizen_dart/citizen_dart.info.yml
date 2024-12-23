@@ -13,6 +13,7 @@ base theme: stable9
 regions:
   alerts: Alerts
   header: Header
+  menublocks: Menu Blocks
   content: Content
   prefooter: Pre-Footer
   footer: Footer
