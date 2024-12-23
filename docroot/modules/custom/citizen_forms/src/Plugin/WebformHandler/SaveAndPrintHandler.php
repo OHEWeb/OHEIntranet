@@ -156,7 +156,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     $webform_submission->set('in_draft', TRUE);
 //    $webform = $webform_submission->getWebform();
 //    $webform->save();
-    $webform_submission->save();
+//    $webform_submission->save();
   }
 
   /**
