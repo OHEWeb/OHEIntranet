@@ -65,7 +65,7 @@ third_party_settings:
                 type: timestamp
                 label: hidden
                 settings:
-                  date_format: number_date_short
+                  date_format: news_date_short
                   custom_date_format: ''
                   timezone: ''
                   tooltip:
@@ -77,6 +77,7 @@ third_party_settings:
                     past_format: '@interval ago'
                     granularity: 2
                     refresh: 60
+                    description: ''
                 third_party_settings: {  }
             weight: 0
             additional: {  }
@@ -132,7 +133,7 @@ third_party_settings:
                 type: entity_reference_entity_view
                 label: hidden
                 settings:
-                  view_mode: views_card
+                  view_mode: media.800x496
                 third_party_settings: {  }
             weight: 3
             additional: {  }
@@ -141,12 +142,15 @@ third_party_settings:
             region: content
             configuration:
               id: 'field_block:node:news:field_caption'
+              label: 'Image caption'
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: string
-                label: above
+                label: hidden
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
@@ -157,15 +161,17 @@ third_party_settings:
             region: content
             configuration:
               id: 'field_block:node:news:field_paragraphs'
+              label: Sections
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
+                type: layout_paragraphs
+                label: hidden
                 settings:
                   view_mode: default
-                  link: ''
                 third_party_settings: {  }
             weight: 5
             additional: {  }
@@ -186,7 +192,7 @@ third_party_settings:
               provider: views
               context_mapping: {  }
               views_label: ''
-              items_per_page: none
+              items_per_page: '3'
             weight: 0
             additional: {  }
         third_party_settings: {  }
