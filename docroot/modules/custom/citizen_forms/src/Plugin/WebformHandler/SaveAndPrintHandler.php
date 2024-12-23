@@ -245,7 +245,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
           if ((!empty($submitted_student_data['student_name']) && !empty($submitted_student_data['student_amount']))) {
 
             // Merge the new student data into the student_data_json.
-            $existing_students = isset($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
+            $existing_students = !empty($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
             $existing_students[] = $submitted_student_data;
 
             // Update the 'student_data_json' and 'students' fields.

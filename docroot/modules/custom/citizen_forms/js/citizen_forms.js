@@ -11,13 +11,14 @@
       const saveAndAddClicked = document.querySelector('[name="save_and_add_students_clicked"]');
 
       if (studentFieldset && saveAndAddClicked) {
+        // Clear the student data fields
+        Drupal.behaviors.citizenForms.clearStudentDataForm();
         if (saveAndAddClicked.value === '1') {
           // Show the student data fields.
           studentFieldset.classList.add('student-data-visible');
           studentFieldset.classList.remove('student-data-hidden');
         } else {
-          // Clear and hide the student data fields.
-          Drupal.behaviors.citizenForms.clearStudentDataForm();
+          // Hide the student data fields.
           studentFieldset.classList.add('student-data-hidden');
           studentFieldset.classList.remove('student-data-visible');
         }

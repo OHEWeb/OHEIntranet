@@ -504,17 +504,17 @@ function citizen_forms_get_student_data_fieldset($form_state, $studentDataWrappe
     'student_name' => [
       '#type' => 'textfield',
       '#title' => t('Student Name'),
-      '#required' => $studentDataWrapperClass === 'student-data-visible',
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'mnaid_id_or_ssn' => [
       '#type' => 'textfield',
       '#title' => t('MNAid ID or SSN'),
-      '#required' => $studentDataWrapperClass === 'student-data-visible',
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'student_amount' => [
       '#type' => 'number',
       '#title' => t('Amount'),
-      '#required' => $studentDataWrapperClass === 'student-data-visible',
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'term' => [
       '#type' => 'select',
@@ -526,7 +526,7 @@ function citizen_forms_get_student_data_fieldset($form_state, $studentDataWrappe
         'Spring' => t('Spring'),
         'Summer 2' => t('Summer 2'),
       ],
-      '#required' => $studentDataWrapperClass === 'student-data-visible',
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'reason' => [
       '#type' => 'select',
@@ -540,19 +540,19 @@ function citizen_forms_get_student_data_fieldset($form_state, $studentDataWrappe
         'Uncashed overage check' => t('Uncashed overage check'),
         'Other' => t('Other'),
       ],
-      '#required' => $studentDataWrapperClass === 'student-data-visible',
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'disbursement_enrollment_level' => [
       '#type' => 'select',
       '#title' => t('Disbursement Enrollment Level'),
       '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
-      '#required' => $studentDataWrapperClass === 'student-data-visible',
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'current_enrollment_level' => [
       '#type' => 'select',
       '#title' => t('Current Enrollment Level'),
       '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
-      '#required' => $studentDataWrapperClass === 'student-data-visible',
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
     ],
     'actions' => [
       '#type' => 'actions',
