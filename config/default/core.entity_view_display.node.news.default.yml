@@ -156,6 +156,13 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 4
             additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
           4a9bec69-8c18-4f44-9d4a-60b2fe0fe5b4:
             uuid: 4a9bec69-8c18-4f44-9d4a-60b2fe0fe5b4
             region: content
@@ -173,7 +180,7 @@ third_party_settings:
                 settings:
                   view_mode: default
                 third_party_settings: {  }
-            weight: 5
+            weight: 0
             additional: {  }
         third_party_settings: {  }
       -
