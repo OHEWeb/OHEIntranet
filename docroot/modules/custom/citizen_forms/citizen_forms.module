@@ -77,6 +77,10 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
       '#value' => t('Reset'),
       '#button_type' => 'secondary',
       '#submit' => ['citizen_forms_reset_handler'],
+      '#attributes' => [
+        'class' => ['reset-button'],
+        'formnovalidate' => 'formnovalidate', // Prevent native validation.
+      ],
     ];
 
     if ($form_id === 'webform_submission_student_refund_add_form') {
