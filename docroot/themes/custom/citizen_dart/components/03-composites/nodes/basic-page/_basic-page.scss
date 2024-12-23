@@ -17,20 +17,18 @@
     max-width: 100%;
   }
 
-  // &.has-menu {
-    #node-section-2 {
-      .layout__region {
-        display: grid;
-        grid-auto-columns: 1fr 300px;
-      }
-      .block-title,
-      .block-body {
-        grid-column: 1;
-      }
-
-      nav {
-        grid-column: 2;
-      }
+  #node-section-2 {
+    .layout__region {
+      display: grid;
+      grid-auto-columns: 1fr 300px;
     }
-  // }
+    .block-title,
+    .block-body {
+      grid-column: 1;
+    }
+
+    nav {
+      grid-column: 2;
+    }
+  }
 }
