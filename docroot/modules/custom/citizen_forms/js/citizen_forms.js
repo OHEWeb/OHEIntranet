@@ -121,6 +121,9 @@
               // Show the student data fieldset.
               studentFieldset.classList.remove('student-data-hidden');
               studentFieldset.classList.add('student-data-visible');
+
+              // Scroll to the student data fieldset.
+              studentFieldset.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
 
             // Set the hidden input field to track the editing row index.
@@ -180,6 +183,9 @@
           // Show the student data fieldset.
           studentFieldset.classList.remove('student-data-hidden');
           studentFieldset.classList.add('student-data-visible');
+
+          // Scroll to the student data fieldset.
+          studentFieldset.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
     },
