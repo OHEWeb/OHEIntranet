@@ -12,9 +12,9 @@ use Drupal\webform\WebformSubmissionInterface;
  */
 function citizen_forms_theme($existing, $type, $theme, $path) {
   return [
-    'entity_print__webform_submission__end_of_year_return' => [
+    'entity_print_webform_submission__financial_aid_forms' => [
       'path' => $path . '/templates',
-      'template' => 'entity-print--webform-submission--end-of-year-return',
+      'template' => 'entity-print--webform-submission--financial-aid-forms',
       'variables' => [
         'title' => '',
         'content' => NULL,
@@ -24,6 +24,22 @@ function citizen_forms_theme($existing, $type, $theme, $path) {
     'webform_submission_data__end_of_year_return' => [
       'path' => $path . '/templates',
       'template' => 'webform-submission-data--end-of-year-return',
+      'variables' => [
+        'data' => [],
+      ],
+    ],
+    'entity_print__webform_submission__student_refund' => [
+      'path' => $path . '/templates',
+      'template' => 'entity-print--webform-submission--student-refund',
+      'variables' => [
+        'title' => '',
+        'content' => NULL,
+        'entity_print_css' => NULL,
+      ],
+    ],
+    'webform_submission_data__student_refund' => [
+      'path' => $path . '/templates',
+      'template' => 'webform-submission-data--student-refund',
       'variables' => [
         'data' => [],
       ],
@@ -40,6 +56,25 @@ function citizen_forms_preprocess_webform_submission_data__end_of_year_return(ar
   if ($variables['webform_submission'] instanceof WebformSubmissionInterface) {
     $variables['webform'] = $variables['webform_submission']->getWebform();
     $variables['data'] = $variables["webform_submission"]->getData();
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function citizen_forms_preprocess_webform_submission_data__student_refund(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  $variables['webform_submission'] = $variables['elements']['#webform_submission'];
+  if ($variables['webform_submission'] instanceof WebformSubmissionInterface) {
+    $variables['webform'] = $variables['webform_submission']->getWebform();
+    $variables['data'] = $variables["webform_submission"]->getData();
+
+    // Extract and decode `student_data_json`.
+    if (!empty($variables['data']['student_data_json'])) {
+      $variables['data']['students'] = json_decode($variables['data']['student_data_json'], TRUE);
+    } else {
+      $variables['data']['students'] = [];
+    }
   }
 }
 
