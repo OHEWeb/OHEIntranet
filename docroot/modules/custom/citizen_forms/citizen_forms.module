@@ -69,10 +69,10 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
     $form['#attached']['library'][] = 'citizen_forms/citizen_forms';
 
     // Group Save and Save and Print (PDF) buttons together.
-    citizen_forms_group_action_buttons($form);
+//    citizen_forms_group_action_buttons($form);
 
     // Add the Reset button.
-    $form['actions']['reset'] = [
+    $form['reset'] = [
       '#type' => 'submit',
       '#value' => t('Reset'),
       '#button_type' => 'secondary',
@@ -81,6 +81,7 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
         'class' => ['reset-button'],
         'formnovalidate' => 'formnovalidate', // Prevent native validation.
       ],
+      '#weight' => 999,
     ];
 
     if ($form_id === 'webform_submission_student_refund_add_form') {
@@ -208,17 +209,17 @@ function citizen_forms_add_pdf_download_url(&$form, FormStateInterface $form_sta
 /**
  * Groups the Save and Save and Print (PDF) buttons together in a row.
  */
-function citizen_forms_group_action_buttons(&$form): void {
-  if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
-    $form['actions']['button_row'] = [
-      '#type' => 'container',
-      '#attributes' => ['class' => ['button-row']],
-      'draft' => $form['actions']['draft'],
-      'submit' => $form['actions']['submit'],
-    ];
-    unset($form['actions']['draft'], $form['actions']['submit']);
-  }
-}
+//function citizen_forms_group_action_buttons(&$form): void {
+//  if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
+//    $form['actions']['button_row'] = [
+//      '#type' => 'container',
+//      '#attributes' => ['class' => ['button-row']],
+//      'draft' => $form['actions']['draft'],
+//      'submit' => $form['actions']['submit'],
+//    ];
+//    unset($form['actions']['draft'], $form['actions']['submit']);
+//  }
+//}
 
 /**
  * Custom submit handler for the Reset button.
@@ -365,7 +366,9 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
   // Add the student data input fieldset.
   $form['student_data'] = citizen_forms_get_student_data_fieldset($form_state, $studentDataWrapperClass);
 
-  $editing_row_index = $form_state->getUserInput()['editing_row_index'];
+  $user_input = $form_state->getUserInput();
+
+  $editing_row_index = isset($user_input['editing_row_index']) ? $user_input['editing_row_index'] : '';
 
   $form['editing_row_index'] = [
     '#type' => 'hidden',
