@@ -16,4 +16,25 @@
   .block-field.block-body {
     max-width: 100%;
   }
+
+  #node-section-2 {
+    .layout__region {
+      display: grid;
+      grid-auto-columns: 1fr 300px;
+    }
+    .block-title,
+    .block-body {
+      grid-column: 1;
+    }
+
+    nav {
+      grid-column: 2;
+    }
+
+    @include onlyMobile {
+      .layout__region {
+        display: block;
+      }
+    }
+  }
 }
