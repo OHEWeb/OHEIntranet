@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Theme override for a breadcrumb trail.
+ *
+ * Available variables:
+ * - breadcrumb: Breadcrumb trail items.
+ */
+#}
+
+{% extends 'breadcrumb.html.twig' %}
+
+{% set directory_link = directory_link|default(path('entity.node.canonical', {'node':10})) %}
+{% set directory_text = directory_text|default("Directory"|t) %}
+
+{% block trail %}
+  {{ parent() }}
+  {% set no_directory = TRUE %}
+
+  {% for link in breadcrumb %}
+    {% if no_directory == TRUE and link.url == directory_link %}
+      {% set no_directory = FALSE %}
+    {% endif %}
+  {% endfor %}
+
+  {% if no_directory %}
+    <li>
+      <a href="{{ directory_link }}">{{ directory_text }}</a>
+    </li>
+  {% endif %}
+
+  <li>{{ currentNode.title.value }}</li>
+{% endblock %}

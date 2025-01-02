@@ -8,12 +8,7 @@
  */
 #}
 
-{% extends 'breadcrumb.html.twig' %}
+{% extends 'breadcrumb--directory.html.twig' %}
 
-{% block trail %}
-  {{ parent() }}
-  <li>
-    <a href="{{ path('entity.node.canonical',{'node':121}) }}">{{ "Grants / Scholarships"|t }}</a>
-  </li>
-  <li>{{ currentNode.title.value }}</li>
-{% endblock %}
+{% set directory_link = path('entity.node.canonical', {'node':121}) %}
+{% set directory_text = "Grants / Scholarships"|t %}
