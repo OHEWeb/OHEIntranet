@@ -243,10 +243,19 @@ class SaveAndPrintHandler extends WebformHandlerBase {
           ];
 
           if ((!empty($submitted_student_data['student_name']) && !empty($submitted_student_data['student_amount']))) {
+            // Check if we are editing an existing row.
+            $editing_row_index = $form_state->getValue('editing_row_index');
 
             // Merge the new student data into the student_data_json.
             $existing_students = !empty($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
-            $existing_students[] = $submitted_student_data;
+
+            if (is_numeric($editing_row_index) && isset($existing_students[$editing_row_index])) {
+              // Update the specific row in the JSON.
+              $existing_students[$editing_row_index] = $submitted_student_data;
+            } else {
+              // Add a new row to the JSON.
+              $existing_students[] = $submitted_student_data;
+            }
 
             // Update the 'student_data_json' and 'students' fields.
             $data['student_data_json'] = json_encode($existing_students);

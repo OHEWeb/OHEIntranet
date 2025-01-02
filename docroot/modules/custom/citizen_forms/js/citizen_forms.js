@@ -98,8 +98,9 @@
 
       // Handle "Edit" button functionality.
       document.querySelectorAll('.edit-student-row').forEach(function (button) {
-        button.addEventListener('click', function () {
-          const index = button.getAttribute('data-row-index');
+        button.addEventListener('click', function (event) {
+          event.preventDefault();
+          const index = button.getAttribute('data-row-index') - 1;
           const studentDataJson = document.getElementById('student-data-json');
           const data = JSON.parse(studentDataJson.value);
 
@@ -109,15 +110,25 @@
             document.querySelector('#student-data-wrapper input[name="student_name"]').value = studentData.student_name;
             document.querySelector('#student-data-wrapper input[name="mnaid_id_or_ssn"]').value = studentData.mnaid_id_or_ssn;
             document.querySelector('#student-data-wrapper input[name="student_amount"]').value = studentData.student_amount;
-            document.querySelector('#student-data-wrapper select[name="term"]').value = studentData.term;
-            document.querySelector('#student-data-wrapper select[name="reason"]').value = studentData.reason;
-            document.querySelector('#student-data-wrapper select[name="disbursement_enrollment_level"]').value = studentData.disbursement_enrollment_level;
-            document.querySelector('#student-data-wrapper select[name="current_enrollment_level"]').value = studentData.current_enrollment_level;
+            jQuery('#student-data-wrapper select[name="term"]').val(studentData.term).trigger('change');
+            jQuery('#student-data-wrapper select[name="reason"]').val(studentData.reason).trigger('change');
+            jQuery('#student-data-wrapper select[name="disbursement_enrollment_level"]').val(studentData.disbursement_enrollment_level).trigger('change');
+            jQuery('#student-data-wrapper select[name="current_enrollment_level"]').val(studentData.current_enrollment_level).trigger('change');
 
             // Ensure the student data fieldset is visible.
             const studentFieldset = document.querySelector('.student-data');
             if (studentFieldset) {
-              studentFieldset.style.display = 'block';
+              // Show the student data fieldset.
+              studentFieldset.classList.remove('student-data-hidden');
+              studentFieldset.classList.add('student-data-visible');
+            }
+
+            // Set the hidden input field to track the editing row index.
+            const editingRowIndexField = document.querySelector('#editing_row_index');
+            if (editingRowIndexField) {
+              editingRowIndexField.value = index;
+            } else {
+              console.error('The hidden input field for editing_row_index is missing.');
             }
           }
         });
@@ -126,7 +137,7 @@
       // Handle delete student row functionality.
       document.querySelectorAll('.delete-student-row').forEach(function (button) {
         button.addEventListener('click', function () {
-          const index = button.dataset.rowIndex;
+          const index = button.dataset.rowIndex - 1;
           const studentDataJson = document.getElementById('student-data-json');
           const data = JSON.parse(studentDataJson.value);
           data.splice(index, 1);

@@ -365,6 +365,16 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
   // Add the student data input fieldset.
   $form['student_data'] = citizen_forms_get_student_data_fieldset($form_state, $studentDataWrapperClass);
 
+  $editing_row_index = $form_state->getUserInput()['editing_row_index'];
+
+  $form['editing_row_index'] = [
+    '#type' => 'hidden',
+    '#value' => is_numeric($editing_row_index) ? $editing_row_index : '',
+    '#attributes' => [
+      'id' => 'editing_row_index',
+    ],
+  ];
+
   //  $form['ajax_trigger'] = [
 //    '#type' => 'hidden',
 //    '#value' => '',
@@ -599,10 +609,23 @@ function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterfac
 
   // Validate required fields before updating the JSON.
   if (!empty($student_row['student_name']) && !empty($student_row['student_amount'])) {
+    // Check if we are editing an existing row.
+    $editing_row_index = $form_state->getValue('editing_row_index');
     // Update the hidden JSON field.
     $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
-    $existing_data[] = $student_row;
-    $form_state->setValue('student_data_json', json_encode($existing_data));
+
+    if (is_numeric($editing_row_index) && isset($existing_data[$editing_row_index])) {
+      // Update the specific row in the JSON.
+      $existing_data[$editing_row_index] = $student_row;
+    } else {
+      // Add a new row to the JSON.
+      $existing_data[] = $student_row;
+    }
+
+    // Update the form state and hidden input value.
+    $updated_json = json_encode($existing_data);
+    $form_state->setValue('student_data_json', $updated_json);
+    $form['student_data_json']['#value'] = $updated_json;
 
     // Clear individual student data input fields.
     $user_input = $form_state->getUserInput();
@@ -616,6 +639,9 @@ function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterfac
       $user_input['current_enrollment_level']
     );
     $form_state->setUserInput($user_input);
+
+    // Add a ReplaceCommand to update the student_data_json hidden field in the DOM.
+    $response->addCommand(new ReplaceCommand('[name="student_data_json"]', $form['student_data_json']));
 
     // Reset the save_and_add_students_clicked field to 0.
     $form_state->setValue('save_and_add_students_clicked', '0');
