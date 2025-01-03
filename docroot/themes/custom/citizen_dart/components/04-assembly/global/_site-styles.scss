@@ -77,3 +77,12 @@
     padding: .5rem 3rem;
   }
 }
+
+/* ALIGN MODULE
+------------ */
+.align-left,
+.align-right {
+  @include onlyMobile {
+    float: none;
+  }
+}

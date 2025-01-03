@@ -39,6 +39,8 @@
 
 {% set classes = 'field ' ~ field_name|clean_class ~ ' ' ~ field_type|clean_class %}
 
+{% block field_preface %}{% endblock %}
+
 {# no label #}
 {%- if label_hidden -%}
   {# multi block with no label #}
