@@ -19,7 +19,7 @@
           context.querySelectorAll('.field--name-field-' + typeName + '-list-type').forEach(taxonomyListType => {
             taxonomyListType.style.display = 'block';
             taxonomyListSelect = taxonomyListType.querySelector("select");
-            if (taxonomyListSelect.selectedIndex != "_none" && getTypeString(taxonomyListSelect) == 'custom') {
+            if (taxonomyListSelect.selectedIndex != "_none" && typeName == 'custom') {
               context.querySelectorAll('.field--name-field-' + typeName + '-category').forEach(element => {
                 element.style.display = 'block';
               });
@@ -61,6 +61,32 @@
           });
         });
       });
+      once('isLeadinSection', '.field--name-field-leadin-type', context).forEach(leadinTypeField => {
+        // Hide paragraphs fields depending on which type of Leadin Type is
+        // selected.
+        const leadinTypeSelect = leadinTypeField.querySelector("select");
+        let typeName = getTypeString(leadinTypeSelect, true);
+        hideAllBut('.field--widget-paragraphs', leadinTypeField, context);
+
+        // If the Leadin Section has already had a type set, make sure the
+        // appropriate fields are shown.
+        if (typeName && leadinTypeSelect.selectedIndex != "_none") {
+          context.querySelectorAll('.field--name-field-leadin-' + typeName).forEach(paragraphsType => {
+            paragraphsType.style.display = 'block';
+          });
+        }
+        // Watch the field to show/hide Paragraphs fields based on selection.
+        leadinTypeField.addEventListener("change", event => {
+          typeName = getTypeString(event.target, true);
+          // Re-hide any fields that may have been unhidden since the last
+          // change.
+          hideAllBut('.field--widget-paragraphs', leadinTypeField, context, true);
+
+          if (typeName && leadinTypeSelect.selectedIndex != "_none") {
+            context.querySelector('.field--name-field-leadin-' + typeName).style.display = 'block';
+          }
+        });
+      });
     }
   };
 
@@ -82,12 +108,14 @@
   /**
    * Generates a machine name based on the selected option in a select element.
    * @param {HTMLSelectElement} selectTarget
+   * @param {boolean} byKey
    * @returns {string}
    */
-  function getTypeString(selectTarget) {
+  function getTypeString(selectTarget, byKey = false) {
     let returnString = null;
     if (selectTarget?.options && selectTarget.options[selectTarget.selectedIndex]) {
-      returnString = selectTarget.options[selectTarget.selectedIndex].text.toLowerCase().replace(/_/g, '-');
+      const option = byKey ? selectTarget.options[selectTarget.selectedIndex].value : selectTarget.options[selectTarget.selectedIndex].value.text;
+      returnString = option.toLowerCase().replace(/_/g, '-');
     }
     return returnString;
   }
