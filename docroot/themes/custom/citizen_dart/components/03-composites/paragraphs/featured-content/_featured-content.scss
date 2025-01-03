@@ -8,7 +8,7 @@
   @include clearFix;
 
   &.featured-content--with-image .widget-wrapper {
-    @include safeFlex(row, no-wrap, justify, start);
+    @include safeFlex(row, no-wrap, center, start);
     gap: $spaceSm;
 
     @include onlyMobile {
