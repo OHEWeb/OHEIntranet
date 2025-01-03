@@ -39,11 +39,15 @@
 
 {% extends 'paragraph.html.twig' %}
 
+{% set class = [
+  content.field_image ? 'featured-content--with-image' : '',
+  content.field_image and content.field_image_alignment.0['#markup'] ? 'featured-content--image-' ~ content.field_image_alignment.0['#markup'] : '',
+] %}
+
 {% block widgetContent %}
   {% if content.field_image %}
     {% set image_class = [
       'featured-content-image',
-      content.field_image_alignment.0['#markup'] ? 'align-' ~ content.field_image_alignment.0['#markup']: '',
     ]|sort|join(' ')|trim %}
     <div class="{{ image_class }}">
       {{ content.field_image }}
