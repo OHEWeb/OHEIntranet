@@ -11,6 +11,14 @@
   @include warningButton;
 }
 
+a.button {
+  @include button;
+}
+
+a.button--outline {
+  @include outlineButton;
+}
+
 /* SECONDARY TASK BUTTONS
 ------------------ */
 #block-citizen-dart-local-tasks .tabs.secondary a {
