@@ -8,8 +8,7 @@
         // Hide select and limit fields that are not the content type (taxonomy)
         // field. These get displayed later depending on which content type is
         // selected.
-        console.log('what');
-        hideAllBut('.field--widget-options-select:not(.field--name-field-microsite), .field--name-field-limit-list', contentTypeField, context);
+        hideAllBut('.field--widget-options-select:not(.field--name-field-microsite)', contentTypeField, context);
         const contentTypeSelect = contentTypeField.querySelector("select");
         // Store the "machine name" of the currently selected Content type.
         let typeName = getTypeString(contentTypeSelect);
@@ -21,7 +20,7 @@
             taxonomyListType.style.display = 'block';
             taxonomyListSelect = taxonomyListType.querySelector("select");
             if (taxonomyListSelect.selectedIndex != "_none" && getTypeString(taxonomyListSelect) == 'custom') {
-              context.querySelectorAll('.field--name-field-' + typeName + '-category, .field--name-field-limit-list').forEach(element => {
+              context.querySelectorAll('.field--name-field-' + typeName + '-category').forEach(element => {
                 element.style.display = 'block';
               });
             }
@@ -33,7 +32,7 @@
         contentTypeField.addEventListener("change", event => {
           // Re-hide any fields that may have been unhidden since the last
           // change.
-          hideAllBut('.field--widget-options-select:not(.field--name-field-microsite), .field--name-field-limit-list, .field--name-field-microsite', contentTypeField, context, true);
+          hideAllBut('.field--widget-options-select:not(.field--name-field-microsite)', contentTypeField, context, true);
 
           typeName = getTypeString(event.target);
           if (typeName) {
@@ -49,12 +48,12 @@
             if (typeName) {
               // If the list type is custom, show the matching category field.
               if (getTypeString(event.target) == 'custom') {
-                context.querySelectorAll('.field--name-field-' + typeName + '-category, .field--name-field-limit-list').forEach(element => {
+                context.querySelectorAll('.field--name-field-' + typeName + '-category').forEach(element => {
                   element.style.display = 'block';
                 });
               }
               else {
-                context.querySelectorAll('.field--name-field-' + typeName + '-category, .field--name-field-limit-list').forEach(element => {
+                context.querySelectorAll('.field--name-field-' + typeName + '-category').forEach(element => {
                   element.style.display = 'none';
                 });
               }
