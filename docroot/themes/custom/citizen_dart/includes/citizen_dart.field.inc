@@ -21,21 +21,25 @@ function citizen_dart_preprocess_field(&$variables) {
       break;
 
     case 'field_button':
+      // Add basic button class.
+      if (!isset($variables['items'][0]['content']['#attributes'])) {
+        $variables['items'][0]['content']['#attributes'] = [];
+      }
+      if (!isset($variables['items'][0]['content']['#attributes']['class'])) {
+        $variables['items'][0]['content']['#attributes']['class'] = [];
+      }
+      $variables['items'][0]['content']['#attributes']['class'][] = 'button';
       // Add button type if that field exists on the parent entity.
-      if ($entity->hasField('field_button_type') && isset($variables['items'][0]['content'])) {
-        if (!isset($variables['items'][0]['content']['#attributes'])) {
-          $variables['items'][0]['content']['#attributes'] = [];
-        }
-        if (!isset($variables['items'][0]['content']['#attributes']['class'])) {
-          $variables['items'][0]['content']['#attributes']['class'] = [];
-        }
-        $variables['items'][0]['content']['#attributes']['class'][] = 'button';
-        if ($entity->get('field_button_type') && $type = $entity->get('field_button_type')->first()) {
-          $variables['items'][0]['content']['#attributes']['class'][] = 'button--' . $type->value;
-        }
+      if ($entity->hasField('field_button_type') &&
+        $entity->get('field_button_type') &&
+        isset($variables['items'][0]['content']) &&
+        $type = $entity->get('field_button_type')->first()
+      ) {
+        $variables['items'][0]['content']['#attributes']['class'][] = 'button--' . $type->value;
       }
 
       break;
+
   }
 
   // Remove HTML tags from summary/trimmed WYSIWYG fields.
