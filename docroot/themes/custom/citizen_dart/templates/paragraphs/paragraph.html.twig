@@ -37,7 +37,13 @@
  */
 #}
 
-<div{{ attributes|without('class') }} class="paragraph paragraph--type--{{ paragraph.bundle|clean_class  }}{% if id %} paragraphs-item-{{ paragraph.id.value }}{% endif %}">
+{% set class = class|default([])|merge([
+  'paragraph',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  id ? 'paragraphs-item-' ~ paragraph.id.value : '',
+])|join(' ')|trim %}
+
+<div{{ attributes|without('class') }} class="{{ class }}">
   {% block widget %}
     {% block widgetTitle %}
       {% if content.field_widget_title.0 %}

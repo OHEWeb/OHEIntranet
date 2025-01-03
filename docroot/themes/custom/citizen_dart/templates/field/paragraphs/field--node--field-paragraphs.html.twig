@@ -41,12 +41,11 @@
 {% extends 'field.html.twig' %}
 
 {% block fieldMultiNoItems %}
-	{%- for item in items -%}
-		<div class="widget{% if (item.content['#paragraph'].type.0.target_id == 'layout_section') %} layout-section{% endif %}{% if (item.content['#paragraph'].type.0.target_id == 'layout_section') and (item.content['#paragraph'].field_style.0) %} background {{ item.content['#paragraph'].field_style.0.entity.label|clean_class }}{% else %} backless{% endif %}">
-			{% block paragraphItem %}
-				{{- item.content -}}
-			{% endblock %}
-		</div>
-	{%- endfor -%}
+  {%- for item in items -%}
+    <div class="widget{% if (item.content['#paragraph'].type.0.target_id == 'layout_section') %} layout-section{% endif %}{% if (item.content['#paragraph'].type.0.target_id == 'layout_section') and (item.content['#paragraph'].field_style.0) %} background {{ item.content['#paragraph'].field_style.0.entity.label|clean_class }}{% else %} backless{% endif %}">
+      {% block paragraphItem %}
+        {{- item.content -}}
+      {% endblock %}
+    </div>
+  {%- endfor -%}
 {% endblock %}
-
