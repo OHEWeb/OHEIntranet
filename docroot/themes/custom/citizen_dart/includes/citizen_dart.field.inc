@@ -9,6 +9,7 @@
  * Implements hook_preprocess_field().
  */
 function citizen_dart_preprocess_field(&$variables) {
+  $entity = $variables['element']['#object'];
   switch ($variables['element']['#field_name']) {
     case 'field_dates':
       if (isset($variables['element']['#date_delta'])) {
@@ -17,6 +18,23 @@ function citizen_dart_preprocess_field(&$variables) {
         $date = $variables['items'][$delta];
         $variables['items'] = [$date];
       }
+      break;
+
+    case 'field_button':
+      // Add button type if that field exists on the parent entity.
+      if ($entity->hasField('field_button_type') && isset($variables['items'][0]['content'])) {
+        if (!isset($variables['items'][0]['content']['#attributes'])) {
+          $variables['items'][0]['content']['#attributes'] = [];
+        }
+        if (!isset($variables['items'][0]['content']['#attributes']['class'])) {
+          $variables['items'][0]['content']['#attributes']['class'] = [];
+        }
+        $variables['items'][0]['content']['#attributes']['class'][] = 'button';
+        if ($entity->get('field_button_type') && $type = $entity->get('field_button_type')->first()) {
+          $variables['items'][0]['content']['#attributes']['class'][] = 'button--' . $type->value;
+        }
+      }
+
       break;
   }
 
