@@ -242,9 +242,13 @@ class SaveAndPrintHandler extends WebformHandlerBase {
             'current_enrollment_level' => $submitted_data['current_enrollment_level'] ?? '',
           ];
 
+          $user_input = $form_state->getUserInput();
+
           if ((!empty($submitted_student_data['student_name']) && !empty($submitted_student_data['student_amount']))) {
             // Check if we are editing an existing row.
-            $editing_row_index = $form_state->getValue('editing_row_index');
+
+            $editing_row_index = $user_input['editing_row_index'];
+//            $editing_row_index = $form_state->getValue('editing_row_index');
 
             // Merge the new student data into the student_data_json.
             $existing_students = !empty($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
@@ -259,10 +263,28 @@ class SaveAndPrintHandler extends WebformHandlerBase {
 
             // Update the 'student_data_json' and 'students' fields.
             $data['student_data_json'] = json_encode($existing_students);
-            $data['students'] = $existing_students;
+//            $data['students'] = $existing_students;
+          }
+
+          // Check if we are deleting an existing row.
+//          $deleting_row_index = $form_state->getValue('deleting_row_index');
+          $deleting_row_index = $user_input['deleting_row_index'];
+
+          if (is_numeric($deleting_row_index)) {
+            $existing_students = !empty($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
+            if (isset($existing_students[$deleting_row_index])) {
+              // Delete the specific row in the JSON.
+              unset($existing_students[$deleting_row_index]);
+              $existing_students = array_values($existing_students);
+              $data['student_data_json'] = json_encode($existing_students);
+              $form_state->setValue('deleting_row_index', '');
+              $form['deleting_row_index']['#value'] = '';
+              $user_input = $form_state->getUserInput();
+              $user_input['deleting_row_index'] = '';
+              $form_state->setUserInput($user_input);
+            }
           }
         }
-
         // Save the updated data back to the submission.
         $webform_submission->setData($data);
       }

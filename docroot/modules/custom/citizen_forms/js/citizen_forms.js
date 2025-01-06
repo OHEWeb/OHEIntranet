@@ -127,11 +127,11 @@
             }
 
             // Set the hidden input field to track the editing row index.
-            const editingRowIndexField = document.querySelector('#editing_row_index');
+            const editingRowIndexField = document.querySelector('#editing-row-index');
             if (editingRowIndexField) {
               editingRowIndexField.value = index;
             } else {
-              console.error('The hidden input field for editing_row_index is missing.');
+              console.error('The hidden input field for editing-row-index is missing.');
             }
           }
         });
@@ -140,12 +140,13 @@
       // Handle delete student row functionality.
       document.querySelectorAll('.delete-student-row').forEach(function (button) {
         button.addEventListener('click', function () {
+          event.preventDefault();
           const index = button.dataset.rowIndex - 1;
-          const studentDataJson = document.getElementById('student-data-json');
-          const data = JSON.parse(studentDataJson.value);
-          data.splice(index, 1);
-          studentDataJson.value = JSON.stringify(data);
-          Drupal.ajax({ url: window.location.href }).execute();
+          const deleteInput = document.querySelector('#deleting-row-index');
+          if (deleteInput) {
+            deleteInput.value = index; // Set the hidden field value.
+            document.querySelector('form').submit(); // Trigger form submission.
+          }
         });
       });
 
@@ -161,6 +162,13 @@
         cancelButton.addEventListener('click', function (event) {
           event.preventDefault(); // Prevent default behavior.
           Drupal.behaviors.citizenForms.clearStudentDataForm();
+          // Unset the hidden input field to clear the editing row index.
+          const editingRowIndexField = document.querySelector('#editing-row-index');
+          if (editingRowIndexField) {
+            editingRowIndexField.value = '';
+          } else {
+            console.error('The hidden input field for editing-row-index is missing.');
+          }
           if (studentFieldset) {
             studentFieldset.classList.add('student-data-hidden');
             studentFieldset.classList.remove('student-data-visible');

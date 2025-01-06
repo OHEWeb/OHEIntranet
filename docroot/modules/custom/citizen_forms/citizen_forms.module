@@ -319,10 +319,10 @@ function citizen_forms_render_student_table(FormStateInterface $form_state): arr
                 'class' => ['edit-student-row'],
                 'data-row-index' => $index,
               ],
-              '#ajax' => [
-                'callback' => 'citizen_forms_edit_student_ajax_callback',
-                'wrapper' => 'student-data-table',
-              ],
+//              '#ajax' => [
+//                'callback' => 'citizen_forms_edit_student_ajax_callback',
+//                'wrapper' => 'student-data-table',
+//              ],
             ],
             'delete' => [
               '#type' => 'submit',
@@ -332,10 +332,10 @@ function citizen_forms_render_student_table(FormStateInterface $form_state): arr
                 'class' => ['delete-student-row'],
                 'data-row-index' => $index,
               ],
-              '#ajax' => [
-                'callback' => 'citizen_forms_delete_student_ajax_callback',
-                'wrapper' => 'student-data-table',
-              ],
+//              '#ajax' => [
+//                'callback' => 'citizen_forms_delete_student_ajax_callback',
+//                'wrapper' => 'student-data-table',
+//              ],
             ],
           ],
         ]],
@@ -377,8 +377,8 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
   citizen_forms_get_student_data_json($form_state);
 
   // Add the 'student-refund-submit' class to the draft button.
-  if (isset($form['actions']['button_row']['draft'])) {
-    $form['actions']['button_row']['draft']['#attributes']['class'][] = 'student-refund-submit';
+  if (isset($form['actions']['draft'])) {
+    $form['actions']['draft']['#attributes']['class'][] = 'student-refund-submit';
   }
 
   // Initialize student data table.
@@ -409,20 +409,19 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
     '#type' => 'hidden',
     '#value' => is_numeric($editing_row_index) ? $editing_row_index : '',
     '#attributes' => [
-      'id' => 'editing_row_index',
+      'id' => 'editing-row-index',
     ],
   ];
 
-  //  $form['ajax_trigger'] = [
-//    '#type' => 'hidden',
-//    '#value' => '',
-//  ];
-//
-//  if ($form_state->getValue('ajax_trigger') === 'save_and_add_students') {
-//    $form['student_data']['#attributes']['style'] = 'display: block;';
-//  } else {
-//    $form['student_data']['#attributes']['style'] = 'display: none;';
-//  }
+  $deleting_row_index = isset($user_input['deleting_row_index']) ? $user_input['deleting_row_index'] : '';
+
+  $form['deleting_row_index'] = [
+    '#type' => 'hidden',
+    '#value' => is_numeric($deleting_row_index) ? $deleting_row_index : '',
+    '#attributes' => [
+      'id' => 'deleting-row-index',
+    ],
+  ];
 }
 
 /**
@@ -489,10 +488,10 @@ function citizen_forms_get_student_data_table(FormStateInterface $form_state): a
                 'class' => ['delete-student-row'],
                 'data-row-index' => $adjusted_index,
               ],
-              '#ajax' => [
-                'callback' => 'citizen_forms_delete_student_ajax_callback',
-                'wrapper' => 'student-data-table',
-              ],
+//              '#ajax' => [
+//                'callback' => 'citizen_forms_delete_student_ajax_callback',
+//                'wrapper' => 'student-data-table',
+//              ],
             ],
           ],
         ]],
@@ -645,19 +644,37 @@ function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterfac
     'current_enrollment_level' => $student_data['current_enrollment_level'] ?? '',
   ];
 
+  $user_input = $form_state->getUserInput();
+
   // Validate required fields before updating the JSON.
   if (!empty($student_row['student_name']) && !empty($student_row['student_amount'])) {
     // Check if we are editing an existing row.
-    $editing_row_index = $form_state->getValue('editing_row_index');
+//    $editing_row_index = $form_state->getValue('editing_row_index');
+    $editing_row_index = $user_input['editing_row_index'];
+    // Check if we are deleting an existing row.
+//    $deleting_row_index = $form_state->getValue('deleting_row_index');
+    $deleting_row_index = $user_input['deleting_row_index'];
     // Update the hidden JSON field.
     $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
 
     if (is_numeric($editing_row_index) && isset($existing_data[$editing_row_index])) {
       // Update the specific row in the JSON.
       $existing_data[$editing_row_index] = $student_row;
+      $form_state->setValue('editing_row_index', '');
+      $form['editing_row_index']['#value'] = '';
+      $response->addCommand(new ReplaceCommand('#editing-row-index', $form['editing_row_index']));
     } else {
       // Add a new row to the JSON.
       $existing_data[] = $student_row;
+    }
+
+    if (is_numeric($deleting_row_index) && isset($existing_data[$deleting_row_index])) {
+      // Delete the specific row in the JSON.
+      unset($existing_data[$deleting_row_index]);
+      $existing_data = array_values($existing_data);
+      $form_state->setValue('deleting_row_index', '');
+      $form['deleting_row_index']['#value'] = '';
+      $response->addCommand(new ReplaceCommand('#deleting-row-index', $form['deleting_row_index']));
     }
 
     // Update the form state and hidden input value.
@@ -666,7 +683,6 @@ function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterfac
     $form['student_data_json']['#value'] = $updated_json;
 
     // Clear individual student data input fields.
-    $user_input = $form_state->getUserInput();
     unset(
       $user_input['student_name'],
       $user_input['mnaid_id_or_ssn'],
@@ -676,6 +692,8 @@ function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterfac
       $user_input['disbursement_enrollment_level'],
       $user_input['current_enrollment_level']
     );
+    $user_input['editing_row_index'] = '';
+    $user_input['deleting_row_index'] = '';
     $form_state->setUserInput($user_input);
 
     // Add a ReplaceCommand to update the student_data_json hidden field in the DOM.
@@ -697,6 +715,11 @@ function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterfac
   } else {
     $response->addCommand(new InvokeCommand('#student-data-table', 'removeClass', ['hidden']));
   }
+
+  // Ensure form rebuild to synchronize data and invoke form_alter.
+  $form_state->setRebuild(TRUE);
+//
+//  $response->addCommand(new RedirectCommand(\Drupal::request()->getRequestUri()));
 
   return $response;
 }
@@ -734,31 +757,31 @@ function citizen_forms_edit_student_ajax_callback(array &$form, FormStateInterfa
  * AJAX callback to delete a student data row.
  */
 function citizen_forms_delete_student_ajax_callback(array &$form, FormStateInterface $form_state): AjaxResponse {
-  $response = new AjaxResponse();
-
-  // Get the row index to delete.
-  $row_index = (int) \Drupal::request()->request->get('data-row-index');
-  $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
-
-  if (isset($existing_data[$row_index])) {
-    // Remove the row from the data array.
-    unset($existing_data[$row_index]);
-    $existing_data = array_values($existing_data); // Re-index the array.
-
-    // Update the hidden JSON field.
-    $form_state->setValue('student_data_json', json_encode($existing_data));
-  }
-
-  // Rebuild the table.
-  $form['student_data_table']['#rows'] = citizen_forms_get_student_data_table($form_state)['#rows'];
-  $response->addCommand(new ReplaceCommand('#student-data-table', $form['student_data_table']));
-
-  // Hide the table if no rows remain.
-  if (empty($existing_data)) {
-    $response->addCommand(new InvokeCommand('#student-data-table', 'addClass', ['hidden']));
-  }
-
-  return $response;
+//  $response = new AjaxResponse();
+//
+//  // Get the row index to delete.
+//  $row_index = (int) \Drupal::request()->request->get('data-row-index');
+//  $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
+//
+//  if (isset($existing_data[$row_index])) {
+//    // Remove the row from the data array.
+//    unset($existing_data[$row_index]);
+//    $existing_data = array_values($existing_data); // Re-index the array.
+//
+//    // Update the hidden JSON field.
+//    $form_state->setValue('student_data_json', json_encode($existing_data));
+//  }
+//
+//  // Rebuild the table.
+//  $form['student_data_table']['#rows'] = citizen_forms_get_student_data_table($form_state)['#rows'];
+//  $response->addCommand(new ReplaceCommand('#student-data-table', $form['student_data_table']));
+//
+//  // Hide the table if no rows remain.
+//  if (empty($existing_data)) {
+//    $response->addCommand(new InvokeCommand('#student-data-table', 'addClass', ['hidden']));
+//  }
+//
+//  return $response;
 }
 
 /**
@@ -781,10 +804,10 @@ function citizen_forms_add_student_table_buttons(array &$form, FormStateInterfac
         'class' => ['edit-student-row'],
         'data-row-index' => $index,
       ],
-      '#ajax' => [
-        'callback' => 'citizen_forms_edit_student_ajax_callback',
-        'wrapper' => 'student-data-table',
-      ],
+//      '#ajax' => [
+//        'callback' => 'citizen_forms_edit_student_ajax_callback',
+//        'wrapper' => 'student-data-table',
+//      ],
       '#executes_submit_callback' => TRUE,
     ];
 
@@ -796,10 +819,10 @@ function citizen_forms_add_student_table_buttons(array &$form, FormStateInterfac
         'class' => ['delete-student-row'],
         'data-row-index' => $index,
       ],
-      '#ajax' => [
-        'callback' => 'citizen_forms_delete_student_ajax_callback',
-        'wrapper' => 'student-data-table',
-      ],
+//      '#ajax' => [
+//        'callback' => 'citizen_forms_delete_student_ajax_callback',
+//        'wrapper' => 'student-data-table',
+//      ],
       '#executes_submit_callback' => TRUE,
     ];
   }
@@ -813,6 +836,8 @@ function citizen_forms_get_student_data_json(FormStateInterface $form_state) {
     // Reload student_data_json from the submission if it exists.
     if (!empty($data['student_data_json'])) {
       $form_state->setValue('student_data_json', $data['student_data_json']);
+    } else {
+      $form_state->setValue('student_data_json', json_encode([]));
     }
   }
 }
