@@ -14,3 +14,13 @@
 .form-actions .form-submit#edit-actions-save-and-print {
   order: 2; /* Save and Print (PDF) button next to Save */
 }
+
+.error {
+  border-color: red;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}

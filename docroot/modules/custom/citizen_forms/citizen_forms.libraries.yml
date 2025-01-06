@@ -4,7 +4,7 @@ citizen_forms:
     js/citizen_forms.js: {}
   css:
     theme:
-      css/button.css: {}
+      css/forms.css: {}
   dependencies:
     - core/drupal
     - core/jquery

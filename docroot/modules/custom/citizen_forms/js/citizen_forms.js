@@ -196,6 +196,80 @@
           studentFieldset.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
+
+      // Main buttons validation.
+      document.querySelectorAll('.save-button, .save-and-print-button').forEach((button) => {
+        button.addEventListener('click', function (event) {
+          const requiredFields = document.querySelectorAll('.main-fields');
+          let isValid = true;
+
+          requiredFields.forEach((field) => {
+            if (!field.value.trim()) {
+              isValid = false;
+
+              // Add an error class or display a validation message.
+              field.classList.add('error');
+              let errorMessage = field.nextElementSibling; // Use nextElementSibling to ensure it targets an element.
+              if (!errorMessage || !errorMessage.classList.contains('error-message')) {
+                errorMessage = document.createElement('div');
+                errorMessage.className = 'error-message';
+                errorMessage.innerText = 'Please fill out this field.';
+                field.parentNode.insertBefore(errorMessage, field.nextSibling);
+              }
+            } else {
+              field.classList.remove('error');
+              const errorMessage = field.nextElementSibling; // Use nextElementSibling to locate the error message.
+              if (errorMessage && errorMessage.classList.contains('error-message')) {
+                errorMessage.remove();
+              }
+            }
+          });
+
+          if (!isValid) {
+            event.preventDefault();
+          }
+        });
+      });
+
+      // Student data section validation.
+      document.querySelector('.student-data-submit').addEventListener('click', function (event) {
+        const studentFieldset = document.querySelector('.student-data');
+
+        if (studentFieldset && studentFieldset.classList.contains('student-data-visible')) {
+          const requiredFields = document.querySelectorAll('#student-data-wrapper input, #student-data-wrapper select');
+          let isValid = true; // Initialize validation flag.
+
+          // Loop through each required field and validate.
+          requiredFields.forEach((field) => {
+            if (!field.value.trim()) {
+              isValid = false; // Mark as invalid if the field is empty.
+
+              // Add error class and validation message.
+              field.classList.add('error');
+              let errorMessage = field.nextElementSibling; // Use nextElementSibling for safety.
+              if (!errorMessage || !errorMessage.classList.contains('error-message')) {
+                errorMessage = document.createElement('div');
+                errorMessage.className = 'error-message';
+                errorMessage.innerText = 'Please fill out this field.';
+                field.parentNode.insertBefore(errorMessage, field.nextSibling);
+              }
+            } else {
+              // Remove error class and validation message if valid.
+              field.classList.remove('error');
+              const errorMessage = field.nextElementSibling; // Use nextElementSibling to locate the error message.
+              if (errorMessage && errorMessage.classList.contains('error-message')) {
+                errorMessage.remove();
+              }
+            }
+          });
+
+          // Prevent form submission if validation fails.
+          if (!isValid) {
+            event.preventDefault();
+          }
+        }
+      });
+
     },
 
     // Clear student data form fields.
