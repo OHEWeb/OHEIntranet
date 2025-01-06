@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.node.listing
     - core.entity_view_mode.node.teaser
     - field.storage.node.body
     - field.storage.node.field_dates
@@ -1218,7 +1217,7 @@ display:
         type: 'entity:node'
         options:
           relationship: none
-          view_mode: listing
+          view_mode: teaser
       defaults:
         empty: false
         pager: false
