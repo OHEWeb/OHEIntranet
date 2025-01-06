@@ -37,7 +37,16 @@
   }
 
   .layout--twocol-staggered-container {
-    columns: 2;
+
+    @include desk {
+      columns: 2;
+
+      .block-field-phone,
+      .block-field-toll-free,
+      .block-field-website {
+        break-before: avoid;
+      }
+    }
   }
 
 }

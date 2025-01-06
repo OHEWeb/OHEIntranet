@@ -104,10 +104,22 @@ function citizen_dart_preprocess_block(&$variables) {
 
   // Add custom variable to field blocks if they are empty.
   if (!$variables['in_preview'] && isset($variables['elements']['#base_plugin_id']) && $variables['elements']['#base_plugin_id'] === 'field_block') {
+    // There are a few boolean fields we want to hide if they're set to
+    // FALSE.
+    $hidden_booleans = [
+      'field_housing',
+      'field_online_only',
+      'field_has_online_courses',
+      'field_evening_weekend',
+      'field_self_loan',
+    ];
     $has_content = FALSE;
     foreach ($variables['elements']['content'] as $item_key => $values) {
       if (is_int($item_key)) {
-        foreach (array_keys($values) as $render_key) {
+        if ($values['#field_name'] && in_array($values['#field_name'], $hidden_booleans) && $values[0]['#markup'] == 'Off') {
+          continue;
+        }
+        foreach ($values as $render_key => $render_item) {
           // Empty blocks still get a "#cache" render array value, so if there's
           // anything other than that, we can assume there is actual content in
           // this field.

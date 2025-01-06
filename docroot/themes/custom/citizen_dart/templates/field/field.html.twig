@@ -75,27 +75,31 @@
 {%- else -%}
   {# block with label #}
   {% block fieldLabelClasses %}
-    <div{{ attributes.addClass(classes) }}>
-      {%- if (label_display == 'inline') -%}
-        <span class="inline-label">{{- label -}}:</span>
-      {% elseif (label_display == 'visually_hidden') %}
-        <div class="label visually-hidden">{{- label -}}</div>
-      {%- else -%}
-        <div class="label">{{- label -}}</div>
-      {%- endif -%}
-      {%- if multiple -%}
-        <div class="field-multi-item">
-      {%- endif -%}
-      {% block fieldLabel %}
-        {%- for item in items -%}
-          <div{{- item.attributes -}}>
-            {{- item.content -}}
+    {% if items %}
+      <div{{ attributes.addClass(classes) }}>
+        {%- if (label_display == 'inline') -%}
+          <span class="inline-label">{{- label -}}:</span>
+        {% elseif (label_display == 'visually_hidden') %}
+          <div class="label visually-hidden">{{- label -}}</div>
+        {%- else -%}
+          <div class="label">{{- label -}}</div>
+        {%- endif -%}
+        {%- if multiple -%}
+          <div class="field-multi-item">
+        {%- endif -%}
+        {% block fieldLabel %}
+          {%- for item in items -%}
+            <div{{- item.attributes -}}>
+              {% block fieldSingleLabel %}
+                {{- item.content -}}
+              {% endblock %}
+            </div>
+          {%- endfor -%}
+        {% endblock %}
+        {%- if multiple -%}
           </div>
-        {%- endfor -%}
-      {% endblock %}
-      {%- if multiple -%}
-        </div>
-      {%- endif -%}
-    </div>
+        {%- endif -%}
+      </div>
+    {% endif %}
   {% endblock %}
 {%- endif -%}

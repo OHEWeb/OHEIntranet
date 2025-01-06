@@ -40,6 +40,26 @@ function citizen_dart_preprocess_field(&$variables) {
 
       break;
 
+    case 'field_address':
+      // Clear out Address values if they only hold a Country value, so empty
+      // address fields don't render.
+      if (isset($variables['items']) && is_array($variables['items'])) {
+        foreach ($variables['items'] as $item_key => $item) {
+          foreach ($item['content'] as $render_key => $render_item) {
+            $empty_item = TRUE;
+            if (strpos($render_key, '#') != 0 && $render_key !== "country" && $render_item['#value'] !== "") {
+              $empty_item = FALSE;
+              continue;
+            }
+          }
+          if ($empty_item) {
+            unset($variables['items'][$item_key]);
+          }
+        }
+      }
+
+      break;
+
   }
 
   // Remove HTML tags from summary/trimmed WYSIWYG fields.

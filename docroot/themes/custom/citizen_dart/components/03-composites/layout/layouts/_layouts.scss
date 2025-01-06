@@ -128,35 +128,41 @@
 .layout--twocol-staggered {
 	@include auto;
 	@include clearFix;
-  @include safeFlex(row, wrap, start, start);
   gap: 15px;
 	max-width: $contentStop;
 	width: 100%;
+
+  @include desk {
+    @include safeFlex(row, wrap, start, start);
+  }
 
   h4 {
     width: 100%;
   }
 
   .layout--twocol-staggered-left-col {
-    @include safeFlex(row, wrap, start, start);
-    flex: 3 1 72%;
+    @include safeFlexSize(3, 1, 72%);
     gap: 15px;
+
+    @include desk {
+      @include safeFlex(row, wrap, start, start);
+    }
   }
   .layout--twocol-staggered-right-col {
-    flex: 1 1 22%;
+    @include safeFlexSize(1, 1, 22%);
   }
 
   .layout--staggered-full-region {
-    flex: 2 1 100%;
+    @include safeFlexSize(2, 1, 100%);
   }
   .layout--staggered-half-region {
-    flex: 1 1 48%;
+    @include safeFlexSize(1, 1, 48%);
   }
   .layout--staggered-quarter-region {
-    flex: 1 1 22%;
+    @include safeFlexSize(1, 1, 22%);
   }
   .layout--staggered-threequarter-region {
-    flex: 3 1 72%;
+    @include safeFlexSize(3, 1, 72%);
   }
 }
 

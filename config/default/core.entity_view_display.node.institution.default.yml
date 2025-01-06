@@ -219,7 +219,7 @@ third_party_settings:
                 type: entity_reference_label
                 label: inline
                 settings:
-                  link: true
+                  link: false
                 third_party_settings: {  }
             weight: 0
             additional: {  }
@@ -238,7 +238,7 @@ third_party_settings:
                 type: entity_reference_label
                 label: inline
                 settings:
-                  link: true
+                  link: false
                 third_party_settings: {  }
             weight: 1
             additional: {  }
@@ -570,69 +570,6 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 3
             additional: {  }
-          15b141aa-2fdb-47c2-9805-0ea12c46fa9f:
-            uuid: 15b141aa-2fdb-47c2-9805-0ea12c46fa9f
-            region: ninth
-            configuration:
-              id: 'field_block:node:institution:field_is_title_iv'
-              label: 'Is Title IV'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: boolean
-                label: inline
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 5
-            additional: {  }
-          9467908b-168d-4613-b011-d04415e863e6:
-            uuid: 9467908b-168d-4613-b011-d04415e863e6
-            region: ninth
-            configuration:
-              id: 'field_block:node:institution:field_child_care'
-              label: 'Child Care'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: boolean
-                label: inline
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
-          b73bbea7-1fee-448b-989a-3fcc9f05ad19:
-            uuid: b73bbea7-1fee-448b-989a-3fcc9f05ad19
-            region: ninth
-            configuration:
-              id: 'field_block:node:institution:field_sara'
-              label: SARA
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: boolean
-                label: inline
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 6
-            additional: {  }
           c5634a28-42ea-4c3a-b32a-61c5051aaf8d:
             uuid: c5634a28-42ea-4c3a-b32a-61c5051aaf8d
             region: ninth
@@ -653,25 +590,6 @@ third_party_settings:
                   format_custom_true: ''
                 third_party_settings: {  }
             weight: 7
-            additional: {  }
-          1364433f-ed36-428e-8c60-049d409f52c9:
-            uuid: 1364433f-ed36-428e-8c60-049d409f52c9
-            region: ninth
-            configuration:
-              id: 'field_block:node:institution:field_ohe_license'
-              label: 'OHE License'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: string
-                label: inline
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 8
             additional: {  }
           4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a:
             uuid: 4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a
@@ -709,6 +627,81 @@ third_party_settings:
               view_mode: full
               context_mapping: {  }
             weight: 2
+            additional: {  }
+          3d22677c-d0f6-4553-a9ed-928d818973c3:
+            uuid: 3d22677c-d0f6-4553-a9ed-928d818973c3
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_campus'
+              label: Campus
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: inline
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          ca0ce512-3eba-4fd2-bf08-c4d9a71dcc21:
+            uuid: ca0ce512-3eba-4fd2-bf08-c4d9a71dcc21
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_geographic_setting'
+              label: 'Geographic Setting'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: list_default
+                label: inline
+                settings: {  }
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
+          cb74ca8b-06d4-4668-bc7c-d3a9e17b7bc7:
+            uuid: cb74ca8b-06d4-4668-bc7c-d3a9e17b7bc7
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_size'
+              label: 'Student Body Size'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: list_default
+                label: inline
+                settings: {  }
+                third_party_settings: {  }
+            weight: 6
+            additional: {  }
+          7408541b-2b91-442a-b368-9cf442c5bcd8:
+            uuid: 7408541b-2b91-442a-b368-9cf442c5bcd8
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_closed_date'
+              label: 'Closed Date'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: datetime_default
+                label: inline
+                settings:
+                  timezone_override: ''
+                  format_type: news_date_short
+                third_party_settings: {  }
+            weight: 7
             additional: {  }
         third_party_settings: {  }
 id: node.institution.default
