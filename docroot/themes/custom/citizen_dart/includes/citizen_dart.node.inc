@@ -36,9 +36,13 @@ function citizen_dart_preprocess_node(&$variables) {
         $time_format = 'g:i a';
         $dates = $variables['content']['field_dates']['#items'];
         $variables['date_times'] = [];
-        if ($dates->count() >= 1) {
-          $date = $dates->get(0);
-          if ($start_time = $date->__get('value') && $end_time = $date->__get('end_value')) {
+        if ($dates->count() >= 1 && $date = $dates->get($variables['content']['field_dates']['#date_delta'])) {
+          // Duration of 1439 means the event goes from 12:00am to 11:59pm, so
+          // it's an all-day event.
+          if ($date->__get("duration") == 1439) {
+            $variables['date_times'][] = t("All Day");
+          }
+          elseif (($start_time = $date->__get('value')) && ($end_time = $date->__get('end_value'))) {
             $variables['date_times'][] = date($time_format, $start_time) . " - " . date($time_format, $end_time);
           }
         }
