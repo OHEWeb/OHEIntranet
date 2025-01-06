@@ -47,18 +47,20 @@
 
 {% block widget %}
 
-  {{ content.field_image }}
   {% block widgetTitle %}
   {% endblock %}
 
   {% block widgetInner %}
     <div class="widget-wrapper">
-      {% block widgetContent %}
-        {% if content.field_widget_title.0 %}
-          <h2 class="widget-title">{{- content.field_widget_title.0['#context'].value -}}</h2>
-        {% endif %}
-        {{- content|without('field_widget_title', 'field_image', 'field_leadin_type', 'field_leadin_quick_actions', 'field_leadin_portals') -}}
-      {% endblock %}
+      {{ content.field_image }}
+      <div class="widget-inner">
+        {% block widgetContent %}
+          {% if content.field_widget_title.0 %}
+            <h2 class="widget-title">{{- content.field_widget_title.0['#context'].value -}}</h2>
+          {% endif %}
+          {{- content|without('field_widget_title', 'field_image', 'field_leadin_type', 'field_leadin_quick_actions', 'field_leadin_portals') -}}
+        {% endblock %}
+      </div>
     </div>
     {% if display_type and content['field_leadin_' ~ display_type] %}
       <div class="widget-options">
