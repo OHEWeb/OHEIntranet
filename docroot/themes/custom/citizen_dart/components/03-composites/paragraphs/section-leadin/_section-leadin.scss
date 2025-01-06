@@ -1,0 +1,85 @@
+/* ================
+  SECTION LEAD-IN WIDGET
+======================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--section-leadin {
+
+}
+
+.paragraph--type--section-leadin > .widget-wrapper {
+  margin: 0 (-$siteMarginMobile);
+  overflow: hidden;
+  position: relative;
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+  > .field-image {
+    height: 100%;
+    margin: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+    img {
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+  @include desk {
+    margin: 0 -10rem;
+  }
+
+  .widget-inner {
+    color: $leadinText;
+    margin-top: 10rem;
+    padding: 25rem $siteMarginMobile 5rem;
+    > * {
+      position: relative;
+      z-index: 2;
+    }
+    &:after {
+      @include gradient('bottom', $leadinOverlay, 50%, $transparent);
+      content: '';
+      display: block;
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 1;
+    }
+    @include desk {
+      margin-top: 0;
+      padding: 15.5rem 0 20.5rem 10rem;
+      &:after {
+        @include gradient('left', $leadinOverlay, 35%, $transparent);
+        width: 75%;
+      }
+    }
+  }
+}
+
+.paragraph--type--section-leadin h2.widget-title {
+  font-size: $h2Lg;
+  margin: 0 0 $spaceXs;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.paragraph--type--section-leadin .field-leadin-quick-actions,
+.paragraph--type--section-leadin .field-leadin-portals {
+  > div {
+    margin-top: $spaceMd;
+  }
+  @include desk {
+    @include safeFlex(row, no-wrap, start, start);
+    gap: $spaceSm;
+    > div {
+      flex: 1 1 33%;
+    }
+  }
+}

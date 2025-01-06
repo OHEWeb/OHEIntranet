@@ -19,52 +19,56 @@ bundle: section_leadin
 mode: default
 content:
   field_image:
-    type: entity_reference_label
-    label: above
+    type: entity_reference_entity_view
+    label: hidden
     settings:
-      link: true
+      view_mode: media.lead_in
+      link: false
     third_party_settings: {  }
-    weight: 3
+    weight: 0
     region: content
   field_leadin_portals:
     type: entity_reference_revisions_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 7
+    weight: 5
     region: content
   field_leadin_quick_actions:
     type: entity_reference_revisions_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 6
+    weight: 4
     region: content
   field_leadin_type:
-    type: list_default
-    label: above
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 2
     region: content
-  field_text_plain:
-    type: basic_string
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 1
-    region: content
   field_widget_title:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   search_api_excerpt: true
