@@ -101,7 +101,7 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_revisions_entity_view
+                type: layout_paragraphs
                 label: hidden
                 settings:
                   view_mode: default
@@ -120,30 +120,12 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_entity_view
                 label: hidden
                 settings:
-                  link: true
+                  view_mode: default
                 third_party_settings: {  }
             weight: 1
-            additional: {  }
-          237c0767-c0b2-434d-90d8-fe4f6855626d:
-            uuid: 237c0767-c0b2-434d-90d8-fe4f6855626d
-            region: content
-            configuration:
-              id: 'field_block:node:financial_program:field_include_in_fa_forms'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 5
             additional: {  }
         third_party_settings: {  }
 id: node.financial_program.default
