@@ -79,7 +79,7 @@
     @include safeFlex(row, no-wrap, start, start);
     gap: $spaceSm;
     > div {
-      flex: 1 1 33%;
+      @include safeFlexSize(1, 1, 33%);
     }
   }
 }
