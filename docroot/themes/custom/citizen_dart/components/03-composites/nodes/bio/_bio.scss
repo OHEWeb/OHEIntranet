@@ -34,6 +34,10 @@
       float: left;
       @include edgeReset;
     }
+
+    img {
+      width: 100%;
+    }
   }
 
   .block-field.block-title {

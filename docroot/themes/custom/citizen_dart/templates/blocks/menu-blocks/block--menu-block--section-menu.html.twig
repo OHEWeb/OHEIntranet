@@ -36,6 +36,8 @@
 
 {% set attributes = attributes|without('role', 'aria-labelledby', 'id') %}
 
+{% set menu_title = "Explore this Section"|t %}
+
 <nav aria-label="{{ "Section Menu"|t }}" {{ attributes.addClass("block--system-menu section-menu") }}>
   {{ title_prefix }}
   <h2 class="section-menu-title block-title{% if not configuration.label_display %} visually-hidden{% endif %}"><a href="#" class="section-menu-toggle" aria-label="{{ "Mobile Section Menu Toggle"|t }}"><span class="material-icons">menu</span>{{ menu_title|default(configuration.label) }}</a></h2>

@@ -35,7 +35,7 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: smartdate_default
-                label: above
+                label: inline
                 settings:
                   timezone_override: ''
                   format: number_date_short
@@ -143,5 +143,8 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   langcode: true
   search_api_excerpt: true
