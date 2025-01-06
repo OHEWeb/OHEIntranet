@@ -1,0 +1,26 @@
+/* ================
+  SECTION LEAD-IN WIDGET
+======================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--section-leadin {
+  position: relative;
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+  > .field-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    img {
+      object-fit: cover;
+    }
+  }
+}
+
+.paragraph--type--section-leadin .widget-wrapper {
+  // @include gradient(to right, )
+}
