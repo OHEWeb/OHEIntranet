@@ -132,6 +132,19 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
     if ($form_id === 'webform_submission_student_refund_add_form') {
       citizen_forms_customize_student_refund_form($form, $form_state);
     }
+
+    $user_input = $form_state->getUserInput();
+
+    $save_and_print_action = isset($user_input['save_and_print_action']) ? $user_input['save_and_print_action'] : '';
+
+    $form['save_and_print_action'] = [
+      '#type' => 'hidden',
+      '#value' => is_numeric($save_and_print_action) ? $save_and_print_action : '',
+      '#attributes' => [
+        'id' => 'save-and-print-action',
+      ],
+    ];
+
   }
 }
 
@@ -161,7 +174,7 @@ function citizen_forms_add_classes(&$form, $form_state) {
     $form['actions']['draft']['#attributes']['class'][] = 'save-button';
   }
   if (isset($form['actions']['submit'])) {
-    $form['actions']['submit']['#attributes']['class'][] = '.save-and-print-button';
+    $form['actions']['submit']['#attributes']['class'][] = 'save-and-print-button';
   }
 }
 
@@ -462,6 +475,7 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
       'id' => 'deleting-row-index',
     ],
   ];
+
 }
 
 /**
