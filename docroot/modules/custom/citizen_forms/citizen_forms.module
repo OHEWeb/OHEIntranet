@@ -129,10 +129,6 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
       '#weight' => 999,
     ];
 
-    if ($form_id === 'webform_submission_student_refund_add_form') {
-      citizen_forms_customize_student_refund_form($form, $form_state);
-    }
-
     $user_input = $form_state->getUserInput();
 
     $save_and_print_action = isset($user_input['save_and_print_action']) ? $user_input['save_and_print_action'] : '';
@@ -145,6 +141,9 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
       ],
     ];
 
+    if ($form_id === 'webform_submission_student_refund_add_form') {
+      citizen_forms_customize_student_refund_form($form, $form_state);
+    }
   }
 }
 
@@ -475,6 +474,27 @@ function citizen_forms_customize_student_refund_form(array &$form, FormStateInte
       'id' => 'deleting-row-index',
     ],
   ];
+
+  $amount_mismatch_action = isset($user_input['amount_mismatch_action']) ? $user_input['amount_mismatch_action'] : '';
+
+  $form['amount_mismatch_action'] = [
+    '#type' => 'hidden',
+    '#value' => is_numeric($amount_mismatch_action) ? $amount_mismatch_action : '',
+    '#attributes' => [
+      'id' => 'amount-mismatch-action',
+    ],
+  ];
+
+  if ($amount_mismatch_action) {
+//    $form_state->setErrorByName('amount', t('Individual student award does not add up to amount mentioned.'));
+    $form['save_and_print_action']['#value'] = '';
+    $form_state->setValue('save_and_print_action', '');
+    $user_input['save_and_print_action'] = '';
+    $form_state->setUserInput($user_input);
+
+    // Set a user-friendly message to persist after page reload.
+    \Drupal::messenger()->addError(t('Individual student award does not add up to amount mentioned.'));
+  }
 
 }
 

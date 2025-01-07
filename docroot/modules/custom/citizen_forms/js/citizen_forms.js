@@ -68,6 +68,7 @@
       }
 
       // Handle "Save and Add Students" button.
+      //todo I think we can delete this section
       const addStudentsButton = document.querySelector('.student-refund-submit');
       const studentDataJson = document.getElementById('student-data-json');
       if (addStudentsButton && studentFieldset && studentDataJson) {
@@ -116,6 +117,15 @@
       document.querySelectorAll('.edit-student-row').forEach(function (button) {
         button.addEventListener('click', function (event) {
           event.preventDefault();
+          const amountMismatchInput = document.getElementById('amount-mismatch-action');
+          if (amountMismatchInput) {
+            amountMismatchInput.value = '';
+          }
+
+          const amountMismatchError = document.querySelector('.drupal-message.error-message');
+          if (amountMismatchError) {
+            amountMismatchError.style.display = 'none';
+          }
           const index = button.getAttribute('data-row-index') - 1;
           const studentDataJson = document.getElementById('student-data-json');
           const data = JSON.parse(studentDataJson.value);
@@ -160,6 +170,10 @@
           const index = button.dataset.rowIndex - 1;
           const deleteInput = document.querySelector('#deleting-row-index');
           if (deleteInput) {
+            let amountMismatchInput = document.getElementById('amount-mismatch-action');
+            if (amountMismatchInput) {
+              amountMismatchInput.value = '';
+            }
             deleteInput.value = index; // Set the hidden field value.
             document.querySelector('form').submit(); // Trigger form submission.
           }
@@ -200,6 +214,15 @@
       if (addStudentButton && studentFieldset) {
         addStudentButton.addEventListener('click', function (event) {
           event.preventDefault();
+          const amountMismatchInput = document.getElementById('amount-mismatch-action');
+          if (amountMismatchInput) {
+            amountMismatchInput.value = '';
+          }
+
+          const amountMismatchError = document.querySelector('.drupal-message.error-message');
+          if (amountMismatchError) {
+            amountMismatchError.style.display = 'none';
+          }
 
           // Clear the student data input fields.
           Drupal.behaviors.citizenForms.clearStudentDataForm();
@@ -248,7 +271,68 @@
             if (event.target.classList.contains('save-and-print-button')) {
               const saveAndPrintInput = document.querySelector('#save-and-print-action');
               if (saveAndPrintInput) {
-                saveAndPrintInput.value = '1'; // Mark the print action.
+
+                // Perform additional validation for the Student Refund form.
+                const studentDataJson = document.getElementById('student-data-json');
+                const mainAmountField = document.querySelector('#edit-amount'); // Adjust ID if needed.
+
+                if (studentDataJson && mainAmountField) {
+                  const studentData = JSON.parse(studentDataJson.value || '[]');
+                  const totalAmount = studentData.reduce((sum, student) => {
+                    return sum + (parseFloat(student.student_amount) || 0);
+                  }, 0);
+
+                  const mainAmount = parseFloat(mainAmountField.value || 0);
+
+                  let amountMismatchInput = document.getElementById('amount-mismatch-action');
+
+                  if (studentData.length === 0 || totalAmount !== mainAmount) {
+                    // Clear the save-and-print-action input.
+                    saveAndPrintInput.value = '';
+
+                    // Mark the amount mismatch.
+                    if (amountMismatchInput) {
+                      amountMismatchInput.value = '1';
+                    }
+
+                    // Display error message (optional: this is for instant feedback).
+                    // let errorMessage = document.querySelector('.amount-mismatch-error');
+                    // if (!errorMessage) {
+                    //   errorMessage = document.createElement('div');
+                    //   errorMessage.className = 'error-message amount-mismatch-error';
+                    //   errorMessage.innerText = 'Individual student award does not add up to amount mentioned.';
+                    //   mainAmountField.parentNode.insertBefore(errorMessage, mainAmountField.nextSibling);
+                    // }
+
+                    // // Highlight the main amount field.
+                    // mainAmountField.classList.add('error');
+                  } else {
+                    // Clear the amount mismatch marker.
+                    if (amountMismatchInput) {
+                      amountMismatchInput.value = '';
+                    }
+
+                    // Remove any existing error message.
+                    // const errorMessage = document.querySelector('.amount-mismatch-error');
+                    // if (errorMessage) {
+                    //   errorMessage.remove();
+                    // }
+
+                    // Clear error class on the main amount field.
+                    // mainAmountField.classList.remove('error');
+
+                    // Mark save-and-print-action for PDF download.
+                    saveAndPrintInput.value = '1';
+                  }
+
+                } else {
+                  saveAndPrintInput.value = '1'; // Mark the print action.
+                }
+              }
+            } else {
+              let amountMismatchInput = document.getElementById('amount-mismatch-action');
+              if (amountMismatchInput) {
+                amountMismatchInput.value = '';
               }
             }
           }
