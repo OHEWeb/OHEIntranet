@@ -1,0 +1,20 @@
+/* =============
+   REPORT NODE
+================ */
+
+@use '../../../00-base' as *;
+
+.node-report {
+  @include auto;
+  max-width: $contentStop;
+
+  #node-section-2 {
+    @include auto;
+    max-width: $textMax;
+  }
+
+  #node-section-3 {
+    @include auto;
+    max-width: $contentStop;
+  }
+}

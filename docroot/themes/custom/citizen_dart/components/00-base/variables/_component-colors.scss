@@ -23,6 +23,7 @@ $adminTransGrey : rgba(92, 96, 98, .92);
 /* TEXT
 ---------------------- */
 $baseText : $darkGrey;
+$baseTextInvert : $white;
 $link : $red;
 $activeLink : $black;
 $hoverLink : $midGrey;
@@ -30,12 +31,17 @@ $breadLink : $link;
 $breadLinkHover : $hoverLink;
 $breadCurrent : $darkGrey;
 
+/* BLOCKS
+---------------------- */
+$blockBack : $navy;
+$blockText : $white;
+
 /* BUTTONS
 ---------------------- */
-$buttonBack : $link;
+$buttonBack : $grass;
 $buttonBackHover : $grey;
 $buttonBackActive : darken($grey, 5%);
-$buttonText : $white;
+$buttonText : $navy;
 $buttonTextHover : $black;
 $buttonTextActive : $black;
 $submitBack : $link;
@@ -144,6 +150,11 @@ $evenRowText : $baseText;
 $oddRowBack : $lightGrey;
 $oddRowText : $baseText;
 
+/* RULES
+---------------- */
+$horizontalRule : $lightGrey;
+$verticalRule : $lightGrey;
+
 /* SUPERFISH
 ---------------------- */
 //desktop
@@ -225,6 +236,11 @@ $accordActiveBorder : $black;
 $accordActiveBorderHover : $darkGrey;
 $accordActiveBack : $black;
 $accordActiveBackHover : $darkGrey;
+
+/* LEADINS
+------------------- */
+$leadinOverlay : $navy;
+$leadinText : $baseTextInvert;
 
 /* MESSAGES
 ------------------ */

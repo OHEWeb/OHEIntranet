@@ -44,7 +44,7 @@
 {% endif %}
 
 {% set drupalClasses = [
-	'block',
+  'block',
   pluginClass,
   bundleClass,
   titleClass,
@@ -54,7 +54,7 @@
 
 
 {% block blockAttributes %}
-	<div{% if (content['#block_content'].bundle|clean_class == 'basic') or (content['#block_content'].bundle|clean_class == 'teaser-block-type') or (content['#block_content'].bundle|clean_class == 'contact-accordion-block') or (content['#block_content'].bundle|clean_class == 'paragraphs') %} data-quickedit-entity-id="block_content/{{ elements.content['#block_content'].id() }}"{% endif %}{{ attributes.addClass(drupalClasses) }}>
+  <div{% if (content['#block_content'].bundle|clean_class == 'basic') or (content['#block_content'].bundle|clean_class == 'teaser-block-type') or (content['#block_content'].bundle|clean_class == 'contact-accordion-block') or (content['#block_content'].bundle|clean_class == 'paragraphs') %} data-quickedit-entity-id="block_content/{{ elements.content['#block_content'].id() }}"{% endif %}{{ attributes.addClass(drupalClasses) }}>
 {% endblock %}
   {% block blockSetup %}
     {{ title_prefix }}
@@ -69,7 +69,3 @@
     {% endblock %}
   {% endblock %}
 </div>
-
-
-
-

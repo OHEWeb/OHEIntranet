@@ -3,54 +3,65 @@ langcode: en
 status: true
 dependencies:
   config:
+    - image.style.leadin_big_desk
+    - image.style.leadin_desk
     - image.style.leadin_desk_non_webp
+    - image.style.leadin_middesk
+    - image.style.leadin_mobile
+    - image.style.leadin_mobile_1_5x
+    - image.style.leadin_mobile_2x
+    - image.style.leadin_tablet
+    - image.style.leadin_tablet_1_5x
+    - image.style.leadin_tablet_2x
+  theme:
+    - citizen_dart
 id: leadin
 label: Lead-in
 image_style_mappings:
   -
     image_mapping_type: image_style
-    image_mapping: lead-in
-    breakpoint_id: 'Citizen Patterns.mobile'
+    image_mapping: leadin_big_desk
+    breakpoint_id: citizen_dart.largedesk
     multiplier: 1x
   -
     image_mapping_type: image_style
-    image_mapping: lead-in_1_5x
-    breakpoint_id: 'Citizen Patterns.mobile'
+    image_mapping: leadin_middesk
+    breakpoint_id: citizen_dart.middesk
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: leadin_desk
+    breakpoint_id: citizen_dart.desk
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: leadin_tablet
+    breakpoint_id: citizen_dart.tab
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: leadin_tablet_1_5x
+    breakpoint_id: citizen_dart.tab
     multiplier: 1.5x
   -
     image_mapping_type: image_style
-    image_mapping: lead-in_2x
-    breakpoint_id: 'Citizen Patterns.mobile'
+    image_mapping: leadin_tablet_2x
+    breakpoint_id: citizen_dart.tab
     multiplier: 2x
   -
     image_mapping_type: image_style
-    image_mapping: ''
-    breakpoint_id: 'Citizen Patterns.tablet'
+    image_mapping: leadin_mobile
+    breakpoint_id: citizen_dart.mobile
     multiplier: 1x
   -
     image_mapping_type: image_style
-    image_mapping: _1_5x
-    breakpoint_id: 'Citizen Patterns.tablet'
+    image_mapping: leadin_mobile_1_5x
+    breakpoint_id: citizen_dart.mobile
     multiplier: 1.5x
   -
     image_mapping_type: image_style
-    image_mapping: _2x
-    breakpoint_id: 'Citizen Patterns.tablet'
+    image_mapping: leadin_mobile_2x
+    breakpoint_id: citizen_dart.mobile
     multiplier: 2x
-  -
-    image_mapping_type: image_style
-    image_mapping: null
-    breakpoint_id: 'Citizen Patterns.desk'
-    multiplier: 1x
-  -
-    image_mapping_type: image_style
-    image_mapping: null
-    breakpoint_id: 'Citizen Patterns.middesk'
-    multiplier: 1x
-  -
-    image_mapping_type: image_style
-    image_mapping: null
-    breakpoint_id: 'Citizen Patterns.largedesk'
-    multiplier: 1x
-breakpoint_group: 'Citizen Patterns'
+breakpoint_group: citizen_dart
 fallback_image_style: leadin_desk_non_webp

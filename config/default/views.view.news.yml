@@ -1166,6 +1166,8 @@ display:
     position: 4
     display_options:
       title: 'Related News'
+      defaults:
+        title: false
       display_extenders: {  }
     cache_metadata:
       max-age: -1

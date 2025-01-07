@@ -24,7 +24,7 @@ mode: preview
 content:
   field_portals:
     type: entity_reference_revisions_entity_view
-    label: hidden
+    label: inline
     settings:
       view_mode: preview
       link: ''

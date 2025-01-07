@@ -3,6 +3,7 @@ _core:
 mode: simple
 ignored_config_entities:
   - geolocation_google_maps.settings
+  - 'tb_megamenu.menu_config.*'
   - 'webform.webform.*'
   - ~webform.webform.end_of_year_return
   - ~webform.webform.student_refund

@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Custom display of timestamped dates, showing the Day and Month.
+ *
+ * Variables:
+ * - date: The UNIX timestamp to be displayed.
+#}
+{% if date %}
+  <time class="calendar-date" datetime="{{- date|date("c") -}}">
+    <span class="date--date">{{- date|date("d") -}}</span>
+    <span class="date--month">{{- date|date("M") -}}</span>
+  </time>
+{% endif %}

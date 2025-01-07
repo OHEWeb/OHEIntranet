@@ -1,0 +1,11 @@
+/* ===============
+  CONTACT WIDGET
+================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--contact {
+  a {
+    word-break: break-word;
+  }
+}

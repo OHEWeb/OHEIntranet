@@ -5,15 +5,34 @@ dependencies:
   config:
     - core.entity_view_mode.media.media.lead_in
     - field.field.media.image.field_media_image
+    - lazy.settings
     - media.type.image
+    - responsive_image.styles.leadin
+  module:
+    - lazy
+    - responsive_image
 id: media.image.media.lead_in
 targetEntityType: media
 bundle: image
 mode: media.lead_in
-content: {  }
+content:
+  field_media_image:
+    type: lazy_responsive_image
+    weight: '0'
+    region: content
+    label: hidden
+    settings:
+      responsive_image_style: leadin
+      image_link: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      lazy:
+        placeholder_style: ''
+        lazy_image: true
+        data_uri: 0
 hidden:
   created: true
-  field_media_image: true
   langcode: true
   name: true
   search_api_excerpt: true

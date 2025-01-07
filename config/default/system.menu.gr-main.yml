@@ -1,0 +1,8 @@
+uuid: 5c4ba135-ff01-4c1e-a1dc-390e0c7d881d
+langcode: en
+status: true
+dependencies: {  }
+id: gr-main
+label: 'Get Ready Main'
+description: 'Main menu links for the Get Ready microsite.'
+locked: false

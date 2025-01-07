@@ -35,6 +35,13 @@ content:
     settings:
       link: false
     third_party_settings: {  }
+    weight: 2
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
     weight: 1
     region: content
   field_widget_title:
@@ -46,6 +53,9 @@ content:
     weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_bio_affiliation: true
   field_bios_list_type: true
   field_events_category: true
@@ -56,5 +66,4 @@ hidden:
   field_microsite: true
   field_news_category: true
   field_news_list_type: true
-  field_text_plain: true
   search_api_excerpt: true

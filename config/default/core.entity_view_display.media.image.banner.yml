@@ -9,6 +9,7 @@ dependencies:
     - responsive_image.styles.banner
   module:
     - layout_builder
+    - lazy
     - responsive_image
 third_party_settings:
   layout_builder:
@@ -29,7 +30,11 @@ content:
       image_link: ''
       image_loading:
         attribute: eager
-    third_party_settings: {  }
+    third_party_settings:
+      lazy:
+        lazy_image: '0'
+        placeholder_style: ''
+        data_uri: false
     weight: 0
     region: content
 hidden:

@@ -12,10 +12,13 @@ dependencies:
     - field.field.node.news.field_microsite
     - field.field.node.news.field_paragraphs
     - node.type.news
+    - workflows.workflow.editorial
   module:
     - allowed_formats
+    - content_moderation
     - layout_paragraphs
     - media_library
+    - path
     - text
 _core:
   default_config_hash: Iq3XY-ukBPCbRmU85Iae8of6Ds4UXrvg7dcmav7qjaM
@@ -81,8 +84,20 @@ content:
       preview_view_mode: preview
       form_display_mode: default
       nesting_depth: 0
-      require_layouts: 0
+      require_layouts: 1
       empty_message: ''
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 9
+    region: content
+    settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
@@ -103,7 +118,6 @@ hidden:
   created: true
   field_list_widget: true
   langcode: true
-  path: true
   promote: true
   sticky: true
   uid: true

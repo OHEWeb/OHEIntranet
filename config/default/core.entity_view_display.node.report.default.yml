@@ -16,6 +16,7 @@ dependencies:
     - entity_reference_revisions
     - layout_builder
     - layout_discovery
+    - system
     - text
     - user
 third_party_settings:
@@ -27,51 +28,41 @@ third_party_settings:
         layout_id: layout_onecol
         layout_settings:
           label: ''
+          context_mapping: {  }
         components:
-          a03a6d47-029a-4474-a9c5-9429c339a43b:
-            uuid: a03a6d47-029a-4474-a9c5-9429c339a43b
+          aeb361d6-2972-4bee-94d8-dbc47dff4ab3:
+            uuid: aeb361d6-2972-4bee-94d8-dbc47dff4ab3
             region: content
             configuration:
-              id: 'field_block:node:report:field_meta_description'
+              id: system_breadcrumb_block
+              label: Breadcrumbs
               label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
+              provider: system
+              context_mapping: {  }
             weight: 0
             additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
           88c4a738-318c-43ff-8758-62c12b28da25:
             uuid: 88c4a738-318c-43ff-8758-62c12b28da25
             region: content
             configuration:
               id: 'field_block:node:report:field_report_type'
+              label: 'Report Type'
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: entity_reference_label
-                label: above
+                label: inline
                 settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          e1589c56-f5e3-4131-ac0e-b0e753d0983b:
-            uuid: e1589c56-f5e3-4131-ac0e-b0e753d0983b
-            region: content
-            configuration:
-              id: 'field_block:node:report:field_topic'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
+                  link: false
                 third_party_settings: {  }
             weight: 2
             additional: {  }
@@ -80,80 +71,120 @@ third_party_settings:
             region: content
             configuration:
               id: 'field_block:node:report:field_program'
+              label: Program
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: entity_reference_label
-                label: above
+                label: inline
                 settings:
                   link: true
                 third_party_settings: {  }
-            weight: 3
+            weight: 4
             additional: {  }
           26482e46-16c3-47a0-a0b3-9b49c4aa2369:
             uuid: 26482e46-16c3-47a0-a0b3-9b49c4aa2369
             region: content
             configuration:
               id: 'field_block:node:report:body'
+              label: Body
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: text_default
-                label: above
+                label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 4
+            weight: 5
             additional: {  }
           822c8271-dc24-44aa-9ce4-44aa2132b4a3:
             uuid: 822c8271-dc24-44aa-9ce4-44aa2132b4a3
             region: content
             configuration:
               id: 'field_block:node:report:field_primary_attachment'
+              label: 'Primary Attachment'
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: entity_reference_label
-                label: above
+                label: hidden
                 settings:
                   link: true
                 third_party_settings: {  }
-            weight: 5
+            weight: 6
             additional: {  }
+          46db4a5f-b03f-425f-b6f0-4de090373eb7:
+            uuid: 46db4a5f-b03f-425f-b6f0-4de090373eb7
+            region: content
+            configuration:
+              id: 'field_block:node:report:title'
+              label: Title
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
           80aae0d8-5d29-421e-8562-538d0a5f51fa:
             uuid: 80aae0d8-5d29-421e-8562-538d0a5f51fa
             region: content
             configuration:
               id: 'field_block:node:report:field_paragraphs'
+              label: Sections
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
+                type: layout_paragraphs
+                label: hidden
                 settings:
                   view_mode: default
-                  link: ''
                 third_party_settings: {  }
-            weight: 6
+            weight: 0
             additional: {  }
           07d56b62-ff2a-4fda-b132-d06958745f2a:
             uuid: 07d56b62-ff2a-4fda-b132-d06958745f2a
             region: content
             configuration:
               id: 'field_block:node:report:field_related_attachments'
-              label_display: '0'
+              label: 'Related Attachments'
+              label_display: visible
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: entity_reference_label
-                label: above
+                label: hidden
                 settings:
                   link: true
                 third_party_settings: {  }
-            weight: 7
+            weight: 1
             additional: {  }
         third_party_settings: {  }
 id: node.report.default
@@ -167,6 +198,11 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 4
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   field_meta_description:
     type: basic_string
@@ -235,5 +271,8 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   langcode: true
   search_api_excerpt: true

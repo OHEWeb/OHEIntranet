@@ -1,0 +1,8 @@
+uuid: 3e8dbb7b-f383-4944-a0ca-744954e1d64f
+langcode: en
+status: true
+dependencies: {  }
+id: news_date_short
+label: 'News Date Short'
+locked: false
+pattern: 'M j, o'

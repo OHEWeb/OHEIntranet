@@ -34,6 +34,10 @@ content:
     region: content
 hidden:
   body: true
+  content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_caption: true
   field_category: true
   field_image: true

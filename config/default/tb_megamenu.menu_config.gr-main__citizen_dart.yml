@@ -1,0 +1,13 @@
+uuid: 2d1c7422-81b9-46d9-9a05-2cd275a85383
+langcode: en
+status: true
+dependencies:
+  theme:
+    - citizen_dart
+  menu:
+    - gr-main
+id: gr-main__citizen_dart
+menu: gr-main
+theme: citizen_dart
+block_config: '{"animation":"none","duration":400,"delay":200,"style":"","auto-arrow":"1","always-show-submenu":"1","number-columns":null}'
+menu_config: '{"menu_link_content:f60abba9-1bd5-437f-bacb-32d2c60cfb61":{"rows_content":[],"submenu_config":{"width":"","class":"","group":"0"},"item_config":{"class":"","xicon":"","caption":"","alignsub":"","group":"0","hidewcol":"0","hidesub":"0","label":""}}}'

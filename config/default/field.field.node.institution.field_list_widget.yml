@@ -6,6 +6,8 @@ dependencies:
     - field.storage.node.field_list_widget
     - node.type.institution
     - taxonomy.vocabulary.list_widget
+  content:
+    - 'taxonomy_term:list_widget:fd37b11a-dd98-4ab3-bb05-0a64006916cb'
 id: node.institution.field_list_widget
 field_name: field_list_widget
 entity_type: node
@@ -14,7 +16,9 @@ label: 'List Widget'
 description: ''
 required: false
 translatable: false
-default_value: {  }
+default_value:
+  -
+    target_uuid: fd37b11a-dd98-4ab3-bb05-0a64006916cb
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'

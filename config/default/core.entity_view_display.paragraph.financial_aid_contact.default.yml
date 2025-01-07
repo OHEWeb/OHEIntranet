@@ -10,7 +10,7 @@ dependencies:
     - field.field.paragraph.financial_aid_contact.field_toll_free
     - paragraphs.paragraphs_type.financial_aid_contact
   module:
-    - datetime
+    - telephone
 id: paragraph.financial_aid_contact.default
 targetEntityType: paragraph
 bundle: financial_aid_contact
@@ -18,7 +18,7 @@ mode: default
 content:
   field_contact:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
@@ -29,30 +29,27 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 4
-    region: content
-  field_last_updated:
-    type: datetime_default
-    label: above
-    settings:
-      timezone_override: ''
-      format_type: medium
-    third_party_settings: {  }
-    weight: 5
+    weight: 3
     region: content
   field_phone:
-    type: basic_string
+    type: telephone_link
     label: above
-    settings: {  }
+    settings:
+      title: ''
     third_party_settings: {  }
     weight: 1
     region: content
   field_toll_free:
-    type: basic_string
+    type: telephone_link
     label: above
-    settings: {  }
+    settings:
+      title: ''
     third_party_settings: {  }
-    weight: 3
+    weight: 2
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_last_updated: true
   search_api_excerpt: true

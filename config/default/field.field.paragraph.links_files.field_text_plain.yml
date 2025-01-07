@@ -10,7 +10,7 @@ field_name: field_text_plain
 entity_type: paragraph
 bundle: links_files
 label: Intro
-description: 'Add some additional context for the links/files. One to two short sentences work best. T'
+description: 'Add some additional context for the links/files. One to two short sentences work best.'
 required: false
 translatable: false
 default_value: {  }

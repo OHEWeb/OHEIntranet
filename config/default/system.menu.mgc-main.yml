@@ -1,0 +1,8 @@
+uuid: f10d8985-d106-400c-9406-8063c3c819ba
+langcode: en
+status: true
+dependencies: {  }
+id: mgc-main
+label: 'MGC Main'
+description: 'Main menu links for the Minnesota Goes to College microsite.'
+locked: false

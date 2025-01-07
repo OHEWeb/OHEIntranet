@@ -9,6 +9,7 @@
  * Implements hook_preprocess_field().
  */
 function citizen_dart_preprocess_field(&$variables) {
+  $entity = $variables['element']['#object'];
   switch ($variables['element']['#field_name']) {
     case 'field_dates':
       if (isset($variables['element']['#date_delta'])) {
@@ -18,6 +19,47 @@ function citizen_dart_preprocess_field(&$variables) {
         $variables['items'] = [$date];
       }
       break;
+
+    case 'field_button':
+      // Add basic button class.
+      if (!isset($variables['items'][0]['content']['#attributes'])) {
+        $variables['items'][0]['content']['#attributes'] = [];
+      }
+      if (!isset($variables['items'][0]['content']['#attributes']['class'])) {
+        $variables['items'][0]['content']['#attributes']['class'] = [];
+      }
+      $variables['items'][0]['content']['#attributes']['class'][] = 'button';
+      // Add button type if that field exists on the parent entity.
+      if ($entity->hasField('field_button_type') &&
+        $entity->get('field_button_type') &&
+        isset($variables['items'][0]['content']) &&
+        $type = $entity->get('field_button_type')->first()
+      ) {
+        $variables['items'][0]['content']['#attributes']['class'][] = 'button--' . $type->value;
+      }
+
+      break;
+
+    case 'field_address':
+      // Clear out Address values if they only hold a Country value, so empty
+      // address fields don't render.
+      if (isset($variables['items']) && is_array($variables['items'])) {
+        foreach ($variables['items'] as $item_key => $item) {
+          foreach ($item['content'] as $render_key => $render_item) {
+            $empty_item = TRUE;
+            if (strpos($render_key, '#') != 0 && $render_key !== "country" && $render_item['#value'] !== "") {
+              $empty_item = FALSE;
+              continue;
+            }
+          }
+          if ($empty_item) {
+            unset($variables['items'][$item_key]);
+          }
+        }
+      }
+
+      break;
+
   }
 
   // Remove HTML tags from summary/trimmed WYSIWYG fields.
@@ -34,6 +76,9 @@ function citizen_dart_preprocess_field(&$variables) {
 function citizen_dart_theme_suggestions_field_alter(array &$suggestions, array $variables) {
   // Field suggestions based on node view modes.
   if (isset($variables['element']['#view_mode'])) {
+    if (isset($variables['element']['#bundle'])) {
+      $suggestions[] = 'field__' . $variables['element']['#field_name'] . '__' . $variables['element']['#bundle'] . '__' . $variables['element']['#view_mode'];
+    }
     $suggestions[] = 'field__' . $variables['element']['#field_name'] . '__' . $variables['element']['#view_mode'];
   }
 }

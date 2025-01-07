@@ -43,73 +43,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          9a493358-144f-475c-bab4-b05866757dfe:
-            uuid: 9a493358-144f-475c-bab4-b05866757dfe
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_image'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          107765eb-f9fd-420c-9a70-fba466aa6bf2:
-            uuid: 107765eb-f9fd-420c-9a70-fba466aa6bf2
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_affiliation'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          1a14102b-398d-445f-9df9-881f82696b77:
-            uuid: 1a14102b-398d-445f-9df9-881f82696b77
-            region: content
-            configuration:
-              id: 'field_block:node:bios:field_microsite'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
-          309fb6a3-f256-4d0e-8b0a-c3eb31997687:
-            uuid: 309fb6a3-f256-4d0e-8b0a-c3eb31997687
-            region: content
-            configuration:
-              id: 'field_block:node:bios:title'
-              label: Title
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: string
-                label: hidden
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
@@ -134,7 +67,7 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 3
+            weight: 6
             additional: {  }
           96b798b4-02ea-424c-975c-eacfedc89041:
             uuid: 96b798b4-02ea-424c-975c-eacfedc89041
@@ -152,7 +85,7 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 4
+            weight: 7
             additional: {  }
           fb3202c4-36eb-49e3-8179-3a93348ab6a9:
             uuid: fb3202c4-36eb-49e3-8179-3a93348ab6a9
@@ -171,7 +104,7 @@ third_party_settings:
                 settings:
                   title: ''
                 third_party_settings: {  }
-            weight: 5
+            weight: 8
             additional: {  }
           b8f1809e-7a20-4e59-a3c8-33097218a597:
             uuid: b8f1809e-7a20-4e59-a3c8-33097218a597
@@ -189,7 +122,45 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 6
+            weight: 9
+            additional: {  }
+          9a493358-144f-475c-bab4-b05866757dfe:
+            uuid: 9a493358-144f-475c-bab4-b05866757dfe
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_image'
+              label: Headshot
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_entity_view
+                label: hidden
+                settings:
+                  view_mode: square
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          309fb6a3-f256-4d0e-8b0a-c3eb31997687:
+            uuid: 309fb6a3-f256-4d0e-8b0a-c3eb31997687
+            region: content
+            configuration:
+              id: 'field_block:node:bios:title'
+              label: Title
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 5
             additional: {  }
         third_party_settings: {  }
 _core:
@@ -205,6 +176,11 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 101
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
     region: content
   field_affiliation:
     type: entity_reference_label
@@ -295,6 +271,9 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_list_widget: true
   langcode: true
   search_api_excerpt: true

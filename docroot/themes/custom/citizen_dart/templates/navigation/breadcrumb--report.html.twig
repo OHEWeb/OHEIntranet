@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Theme override for a breadcrumb trail.
+ *
+ * Available variables:
+ * - breadcrumb: Breadcrumb trail items.
+ */
+#}
+
+{% extends 'breadcrumb--directory.html.twig' %}
+
+{% set directory_link = path('entity.node.canonical', {'node':311}) %}
+{% set directory_text = "News, Data & Reports"|t %}

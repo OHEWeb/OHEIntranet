@@ -1,0 +1,20 @@
+uuid: a411d7a2-312e-4455-a9b3-dcd553174dfc
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - paragraphs.paragraphs_type.horizontal_rule
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.horizontal_rule.preview
+targetEntityType: paragraph
+bundle: horizontal_rule
+mode: preview
+content: {  }
+hidden:
+  search_api_excerpt: true

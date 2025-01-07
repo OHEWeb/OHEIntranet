@@ -11,6 +11,7 @@ dependencies:
     - paragraphs.paragraphs_type.student_record_contact
   module:
     - address
+    - telephone
 id: paragraph.student_record_contact.default
 targetEntityType: paragraph
 bundle: student_record_contact
@@ -18,14 +19,14 @@ mode: default
 content:
   field_address:
     type: address_default
-    label: above
+    label: inline
     settings: {  }
     third_party_settings: {  }
     weight: 2
     region: content
   field_contact:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
@@ -33,25 +34,29 @@ content:
     region: content
   field_memo:
     type: basic_string
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 4
     region: content
   field_phone:
-    type: basic_string
-    label: above
-    settings: {  }
+    type: telephone_link
+    label: inline
+    settings:
+      title: ''
     third_party_settings: {  }
     weight: 3
     region: content
   field_widget_title:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   search_api_excerpt: true

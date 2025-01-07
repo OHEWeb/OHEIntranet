@@ -8,9 +8,7 @@
  */
 #}
 
-{% extends 'breadcrumb.html.twig' %}
+{% extends 'breadcrumb--directory.html.twig' %}
 
-{% block trail %}
-  {{ parent() }}
-  <li>{{ currentNode.title.value }}</li>
-{% endblock %}
+{% set directory_link = path('entity.node.canonical', {'node':106}) %}
+{% set directory_text = "Events Calendar"|t %}

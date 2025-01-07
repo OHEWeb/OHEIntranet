@@ -1,0 +1,7 @@
+citizen_custom.alerts_ajax:
+  path: '/ajax/alerts'
+  defaults:
+    _controller: '\Drupal\citizen_custom\Controller\Alerts::ajax'
+    _title: 'Alerts AJAX'
+  requirements:
+    _permission: 'access content'

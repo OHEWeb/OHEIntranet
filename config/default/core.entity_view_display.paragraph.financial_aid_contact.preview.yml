@@ -1,0 +1,37 @@
+uuid: c0594b89-f518-4a57-86e2-c8acea42f708
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.financial_aid_contact.field_contact
+    - field.field.paragraph.financial_aid_contact.field_email
+    - field.field.paragraph.financial_aid_contact.field_last_updated
+    - field.field.paragraph.financial_aid_contact.field_phone
+    - field.field.paragraph.financial_aid_contact.field_toll_free
+    - paragraphs.paragraphs_type.financial_aid_contact
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: paragraph.financial_aid_contact.preview
+targetEntityType: paragraph
+bundle: financial_aid_contact
+mode: preview
+content:
+  field_contact:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_email: true
+  field_last_updated: true
+  field_phone: true
+  field_toll_free: true
+  search_api_excerpt: true

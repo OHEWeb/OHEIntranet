@@ -10,7 +10,7 @@ field_name: field_additional_text
 entity_type: block_content
 bundle: menu_button
 label: 'Additional Text'
-description: ''
+description: 'Do not enter more than one or two short sentences.'
 required: false
 translatable: false
 default_value: {  }

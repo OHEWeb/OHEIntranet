@@ -42,3 +42,35 @@ two_column_sidebar_right:
       label: Content
     second:
       label: Second
+two_column_staggered_join:
+  label: Two Column Staggered Right
+  category: Citizen Dart Layouts
+  path: templates/layout
+  template: layout--twocol-staggeredright
+  default_region: content
+  icon_map:
+    - [content, content, content, content, sidebar]
+    - [second, second, third, third, sidebar]
+    - [fourth, fourth, fourth, fourth, sidebar]
+    - [fifth, fifth, fifth, fifth, sidebar]
+    - [sixth, sixth, seventh, seventh, sidebar]
+    - [eighth, eighth, ninth, ninth, sidebar]
+  regions:
+    content:
+      label: First
+    second:
+      label: Second
+    third:
+      label: Third
+    fourth:
+      label: Fourth
+    fifth:
+      label: Fifth
+    sixth:
+      label: Sixth
+    eighth:
+      label: Eighth
+    ninth:
+      label: Ninth
+    sidebar:
+      label: Sidebar

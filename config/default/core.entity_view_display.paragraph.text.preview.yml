@@ -23,7 +23,7 @@ mode: preview
 content:
   field_long_text:
     type: text_default
-    label: hidden
+    label: inline
     settings: {  }
     third_party_settings: {  }
     weight: 0

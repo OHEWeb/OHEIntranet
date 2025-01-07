@@ -10,7 +10,11 @@ dependencies:
     - field.field.node.page.field_paragraphs
     - field.field.node.page.field_topic
     - node.type.page
+    - system.menu.gr-main
     - system.menu.main
+    - system.menu.mgc-main
+    - system.menu.p20-main
+    - system.menu.self-main
   module:
     - entity_reference_revisions
     - layout_builder
@@ -18,13 +22,29 @@ dependencies:
     - menu_block
     - system
     - user
-  theme:
-    - citizen_dart
 third_party_settings:
   layout_builder:
     enabled: true
     allow_custom: false
     sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          87ff3b06-0381-47f3-b30d-0b8168ef1dd5:
+            uuid: 87ff3b06-0381-47f3-b30d-0b8168ef1dd5
+            region: content
+            configuration:
+              id: system_breadcrumb_block
+              label: Breadcrumbs
+              label_display: '0'
+              provider: system
+              context_mapping: {  }
+            weight: 2
+            additional: {  }
+        third_party_settings: {  }
       -
         layout_id: layout_onecol
         layout_settings:
@@ -48,92 +68,6 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          87ff3b06-0381-47f3-b30d-0b8168ef1dd5:
-            uuid: 87ff3b06-0381-47f3-b30d-0b8168ef1dd5
-            region: content
-            configuration:
-              id: system_breadcrumb_block
-              label: Breadcrumbs
-              label_display: '0'
-              provider: system
-              context_mapping: {  }
-            weight: 2
-            additional: {  }
-          e89f6bab-ddbf-4f8f-a7eb-c2ec73fa106b:
-            uuid: e89f6bab-ddbf-4f8f-a7eb-c2ec73fa106b
-            region: content
-            configuration:
-              id: 'field_block:node:page:field_microsite'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
-          093711d2-798e-414d-993f-92c01e1f28cd:
-            uuid: 093711d2-798e-414d-993f-92c01e1f28cd
-            region: content
-            configuration:
-              id: 'field_block:node:page:field_audience'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 5
-            additional: {  }
-          2fe13a1f-15aa-49db-b18b-bd730f82a7a9:
-            uuid: 2fe13a1f-15aa-49db-b18b-bd730f82a7a9
-            region: content
-            configuration:
-              id: 'field_block:node:page:field_topic'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 6
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: two_column_sidebar_left
-        layout_settings:
-          label: ''
-          context_mapping: {  }
-        components:
-          658bbdf5-c0cd-44dd-b4ad-93218db95b1b:
-            uuid: 658bbdf5-c0cd-44dd-b4ad-93218db95b1b
-            region: first
-            configuration:
-              id: 'menu_block:main'
-              label: 'In This Section'
-              label_display: visible
-              provider: menu_block
-              context_mapping: {  }
-              follow: true
-              follow_parent: active
-              label_link: true
-              label_type: parent
-              level: 2
-              depth: 0
-              expand_all_items: true
-              parent: 'main:'
-              suggestion: section_menu
             weight: 0
             additional: {  }
           b7b7e9c4-781b-42a6-be8f-ccf4b34e3d04:
@@ -152,7 +86,115 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 0
+            weight: 1
+            additional: {  }
+          658bbdf5-c0cd-44dd-b4ad-93218db95b1b:
+            uuid: 658bbdf5-c0cd-44dd-b4ad-93218db95b1b
+            region: content
+            configuration:
+              id: 'menu_block:main'
+              label: 'In This Section'
+              label_display: visible
+              provider: menu_block
+              context_mapping: {  }
+              follow: true
+              follow_parent: active
+              label_link: true
+              label_type: parent
+              level: 2
+              depth: 0
+              expand_all_items: true
+              parent: 'main:'
+              suggestion: section_menu
+            weight: 2
+            additional: {  }
+          61f2b3fc-bcc5-443e-8514-069229cb5ed7:
+            uuid: 61f2b3fc-bcc5-443e-8514-069229cb5ed7
+            region: content
+            configuration:
+              id: 'menu_block:mgc-main'
+              label: 'MGC Main'
+              label_display: visible
+              provider: menu_block
+              context_mapping: {  }
+              follow: true
+              follow_parent: active
+              label_link: true
+              label_type: menu
+              level: 1
+              depth: 0
+              expand_all_items: true
+              parent: 'mgc-main:'
+              render_parent: false
+              suggestion: section_menu_mgc
+              hide_on_nonactive: true
+            weight: 3
+            additional: {  }
+          77868d54-7fca-4500-a4d4-1c8f70ebb64c:
+            uuid: 77868d54-7fca-4500-a4d4-1c8f70ebb64c
+            region: content
+            configuration:
+              id: 'menu_block:p20-main'
+              label: 'P20 Main'
+              label_display: visible
+              provider: menu_block
+              context_mapping: {  }
+              follow: true
+              follow_parent: active
+              label_link: true
+              label_type: parent
+              level: 1
+              depth: 0
+              expand_all_items: false
+              parent: 'p20-main:'
+              render_parent: false
+              suggestion: section_menu_p20
+              hide_on_nonactive: true
+            weight: 4
+            additional: {  }
+          58b99ad5-575f-4a74-b7d5-caa28cbd454c:
+            uuid: 58b99ad5-575f-4a74-b7d5-caa28cbd454c
+            region: content
+            configuration:
+              id: 'menu_block:self-main'
+              label: 'SELF Main'
+              label_display: visible
+              provider: menu_block
+              context_mapping: {  }
+              follow: true
+              follow_parent: active
+              label_link: true
+              label_type: parent
+              level: 1
+              depth: 0
+              expand_all_items: false
+              parent: 'self-main:'
+              render_parent: false
+              suggestion: section_menu_self
+              hide_on_nonactive: true
+            weight: 5
+            additional: {  }
+          89a811a6-a720-4659-8049-cac32bd511b2:
+            uuid: 89a811a6-a720-4659-8049-cac32bd511b2
+            region: content
+            configuration:
+              id: 'menu_block:gr-main'
+              label: 'Get Ready Main'
+              label_display: visible
+              provider: menu_block
+              context_mapping: {  }
+              follow: true
+              follow_parent: child
+              label_link: false
+              label_type: block
+              level: 1
+              depth: 0
+              expand_all_items: false
+              parent: 'gr-main:'
+              render_parent: false
+              suggestion: section_menu_get_ready
+              hide_on_nonactive: true
+            weight: 6
             additional: {  }
         third_party_settings: {  }
       -
@@ -186,6 +228,11 @@ targetEntityType: node
 bundle: page
 mode: default
 content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
   field_audience:
     type: entity_reference_label
     label: above

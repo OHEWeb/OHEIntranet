@@ -15,4 +15,7 @@ set classes = [
   style_name ? 'image-style-' ~ style_name|clean_class,
 ]
 %}
+{% if attributes['data-src'] and not attributes['src'] %}
+  {% set attributes = attributes.setAttribute("src", attributes['data-src']) %}
+{% endif %}
 <img{{ attributes.addClass(classes) }} />

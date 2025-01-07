@@ -11,11 +11,15 @@ dependencies:
     - field.field.node.landing_page.field_microsite
     - field.field.node.landing_page.field_paragraphs
     - field.field.node.landing_page.field_topic
+    - field.field.node.landing_page.layout_builder__layout
     - node.type.landing_page
+    - workflows.workflow.editorial
   module:
     - allowed_formats
+    - content_moderation
     - layout_paragraphs
     - media_library
+    - path
     - text
 _core:
   default_config_hash: gbY6a9MX0FQZ0CX4y9Ms2PnP6UO6AW27EelFEQURt5s
@@ -93,6 +97,18 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 9
@@ -111,7 +127,7 @@ content:
 hidden:
   created: true
   langcode: true
-  path: true
+  layout_builder__layout: true
   promote: true
   sticky: true
   uid: true

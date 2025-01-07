@@ -5,9 +5,15 @@
 //no code should be added to index files
 
 @forward 'general-nodes';
+@forward 'alert/alert';
 @forward 'basic-page/basic-page';
 @forward 'bio/bio';
+@forward 'competitive-grant/competitive-grant';
 @forward 'event/event';
+@forward 'financial-program/financial-program';
+@forward 'grant-scholarship/grant-scholarship';
+@forward 'institution/institution';
 @forward 'landing-page/landing-page';
 @forward 'news/news';
+@forward 'report/report';
 @forward 'support-book/support-book';

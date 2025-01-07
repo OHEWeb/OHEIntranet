@@ -6,12 +6,12 @@ _core:
   default_config_hash: b-7Oph_GJa05EZ2_TEKJnc9aYen5mNjQCQC4Ds2I4Ug
 id: number_date_short
 label: 'Number Date Short'
-date_format: n/j/y
+date_format: m/d/Y
 time_format: 'g:ia'
 time_hour_format: ga
-allday_label: 'All day'
-separator: ' - '
-join: ', '
-ampm_reduce: '1'
+allday_label: ' all hours'
+separator: ' to '
+join: ' at '
+ampm_reduce: '0'
 date_first: '1'
 site_time_toggle: '0'
