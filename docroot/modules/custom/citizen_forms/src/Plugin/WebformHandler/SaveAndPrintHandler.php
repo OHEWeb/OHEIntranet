@@ -68,7 +68,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   /**
    * The URL Generator service.
    *
-   * @var \Symfony\Component\Routing\Generator\UrlGenerator
+   * @var \Symfony\Component\Routing\Generator\UrlGeneratorInterface
    */
   protected UrlGeneratorInterface $urlGenerator;
 
@@ -91,8 +91,8 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    *   The Entity Type Manager service.
    * @param \Drupal\Core\Messenger\MessengerInterface $messenger
    *   The Messenger service.
-   * @param \Symfony\Component\Routing\Generator\UrlGenerator $url_generator
-   *   The route provider service.
+   * @param \Symfony\Component\Routing\Generator\UrlGeneratorInterface $url_generator
+   *   The URL Generator service.
    */
   public function __construct(
     array $configuration,
@@ -103,7 +103,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     KillSwitch $kill_switch,
     EntityTypeManagerInterface $entity_type_manager,
     MessengerInterface $messenger,
-    UrlGeneratorInterface $url_generator,
+    UrlGeneratorInterface $url_generator
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->printBuilder = $print_builder;
@@ -135,49 +135,154 @@ class SaveAndPrintHandler extends WebformHandlerBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
-    // Update the submission data.
-    $this->updateSubmissionData($webform_submission);
-    // Set as draft.
-    $webform_submission->set('in_draft', TRUE);
-    // Save the draft.
-    $webform_submission->getWebform()->save();
+    // Update submission data for both forms.
+    $this->updateSubmissionData($form, $form_state, $webform_submission);
+
+    $webform_id = $webform_submission->getWebform()->id();
+
+    if ($webform_id === 'end_of_year_return') {
+      $this->handleEndOfYearReturn($form, $form_state, $webform_submission);
+    }
+    elseif ($webform_id === 'student_refund') {
+      $this->handleStudentRefund($form, $form_state, $webform_submission);
+    }
   }
 
   /**
-   * Updates the webform submission data with the school name and FICE code.
-   *
-   * @param \Drupal\webform\WebformSubmissionInterface $webform_submission
-   *   The webform submission.
+   * Handles the End of Year Return form-specific logic.
    */
-  protected function updateSubmissionData(WebformSubmissionInterface $webform_submission): void {
+  protected function handleEndOfYearReturn(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
+    // Logic specific to End of Year Return form.
+    $webform_submission->set('in_draft', TRUE);
+//    $webform = $webform_submission->getWebform();
+//    $webform->save();
+//    $webform_submission->save();
+  }
+
+  /**
+   * Handles the Student Refund form-specific logic.
+   */
+  protected function handleStudentRefund(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
+    // Ensure students data is available.
+    $data = $webform_submission->getData();
+//    if (empty($data['students'])) {
+//      $this->messenger->addError($this->t('No students have been added to the refund. Please add at least one student.'));
+//      $form_state->setRebuild();
+//      return;
+//    }
+
+    // Validate the total amount matches the sum of student amounts.
+    // todo uncomment and fix after callback works
+//    $total_amount = array_sum(array_column($data['students'], 'amount'));
+//    if ($total_amount != $data['amount']) {
+//      $this->messenger->addError($this->t('The total student amount does not match the refund amount.'));
+//      $form_state->setRebuild();
+//      return;
+//    }
+
+    // Save the form as a draft.
+    $webform_submission->set('in_draft', TRUE);
+//    $webform = $webform_submission->getWebform();
+//    $webform->save();
+    if ($form_state->getTriggeringElement()['#value'] == 'Submit') {
+      $webform_submission->save();
+    }
+
+
+//    $trigger = $form_state->getValue('ajax_trigger');
+//
+//    if ($trigger === 'save_and_add_students') {
+//      // Handle "Save and Add Students" specific logic.
+//      $this->messenger->addStatus($this->t('Form saved and student data input fields displayed.'));
+//    }
+
+  }
+
+  /**
+   * Updates the webform submission data with additional information.
+   */
+  protected function updateSubmissionData(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
     $data = $webform_submission->getData();
 
-    // Check if the submission belongs to the target webform.
-    if ($webform_submission->getWebform()->id() === 'end_of_year_return' && !empty($data['school_name'])) {
+    // Check if the submission belongs to the target webforms.
+    $webform_id = $webform_submission->getWebform()->id();
+    if (in_array($webform_id, ['end_of_year_return', 'student_refund'], TRUE) && !empty($data['school_name'])) {
       $query = $this->entityTypeManager
         ->getStorage('node')
         ->getQuery()
-      // Ensure this matches the Institution content type.
         ->condition('type', 'institution')
-      // Only include published nodes.
         ->condition('status', 1)
         ->condition('field_include_in_fa_forms', 1)
         ->condition('title', $data['school_name'])
-      // Enforce access permissions.
         ->accessCheck(TRUE);
 
       $nid = $query->execute();
       if (!empty($nid)) {
-        // Load the Institution node associated with the school_name selection.
         $node = $this->entityTypeManager
           ->getStorage('node')
           ->load(reset($nid));
 
         if ($node) {
-          // Add the FICE code to the submission data.
           $fice_code = $node->get('field_fice_code')->value;
           if ($fice_code) {
             $data['fice_code'] = $fice_code;
+          }
+        }
+
+        if ($webform_id === 'student_refund') {
+          // Extract student data from the form state.
+          $submitted_data = $form_state->getValues();
+          $submitted_student_data = [
+            'student_name' => $submitted_data['student_name'] ?? '',
+            'mnaid_id_or_ssn' => $submitted_data['mnaid_id_or_ssn'] ?? '',
+            'student_amount' => $submitted_data['student_amount'] ?? '',
+            'term' => $submitted_data['term'] ?? '',
+            'reason' => $submitted_data['reason'] ?? '',
+            'disbursement_enrollment_level' => $submitted_data['disbursement_enrollment_level'] ?? '',
+            'current_enrollment_level' => $submitted_data['current_enrollment_level'] ?? '',
+          ];
+
+          $user_input = $form_state->getUserInput();
+
+          if ((!empty($submitted_student_data['student_name']) && !empty($submitted_student_data['student_amount']))) {
+            // Check if we are editing an existing row.
+
+            $editing_row_index = $user_input['editing_row_index'];
+//            $editing_row_index = $form_state->getValue('editing_row_index');
+
+            // Merge the new student data into the student_data_json.
+            $existing_students = !empty($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
+
+            if (is_numeric($editing_row_index) && isset($existing_students[$editing_row_index])) {
+              // Update the specific row in the JSON.
+              $existing_students[$editing_row_index] = $submitted_student_data;
+            } else {
+              // Add a new row to the JSON.
+              $existing_students[] = $submitted_student_data;
+            }
+
+            // Update the 'student_data_json' and 'students' fields.
+            $data['student_data_json'] = json_encode($existing_students);
+//            $data['students'] = $existing_students;
+          }
+
+          // Check if we are deleting an existing row.
+//          $deleting_row_index = $form_state->getValue('deleting_row_index');
+          $deleting_row_index = $user_input['deleting_row_index'];
+
+          if (is_numeric($deleting_row_index)) {
+            $existing_students = !empty($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
+            if (isset($existing_students[$deleting_row_index])) {
+              // Delete the specific row in the JSON.
+              unset($existing_students[$deleting_row_index]);
+              $existing_students = array_values($existing_students);
+              $data['student_data_json'] = json_encode($existing_students);
+              $form_state->setValue('deleting_row_index', '');
+              $form['deleting_row_index']['#value'] = '';
+              $user_input = $form_state->getUserInput();
+              $user_input['deleting_row_index'] = '';
+              $form_state->setUserInput($user_input);
+            }
           }
         }
         // Save the updated data back to the submission.
@@ -185,5 +290,4 @@ class SaveAndPrintHandler extends WebformHandlerBase {
       }
     }
   }
-
 }

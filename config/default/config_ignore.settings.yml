@@ -6,3 +6,4 @@ ignored_config_entities:
   - 'tb_megamenu.menu_config.*'
   - 'webform.webform.*'
   - ~webform.webform.end_of_year_return
+  - ~webform.webform.student_refund

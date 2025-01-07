@@ -1,6 +1,10 @@
 <?php
 
+use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\InvokeCommand;
+use Drupal\Core\Ajax\ReplaceCommand;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\webform\Entity\WebformSubmission;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
@@ -8,9 +12,9 @@ use Drupal\webform\WebformSubmissionInterface;
  */
 function citizen_forms_theme($existing, $type, $theme, $path) {
   return [
-    'entity_print__webform_submission__end_of_year_return' => [
+    'entity_print_webform_submission__financial_aid_forms' => [
       'path' => $path . '/templates',
-      'template' => 'entity-print--webform-submission--end-of-year-return',
+      'template' => 'entity-print--webform-submission--financial-aid-forms',
       'variables' => [
         'title' => '',
         'content' => NULL,
@@ -20,6 +24,22 @@ function citizen_forms_theme($existing, $type, $theme, $path) {
     'webform_submission_data__end_of_year_return' => [
       'path' => $path . '/templates',
       'template' => 'webform-submission-data--end-of-year-return',
+      'variables' => [
+        'data' => [],
+      ],
+    ],
+    'entity_print__webform_submission__student_refund' => [
+      'path' => $path . '/templates',
+      'template' => 'entity-print--webform-submission--student-refund',
+      'variables' => [
+        'title' => '',
+        'content' => NULL,
+        'entity_print_css' => NULL,
+      ],
+    ],
+    'webform_submission_data__student_refund' => [
+      'path' => $path . '/templates',
+      'template' => 'webform-submission-data--student-refund',
       'variables' => [
         'data' => [],
       ],
@@ -40,10 +60,29 @@ function citizen_forms_preprocess_webform_submission_data__end_of_year_return(ar
 }
 
 /**
+ * Implements hook_preprocess_HOOK().
+ */
+function citizen_forms_preprocess_webform_submission_data__student_refund(array &$variables) {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  $variables['webform_submission'] = $variables['elements']['#webform_submission'];
+  if ($variables['webform_submission'] instanceof WebformSubmissionInterface) {
+    $variables['webform'] = $variables['webform_submission']->getWebform();
+    $variables['data'] = $variables["webform_submission"]->getData();
+
+    // Extract and decode `student_data_json`.
+    if (!empty($variables['data']['student_data_json'])) {
+      $variables['data']['students'] = json_decode($variables['data']['student_data_json'], TRUE);
+    } else {
+      $variables['data']['students'] = [];
+    }
+  }
+}
+
+/**
  * Implements hook_form_alter().
  */
-function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id): void {
-  // Define webforms targeted
+function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_id): void {
+  // Define webforms targeted.
   $target_webforms = [
     'webform_submission_end_of_year_return_add_form',
     'webform_submission_student_refund_add_form',
@@ -65,15 +104,76 @@ function citizen_forms_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $
     $form['#attached']['library'][] = 'citizen_forms/citizen_forms';
 
     // Group Save and Save and Print (PDF) buttons together.
-    citizen_forms_group_action_buttons($form);
+//    citizen_forms_group_action_buttons($form);
+
+//    if (isset($form['actions']['draft'])) {
+//      $form['actions']['draft']['#attributes']['class'][] = 'save-button';
+//    }
+//    if (isset($form['actions']['submit'])) {
+//      $form['actions']['submit']['#attributes']['class'][] = '.save-and-print-button';
+//    }
+
+    // Add classes for js
+    citizen_forms_add_classes($form, $form_state);
 
     // Add the Reset button.
-    $form['actions']['reset'] = [
+    $form['reset'] = [
       '#type' => 'submit',
       '#value' => t('Reset'),
       '#button_type' => 'secondary',
       '#submit' => ['citizen_forms_reset_handler'],
+      '#attributes' => [
+        'class' => ['reset-button'],
+        'formnovalidate' => 'formnovalidate', // Prevent native validation.
+      ],
+      '#weight' => 999,
     ];
+
+    $user_input = $form_state->getUserInput();
+
+    $save_and_print_action = isset($user_input['save_and_print_action']) ? $user_input['save_and_print_action'] : '';
+
+    $form['save_and_print_action'] = [
+      '#type' => 'hidden',
+      '#value' => is_numeric($save_and_print_action) ? $save_and_print_action : '',
+      '#attributes' => [
+        'id' => 'save-and-print-action',
+      ],
+    ];
+
+    if ($form_id === 'webform_submission_student_refund_add_form') {
+      citizen_forms_customize_student_refund_form($form, $form_state);
+    }
+  }
+}
+
+function citizen_forms_add_classes(&$form, $form_state) {
+  if (isset($form['elements']['school_name'])) {
+    $form['elements']['school_name']['#attributes']['class'][] = 'main-fields';
+  }
+  if (isset($form['elements']['academic_year'])) {
+    $form['elements']['academic_year']['#attributes']['class'][] = 'main-fields';
+  }
+  if (isset($form['elements']['aid_program'])) {
+    $form['elements']['aid_program']['#attributes']['class'][] = 'main-fields';
+  }
+  if (isset($form['elements']['amount'])) {
+    $form['elements']['amount']['#attributes']['class'][] = 'main-fields';
+  }
+  if (isset($form['elements']['name'])) {
+    $form['elements']['name']['#attributes']['class'][] = 'main-fields';
+  }
+  if (isset($form['elements']['email'])) {
+    $form['elements']['email']['#attributes']['class'][] = 'main-fields';
+  }
+  if (isset($form['elements']['phone'])) {
+    $form['elements']['phone']['#attributes']['class'][] = 'main-fields';
+  }
+  if (isset($form['actions']['draft'])) {
+    $form['actions']['draft']['#attributes']['class'][] = 'save-button';
+  }
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#attributes']['class'][] = 'save-and-print-button';
   }
 }
 
@@ -94,7 +194,9 @@ function citizen_forms_update_school_name_options(&$form): void {
   $school_options = [];
 
   if (!empty($nids)) {
-    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    $nodes = \Drupal::entityTypeManager()
+      ->getStorage('node')
+      ->loadMultiple($nids);
     foreach ($nodes as $node) {
       $school_options[$node->getTitle()] = $node->getTitle();
     }
@@ -122,7 +224,9 @@ function citizen_forms_update_aid_program_options(&$form): void {
   $aid_program_options = [];
 
   if (!empty($nids)) {
-    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    $nodes = \Drupal::entityTypeManager()
+      ->getStorage('node')
+      ->loadMultiple($nids);
     foreach ($nodes as $node) {
       $title = $node->getTitle();
       $aid_program_options[$title] = $title;
@@ -159,7 +263,7 @@ function citizen_forms_update_academic_year_options(&$form): void {
 /**
  * Adds a hidden field for the PDF download URL.
  */
-function citizen_forms_add_pdf_download_url(&$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+function citizen_forms_add_pdf_download_url(&$form, FormStateInterface $form_state): void {
   if (!isset($form['elements']['pdf_download_url'])) {
     $form['elements']['pdf_download_url'] = [
       '#type' => 'hidden',
@@ -192,17 +296,17 @@ function citizen_forms_add_pdf_download_url(&$form, \Drupal\Core\Form\FormStateI
 /**
  * Groups the Save and Save and Print (PDF) buttons together in a row.
  */
-function citizen_forms_group_action_buttons(&$form): void {
-  if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
-    $form['actions']['button_row'] = [
-      '#type' => 'container',
-      '#attributes' => ['class' => ['button-row']],
-      'draft' => $form['actions']['draft'],
-      'submit' => $form['actions']['submit'],
-    ];
-    unset($form['actions']['draft'], $form['actions']['submit']);
-  }
-}
+//function citizen_forms_group_action_buttons(&$form): void {
+//  if (isset($form['actions']['draft']) && isset($form['actions']['submit'])) {
+//    $form['actions']['button_row'] = [
+//      '#type' => 'container',
+//      '#attributes' => ['class' => ['button-row']],
+//      'draft' => $form['actions']['draft'],
+//      'submit' => $form['actions']['submit'],
+//    ];
+//    unset($form['actions']['draft'], $form['actions']['submit']);
+//  }
+//}
 
 /**
  * Custom submit handler for the Reset button.
@@ -220,4 +324,596 @@ function citizen_forms_reset_handler(array &$form, FormStateInterface $form_stat
 
   // Redirect to the selection page.
 //  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
+}
+
+function citizen_forms_render_student_table(FormStateInterface $form_state): array {
+  $table_data = $form_state->get('student_table_data') ?? [];
+
+  // Build the student data table.
+  $rows = [];
+
+  // Add the "Add Student" button row.
+  $add_student_row = [
+    'data' => [
+      [
+        'data' => [
+          '#type' => 'button',
+          '#value' => t('Add Student'),
+          '#attributes' => [
+            'class' => ['add-student-button'],
+          ],
+        ],
+        'colspan' => 8, // Spanning all columns in the table.
+      ],
+    ],
+  ];
+
+  foreach ($table_data as $index => $row) {
+    $rows[] = [
+      'data' => [
+        ['data' => $row['student_name']],
+        ['data' => $row['student_id']],
+        ['data' => $row['amount']],
+        ['data' => $row['term']],
+        ['data' => $row['reason']],
+        ['data' => $row['enrollment_level']],
+        ['data' => $row['current_enrollment']],
+        ['data' => [
+          '#type' => 'container',
+          '#attributes' => ['class' => ['student-row-actions']],
+          'actions' => [
+            '#type' => 'actions',
+            'edit' => [
+              '#type' => 'submit',
+              '#value' => t('Edit'),
+              '#name' => "edit-row-$index",
+              '#attributes' => [
+                'class' => ['edit-student-row'],
+                'data-row-index' => $index,
+              ],
+//              '#ajax' => [
+//                'callback' => 'citizen_forms_edit_student_ajax_callback',
+//                'wrapper' => 'student-data-table',
+//              ],
+            ],
+            'delete' => [
+              '#type' => 'submit',
+              '#value' => t('Delete'),
+              '#name' => "delete-row-$index",
+              '#attributes' => [
+                'class' => ['delete-student-row'],
+                'data-row-index' => $index,
+              ],
+//              '#ajax' => [
+//                'callback' => 'citizen_forms_delete_student_ajax_callback',
+//                'wrapper' => 'student-data-table',
+//              ],
+            ],
+          ],
+        ]],
+      ],
+    ];
+  }
+
+  return [
+    '#type' => 'table',
+    '#header' => [
+      t('Student Name'),
+      t('MNAid ID or SSN'),
+      t('Amount'),
+      t('Term'),
+      t('Reason'),
+      t('Disbursement Enrollment Level'),
+      t('Current Enrollment Level'),
+      t('Actions'),
+    ],
+    '#rows' => $rows,
+    '#attributes' => [
+      'id' => 'student-data-table',
+      'class' => empty($rows) ? ['hidden'] : [],
+    ],
+    '#empty' => t('No students added yet.'),
+  ];
+}
+
+/**
+ * Customizes the Student Refund webform.
+ */
+function citizen_forms_customize_student_refund_form(array &$form, FormStateInterface $form_state): void {
+  // Attach JavaScript library specific to the Student Refund form.
+  $form['#attached']['library'][] = 'citizen_forms/citizen_forms_student_refund';
+
+  // Set form to use ajax
+//  $form['#attributes']['class'][] = 'use-ajax';
+
+  citizen_forms_get_student_data_json($form_state);
+
+  // Add the 'student-refund-submit' class to the draft button.
+  if (isset($form['actions']['draft'])) {
+    $form['actions']['draft']['#attributes']['class'][] = 'student-refund-submit';
+  }
+
+  // Initialize student data table.
+  $form['student_data_table'] = citizen_forms_get_student_data_table($form_state);
+
+  // Initialize hidden JSON field to store student rows.
+  $form['student_data_json'] = citizen_forms_get_student_data_hidden_input($form_state);
+
+  if (!empty($form_state->getUserInput()['op']) && $form_state->getUserInput()['op'] === 'Save and Add Students') {
+    $studentDataWrapperClass = 'student-data-visible';
+  } else {
+    $studentDataWrapperClass = 'student-data-hidden';
+  }
+
+  $form['save_and_add_students_clicked'] = [
+    '#type' => 'hidden',
+    '#value' => $studentDataWrapperClass === 'student-data-visible' ? '1' : '0', // Default value.
+  ];
+
+  // Add the student data input fieldset.
+  $form['student_data'] = citizen_forms_get_student_data_fieldset($form_state, $studentDataWrapperClass);
+
+  $user_input = $form_state->getUserInput();
+
+  $editing_row_index = isset($user_input['editing_row_index']) ? $user_input['editing_row_index'] : '';
+
+  $form['editing_row_index'] = [
+    '#type' => 'hidden',
+    '#value' => is_numeric($editing_row_index) ? $editing_row_index : '',
+    '#attributes' => [
+      'id' => 'editing-row-index',
+    ],
+  ];
+
+  $deleting_row_index = isset($user_input['deleting_row_index']) ? $user_input['deleting_row_index'] : '';
+
+  $form['deleting_row_index'] = [
+    '#type' => 'hidden',
+    '#value' => is_numeric($deleting_row_index) ? $deleting_row_index : '',
+    '#attributes' => [
+      'id' => 'deleting-row-index',
+    ],
+  ];
+
+  $amount_mismatch_action = isset($user_input['amount_mismatch_action']) ? $user_input['amount_mismatch_action'] : '';
+
+  $form['amount_mismatch_action'] = [
+    '#type' => 'hidden',
+    '#value' => is_numeric($amount_mismatch_action) ? $amount_mismatch_action : '',
+    '#attributes' => [
+      'id' => 'amount-mismatch-action',
+    ],
+  ];
+
+  if ($amount_mismatch_action) {
+//    $form_state->setErrorByName('amount', t('Individual student award does not add up to amount mentioned.'));
+    $form['save_and_print_action']['#value'] = '';
+    $form_state->setValue('save_and_print_action', '');
+    $user_input['save_and_print_action'] = '';
+    $form_state->setUserInput($user_input);
+
+    // Set a user-friendly message to persist after page reload.
+    \Drupal::messenger()->addError(t('Individual student award does not add up to amount mentioned.'));
+  }
+
+}
+
+/**
+ * Gets the student data table definition with rows preloaded.
+ */
+function citizen_forms_get_student_data_table(FormStateInterface $form_state): array {
+  $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
+
+  $rows = [];
+
+  // Add the "Add Student" button row.
+  $add_student_row = [
+    'data' => [
+      [
+        'data' => [
+          '#type' => 'button',
+          '#value' => t('Add Student'),
+          '#attributes' => [
+            'class' => ['add-student-button'],
+          ],
+        ],
+        'colspan' => 8, // Spanning all columns in the table.
+      ],
+    ],
+  ];
+
+  // Add the button row first.
+  $rows[] = $add_student_row;
+
+  foreach ($existing_data as $index => $row) {
+    $adjusted_index = $index + 1;
+    $rows[] = [
+      'data' => [
+        ['data' => $row['student_name']],
+        ['data' => $row['mnaid_id_or_ssn']],
+        ['data' => $row['student_amount']],
+        ['data' => $row['term']],
+        ['data' => $row['reason']],
+        ['data' => $row['disbursement_enrollment_level']],
+        ['data' => $row['current_enrollment_level']],
+        ['data' => [
+          '#type' => 'container',
+          '#attributes' => ['class' => ['student-row-actions']],
+          'actions' => [
+            '#type' => 'actions',
+            'edit' => [
+              '#type' => 'submit',
+              '#value' => t('Edit'),
+              '#name' => "edit-row-$adjusted_index",
+              '#attributes' => [
+                'class' => ['edit-student-row'],
+                'data-row-index' => $adjusted_index,
+              ],
+              '#ajax' => [
+                'callback' => 'citizen_forms_edit_student_ajax_callback',
+                'wrapper' => 'student-data-table',
+              ],
+            ],
+            'delete' => [
+              '#type' => 'submit',
+              '#value' => t('Delete'),
+              '#name' => "delete-row-$adjusted_index",
+              '#attributes' => [
+                'class' => ['delete-student-row'],
+                'data-row-index' => $adjusted_index,
+              ],
+//              '#ajax' => [
+//                'callback' => 'citizen_forms_delete_student_ajax_callback',
+//                'wrapper' => 'student-data-table',
+//              ],
+            ],
+          ],
+        ]],
+      ],
+    ];
+  }
+
+  return [
+    '#type' => 'table',
+    '#header' => [
+      t('Student Name'),
+      t('MNAid ID or SSN'),
+      t('Amount'),
+      t('Term'),
+      t('Reason'),
+      t('Disbursement Enrollment Level'),
+      t('Current Enrollment Level'),
+      t('Actions'),
+    ],
+    '#rows' => $rows,
+    '#attributes' => [
+      'id' => 'student-data-table',
+      'class' => empty($existing_data) ? ['hidden'] : [],
+    ],
+    '#empty' => t('No students added yet.'),
+  ];
+}
+
+/**
+ * Gets the hidden JSON input for student data.
+ */
+function citizen_forms_get_student_data_hidden_input(FormStateInterface $form_state): array {
+  return [
+    '#type' => 'hidden',
+    '#value' => $form_state->getValue('student_data_json') ?? '',
+    '#attributes' => ['id' => 'student-data-json'],
+  ];
+}
+
+/**
+ * Get the student data fieldset definition.
+ */
+function citizen_forms_get_student_data_fieldset($form_state, $studentDataWrapperClass): array {
+//  if (!empty($form_state->getUserInput()['op']) && $form_state->getUserInput()['op'] === 'Save and Add Students') {
+//    $studentDataWrapperClass = 'student-data-visible';
+//  } else {
+//    $studentDataWrapperClass = 'student-data-hidden';
+//  }
+
+  return [
+    '#type' => 'fieldset',
+    '#title' => t('Add/Edit Students'),
+    '#attributes' => [
+      'id' => 'student-data-wrapper',
+      'class' => ['student-data', $studentDataWrapperClass],
+      ],
+    'student_name' => [
+      '#type' => 'textfield',
+      '#title' => t('Student Name'),
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
+    ],
+    'mnaid_id_or_ssn' => [
+      '#type' => 'textfield',
+      '#title' => t('MNAid ID or SSN'),
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
+    ],
+    'student_amount' => [
+      '#type' => 'number',
+      '#title' => t('Amount'),
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
+    ],
+    'term' => [
+      '#type' => 'select',
+      '#title' => t('Term'),
+      '#options' => [
+        'Summer 1' => t('Summer 1'),
+        'Fall' => t('Fall'),
+        'Winter' => t('Winter'),
+        'Spring' => t('Spring'),
+        'Summer 2' => t('Summer 2'),
+      ],
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
+    ],
+    'reason' => [
+      '#type' => 'select',
+      '#title' => t('Reason'),
+      '#options' => [
+        'Not enrolled' => t('Not enrolled'),
+        'Total withdrawal from school after disbursement' => t('Total withdrawal from school after disbursement'),
+        'Withdrew from class but still enrolled' => t('Withdrew from class but still enrolled'),
+        'Changed enrollment level, refunding full difference in awards' => t('Changed enrollment level, refunding full difference in awards'),
+        'Change in other aid, refunding the full difference in awards' => t('Change in other aid, refunding the full difference in awards'),
+        'Uncashed overage check' => t('Uncashed overage check'),
+        'Other' => t('Other'),
+      ],
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
+    ],
+    'disbursement_enrollment_level' => [
+      '#type' => 'select',
+      '#title' => t('Disbursement Enrollment Level'),
+      '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
+    ],
+    'current_enrollment_level' => [
+      '#type' => 'select',
+      '#title' => t('Current Enrollment Level'),
+      '#options' => array_combine(range(0, 15), range(0, 15)) + ['15+' => t('15+')],
+//      '#required' => $studentDataWrapperClass === 'student-data-visible',
+    ],
+    'actions' => [
+      '#type' => 'actions',
+      'submit' => [
+        '#type' => 'submit',
+        '#value' => t('Submit'),
+        '#attributes' => [
+          'class' => ['student-data-submit'],
+        ],
+        '#ajax' => [
+          'callback' => 'citizen_forms_add_student_ajax_callback',
+          'event' => 'click',
+          'wrapper' => 'student-data-wrapper',
+        ],
+      ],
+      'cancel' => [
+        '#type' => 'button',
+        '#value' => t('Cancel'),
+        '#attributes' => [
+          'class' => ['student-data-cancel'],
+        ],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Updates student data table via AJAX.
+ */
+function citizen_forms_add_student_ajax_callback(array &$form, FormStateInterface $form_state) {
+  $response = new AjaxResponse();
+
+  // Extract student data from the form state.
+  $student_data = $form_state->getValues();
+  $student_row = [
+    'student_name' => $student_data['student_name'] ?? '',
+    'mnaid_id_or_ssn' => $student_data['mnaid_id_or_ssn'] ?? '',
+    'student_amount' => $student_data['student_amount'] ?? '',
+    'term' => $student_data['term'] ?? '',
+    'reason' => $student_data['reason'] ?? '',
+    'disbursement_enrollment_level' => $student_data['disbursement_enrollment_level'] ?? '',
+    'current_enrollment_level' => $student_data['current_enrollment_level'] ?? '',
+  ];
+
+  $user_input = $form_state->getUserInput();
+
+  // Validate required fields before updating the JSON.
+  if (!empty($student_row['student_name']) && !empty($student_row['student_amount'])) {
+    // Check if we are editing an existing row.
+//    $editing_row_index = $form_state->getValue('editing_row_index');
+    $editing_row_index = $user_input['editing_row_index'];
+    // Check if we are deleting an existing row.
+//    $deleting_row_index = $form_state->getValue('deleting_row_index');
+    $deleting_row_index = $user_input['deleting_row_index'];
+    // Update the hidden JSON field.
+    $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
+
+    if (is_numeric($editing_row_index) && isset($existing_data[$editing_row_index])) {
+      // Update the specific row in the JSON.
+      $existing_data[$editing_row_index] = $student_row;
+      $form_state->setValue('editing_row_index', '');
+      $form['editing_row_index']['#value'] = '';
+      $response->addCommand(new ReplaceCommand('#editing-row-index', $form['editing_row_index']));
+    } else {
+      // Add a new row to the JSON.
+      $existing_data[] = $student_row;
+    }
+
+    if (is_numeric($deleting_row_index) && isset($existing_data[$deleting_row_index])) {
+      // Delete the specific row in the JSON.
+      unset($existing_data[$deleting_row_index]);
+      $existing_data = array_values($existing_data);
+      $form_state->setValue('deleting_row_index', '');
+      $form['deleting_row_index']['#value'] = '';
+      $response->addCommand(new ReplaceCommand('#deleting-row-index', $form['deleting_row_index']));
+    }
+
+    // Update the form state and hidden input value.
+    $updated_json = json_encode($existing_data);
+    $form_state->setValue('student_data_json', $updated_json);
+    $form['student_data_json']['#value'] = $updated_json;
+
+    // Clear individual student data input fields.
+    unset(
+      $user_input['student_name'],
+      $user_input['mnaid_id_or_ssn'],
+      $user_input['student_amount'],
+      $user_input['term'],
+      $user_input['reason'],
+      $user_input['disbursement_enrollment_level'],
+      $user_input['current_enrollment_level']
+    );
+    $user_input['editing_row_index'] = '';
+    $user_input['deleting_row_index'] = '';
+    $form_state->setUserInput($user_input);
+
+    // Add a ReplaceCommand to update the student_data_json hidden field in the DOM.
+    $response->addCommand(new ReplaceCommand('[name="student_data_json"]', $form['student_data_json']));
+
+    // Reset the save_and_add_students_clicked field to 0.
+    $form_state->setValue('save_and_add_students_clicked', '0');
+    $form['save_and_add_students_clicked']['#value'] = '0'; // Ensure the form reflects the updated value.
+    $response->addCommand(new ReplaceCommand('[name="save_and_add_students_clicked"]', $form['save_and_add_students_clicked']));
+  }
+
+  // Render the updated table.
+  $form['student_data_table']['#rows'] = citizen_forms_get_student_data_table($form_state)['#rows'];
+  $response->addCommand(new ReplaceCommand('#student-data-table', $form['student_data_table']));
+
+  // Show or hide the table based on rows.
+  if (!empty($form['student_data_table']['#rows']) && count($form['student_data_table']['#rows']) > 1) {
+    $response->addCommand(new InvokeCommand('#student-data-table', 'removeClass', ['hidden']));
+
+  } else {
+    $response->addCommand(new InvokeCommand('#student-data-table', 'addClass', ['hidden']));
+
+  }
+
+  // Ensure form rebuild to synchronize data and invoke form_alter.
+  $form_state->setRebuild(TRUE);
+//
+//  $response->addCommand(new RedirectCommand(\Drupal::request()->getRequestUri()));
+
+  return $response;
+}
+
+/**
+ * AJAX callback to edit a student data row.
+ */
+function citizen_forms_edit_student_ajax_callback(array &$form, FormStateInterface $form_state): AjaxResponse {
+  $response = new AjaxResponse();
+
+  // Get the row index to edit.
+  $row_index = (int) \Drupal::request()->request->get('data-row-index');
+  $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
+
+  if (isset($existing_data[$row_index])) {
+    $student_row = $existing_data[$row_index];
+
+    // Populate the input fields with the selected row's data.
+    foreach ($student_row as $field => $value) {
+      $response->addCommand(new InvokeCommand(
+        "#edit-$field",
+        'val',
+        [$value]
+      ));
+    }
+
+    // Show the student data fieldset.
+    $response->addCommand(new InvokeCommand('#edit-student-data', 'show'));
+  }
+
+  return $response;
+}
+
+/**
+ * AJAX callback to delete a student data row.
+ */
+function citizen_forms_delete_student_ajax_callback(array &$form, FormStateInterface $form_state): AjaxResponse {
+//  $response = new AjaxResponse();
+//
+//  // Get the row index to delete.
+//  $row_index = (int) \Drupal::request()->request->get('data-row-index');
+//  $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
+//
+//  if (isset($existing_data[$row_index])) {
+//    // Remove the row from the data array.
+//    unset($existing_data[$row_index]);
+//    $existing_data = array_values($existing_data); // Re-index the array.
+//
+//    // Update the hidden JSON field.
+//    $form_state->setValue('student_data_json', json_encode($existing_data));
+//  }
+//
+//  // Rebuild the table.
+//  $form['student_data_table']['#rows'] = citizen_forms_get_student_data_table($form_state)['#rows'];
+//  $response->addCommand(new ReplaceCommand('#student-data-table', $form['student_data_table']));
+//
+//  // Hide the table if no rows remain.
+//  if (empty($existing_data)) {
+//    $response->addCommand(new InvokeCommand('#student-data-table', 'addClass', ['hidden']));
+//  }
+//
+//  return $response;
+}
+
+/**
+ * Adds Edit and Delete buttons to the student data rows.
+ */
+function citizen_forms_add_student_table_buttons(array &$form, FormStateInterface $form_state): void {
+  // Retrieve previously saved data from the form state.
+  $existing_data = json_decode($form_state->getValue('student_data_json') ?? '[]', TRUE);
+
+  // Define the buttons container.
+  $form['student_data_buttons'] = [];
+
+  // Create Edit and Delete buttons for each row.
+  foreach ($existing_data as $index => $row) {
+    $form['student_data_buttons']["edit_row_$index"] = [
+      '#type' => 'submit',
+      '#value' => t('Edit'),
+      '#name' => "edit-row-$index",
+      '#attributes' => [
+        'class' => ['edit-student-row'],
+        'data-row-index' => $index,
+      ],
+//      '#ajax' => [
+//        'callback' => 'citizen_forms_edit_student_ajax_callback',
+//        'wrapper' => 'student-data-table',
+//      ],
+      '#executes_submit_callback' => TRUE,
+    ];
+
+    $form['student_data_buttons']["delete_row_$index"] = [
+      '#type' => 'submit',
+      '#value' => t('Delete'),
+      '#name' => "delete-row-$index",
+      '#attributes' => [
+        'class' => ['delete-student-row'],
+        'data-row-index' => $index,
+      ],
+//      '#ajax' => [
+//        'callback' => 'citizen_forms_delete_student_ajax_callback',
+//        'wrapper' => 'student-data-table',
+//      ],
+      '#executes_submit_callback' => TRUE,
+    ];
+  }
+}
+
+function citizen_forms_get_student_data_json(FormStateInterface $form_state) {
+  $webform_submission = $form_state->getFormObject()->getEntity();
+  if ($webform_submission instanceof \Drupal\webform\WebformSubmissionInterface) {
+    $data = $webform_submission->getData();
+
+    // Reload student_data_json from the submission if it exists.
+    if (!empty($data['student_data_json'])) {
+      $form_state->setValue('student_data_json', $data['student_data_json']);
+    } else {
+      $form_state->setValue('student_data_json', json_encode([]));
+    }
+  }
 }

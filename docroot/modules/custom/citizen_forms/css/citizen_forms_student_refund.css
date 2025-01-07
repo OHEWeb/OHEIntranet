@@ -1,0 +1,9 @@
+/* CSS for the Student Refund form */
+.student-data-hidden {
+  display: none;
+  /*display: block;*/
+}
+
+.student-data-visible {
+  display: block;
+}
