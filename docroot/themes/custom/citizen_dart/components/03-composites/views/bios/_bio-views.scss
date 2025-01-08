@@ -6,7 +6,8 @@
 
 /* ALL BIOS
 ------------- */
-.bios.all-bios {
+.bios.all-bios,
+.bios.bios-list {
   .view {
     padding-bottom: $elementSpace;
   }
@@ -43,6 +44,9 @@
   .node-field-image {
     margin-bottom: $spaceXs;
     padding-right: 0;
+    .field-media-image img {
+      max-width: 100%;
+    }
   }
 
   .node-field-title {
