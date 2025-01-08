@@ -58,7 +58,7 @@
   	{% if drupal_view(contentType,listType)|render|striptags|trim|length > 0 %}
   		<div class="paragraph paragraph--type--content-placer content-{{ contentType }}-{{ listType }}" data-quickedit-entity-id="paragraph/{{ paragraph.id.value }}">
 	  		{{ content.field_widget_title }}
-		  	{{ drupal_view(contentType,listType) }} 
+		  	{{ drupal_view(contentType,listType) }}
 		  	{{ content.field_link }}
 		  </div>
 	  {% endif %}
@@ -67,4 +67,3 @@
 {% else %}
 	<p><strong>Content placer widgets are not available in preview until the node is saved after they have been added.</strong></p>
 {% endif %}
-
