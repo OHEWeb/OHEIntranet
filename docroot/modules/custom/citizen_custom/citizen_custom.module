@@ -194,7 +194,7 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
 
   // List of valid views for the Content Placer paragraph, by name => displays.
   $content_placer_views = [
-    "bios" => ["bios_list"],
+    "bios" => ["all_bios", "bios_list"],
     "events" => ["events_list"],
     "news" => ["news_list"],
   ];
@@ -218,34 +218,29 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
       }
     }
     // If a valid view was found, $view_name and $view_display should contain
-    // the name and display, respectively.
-    if ($is_valid_view && $view->args[0]) {
+    // the name and display, respectively, and a paragraph ID should be passed
+    // via arguments.
+    if ($is_valid_view && !empty($args[0])) {
       $filters = $view->display_handler->getOption('filters');
-      $paragraph = Paragraph::load($view->args[0]);
+      $paragraph = Paragraph::load($args[0]);
+
+      // Unset or alter microsite filter, which should apply to all views placed
+      // with Content Placer.
+      if ($paragraph->field_microsite[0]) {
+        // Make an array out of the microsiite set in the paragraph.
+        $microsites = [];
+        foreach ($paragraph->field_microsite as $microsite) {
+          $microsites[] = $microsite->target_id;
+        }
+        // Replace the microsite_tid filter with the paragraph's microsite.
+        $filters['field_microsite_target_id']['value'] = $microsites;
+      }
+      elseif ($filters['field_microsite_target_id']) {
+        // If the microsite field is not used, then unset the microsite
+        // filter.
+        unset($filters['field_microsite_target_id']);
+      }
       switch ($view_name) {
-        case "bios":
-          switch ($view_display) {
-            case "bios_list":
-              // Unset or alter categories filter.
-              if ($paragraph->field_microsite[0]) {
-                // Make an array out of the category set in the paragraph.
-                $microsites = [];
-                foreach ($paragraph->field_microsite as $microsite) {
-                  $microsites[] = $microsite->target_id;
-                }
-                // Replace the category_tid filter with the paragraph category.
-                $filters['field_microsite_target_id']['value'] = $microsites;
-              }
-              elseif ($filters['field_microsite_target_id']) {
-                // If the category field is not used, then unset the category
-                // filter.
-                unset($filters['field_microsite_target_id']);
-              }
-
-              break;
-
-          }
-          break;
 
         case "events":
           switch ($view_display) {
