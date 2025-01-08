@@ -1,0 +1,24 @@
+uuid: 5ecbd093-166a-404b-95d4-92225ce22f72
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_grants_list_type
+field_name: field_grants_list_type
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: all_competitive_grants
+      label: 'All Competitive Grants'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
