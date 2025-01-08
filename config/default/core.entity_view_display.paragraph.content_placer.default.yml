@@ -7,6 +7,7 @@ dependencies:
     - field.field.paragraph.content_placer.field_content_type
     - field.field.paragraph.content_placer.field_events_category
     - field.field.paragraph.content_placer.field_events_list_type
+    - field.field.paragraph.content_placer.field_grants_list_type
     - field.field.paragraph.content_placer.field_institutes_list_type
     - field.field.paragraph.content_placer.field_limit_list
     - field.field.paragraph.content_placer.field_link
@@ -53,12 +54,19 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
-  field_institutes_list_type:
+  field_grants_list_type:
     type: list_key
     label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 5
+    region: content
+  field_institutes_list_type:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
     region: content
   field_limit_list:
     type: number_integer
@@ -93,7 +101,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
   field_text_plain:
     type: basic_string
