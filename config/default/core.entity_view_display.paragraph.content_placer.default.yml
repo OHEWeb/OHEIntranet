@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.content_placer.field_bio_affiliation
     - field.field.paragraph.content_placer.field_bios_list_type
     - field.field.paragraph.content_placer.field_content_type
     - field.field.paragraph.content_placer.field_events_category
@@ -25,13 +24,6 @@ targetEntityType: paragraph
 bundle: content_placer
 mode: default
 content:
-  field_bio_affiliation:
-    type: entity_reference_entity_id
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 7
-    region: content
   field_bios_list_type:
     type: list_key
     label: hidden
