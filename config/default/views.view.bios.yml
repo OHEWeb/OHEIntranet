@@ -472,26 +472,10 @@ display:
           empty: true
           content: 'There are no bios that match your filters. Please reset and try again.'
           tokenize: false
-      style:
-        type: default
-        options:
-          grouping:
-            -
-              field: field_affiliation
-              rendered: true
-              rendered_strip: false
-          row_class: vertical
-          default_row_class: true
-          uses_fields: true
-      row:
-        type: 'entity:node'
-        options:
-          relationship: none
-          view_mode: teaser
       defaults:
         empty: false
-        style: false
-        row: false
+        style: true
+        row: true
       display_description: ''
       display_extenders: {  }
     cache_metadata:

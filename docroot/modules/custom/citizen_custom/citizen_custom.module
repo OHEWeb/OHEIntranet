@@ -194,6 +194,7 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
 
   // List of valid views for the Content Placer paragraph, by name => displays.
   $content_placer_views = [
+    "bios" => ["bios_list"],
     "events" => ["events_list"],
     "news" => ["news_list"],
   ];
@@ -222,6 +223,30 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
       $filters = $view->display_handler->getOption('filters');
       $paragraph = Paragraph::load($view->args[0]);
       switch ($view_name) {
+        case "bios":
+          switch ($view_display) {
+            case "bios_list":
+              // Unset or alter categories filter.
+              if ($paragraph->field_microsite[0]) {
+                // Make an array out of the category set in the paragraph.
+                $microsites = [];
+                foreach ($paragraph->field_microsite as $microsite) {
+                  $microsites[] = $microsite->target_id;
+                }
+                // Replace the category_tid filter with the paragraph category.
+                $filters['field_microsite_target_id']['value'] = $microsites;
+              }
+              elseif ($filters['field_microsite_target_id']) {
+                // If the category field is not used, then unset the category
+                // filter.
+                unset($filters['field_microsite_target_id']);
+              }
+
+              break;
+
+          }
+          break;
+
         case "events":
           switch ($view_display) {
             case "events_list":

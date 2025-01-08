@@ -123,7 +123,6 @@
   function hideShowAdditionalField(context, typeName, show = false) {
     fields = [
       '.field--name-field-' + typeName + '-category',
-      '.field--name-field-' + (typeName == 'bios' ? 'bio' : typeName) + '-affiliation',
     ].join(', ');
     context.querySelectorAll(fields).forEach(element => {
       element.style.display = show ? 'block' : 'none';
