@@ -235,7 +235,7 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
         // Replace the microsite_tid filter with the paragraph's microsite.
         $filters['field_microsite_target_id']['value'] = $microsites;
       }
-      elseif ($filters['field_microsite_target_id']) {
+      elseif (!empty($filters['field_microsite_target_id'])) {
         // If the microsite field is not used, then unset the microsite
         // filter.
         unset($filters['field_microsite_target_id']);
