@@ -10,19 +10,17 @@
         // selected.
         hideAllBut('.field--widget-options-select:not(.field--name-field-microsite)', contentTypeField, context);
         const contentTypeSelect = contentTypeField.querySelector("select");
-        // Store the "machine name" of the currently selected Content type.
         let typeName = getTypeString(contentTypeSelect);
 
         // If the Content Placer has already had options set, make sure the
         // appropriate fields are shown.
-        if (typeName && contentTypeSelect.selectedIndex != "_none") {
+        if (typeName && contentTypeSelect.selectedOptions[0].value != "_none") {
+          // Store the "machine name" of the currently selected Content type.
           context.querySelectorAll('.field--name-field-' + typeName + '-list-type').forEach(taxonomyListType => {
             taxonomyListType.style.display = 'block';
             taxonomyListSelect = taxonomyListType.querySelector("select");
-            if (taxonomyListSelect.selectedIndex != "_none" && typeName == 'custom') {
-              context.querySelectorAll('.field--name-field-' + typeName + '-category').forEach(element => {
-                element.style.display = 'block';
-              });
+            if (taxonomyListSelect.selectedOptions[0].value == 'custom') {
+              hideShowAdditionalField(context, typeName, true);
             }
           });
         }
@@ -48,14 +46,10 @@
             if (typeName) {
               // If the list type is custom, show the matching category field.
               if (getTypeString(event.target) == 'custom') {
-                context.querySelectorAll('.field--name-field-' + typeName + '-category').forEach(element => {
-                  element.style.display = 'block';
-                });
+                hideShowAdditionalField(context, typeName, true);
               }
               else {
-                context.querySelectorAll('.field--name-field-' + typeName + '-category').forEach(element => {
-                  element.style.display = 'none';
-                });
+                hideShowAdditionalField(context, typeName);
               }
             }
           });
@@ -113,11 +107,27 @@
    */
   function getTypeString(selectTarget, byKey = false) {
     let returnString = null;
-    if (selectTarget?.options && selectTarget.options[selectTarget.selectedIndex]) {
-      const option = byKey ? selectTarget.options[selectTarget.selectedIndex].value : selectTarget.options[selectTarget.selectedIndex].value.text;
+    if (selectTarget?.selectedOptions && selectTarget.selectedOptions[0]) {
+      const option = byKey ? selectTarget.selectedOptions[0].value : selectTarget.selectedOptions[0].text;
       returnString = option.toLowerCase().replace(/_/g, '-');
     }
     return returnString;
+  }
+
+  /**
+   * Hides or shows Category and Affiliation links for Views displays.
+   * @param {HTMLSelectElement} context
+   * @param {string} typeName
+   * @param {boolean} show
+   */
+  function hideShowAdditionalField(context, typeName, show = false) {
+    fields = [
+      '.field--name-field-' + typeName + '-category',
+      '.field--name-field-' + (typeName == 'bios' ? 'bio' : typeName) + '-affiliation',
+    ].join(', ');
+    context.querySelectorAll(fields).forEach(element => {
+      element.style.display = show ? 'block' : 'none';
+    });
   }
 
   /**
