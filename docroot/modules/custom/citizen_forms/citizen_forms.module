@@ -5,6 +5,7 @@ use Drupal\Core\Ajax\InvokeCommand;
 use Drupal\Core\Ajax\ReplaceCommand;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Entity\WebformSubmission;
+use Drupal\Core\Url;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
@@ -322,8 +323,9 @@ function citizen_forms_reset_handler(array &$form, FormStateInterface $form_stat
 
   $form_state->setRebuild(FALSE);
 
-  // Redirect to the selection page.
-//  $form_state->setRedirect('<front>'); // Replace with the route to the form selection page.
+  // Redirect to the specific node by nid.
+  $url = Url::fromRoute('entity.node.canonical', ['node' => 356])->toString();
+  $form_state->setRedirectUrl(Url::fromUserInput($url));
 }
 
 function citizen_forms_render_student_table(FormStateInterface $form_state): array {
