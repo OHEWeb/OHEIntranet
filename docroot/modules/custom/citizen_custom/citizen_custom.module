@@ -194,7 +194,7 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
 
   // List of valid views for the Content Placer paragraph, by name => displays.
   $content_placer_views = [
-    "bios" => ["all_bios", "bios_list"],
+    "bios" => ["bios_list"],
     "events" => ["events_list"],
     "news" => ["news_list"],
   ];
