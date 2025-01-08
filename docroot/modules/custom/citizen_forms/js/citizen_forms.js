@@ -30,21 +30,6 @@
         const printButton = context.querySelector('#edit-actions-submit') ||
           context.querySelector('#edit-submit');
         if (printButton) {
-          // printButton.addEventListener('click', function (event) {
-          //   event.preventDefault();
-          //
-          //   // Set the hidden input value to indicate the print action.
-          //   const saveAndPrintInput = document.querySelector('#save-and-print-action');
-          //   if (saveAndPrintInput) {
-          //     saveAndPrintInput.value = '1'; // Mark print action.
-          //   }
-          //
-          //   const form = printButton.closest('form');
-          //   if (form) {
-          //     form.submit();
-          //   }
-          // });
-
           const saveAndPrintInput = document.querySelector('#save-and-print-action');
           if (saveAndPrintInput.value === '1') {
             saveAndPrintInput.value = '';
@@ -68,40 +53,9 @@
       }
 
       // Handle "Save and Add Students" button.
-      //todo I think we can delete this section
       const addStudentsButton = document.querySelector('.student-refund-submit');
       const studentDataJson = document.getElementById('student-data-json');
       if (addStudentsButton && studentFieldset && studentDataJson) {
-        addStudentsButton.addEventListener('click', function (event) {
-          if (addStudentsButton.classList.contains('save-add-students')) {
-            // event.preventDefault();
-
-            // Show the student data input fields.
-            // studentFieldset.style.display = 'block';
-
-            // Submit the form programmatically.
-            // const form = addStudentsButton.closest('form'); // Assuming the button is inside the form.
-
-            // Add a hidden field to identify this submission as AJAX.
-            // const ajaxHiddenInput = document.createElement('input');
-            // ajaxHiddenInput.type = 'hidden';
-            // ajaxHiddenInput.name = 'ajax_trigger';
-            // ajaxHiddenInput.value = 'save_and_add_students';
-            // form.appendChild(ajaxHiddenInput);
-
-            // Optional: Check for valid JSON data (if needed).
-            try {
-              const studentData = JSON.parse(studentDataJson.value || '[]');
-              console.log('Current student data:', studentData); // Debugging info.
-            } catch (e) {
-              console.error('Invalid student data JSON:', e);
-            }
-
-            // Submit the form normally so that Drupal processes it.
-            // form.submit();
-          }
-        });
-
         // Toggle label based on student rows.
         const studentData = JSON.parse(studentDataJson.value || '[]');
         if (studentData.length > 0) {
@@ -180,12 +134,6 @@
         });
       });
 
-      //Handle visibility of student data fieldset on load.
-      // if (studentFieldset) {
-      //   const isVisible = drupalSettings.citizenForms?.showStudentData || false;
-      //   studentFieldset.style.display = isVisible ? 'block' : 'none';
-      // }
-
       // Handle "Cancel" button for the student data form.
       const cancelButton = document.querySelector('.student-data-cancel');
       if (cancelButton) {
@@ -209,7 +157,6 @@
 
       // Handle the "Add Student" button.
       const addStudentButton = document.querySelector('.add-student-button');
-      // const studentFieldset = document.querySelector('.student-data');
 
       if (addStudentButton && studentFieldset) {
         addStudentButton.addEventListener('click', function (event) {
@@ -294,37 +241,14 @@
                     if (amountMismatchInput) {
                       amountMismatchInput.value = '1';
                     }
-
-                    // Display error message (optional: this is for instant feedback).
-                    // let errorMessage = document.querySelector('.amount-mismatch-error');
-                    // if (!errorMessage) {
-                    //   errorMessage = document.createElement('div');
-                    //   errorMessage.className = 'error-message amount-mismatch-error';
-                    //   errorMessage.innerText = 'Individual student award does not add up to amount mentioned.';
-                    //   mainAmountField.parentNode.insertBefore(errorMessage, mainAmountField.nextSibling);
-                    // }
-
-                    // // Highlight the main amount field.
-                    // mainAmountField.classList.add('error');
                   } else {
                     // Clear the amount mismatch marker.
                     if (amountMismatchInput) {
                       amountMismatchInput.value = '';
                     }
-
-                    // Remove any existing error message.
-                    // const errorMessage = document.querySelector('.amount-mismatch-error');
-                    // if (errorMessage) {
-                    //   errorMessage.remove();
-                    // }
-
-                    // Clear error class on the main amount field.
-                    // mainAmountField.classList.remove('error');
-
                     // Mark save-and-print-action for PDF download.
                     saveAndPrintInput.value = '1';
                   }
-
                 } else {
                   saveAndPrintInput.value = '1'; // Mark the print action.
                 }
