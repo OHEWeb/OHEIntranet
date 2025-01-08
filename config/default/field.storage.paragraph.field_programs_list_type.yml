@@ -1,0 +1,24 @@
+uuid: 7ac5b3c0-6c2c-465f-a2f9-340579364d38
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_programs_list_type
+field_name: field_programs_list_type
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: all_programs
+      label: 'All Programs'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
