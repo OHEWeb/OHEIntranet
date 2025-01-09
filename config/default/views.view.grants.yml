@@ -150,8 +150,8 @@ display:
         - url.query_args
         - 'user.node_grants:view'
       tags: {  }
-  all_competitive_grants:
-    id: all_competitive_grants
+  all_grants:
+    id: all_grants
     display_title: 'All Competitive Grants'
     display_plugin: embed
     position: 1
