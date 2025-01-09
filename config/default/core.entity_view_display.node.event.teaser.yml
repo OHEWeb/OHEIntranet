@@ -67,6 +67,9 @@ hidden:
   addtoany: true
   body: true
   content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_address: true
   field_category: true
   field_list_widget: true

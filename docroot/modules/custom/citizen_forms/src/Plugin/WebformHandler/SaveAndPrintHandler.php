@@ -103,7 +103,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
     KillSwitch $kill_switch,
     EntityTypeManagerInterface $entity_type_manager,
     MessengerInterface $messenger,
-    UrlGeneratorInterface $url_generator
+    UrlGeneratorInterface $url_generator,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->printBuilder = $print_builder;
@@ -154,48 +154,17 @@ class SaveAndPrintHandler extends WebformHandlerBase {
   protected function handleEndOfYearReturn(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
     // Logic specific to End of Year Return form.
     $webform_submission->set('in_draft', TRUE);
-//    $webform = $webform_submission->getWebform();
-//    $webform->save();
-//    $webform_submission->save();
   }
 
   /**
    * Handles the Student Refund form-specific logic.
    */
   protected function handleStudentRefund(array &$form, FormStateInterface $form_state, WebformSubmissionInterface $webform_submission): void {
-    // Ensure students data is available.
-    $data = $webform_submission->getData();
-//    if (empty($data['students'])) {
-//      $this->messenger->addError($this->t('No students have been added to the refund. Please add at least one student.'));
-//      $form_state->setRebuild();
-//      return;
-//    }
-
-    // Validate the total amount matches the sum of student amounts.
-    // todo uncomment and fix after callback works
-//    $total_amount = array_sum(array_column($data['students'], 'amount'));
-//    if ($total_amount != $data['amount']) {
-//      $this->messenger->addError($this->t('The total student amount does not match the refund amount.'));
-//      $form_state->setRebuild();
-//      return;
-//    }
-
     // Save the form as a draft.
     $webform_submission->set('in_draft', TRUE);
-//    $webform = $webform_submission->getWebform();
-//    $webform->save();
     if ($form_state->getTriggeringElement()['#value'] == 'Submit') {
       $webform_submission->save();
     }
-
-
-//    $trigger = $form_state->getValue('ajax_trigger');
-//
-//    if ($trigger === 'save_and_add_students') {
-//      // Handle "Save and Add Students" specific logic.
-//      $this->messenger->addStatus($this->t('Form saved and student data input fields displayed.'));
-//    }
-
   }
 
   /**
@@ -246,9 +215,7 @@ class SaveAndPrintHandler extends WebformHandlerBase {
 
           if ((!empty($submitted_student_data['student_name']) && !empty($submitted_student_data['student_amount']))) {
             // Check if we are editing an existing row.
-
             $editing_row_index = $user_input['editing_row_index'];
-//            $editing_row_index = $form_state->getValue('editing_row_index');
 
             // Merge the new student data into the student_data_json.
             $existing_students = !empty($data['student_data_json']) ? json_decode($data['student_data_json'], TRUE) : [];
@@ -261,13 +228,11 @@ class SaveAndPrintHandler extends WebformHandlerBase {
               $existing_students[] = $submitted_student_data;
             }
 
-            // Update the 'student_data_json' and 'students' fields.
+            // Update the 'student_data_json'field.
             $data['student_data_json'] = json_encode($existing_students);
-//            $data['students'] = $existing_students;
           }
 
           // Check if we are deleting an existing row.
-//          $deleting_row_index = $form_state->getValue('deleting_row_index');
           $deleting_row_index = $user_input['deleting_row_index'];
 
           if (is_numeric($deleting_row_index)) {
@@ -290,4 +255,5 @@ class SaveAndPrintHandler extends WebformHandlerBase {
       }
     }
   }
+
 }
