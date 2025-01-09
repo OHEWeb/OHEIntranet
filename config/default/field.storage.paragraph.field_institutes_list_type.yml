@@ -12,6 +12,9 @@ type: list_string
 settings:
   allowed_values:
     -
+      value: college_search
+      label: 'College Search'
+    -
       value: licensed
       label: Licensed/Registered
     -
