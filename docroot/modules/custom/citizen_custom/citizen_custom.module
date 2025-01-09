@@ -194,6 +194,7 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
 
   // List of valid views for the Content Placer paragraph, by name => displays.
   $content_placer_views = [
+    "bios" => ["bios_list"],
     "events" => ["events_list"],
     "news" => ["news_list"],
   ];
@@ -217,29 +218,23 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
       }
     }
     // If a valid view was found, $view_name and $view_display should contain
-    // the name and display, respectively.
-    if ($is_valid_view && $view->args[0]) {
+    // the name and display, respectively, and a paragraph ID should be passed
+    // via arguments.
+    if ($is_valid_view && !empty($args[0])) {
       $filters = $view->display_handler->getOption('filters');
-      $paragraph = Paragraph::load($view->args[0]);
+      $paragraph = Paragraph::load($args[0]);
+
+      // Unset or alter microsite filter, which should apply to all views placed
+      // with Content Placer.
+      _citizen_custom_set_or_empty_filter($filters, $paragraph, 'field_microsite', 'field_microsite_target_id');
+
       switch ($view_name) {
+
         case "events":
           switch ($view_display) {
             case "events_list":
               // Unset or alter categories filter.
-              if ($paragraph->field_events_category[0]) {
-                // Make an array out of the category set in the paragraph.
-                $categories = [];
-                foreach ($paragraph->field_events_category as $category) {
-                  $categories[] = $category->target_id;
-                }
-                // Replace the category_tid filter with the paragraph category.
-                $filters['field_category_target_id']['value'] = $categories;
-              }
-              elseif ($filters['field_category_target_id']) {
-                // If the category field is not used, then unset the category
-                // filter.
-                unset($filters['field_category_target_id']);
-              }
+              _citizen_custom_set_or_empty_filter($filters, $paragraph, 'field_events_category', 'field_category_target_id');
 
               break;
 
@@ -250,20 +245,8 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
           switch ($view_display) {
             case "news_list":
               // Unset or alter categories filter.
-              if ($paragraph->field_news_category[0]) {
-                // Make an array out of the category set in the paragraph.
-                $categories = [];
-                foreach ($paragraph->field_news_category as $category) {
-                  $categories[] = $category->target_id;
-                }
-                // Replace the category_tid filter with the paragraph category.
-                $filters['field_category_target_id']['value'] = $categories;
-              }
-              elseif ($filters['field_category_target_id']) {
-                // If the category field is not used, then unset the category
-                // filter.
-                unset($filters['field_category_target_id']);
-              }
+              _citizen_custom_set_or_empty_filter($filters, $paragraph, 'field_news_category', 'field_category_target_id');
+
               break;
 
           }
@@ -285,5 +268,28 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
 
     }
 
+  }
+}
+
+/**
+ * Filters by field set in Content Placer or removes filter altogether.
+ */
+function _citizen_custom_set_or_empty_filter(&$filters, $paragraph, $fieldname, $targetname) {
+  // Unset or alter categories filter.
+  if ($paragraph->{$fieldname}) {
+    // Make an array out of the category set in the paragraph.
+    $categories = [];
+    foreach ($paragraph->{$fieldname} as $category) {
+      $categories[] = $category->target_id;
+    }
+    if (!empty($categories) && isset($filters[$targetname])) {
+      // Replace the category_tid filter with the paragraph category.
+      $filters[$targetname]['value'] = $categories;
+    }
+  }
+  elseif (isset($filters[$targetname])) {
+    // If the category field is not used, then unset the category
+    // filter.
+    unset($filters[$targetname]);
   }
 }

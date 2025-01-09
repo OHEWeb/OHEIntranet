@@ -10,6 +10,9 @@ dependencies:
     - field.storage.node.field_meta_description
     - node.type.event
     - taxonomy.vocabulary.event_categories
+    - taxonomy.vocabulary.microsites
+  content:
+    - 'taxonomy_term:microsites:5219351b-3887-4a55-bc75-f5085938c8ca'
   module:
     - node
     - paragraphs
@@ -313,18 +316,7 @@ display:
       cache:
         type: tag
         options: {  }
-      empty:
-        area_text_custom:
-          id: area_text_custom
-          table: views
-          field: area_text_custom
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: text_custom
-          empty: true
-          content: 'There are no upcoming events matching your filter criteria. Please reset and try again.'
-          tokenize: false
+      empty: {  }
       sorts: {  }
       arguments: {  }
       filters:
@@ -477,17 +469,7 @@ display:
       relationships: {  }
       use_ajax: false
       header: {  }
-      footer:
-        result:
-          id: result
-          table: views
-          field: result
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: result
-          empty: false
-          content: "<span class=\"results-count\">Results: @start - @end of @total</span>\r\n<span class=\"count-shim\">@page_count</span>"
+      footer: {  }
       display_extenders: {  }
     cache_metadata:
       max-age: -1
@@ -795,59 +777,30 @@ display:
           id: status
           table: node_field_data
           field: status
-          entity_type: node
-          entity_field: status
-          plugin_id: boolean
-          value: '1'
-          group: 1
-          expose:
-            operator: ''
-            operator_limit_selection: false
-            operator_list: {  }
-        type:
-          id: type
-          table: node_field_data
-          field: type
-          entity_type: node
-          entity_field: type
-          plugin_id: bundle
-          value:
-            event: event
-          group: 1
-          expose:
-            operator_limit_selection: false
-            operator_list: {  }
-        combine:
-          id: combine
-          table: views
-          field: combine
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: combine
-          operator: word
-          value: ''
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          operator: '='
+          value: '1'
           group: 1
-          exposed: true
+          exposed: false
           expose:
-            operator_id: combine_op
-            label: Keyword(s)
+            operator_id: ''
+            label: ''
             description: ''
             use_operator: false
-            operator: combine_op
+            operator: ''
             operator_limit_selection: false
             operator_list: {  }
-            identifier: combine
+            identifier: ''
             required: false
             remember: false
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              editor: '0'
-              site_manager: '0'
-            placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -860,40 +813,35 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          fields:
-            title: title
-            body: body
-            field_meta_description: field_meta_description
-        field_category_target_id:
-          id: field_category_target_id
-          table: node__field_category
-          field: field_category_target_id
+        type:
+          id: type
+          table: node_field_data
+          field: type
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: taxonomy_index_tid
-          operator: or
-          value: {  }
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          operator: in
+          value:
+            event: event
           group: 1
-          exposed: true
+          exposed: false
           expose:
-            operator_id: field_category_target_id_op
-            label: 'Event Type'
+            operator_id: ''
+            label: ''
             description: ''
             use_operator: false
-            operator: field_category_target_id_op
+            operator: ''
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_category_target_id
+            identifier: ''
             required: false
             remember: false
-            multiple: true
+            multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              senior_editor: '0'
-              editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -907,12 +855,6 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          reduce_duplicates: true
-          vid: event_categories
-          type: select
-          hierarchy: false
-          limit: true
-          error_message: true
         field_dates_end_value:
           id: field_dates_end_value
           table: node__field_dates
@@ -927,6 +869,7 @@ display:
             max: ''
             value: now
             type: offset
+            granularity: second
           group: 1
           exposed: false
           expose:
@@ -958,44 +901,33 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        field_dates_value:
-          id: field_dates_value
-          table: node__field_dates
-          field: field_dates_value
+        field_microsite_target_id:
+          id: field_microsite_target_id
+          table: node__field_microsite
+          field: field_microsite_target_id
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: date
-          operator: '>='
-          value:
-            min: ''
-            max: ''
-            value: ''
-            type: date
-            granularity: day
+          plugin_id: taxonomy_index_tid
+          operator: empty
+          value: {  }
           group: 1
-          exposed: true
+          exposed: false
           expose:
-            operator_id: field_dates_value_op
-            label: 'Starts After'
+            operator_id: ''
+            label: ''
             description: ''
             use_operator: false
-            operator: field_dates_value_op
+            operator: ''
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_dates_value
+            identifier: ''
             required: false
             remember: false
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              editor: '0'
-              site_manager: '0'
-            min_placeholder: ''
-            max_placeholder: ''
-            placeholder: mm/dd/yyyy
+            reduce: false
           is_grouped: false
           group_info:
             label: ''
@@ -1008,6 +940,12 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+          reduce_duplicates: false
+          vid: microsites
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
       filter_groups:
         operator: AND
         groups:
@@ -1015,6 +953,7 @@ display:
       style:
         type: default
         options:
+          grouping: {  }
           row_class: ''
           default_row_class: true
           uses_fields: true
@@ -1037,7 +976,6 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
-        - url
         - url.query_args
         - 'user.node_grants:view'
         - user.permissions
@@ -1109,6 +1047,16 @@ display:
             force_chronological: false
             add_classes: false
             time_wrapper: false
+            localize: false
+            parts:
+              start: start
+              end: end
+              duration: '0'
+            duration:
+              separator: ' | '
+              unit: ''
+              decimals: 2
+              suffix: h
           group_column: value
           group_columns: {  }
           group_rows: false
@@ -1203,6 +1151,52 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
+        field_microsite_target_id:
+          id: field_microsite_target_id
+          table: node__field_microsite
+          field: field_microsite_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value:
+            76: 76
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          vid: microsites
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
       filter_groups:
         operator: AND
         groups:
