@@ -1,4 +1,4 @@
-uuid: 471c1482-f0d3-43db-877e-bb23f20b512b
+uuid: 261abaf1-f5f9-40ed-b772-0edeace2bbe4
 langcode: en
 status: true
 dependencies:
@@ -11,7 +11,7 @@ id: paragraph.content_placer.field_institutes_list_type
 field_name: field_institutes_list_type
 entity_type: paragraph
 bundle: content_placer
-label: 'Institutes List'
+label: 'Institutions List'
 description: ''
 required: false
 translatable: false
