@@ -7,14 +7,12 @@ dependencies:
     - field.field.paragraph.content_placer.field_content_type
     - field.field.paragraph.content_placer.field_events_category
     - field.field.paragraph.content_placer.field_events_list_type
-    - field.field.paragraph.content_placer.field_grants_list_type
     - field.field.paragraph.content_placer.field_institutes_list_type
     - field.field.paragraph.content_placer.field_limit_list
     - field.field.paragraph.content_placer.field_link
     - field.field.paragraph.content_placer.field_microsite
     - field.field.paragraph.content_placer.field_news_category
     - field.field.paragraph.content_placer.field_news_list_type
-    - field.field.paragraph.content_placer.field_programs_list_type
     - field.field.paragraph.content_placer.field_text_plain
     - field.field.paragraph.content_placer.field_widget_title
     - paragraphs.paragraphs_type.content_placer
@@ -46,12 +44,6 @@ content:
   field_events_list_type:
     type: options_select
     weight: 4
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  field_grants_list_type:
-    type: options_select
-    weight: 6
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -91,12 +83,6 @@ content:
   field_news_list_type:
     type: options_select
     weight: 8
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  field_programs_list_type:
-    type: options_select
-    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }

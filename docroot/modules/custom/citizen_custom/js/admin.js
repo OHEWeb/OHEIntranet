@@ -33,7 +33,7 @@
           hideAllBut('.field--widget-options-select:not(.field--name-field-microsite)', contentTypeField, context, true);
 
           typeName = getTypeString(event.target);
-          if (typeName) {
+          if (typeName && context.querySelector('.field--name-field-' + typeName + '-list-type')) {
             context.querySelector('.field--name-field-' + typeName + '-list-type').style.display = 'block';
           }
         });
@@ -109,7 +109,7 @@
     let returnString = null;
     if (selectTarget?.selectedOptions && selectTarget.selectedOptions[0]) {
       const option = byKey ? selectTarget.selectedOptions[0].value : selectTarget.selectedOptions[0].text;
-      returnString = option.toLowerCase().replace(/_/g, '-');
+      returnString = option.toLowerCase().replace(/_|\//g, '-');
     }
     return returnString;
   }
