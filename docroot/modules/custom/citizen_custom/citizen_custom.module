@@ -123,14 +123,12 @@ function citizen_custom_form_node_form_alter(&$form, FormStateInterface $form_st
   // Change promotion text to something more contextual.
   switch ($node->getType()) {
     case 'news':
-      $form['promote']['widget']['value']['#title'] = 'Add to Featured News';
-      $form['promote']['widget']['value']['#description'] = t('Should have a news image.');
+      $form['promote']['widget']['value']['#title'] = 'Add to Home Page News';
 
       break;
 
     case 'event':
       $form['promote']['widget']['value']['#title'] = 'Add to Featured Events';
-      $form['promote']['widget']['value']['#description'] = t('Should have a news image.');
 
       break;
   }
