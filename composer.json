@@ -86,10 +86,12 @@
         "drush-ops/behat-drush-endpoint": "^9.4",
         "drush/drush": "^12",
         "justinrainbow/json-schema": "^6.0",
+        "league/csv": "^9.21",
         "oomphinc/composer-installers-extender": "^2.0"
     },
     "require-dev": {
         "acquia/coding-standards": "^3.0.0",
+        "electriccitizen/citizen_migrate": "dev-main",
         "mglaman/phpstan-drupal": "^1.1",
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^1.6",
@@ -193,6 +195,14 @@
         {
             "type": "composer",
             "url": "https://asset-packagist.org"
+        },
+        {
+            "type": "git",
+            "url": "git@github.com:electriccitizen/citizen_migrate.git"
+        },
+        {
+            "type": "git",
+            "url": "git@github.com:electriccitizen/citizen_sb.git"
         }
     ],
     "minimum-stability": "dev",
