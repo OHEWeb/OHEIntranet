@@ -22,4 +22,4 @@ visibility:
   request_path:
     id: request_path
     negate: false
-    pages: "/self-loan\r\n/self-loan/*"
+    pages: "/selfloan\r\n/selfloan/*"
