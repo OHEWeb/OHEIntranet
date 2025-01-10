@@ -9,7 +9,6 @@ dependencies:
     - paragraphs.paragraphs_type.callout_box
   module:
     - layout_builder
-    - link
 third_party_settings:
   layout_builder:
     enabled: false
@@ -19,15 +18,10 @@ targetEntityType: paragraph
 bundle: callout_box
 mode: preview
 content:
-  field_button:
-    type: link
-    label: inline
-    settings:
-      trim_length: 80
-      url_only: false
-      url_plain: false
-      rel: ''
-      target: ''
+  field_callout_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
     weight: 0
     region: content
@@ -35,5 +29,5 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
-  field_callout_text: true
+  field_button: true
   search_api_excerpt: true
