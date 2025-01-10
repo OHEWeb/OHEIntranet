@@ -1,0 +1,14 @@
+/* =============
+   CALLOUT BOX
+================ */
+@use '../../../00-base' as *;
+
+.paragraph--type--callout-box {
+  @include textConstrain;
+  background: $lightGrey;
+  padding: 20px;
+
+  .field-callout-text {
+    margin-bottom: $spaceXs;
+  }
+}
