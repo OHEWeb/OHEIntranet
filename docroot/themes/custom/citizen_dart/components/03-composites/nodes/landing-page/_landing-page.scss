@@ -20,12 +20,14 @@
 
   &.has-image {
     #node-section-1 .layout__region--content {
-      @include auto;
+      body:not(.is-front) &{
+        @include auto;
 
-      @include desk {
-        columns: 2;
-        display: block;
-        gap: 8rem;
+        @include desk {
+          columns: 2;
+          display: block;
+          gap: 8rem;
+        }
       }
     }
 
