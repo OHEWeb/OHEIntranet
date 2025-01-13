@@ -172,7 +172,7 @@ third_party_settings:
             region: content
             configuration:
               id: 'field_block:node:report:field_related_attachments'
-              label: 'Related Attachments'
+              label: 'Related Files'
               label_display: visible
               provider: layout_builder
               context_mapping:
