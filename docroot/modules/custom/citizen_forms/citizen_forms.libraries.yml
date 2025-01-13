@@ -15,3 +15,10 @@ citizen_forms_student_refund:
       css/citizen_forms_student_refund.css: {}
   dependencies:
     - core/drupal
+
+citizen_forms_get_ready_student_success:
+  css:
+    theme:
+      css/get_ready_student_success.css: {}
+  dependencies:
+    - core/drupal
