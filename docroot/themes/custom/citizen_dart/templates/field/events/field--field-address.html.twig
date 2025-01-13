@@ -37,7 +37,6 @@
  */
 #}
 
-
 {% extends 'field.html.twig' %}
 
 {% block fieldSingleNoClasses %}
@@ -63,11 +62,12 @@
 {% endblock %}
 
 {% block fieldSingleLabel %}
+  {% set detail_tag = label_display == 'inline' ? 'span' : 'div' %}
 	{%- if item.content.address_line1['#value'] -%}
 	  {%- if item.content.organization['#value'] -%}
-	    <div class="organization">{{ item.content.organization['#value'] }}</div>
+	    <{{ detail_tag }} class="organization">{{ item.content.organization['#value'] }}</{{ detail_tag}}>{%- if label_display == 'inline' -%}, {% endif -%}
 	  {%- endif -%}
-	  <div class="address-wrapper">
+	  <{{ detail_tag }} class="address-wrapper">
 		  {%- if item.content.address_line1['#value'] -%}
 		    {{ item.content.address_line1['#value'] }}
 		  {%- endif -%}
@@ -78,8 +78,9 @@
 		    , {{ item.content.dependent_locality.code['#value'] }}
 		  {%- endif -%}
 		  {%- if item.content.locality['#value'] or item.content.postal_code['#value'] or item.content.administrative_area['#value'] -%}
-		    <br />{{ item.content.locality['#value'] }}{% if item.content.administrative_area['#value'] %}, {% endif %}{{ item.content.administrative_area['#value'] }} {{ item.content.postal_code['#value'] }}
+        {%- if label_display != 'inline' -%}<br />{% else %}, {% endif -%}
+        {{ item.content.locality['#value'] }}{% if item.content.administrative_area['#value'] %}, {% endif %}{{ item.content.administrative_area['#value'] }} {{ item.content.postal_code['#value'] }}
 		  {%- endif -%}
-		</div>
+		</{{ detail_tag }}>
 	{%- endif -%}
 {% endblock %}
