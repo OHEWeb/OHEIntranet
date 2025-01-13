@@ -25,10 +25,11 @@ bundle: featured_content
 mode: preview
 content:
   field_image:
-    type: entity_reference_label
+    type: entity_reference_entity_view
     label: inline
     settings:
-      link: true
+      view_mode: paragraph_preview
+      link: false
     third_party_settings: {  }
     weight: 0
     region: content
