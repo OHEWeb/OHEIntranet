@@ -7,4 +7,5 @@ ignored_config_entities:
   - 'webform.webform.*'
   - ~webform.webform.end_of_year_return
   - ~webform.webform.get_ready_student_success
+  - ~webform.webform.launch_guide
   - ~webform.webform.student_refund
