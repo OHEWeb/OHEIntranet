@@ -47,9 +47,9 @@ function citizen_dart_preprocess_field(&$variables) {
         foreach ($variables['items'] as $item_key => $item) {
           foreach ($item['content'] as $render_key => $render_item) {
             $empty_item = TRUE;
-            if (strpos($render_key, '#') != 0 && $render_key !== "country" && $render_item['#value'] !== "") {
+            if (strpos($render_key, '#') === FALSE && $render_key !== "country" && $render_item['#value'] !== "") {
               $empty_item = FALSE;
-              continue;
+              break;
             }
           }
           if ($empty_item) {
