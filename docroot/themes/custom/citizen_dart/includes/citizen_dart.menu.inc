@@ -25,10 +25,20 @@ function citizen_dart_preprocess_menu(&$variables) {
         $term_field = $node->get('field_microsite');
         // Check if the current node has a microsite set.
         if (!$term_field || !$term_field->first()) {
-          // Find the link to the Home page and remove it, since we only want it
-          // to appear when the user is on a microsite.
+          // We're not on a microsite; find the link to the Home page and remove
+          // it, since we only want it to appear when the user is on a
+          // microsite.
           foreach ($variables['items'] as $item_key => $menu_item) {
             if ($menu_item['url']->getRouteName() === '<front>') {
+              unset($variables['items'][$item_key]);
+            }
+          }
+        }
+        else {
+          // Remove the "About Us" link as it should only appear on the main
+          // site.
+          foreach ($variables['items'] as $item_key => $menu_item) {
+            if ($menu_item['title'] === 'About Us') {
               unset($variables['items'][$item_key]);
             }
           }
