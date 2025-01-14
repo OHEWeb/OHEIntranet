@@ -67,6 +67,21 @@ function citizen_custom_block_view_system_branding_block_alter(array &$build, Bl
 }
 
 /**
+ * Implements hook_block_view_BASE_BLOCK_ID_alter().
+ */
+function citizen_custom_block_view_menu_block_alter(array &$build, BlockPluginInterface $block) {
+  // Ensure the Secondary Menu block is not cached so it can change links based
+  // on route.
+  // @see /themes/custom/citizen_dart/includes/citizen_dart.menu.inc:22.
+  switch ($block->getPluginId()) {
+    case "menu_block:secondary":
+      $build['#cache']['max-age'] = 0;
+
+      break;
+  }
+}
+
+/**
  * Implements hook_preprocess_html().
  */
 function citizen_custom_preprocess_html(&$variables) {
