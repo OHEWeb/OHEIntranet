@@ -156,7 +156,7 @@ settings:
   confirmation_type: page
   confirmation_url: ''
   confirmation_title: 'The Launch Guide Download Survey'
-  confirmation_message: '<h4>The Launch Guide Download Survey</h4><p>&nbsp;</p><p><span style="-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);color:rgb(112, 112, 112);display:inline !important;float:none;font-family:&quot;Open Sans&quot;, sans-serif;font-size:14px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">Thank you for completing our survey.</span></p><p><a href="http://ohe.docksal.site/sites/default/files/2025-01/TheLaunchGuideFinal.pdf">Launch Guide</a></p>'
+  confirmation_message: '<h4>The Launch Guide Download Survey</h4><p>&nbsp;</p><p><span style="-webkit-text-stroke-width:0px;background-color:rgb(255, 255, 255);color:rgb(112, 112, 112);display:inline !important;float:none;font-family:&quot;Open Sans&quot;, sans-serif;font-size:14px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;">Thank you for completing our survey.</span></p><p><a href="/sites/default/files/2025-01/TheLaunchGuideFinal.pdf">Launch Guide</a></p>'
   confirmation_attributes: {  }
   confirmation_back: false
   confirmation_back_label: ''
