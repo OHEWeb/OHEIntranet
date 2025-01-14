@@ -42,7 +42,7 @@
       {% endblock %}
     </div>
   {% endif %}
-  {% if not in_preview and toc and toc|length > 1 %}
+  {% if not in_preview and toc and toc|length > 0 %}
     {{ attach_library('citizen_dart/toc') }}
     <div{{ attributes.addClass(classes) }}>
       {% block blockContent %}
