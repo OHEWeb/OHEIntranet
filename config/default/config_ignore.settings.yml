@@ -8,4 +8,5 @@ ignored_config_entities:
   - ~webform.webform.end_of_year_return
   - ~webform.webform.get_ready_student_success
   - ~webform.webform.launch_guide
+  - ~webform.webform.launch_guide_es
   - ~webform.webform.student_refund
