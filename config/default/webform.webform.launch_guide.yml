@@ -43,6 +43,12 @@ elements: |-
     '#title': 'I have read and agree to the Terms and Conditions'
     '#description': '<p>In order to download the Launch Guide you will need to read and agree to the Terms and Conditions for Launch Guide User.</p>'
     '#required': true
+  captcha:
+    '#type': captcha
+    '#captcha_type': image_captcha/Image
+    '#captcha_title': 'Please enter text in image:'
+    '#captcha_description': ' '
+    '#captcha_admin_mode': true
 css: ''
 javascript: ''
 settings:
