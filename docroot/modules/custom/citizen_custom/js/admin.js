@@ -8,14 +8,13 @@
         // Hide select and limit fields that are not the content type (taxonomy)
         // field. These get displayed later depending on which content type is
         // selected.
-        hideAllBut('.field--widget-options-select', contentTypeField, context);
+        hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context);
         const contentTypeSelect = contentTypeField.querySelector("select");
         let typeName = getTypeString(contentTypeSelect);
 
         // If the Content Placer has already had options set, make sure the
         // appropriate fields are shown.
         if (typeName && contentTypeSelect.selectedOptions[0].value != "_none") {
-          hideShowAdditionalField(context, typeName);
           // Store the "machine name" of the currently selected Content type.
           context.querySelectorAll('.field--name-field-' + typeName + '-list-type').forEach(taxonomyListType => {
             taxonomyListType.style.display = 'block';
@@ -31,7 +30,7 @@
         contentTypeField.addEventListener("change", event => {
           // Re-hide any fields that may have been unhidden since the last
           // change.
-          hideAllBut('.field--widget-options-select', contentTypeField, context, true);
+          hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context, true);
 
           typeName = getTypeString(event.target);
           if (typeName && context.querySelector('.field--name-field-' + typeName + '-list-type')) {
