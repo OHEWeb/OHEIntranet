@@ -73,7 +73,7 @@ function citizen_dart_form_alter(&$form, FormStateInterface $form_state, $form_i
       // version. The original field wanted node IDs, so the field is keyed by
       // nid.
       $options = [
-        '' => t('- Any -'),
+        'All' => t('- Any -'),
       ];
       foreach ($storage->loadMultiple($nids) as $nid => $node) {
         $options[$nid] = $node->getTitle();
@@ -83,10 +83,35 @@ function citizen_dart_form_alter(&$form, FormStateInterface $form_state, $form_i
       $form['field_program']['#multiple'] = FALSE;
       $form['field_program']['#options'] = $options;
       unset($form['field_program']['#size']);
+      $form['#validate'][] = '_citizen_dart_views_exposed_form_reports_all_reports_validate';
     }
     else {
       // Without any valid programs, this field is useless.
       unset($form['field_program']);
+    }
+  }
+}
+
+/**
+ * Custom form validator for the Programs field of the All Reports view.
+ */
+function _citizen_dart_views_exposed_form_reports_all_reports_validate($form, &$form_state) {
+  $errors = $form_state->getErrors();
+  if ($form_state->getValue("field_program") === '' && $errors['field_program']) {
+    // This is just the error complaining about the submitted value not
+    // matching any of the values in the selectbox, which we actually expect.
+    $form_state->clearErrors();
+  }
+
+  if ($form_state->getValue("field_program") === 'All') {
+    $form_state->setValue("field_program", "");
+    $input = $form_state->getUserInput();
+    $input['field_program'] = '';
+    $form_state->setUserInput($input);
+
+    if (isset($errors['field_program'])) {
+      // Just in case the "All" value still was invalid.
+      $form_state->clearErrors();
     }
   }
 }
