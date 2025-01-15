@@ -47,14 +47,6 @@
   {{ title }}
   {{ title_suffix }}
 
-  {% block viewHeader %}
-    {% if header %}
-      <div class="view-header">
-        {{ header }}
-      </div>
-    {% endif %}
-  {% endblock %}
-
   {% block viewExposed %}
     {{ exposed }}
   {% endblock %}
@@ -62,13 +54,21 @@
   {% block viewAttachBefore %}
     {{ attachment_before }}
   {% endblock %}
-  
+
   {% block viewRows %}
-    {% if rows %}
-      <div class="view-content">
-        {{ rows }}
-      </div>
-    {% endif %}
+    <div class="view-content">
+      {% block viewHeader %}
+        {% if header %}
+          <div class="view-header">
+            {{ header }}
+          </div>
+        {% endif %}
+      {% endblock %}
+
+      {% if rows %}
+          {{ rows }}
+      {% endif %}
+    </div>
   {% endblock %}
 
   {% block viewEmpty %}
@@ -86,7 +86,7 @@
   {% block viewAttachAfter %}
     {{ attachment_after }}
   {% endblock %}
-  
+
   {{ more }}
 
   {% block viewFooter %}
