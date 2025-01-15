@@ -1,0 +1,40 @@
+/* ==================
+		REPORTS VIEWS
+==================== */
+
+@use '../../../00-base' as *;
+
+/* ALL REPORTS
+------------- */
+.reports.all-reports {
+  .views-exposed-form {
+    margin-bottom: $spaceMd;
+  }
+  .view-header {
+    margin-bottom: $spaceSm;
+  }
+  @include desk {
+    @include safeFlex(row, no-wrap, start, start);
+    gap: 10rem;
+    .views-exposed-form {
+      max-width: 360px;
+    }
+  }
+}
+
+.reports.all-reports #views-form-wrapper {
+  @include desk {
+    display: block;
+    > * {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .form-item {
+      width: 100%;
+      max-width: none;
+    }
+    .form-actions input.form-submit.button:first-child {
+      margin-left: 0;
+    }
+  }
+}
