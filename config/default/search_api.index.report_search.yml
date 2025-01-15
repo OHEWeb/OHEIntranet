@@ -57,7 +57,31 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_meta_description
-  program:
+  field_program:
+    label: Program
+    datasource_id: 'entity:node'
+    property_path: field_program
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_program
+  field_report_type:
+    label: 'Report Type'
+    datasource_id: 'entity:node'
+    property_path: field_report_type
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_report_type
+  field_topic:
+    label: Topic
+    datasource_id: 'entity:node'
+    property_path: field_topic
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_topic
+  program_name:
     label: 'Program » Content » Title'
     datasource_id: 'entity:node'
     property_path: 'field_program:entity:title'
@@ -67,7 +91,7 @@ field_settings:
         - field.storage.node.field_program
       module:
         - node
-  report_type:
+  report_type_name:
     label: 'Report Type » Taxonomy term » Name'
     datasource_id: 'entity:node'
     property_path: 'field_report_type:entity:name'
@@ -86,7 +110,7 @@ field_settings:
     dependencies:
       module:
         - node
-  topic:
+  topic_name:
     label: 'Topic » Taxonomy term » Name'
     datasource_id: 'entity:node'
     property_path: 'field_topic:entity:name'
@@ -121,10 +145,10 @@ processor_settings:
       - attachment_title
       - body
       - field_meta_description
-      - program
-      - report_type
+      - program_name
+      - report_type_name
       - title
-      - topic
+      - topic_name
     title: true
     alt: true
     tags:
@@ -145,10 +169,10 @@ processor_settings:
       - attachment_title
       - body
       - field_meta_description
-      - program
-      - report_type
+      - program_name
+      - report_type_name
       - title
-      - topic
+      - topic_name
     ignorable: "['¿¡!?,.:;]"
     ignorable_classes:
       - Pc
@@ -168,10 +192,10 @@ processor_settings:
       - attachment_title
       - body
       - field_meta_description
-      - program
-      - report_type
+      - program_name
+      - report_type_name
       - title
-      - topic
+      - topic_name
   language_with_fallback: {  }
   rendered_item: {  }
   stemmer:
@@ -254,10 +278,10 @@ processor_settings:
       - attachment_title
       - body
       - field_meta_description
-      - program
-      - report_type
+      - program_name
+      - report_type_name
       - title
-      - topic
+      - topic_name
 tracker_settings:
   default:
     indexing_order: lifo
