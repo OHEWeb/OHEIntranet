@@ -4,7 +4,7 @@
 
 /* hide default drupal preview button
 ---------------------------- */
-#edit-gin-actions input[data-drupal-selector="edit-preview"] {
+#edit-gin-actions input[data-drupal-selector="edit-preview"],#edit-gin-sticky-actions input[data-drupal-selector="edit-preview"]{
   display: none;
 }
 
