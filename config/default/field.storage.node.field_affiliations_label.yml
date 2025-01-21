@@ -1,16 +1,17 @@
-uuid: aeef5095-3ba6-42f0-bb11-72841772ceb8
+uuid: fabc6b23-ed1d-4bf8-ac3f-9b550ba8b27c
 langcode: en
 status: true
 dependencies:
   module:
     - node
-    - taxonomy
-id: node.field_affiliation
-field_name: field_affiliation
+id: node.field_affiliations_label
+field_name: field_affiliations_label
 entity_type: node
-type: entity_reference
+type: string
 settings:
-  target_type: taxonomy_term
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
 module: core
 locked: false
 cardinality: 1

@@ -1,4 +1,5 @@
 @use 'colors' as *;
+@use "sass:color";
 
 /* HIDDEN FROM PL SWATCHES BUT USED ON SITE */
 $white : #fff;
@@ -40,7 +41,7 @@ $blockText : $white;
 ---------------------- */
 $buttonBack : $grass;
 $buttonBackHover : $grey;
-$buttonBackActive : darken($grey, 5%);
+$buttonBackActive : color.adjust($grey, $lightness: 6%);
 $buttonText : $navy;
 $buttonTextHover : $black;
 $buttonTextActive : $black;
