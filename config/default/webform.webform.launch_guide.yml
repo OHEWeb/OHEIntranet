@@ -37,7 +37,6 @@ elements: |-
   email:
     '#type': email
     '#title': 'Email:'
-    '#required': true
   terms_and_conditions:
     '#type': checkbox
     '#title': 'I have read and agree to the <a href="/sites/default/files/2025-01/Copyrightpermissions.pdf" target="_blank">Terms and Conditions</a>'
@@ -48,7 +47,6 @@ elements: |-
     '#captcha_type': image_captcha/Image
     '#captcha_title': 'Please enter text in image:'
     '#captcha_description': ' '
-    '#captcha_admin_mode': true
 css: ''
 javascript: ''
 settings:
