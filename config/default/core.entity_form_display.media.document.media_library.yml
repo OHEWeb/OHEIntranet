@@ -25,10 +25,14 @@ content:
       progress_indicator: throbber
     third_party_settings: {  }
   field_topic:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 2
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_year:
     type: options_select
