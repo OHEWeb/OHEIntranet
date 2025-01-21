@@ -9,9 +9,10 @@
 
   .lightbox {
     .gallery-wrapper {
+      margin-bottom: -$spaceMd;
       @include safeFlex(row, wrap, center, start);
       @include bleed(padding, 32px);
-      margin-bottom: -$spaceMd;
+      
 
       // Hide the content before lightbox.
       .featherlight-hidden {

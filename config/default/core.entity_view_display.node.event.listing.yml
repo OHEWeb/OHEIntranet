@@ -8,7 +8,9 @@ dependencies:
     - field.field.node.event.field_address
     - field.field.node.event.field_category
     - field.field.node.event.field_dates
+    - field.field.node.event.field_link
     - field.field.node.event.field_list_widget
+    - field.field.node.event.field_location
     - field.field.node.event.field_meta_description
     - field.field.node.event.field_microsite
     - field.field.node.event.field_paragraphs
@@ -68,7 +70,9 @@ hidden:
   entity_print_view_word_docx: true
   field_address: true
   field_category: true
+  field_link: true
   field_list_widget: true
+  field_location: true
   field_microsite: true
   field_paragraphs: true
   langcode: true

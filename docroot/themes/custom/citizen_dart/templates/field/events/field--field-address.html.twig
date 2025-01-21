@@ -39,7 +39,7 @@
 
 {% extends 'field.html.twig' %}
 
-{% block fieldSingleNoClasses %}
+{% block fieldSingleNo %}
 	{%- if item.content.address_line1['#value'] -%}
 	  {%- if item.content.organization['#value'] -%}
 	    <div class="organization">{{ item.content.organization['#value'] }}</div>
