@@ -157,7 +157,7 @@ settings:
   draft_pending_single_message: ''
   draft_pending_multiple_message: ''
   confirmation_type: url
-  confirmation_url: /courses/succeeding-in-college-helpful-tips-to-thrive/content
+  confirmation_url: /sites/default/files/courses/succeeding-in-college-helpful-tips-to-thrive/content/index.html
   confirmation_title: ''
   confirmation_message: ''
   confirmation_attributes: {  }
