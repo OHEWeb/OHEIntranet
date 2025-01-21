@@ -5,10 +5,13 @@ dependencies:
   config:
     - field.storage.media.field_media_file
     - image.style.thumbnail
+    - taxonomy.vocabulary.topics
+    - taxonomy.vocabulary.years
   module:
     - file
     - image
     - media
+    - taxonomy
     - user
 _core:
   default_config_hash: Ctjd0fe3gbzCghM-vt-t1k0XFeRe5B7KC_sKVdf55zE
@@ -600,6 +603,106 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        field_year_target_id:
+          id: field_year_target_id
+          table: media__field_year
+          field: field_year_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_year_target_id_op
+            label: Year
+            description: ''
+            use_operator: false
+            operator: field_year_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_year_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              site_manager: '0'
+              content_manager: '0'
+              editor: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: true
+          vid: years
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
+        field_topic_target_id:
+          id: field_topic_target_id
+          table: media__field_topic
+          field: field_topic_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_topic_target_id_op
+            label: Topic
+            description: ''
+            use_operator: false
+            operator: field_topic_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_topic_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              site_manager: '0'
+              content_manager: '0'
+              editor: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: true
+          vid: topics
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
         status_extra:
           id: status_extra
           table: media_field_data
