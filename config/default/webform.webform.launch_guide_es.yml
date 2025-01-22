@@ -43,12 +43,6 @@ elements: |-
     '#title': 'He leído y acepto los <a href="/sites/default/files/2025-01/CopyrightpermissionsSpanish.pdf" target="_blank">Términos y Condiciones</a>'
     '#description': '<p>Para poder descargar la Guía de Lanzamiento deberá leer y aceptar los Términos y Condiciones para el Usuario de la Guía de Lanzamiento.</p>'
     '#required': true
-  captcha:
-    '#type': captcha
-    '#captcha_type': image_captcha/Image
-    '#captcha_title': 'Por favor, escriba el texto en la imagen: '
-    '#captcha_description': ' '
-    '#captcha_admin_mode': true
 css: ''
 javascript: ''
 settings:

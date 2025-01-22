@@ -1,7 +1,0 @@
-uuid: f27edd83-efad-4707-8ee5-f5f00171b837
-langcode: en
-status: false
-dependencies: {  }
-formId: node_grant_form
-captchaType: default
-label: node_grant_form

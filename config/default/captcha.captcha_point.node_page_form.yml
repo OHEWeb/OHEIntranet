@@ -1,7 +1,0 @@
-uuid: bed30832-6d0d-47fa-bc07-4068aa727bf5
-langcode: en
-status: false
-dependencies: {  }
-formId: node_page_form
-captchaType: default
-label: node_page_form
