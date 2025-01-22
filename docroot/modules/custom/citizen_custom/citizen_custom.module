@@ -289,9 +289,9 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
  */
 function _citizen_custom_set_or_empty_filter(&$filters, $paragraph, $fieldname, $targetname) {
   // Unset or alter categories filter.
+  $categories = [];
   if ($paragraph->{$fieldname}) {
     // Make an array out of the category set in the paragraph.
-    $categories = [];
     foreach ($paragraph->{$fieldname} as $category) {
       $categories[] = $category->target_id;
     }
@@ -300,7 +300,7 @@ function _citizen_custom_set_or_empty_filter(&$filters, $paragraph, $fieldname, 
       $filters[$targetname]['value'] = $categories;
     }
   }
-  elseif (isset($filters[$targetname])) {
+  if (empty($categories)) {
     // If the category field is not used, then unset the category
     // filter.
     unset($filters[$targetname]);
