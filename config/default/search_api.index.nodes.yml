@@ -9,7 +9,6 @@ dependencies:
     - search_api.server.local
   module:
     - node
-    - search_api
 _core:
   default_config_hash: t2DsQd4U0dH3PyvGMWVR6HHEBwqdBqnnnMyMMGpL9EE
 id: nodes

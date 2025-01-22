@@ -15,7 +15,6 @@ dependencies:
     - media
     - node
     - taxonomy
-    - search_api
 id: report_search
 name: 'Report Search'
 description: 'Search settings for reports.'

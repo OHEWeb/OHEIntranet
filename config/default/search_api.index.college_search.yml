@@ -6,7 +6,6 @@ dependencies:
     - search_api.server.local
   module:
     - node
-    - search_api
 id: college_search
 name: 'College Search'
 description: 'Search settings for institutes college finder.'
