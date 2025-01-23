@@ -60,19 +60,6 @@ function citizen_dart_preprocess_field(&$variables) {
 
       break;
 
-    case 'field_primary_attachment':
-    case 'field_related_attachments':
-      // Ensure entities linked in attachment fields are displayed as the title
-      // of the linked File (if it is set).
-      foreach ($variables['items'] as &$item) {
-        $media_entity = $item['content']['#entity'];
-        if ($media_entity->hasField('field_media_file') && $file = $media_entity->get('field_media_file')->first()) {
-          $item['content']['#title'] = $file->get('description')->getString();
-        }
-      }
-
-      break;
-
   }
 
   // Remove HTML tags from summary/trimmed WYSIWYG fields.
