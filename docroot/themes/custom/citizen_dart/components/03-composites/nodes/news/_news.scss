@@ -28,7 +28,7 @@
     .block-field.block-body,
     .block-social-share {
       max-width: $textMax;
-      @include auto;  
+      @include auto;
     }
 
     .block-social-share .social-share{
@@ -66,7 +66,7 @@
 .node-news.node-listing {
   .date {
     @include metaText;
-    & { 
+    & {
       margin-bottom: $spaceXxs;
     }
   }

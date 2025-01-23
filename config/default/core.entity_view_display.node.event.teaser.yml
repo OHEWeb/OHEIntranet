@@ -17,6 +17,7 @@ dependencies:
     - node.type.event
   module:
     - layout_builder
+    - options
     - smart_date
     - user
 third_party_settings:
@@ -58,12 +59,19 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_location:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
   field_meta_description:
     type: basic_string
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
 hidden:
   addtoany: true
@@ -76,7 +84,6 @@ hidden:
   field_category: true
   field_link: true
   field_list_widget: true
-  field_location: true
   field_microsite: true
   field_paragraphs: true
   langcode: true

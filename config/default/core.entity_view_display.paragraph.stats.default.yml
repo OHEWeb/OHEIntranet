@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.paragraph.stats.field_button
     - field.field.paragraph.stats.field_stats
+    - field.field.paragraph.stats.field_text_plain
     - field.field.paragraph.stats.field_widget_title
     - paragraphs.paragraphs_type.stats
   module:
@@ -33,6 +34,13 @@ content:
     settings:
       view_mode: default
       link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
     weight: 1
     region: content
