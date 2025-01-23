@@ -25,9 +25,14 @@
     text-align: center;
 
     .block-field.block-title,
-    .block-field.block-body {
-      @include auto;
+    .block-field.block-body,
+    .block-social-share {
       max-width: $textMax;
+      @include auto;
+    }
+
+    .block-social-share .social-share{
+      justify-content: center;
     }
 
     .block-field-caption {
@@ -36,8 +41,8 @@
   }
 
   #node-section-3 {
-    @include auto;
     max-width: $textMax;
+    @include auto;
   }
 
   .block-related-news {
@@ -52,13 +57,17 @@
 .node-news.node-teaser {
   .date {
     @include metaText;
-    margin-bottom: $spaceXxs;
+    & {
+      margin-bottom: $spaceXxs;
+    }
   }
 }
 
 .node-news.node-listing {
   .date {
     @include metaText;
-    margin-bottom: $spaceXxs;
+    & {
+      margin-bottom: $spaceXxs;
+    }
   }
 }

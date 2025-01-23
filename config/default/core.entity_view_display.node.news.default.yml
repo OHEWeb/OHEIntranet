@@ -15,6 +15,7 @@ dependencies:
     - node.type.news
     - views.view.news
   module:
+    - citizen_custom
     - entity_reference_revisions
     - layout_builder
     - layout_discovery
@@ -116,7 +117,7 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 2
+            weight: 3
             additional: {  }
           224b3b9a-1662-4aa0-a25d-6394ed9c4c9e:
             uuid: 224b3b9a-1662-4aa0-a25d-6394ed9c4c9e
@@ -135,7 +136,7 @@ third_party_settings:
                 settings:
                   view_mode: media.800x496
                 third_party_settings: {  }
-            weight: 3
+            weight: 4
             additional: {  }
           36408302-7cf0-47fb-98bc-067e526e9495:
             uuid: 36408302-7cf0-47fb-98bc-067e526e9495
@@ -154,7 +155,18 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 4
+            weight: 5
+            additional: {  }
+          a254f8ef-f1e5-479b-90b4-f39e0d7e9c5d:
+            uuid: a254f8ef-f1e5-479b-90b4-f39e0d7e9c5d
+            region: content
+            configuration:
+              id: social_share
+              label: 'Social Share'
+              label_display: '0'
+              provider: citizen_custom
+              context_mapping: {  }
+            weight: 2
             additional: {  }
         third_party_settings: {  }
       -
