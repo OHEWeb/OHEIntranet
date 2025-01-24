@@ -24,7 +24,7 @@ field_settings:
     label: 'Related Attachments » Media » Name'
     datasource_id: 'entity:node'
     property_path: 'field_related_attachments:entity:name'
-    type: string
+    type: text
     dependencies:
       config:
         - field.storage.node.field_related_attachments
@@ -34,7 +34,7 @@ field_settings:
     label: 'Primary Attachment » Media » Name'
     datasource_id: 'entity:node'
     property_path: 'field_primary_attachment:entity:name'
-    type: string
+    type: text
     dependencies:
       config:
         - field.storage.node.field_primary_attachment
@@ -84,7 +84,7 @@ field_settings:
     label: 'Program » Content » Title'
     datasource_id: 'entity:node'
     property_path: 'field_program:entity:title'
-    type: string
+    type: text
     dependencies:
       config:
         - field.storage.node.field_program
@@ -94,7 +94,7 @@ field_settings:
     label: 'Report Type » Taxonomy term » Name'
     datasource_id: 'entity:node'
     property_path: 'field_report_type:entity:name'
-    type: string
+    type: text
     dependencies:
       config:
         - field.storage.node.field_report_type
@@ -113,7 +113,7 @@ field_settings:
     label: 'Topic » Taxonomy term » Name'
     datasource_id: 'entity:node'
     property_path: 'field_topic:entity:name'
-    type: string
+    type: text
     dependencies:
       config:
         - field.storage.node.field_topic
@@ -203,9 +203,14 @@ processor_settings:
       preprocess_query: 0
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
       - body
       - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     exceptions:
       mexican: mexic
       texan: texa
@@ -215,9 +220,14 @@ processor_settings:
       preprocess_query: -2
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
       - body
       - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     stopwords:
       - a
       - an
@@ -260,9 +270,14 @@ processor_settings:
       preprocess_query: -6
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
       - body
       - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     spaces: ''
     ignored: ._-
     overlap_cjk: 1
@@ -286,6 +301,7 @@ tracker_settings:
     indexing_order: lifo
 options:
   cron_limit: 50
+  delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
 server: local
