@@ -6,13 +6,12 @@
 
 /* ALL GRANTS
 ------------- */
-.grants.all-competitive-grants {
+.grants.all-grants {
   .view {
     padding-bottom: $elementSpace;
   }
 
   .view-content {
-    margin-bottom: -$spaceLg;
     @include bleed(padding, 40px);
   }
 
