@@ -116,7 +116,7 @@ function citizen_dart_preprocess_block(&$variables) {
     $has_content = FALSE;
     foreach ($variables['elements']['content'] as $item_key => $values) {
       if (is_int($item_key)) {
-        if ($values['#field_name'] && in_array($values['#field_name'], $hidden_booleans) && $values[0]['#markup'] == 'Off') {
+        if (isset($values['#field_name']) && in_array($values['#field_name'], $hidden_booleans) && $values[0]['#markup'] == 'Off') {
           continue;
         }
         foreach ($values as $render_key => $render_item) {
