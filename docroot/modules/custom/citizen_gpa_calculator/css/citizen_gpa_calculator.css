@@ -11,3 +11,7 @@
 .calculate-button {
   margin-top: 1rem;
 }
+
+.shade {
+  background-color: #f9f9f9; /* Light gray for alternating row shading */
+}

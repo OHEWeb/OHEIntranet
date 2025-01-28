@@ -54,47 +54,76 @@ class CitizenGpaCalculatorBlock extends BlockBase {
    */
   protected function buildGpaCalculatorMarkup() {
     $grades = [
-      'a1' => 'A+, A (4.0)',
-      'a2' => 'A- (3.7)',
-      'b1' => 'B+ (3.3)',
-      'b2' => 'B (3.0)',
-      'b3' => 'B- (2.7)',
-      'c1' => 'C+ (2.3)',
-      'c2' => 'C (2.0)',
-      'c3' => 'C- (1.7)',
-      'd1' => 'D+ (1.3)',
-      'd2' => 'D (1.0)',
-      'd3' => 'D- (0.7)',
-      'f1' => 'F (0)',
+      'a1' => ['label' => 'A+, A', 'value' => '4.0'],
+      'a2' => ['label' => 'A-', 'value' => '3.7'],
+      'b1' => ['label' => 'B+', 'value' => '3.3'],
+      'b2' => ['label' => 'B', 'value' => '3.0'],
+      'b3' => ['label' => 'B-', 'value' => '2.7'],
+      'c1' => ['label' => 'C+', 'value' => '2.3'],
+      'c2' => ['label' => 'C', 'value' => '2.0'],
+      'c3' => ['label' => 'C-', 'value' => '1.7'],
+      'd1' => ['label' => 'D+', 'value' => '1.3'],
+      'd2' => ['label' => 'D', 'value' => '1.0'],
+      'd3' => ['label' => 'D-', 'value' => '0.7'],
+      'f1' => ['label' => 'F', 'value' => '0'],
     ];
 
-    $output = '<form id="gpa-calculator">';
-    $output .= '<table class="gpa-calculator-table">';
-    $output .= '<tr><th>Grade</th><th>Number</th><th>Grade Points</th></tr>';
+    $output = '<form name="gpaCalc">';
+    $output .= '<div class="table-responsive">';
+    $output .= '<table class="table">';
+    $output .= '<caption>GPA Calculator</caption>';
+    $output .= '<tr>
+                    <th scope="col" class="L">Grade</th>
+                    <th scope="col">Number</th>
+                    <th scope="col"></th>
+                    <th scope="col"></th>
+                    <th scope="col"></th>
+                    <th scope="col" class="R">Grade Points</th>
+                </tr>';
 
-    foreach ($grades as $key => $label) {
+    $shade = true;
+    foreach ($grades as $key => $grade) {
+      $row_class = $shade ? 'shade' : '';
       $output .= sprintf(
-        '<tr>
-          <td>%s</td>
-          <td><input type="number" id="%s" class="grade-input" min="0" value="0"></td>
-          <td><input type="text" id="%s_calc" class="grade-points" readonly></td>
-        </tr>',
-        $label,
+        '<tr class="%s">
+                <td><label for="%s"><b>%s</b></label></td>
+                <td><input type="text" name="%s" id="%s" size="3"></td>
+                <td align="left">x</td>
+                <td align="right">%s</td>
+                <td>=</td>
+                <td><input type="text" title="total %s grade points" name="%s_calc" id="%s_calc" size="3" disabled></td>
+            </tr>',
+        $row_class,
+        $key,
+        $grade['label'],
+        $key,
+        $key,
+        $grade['value'],
+        $grade['label'],
         $key,
         $key
       );
+      $shade = !$shade; // Toggle shading for alternating rows.
     }
 
     $output .= '</table>';
-    $output .= '<button type="button" id="calculate-gpa" class="calculate-button">Calculate GPA</button>';
-    $output .= '<div id="gpa-results">
-                  <p>Total Points: <span id="total-points">0</span></p>
-                  <p>Total Classes: <span id="total-classes">0</span></p>
-                  <p>Your GPA: <span id="gpa-value">0.00</span></p>
-                </div>';
+    $output .= '</div>';
+    $output .= '<br />';
+    $output .= '<p><input type="button" value="Calculate GPA" id="calculate-gpa"></p>';
+    $output .= '<br />';
+    $output .= '<div class="table-responsive">';
+    $output .= '<table class="table">';
+    $output .= '<caption>Results</caption>';
+    $output .= '<tr><th scope="row" class="R"><label for="points">Total Points</label></th><td><input type="text" name="points" id="total-points" size="4"></td></tr>';
+    $output .= '<tr><th scope="row" class="R"><label for="classes">Total Classes</label></th><td><input type="text" name="classes" id="total-classes" size="4"></td></tr>';
+    $output .= '<tr><th scope="row" class="R"><label for="gpa">Your Grade Point Average</label></th><td><input type="text" name="gpa" id="gpa-value" size="4"></td></tr>';
+    $output .= '</table>';
+    $output .= '</div>';
+    $output .= '<br />';
     $output .= '</form>';
 
     return $output;
   }
+
 
 }
