@@ -8,7 +8,8 @@ use Drupal\Core\Block\BlockBase;
  *
  * @Block(
  *   id = "citizen_gpa_calculator_block",
- *   admin_label = @Translation("Citizen GPA Calculator Block"),
+ *   admin_label = @Translation("GPA Calculator"),
+ *   category = @Translation("Custom"),
  * )
  */
 class CitizenGpaCalculatorBlock extends BlockBase {
