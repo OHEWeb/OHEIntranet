@@ -1,0 +1,17 @@
+#gpa-results {
+  margin-top: 1rem;
+}
+.grade-input {
+  width: 60px;
+}
+.grade-points {
+  width: 80px;
+  background-color: #f0f0f0;
+}
+.calculate-button {
+  margin-top: 1rem;
+}
+
+.shade {
+  background-color: #f9f9f9; /* Light gray for alternating row shading */
+}

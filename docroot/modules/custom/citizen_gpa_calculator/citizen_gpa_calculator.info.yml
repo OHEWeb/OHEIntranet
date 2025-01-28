@@ -1,0 +1,6 @@
+name: 'Citizen GPA Calculator'
+type: module
+description: 'OHE GPA Calculator'
+package: Custom
+core_version_requirement: ^10 || ^11
+
