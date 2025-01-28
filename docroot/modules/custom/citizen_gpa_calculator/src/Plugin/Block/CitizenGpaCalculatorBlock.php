@@ -1,4 +1,5 @@
 <?php
+
 namespace Drupal\citizen_gpa_calculator\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
@@ -29,12 +30,16 @@ class CitizenGpaCalculatorBlock extends BlockBase {
         'input',
         'button',
         'table',
+        'thead',
+        'tbody',
         'tr',
         'td',
         'th',
+        'caption',
         'div',
         'p',
         'span',
+        'label',
       ],
       '#attached' => [
         'library' => [
@@ -42,7 +47,7 @@ class CitizenGpaCalculatorBlock extends BlockBase {
         ],
       ],
     ];
-    // Return the render array.
+
     return $build;
   }
 
@@ -71,28 +76,31 @@ class CitizenGpaCalculatorBlock extends BlockBase {
     $output = '<form name="gpaCalc">';
     $output .= '<div class="table-responsive">';
     $output .= '<table class="table">';
-    $output .= '<caption>GPA Calculator</caption>';
-    $output .= '<tr>
-                    <th scope="col" class="L">Grade</th>
+    $output .= '<caption class="gpa-caption">GPA Calculator</caption>';
+    $output .= '<thead>
+                  <tr>
+                    <th scope="col" class="text-align-left">Grade</th>
                     <th scope="col">Number</th>
                     <th scope="col"></th>
                     <th scope="col"></th>
                     <th scope="col"></th>
-                    <th scope="col" class="R">Grade Points</th>
-                </tr>';
+                    <th scope="col" class="text-align-right">Grade Points</th>
+                  </tr>
+                </thead>';
+    $output .= '<tbody>';
 
     $shade = true;
     foreach ($grades as $key => $grade) {
       $row_class = $shade ? 'shade' : '';
       $output .= sprintf(
         '<tr class="%s">
-                <td><label for="%s"><b>%s</b></label></td>
-                <td><input type="text" name="%s" id="%s" size="3"></td>
-                <td align="left">x</td>
-                <td align="right">%s</td>
-                <td>=</td>
-                <td><input type="text" title="total %s grade points" name="%s_calc" id="%s_calc" size="3" disabled></td>
-            </tr>',
+          <td><label for="%s"><b>%s</b></label></td>
+          <td><input type="text" name="%s" id="%s" size="3"></td>
+          <td>x</td>
+          <td class="text-align-right">%s</td>
+          <td>=</td>
+          <td><input type="text" title="total %s grade points" name="%s_calc" id="%s_calc" size="3" disabled></td>
+        </tr>',
         $row_class,
         $key,
         $grade['label'],
@@ -103,9 +111,10 @@ class CitizenGpaCalculatorBlock extends BlockBase {
         $key,
         $key
       );
-      $shade = !$shade; // Toggle shading for alternating rows.
+      $shade = !$shade; // Alternate row shading.
     }
 
+    $output .= '</tbody>';
     $output .= '</table>';
     $output .= '</div>';
     $output .= '<br />';
@@ -113,17 +122,25 @@ class CitizenGpaCalculatorBlock extends BlockBase {
     $output .= '<br />';
     $output .= '<div class="table-responsive">';
     $output .= '<table class="table">';
-    $output .= '<caption>Results</caption>';
-    $output .= '<tr><th scope="row" class="R"><label for="points">Total Points</label></th><td><input type="text" name="points" id="total-points" size="4"></td></tr>';
-    $output .= '<tr><th scope="row" class="R"><label for="classes">Total Classes</label></th><td><input type="text" name="classes" id="total-classes" size="4"></td></tr>';
-    $output .= '<tr><th scope="row" class="R"><label for="gpa">Your Grade Point Average</label></th><td><input type="text" name="gpa" id="gpa-value" size="4"></td></tr>';
+    $output .= '<caption class="gpa-caption">Results</caption>';
+    $output .= '<tbody>
+                  <tr>
+                    <th scope="row" class="text-align-right"><label for="total-points">Total Points</label></th>
+                    <td><input type="text" name="points" id="total-points" size="4"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="text-align-right"><label for="total-classes">Total Classes</label></th>
+                    <td><input type="text" name="classes" id="total-classes" size="4"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="text-align-right"><label for="gpa">Your Grade Point Average</label></th>
+                    <td><input type="text" name="gpa" id="gpa-value" size="4"></td>
+                  </tr>
+                </tbody>';
     $output .= '</table>';
     $output .= '</div>';
-    $output .= '<br />';
     $output .= '</form>';
 
     return $output;
   }
-
-
 }
