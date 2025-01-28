@@ -45,17 +45,6 @@ class CitizenGpaCalculatorBlock extends BlockBase {
     return $build;
   }
 
-  //  public function build() {
-  //    return [
-  //      '#markup' => $this->buildGpaCalculatorMarkup(),
-  //      '#attached' => [
-  //        'library' => [
-  //          'citizen_gpa_calculator/citizen_gpa_calculator',
-  //        ],
-  //      ],
-  //    ];
-  //  }
-
   /**
    * Builds the HTML markup for the GPA calculator.
    *
