@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.listing
+    - core.entity_view_mode.node.teaser
     - field.storage.node.body
     - field.storage.node.field_meta_description
     - node.type.news
@@ -388,14 +389,15 @@ display:
       style:
         type: default
         options:
+          grouping: {  }
           row_class: ''
           default_row_class: true
-          uses_fields: true
+          uses_fields: false
       row:
         type: 'entity:node'
         options:
           relationship: none
-          view_mode: listing
+          view_mode: teaser
       query:
         type: views_query
         options:
@@ -732,6 +734,7 @@ display:
         options:
           offset: 0
           items_per_page: 3
+      empty: {  }
       filters:
         status:
           id: status
@@ -804,9 +807,12 @@ display:
         groups:
           1: AND
       defaults:
+        empty: false
         pager: false
         filters: false
         filter_groups: false
+        footer: false
+      footer: {  }
       display_extenders: {  }
     cache_metadata:
       max-age: -1
@@ -1084,22 +1090,11 @@ display:
         operator: AND
         groups:
           1: AND
-      style:
-        type: default
-        options:
-          grouping: {  }
-          row_class: ''
-          default_row_class: true
-      row:
-        type: 'entity:node'
-        options:
-          relationship: none
-          view_mode: listing
       defaults:
         empty: false
         pager: false
-        style: false
-        row: false
+        style: true
+        row: true
         relationships: false
         fields: false
         arguments: false
@@ -1150,6 +1145,7 @@ display:
         options:
           offset: 0
           items_per_page: 3
+      empty: {  }
       arguments:
         field_category_target_id:
           id: field_category_target_id
@@ -1226,14 +1222,31 @@ display:
         operator: AND
         groups:
           1: AND
+      style:
+        type: default
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: true
+          uses_fields: false
+      row:
+        type: 'entity:node'
+        options:
+          relationship: none
+          view_mode: listing
       defaults:
+        empty: false
         title: false
         pager: false
+        style: false
+        row: false
         relationships: false
         arguments: false
         filters: false
         filter_groups: false
+        footer: false
       relationships: {  }
+      footer: {  }
       display_extenders: {  }
     cache_metadata:
       max-age: -1
