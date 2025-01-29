@@ -40,6 +40,8 @@ class CitizenGpaCalculatorBlock extends BlockBase {
         'p',
         'span',
         'label',
+        'ol',
+        'li',
       ],
       '#attached' => [
         'library' => [
@@ -73,7 +75,12 @@ class CitizenGpaCalculatorBlock extends BlockBase {
       'f1' => ['label' => 'F', 'value' => '0'],
     ];
 
-    $output = '<form name="gpaCalc">';
+    $output = '<ol>
+<li>Enter the number of each grade you have received.</li>
+<li>Press the <b>Calculate GPA</b> button.</li>
+</ol>';
+    $output .= '<p class="note-blue">Note: This calculator requires Javascript and assumes that the credits of all your classes are equally weighted.</p>';
+    $output .= '<form name="gpaCalc">';
     $output .= '<div class="table-responsive">';
     $output .= '<table class="table">';
     $output .= '<caption class="gpa-caption">GPA Calculator</caption>';
