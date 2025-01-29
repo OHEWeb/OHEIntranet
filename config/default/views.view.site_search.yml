@@ -23,7 +23,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: 'Site Search'
+      title: ''
       fields:
         title:
           id: title
@@ -170,13 +170,13 @@ display:
           offset: 0
           pagination_heading_level: h4
           items_per_page: 8
-          total_pages: null
+          total_pages: 3
           id: 0
           tags:
-            next: "Next\_»"
-            previous: "«\_Prev"
-            first: '« First'
-            last: 'Last »'
+            next: Next
+            previous: Previous
+            first: ''
+            last: ''
           expose:
             items_per_page: false
             items_per_page_label: 'Items per page'
@@ -261,13 +261,13 @@ display:
           exposed: true
           expose:
             operator_id: search_api_fulltext_op
-            label: 'Site Wide Search'
+            label: Search
             description: ''
             use_operator: false
             operator: search_api_fulltext_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: site_search_api_fulltext
+            identifier: keywords
             required: false
             remember: false
             multiple: false
@@ -275,9 +275,13 @@ display:
               authenticated: authenticated
               anonymous: '0'
               administrator: '0'
-              senior_editor: '0'
+              site_manager: '0'
+              content_manager: '0'
               editor: '0'
+            expose_fields: false
             placeholder: 'Enter keyword(s)'
+            searched_fields_id: ''
+            value_maxlength: 128
           is_grouped: false
           group_info:
             label: ''
@@ -303,18 +307,21 @@ display:
           bypass_access: false
           skip_access: false
       relationships: {  }
-      header: {  }
-      footer:
-        result:
-          id: result
+      header:
+        area:
+          id: area
           table: views
-          field: result
+          field: area
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: result
+          plugin_id: text
           empty: false
-          content: "<span class=\"results-count\">Results: @start - @end of @total</span>\r\n<span class=\"count-shim\">@page_count</span>"
+          content:
+            value: '<span class="results-count">Showing: [view:items-per-page] of [view:total-rows] results</span>'
+            format: basic_html
+          tokenize: false
+      footer: {  }
       display_extenders: {  }
     cache_metadata:
       max-age: -1
@@ -334,117 +341,12 @@ display:
     display_plugin: block
     position: 1
     display_options:
-      title: 'Search Block'
-      filters:
-        search_api_fulltext:
-          id: search_api_fulltext
-          table: search_api_index_nodes
-          field: search_api_fulltext
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: search_api_fulltext
-          operator: and
-          value: ''
-          group: 1
-          exposed: true
-          expose:
-            operator_id: search_api_fulltext_op
-            label: Search
-            description: ''
-            use_operator: false
-            operator: search_api_fulltext_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: site_search_api_fulltext
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              editor: '0'
-              site_manager: '0'
-            expose_fields: false
-            placeholder: 'Enter keyword(s)'
-            searched_fields_id: ''
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          parse_mode: phrase
-          min_length: 3
-          fields: {  }
-        field_exclude_search:
-          id: field_exclude_search
-          table: search_api_index_nodes
-          field: field_exclude_search
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: search_api_boolean
-          operator: '!='
-          value: '1'
-          group: 1
-          exposed: false
-          expose:
-            operator_id: ''
-            label: ''
-            description: ''
-            use_operator: false
-            operator: ''
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: ''
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-      filter_groups:
-        operator: AND
-        groups:
-          1: AND
-      style:
-        type: default
-        options:
-          grouping: {  }
-          row_class: ''
-          default_row_class: true
-      row:
-        type: fields
-        options:
-          default_field_elements: true
-          inline: {  }
-          separator: ''
-          hide_empty: false
       defaults:
-        title: false
-        style: false
-        row: false
-        filters: false
-        filter_groups: false
+        title: true
+        style: true
+        row: true
+        filters: true
+        filter_groups: true
       display_description: ''
       exposed_block: true
       display_extenders: {  }
