@@ -86,10 +86,6 @@
   <h2{{ title_attributes.addClass("node-field-title") }}>
     <a href="{{- url -}}" rel="bookmark">{{- label.0['#context'].value -}}</a>
   </h2>
-  {% block nodeDate %}
-    <div class="metatext">
-      <time datetime="{{- date|date('c') -}}">{{- date|date('U')|format_date("number_date_short") -}}</time>
-    </div>
-  {% endblock %}
+  {% block nodeDate %}{% endblock %}
   {{- content|without("field_image") -}}
 {% endblock %}

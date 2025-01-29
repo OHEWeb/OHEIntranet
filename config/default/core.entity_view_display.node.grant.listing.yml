@@ -1,0 +1,42 @@
+uuid: a368e7cf-f33d-4102-9a3b-211cf8c5e9b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.listing
+    - field.field.node.grant.body
+    - field.field.node.grant.field_meta_description
+    - field.field.node.grant.field_paragraphs
+    - field.field.node.grant.field_related_attachments
+    - field.field.node.grant.field_topic
+    - node.type.grant
+  module:
+    - layout_builder
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.grant.listing
+targetEntityType: node
+bundle: grant
+mode: listing
+content:
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+hidden:
+  body: true
+  content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_meta_description: true
+  field_paragraphs: true
+  field_related_attachments: true
+  field_topic: true
+  langcode: true
+  links: true
+  search_api_excerpt: true
