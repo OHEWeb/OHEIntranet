@@ -42,7 +42,7 @@
       @include submitButton;
       margin: 0 10px;
 
-      &[data-drupal-selector='edit-reset'] {
+      &.views-reset {
         @include warningButton;
         margin: 0 10px;
       }
