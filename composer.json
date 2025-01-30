@@ -26,6 +26,7 @@
         "drupal/augmentor": "^1.1",
         "drupal/augmentor_chatgpt": "^1.0@alpha",
         "drupal/auto_entitylabel": "^3.3",
+        "drupal/better_exposed_filters": "^7.0",
         "drupal/captcha": "^2.0",
         "drupal/ckeditor5_fullscreen": "^1.0@beta",
         "drupal/ckeditor5_paste_filter": "^1.0",
