@@ -505,19 +505,6 @@ display:
           skip_access: false
       relationships: {  }
       header:
-        area:
-          id: area
-          table: views
-          field: area
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: text
-          empty: false
-          content:
-            value: '<span class="results-count">Showing: [view:items-per-page] of [view:total-rows] results</span>'
-            format: basic_html
-          tokenize: false
         result:
           id: result
           table: views
