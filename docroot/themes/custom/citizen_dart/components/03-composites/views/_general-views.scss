@@ -5,16 +5,11 @@
 @use '../../00-base' as *;
 
 #views-form-wrapper {
-  @include safeFlex(row, wrap, start, center);
-  @include bleed(padding, 20px);
+  @include safeFlex(row, wrap, start, justify);
+  gap: 1rem;
 
   .form-item {
     width: 100%;
-
-    @include smallTab {
-      width: 50%;
-      max-width: 300px;
-    }
 
     label {
       @include formLabel;

@@ -1,0 +1,93 @@
+/* ===============
+   COLLEGE SEARCH
+================= */
+
+@use '../../../00-base' as *;
+
+.block-views-exposed-filter-blockcollege-search-institutes-block {
+  position: relative;
+  padding: $spaceLg 0 $spaceXs;
+  z-index: 2;
+
+  #views-form-wrapper {
+    @include auto;
+
+    .form-item {
+      min-width: 100%;
+      width: 100%;
+
+      &.form-item-city,
+      &.form-item-zip {
+        width: 48%;
+      }
+
+      @include desk {
+        min-width: auto;
+        width: 100%;
+      }
+    }
+
+    .form-actions {
+      display: block;
+      margin: 0;
+    }
+    input.form-submit.button.views-reset {
+      background: transparent;
+      border: none;
+      color: $link;
+      display: block;
+      font-weight: $regular;
+      height: auto;
+      margin: $spaceXs 0;
+      padding: 0;
+      text-transform: none;
+      &:hover {
+        background: transparent;
+        color: $hoverLink;
+      }
+    }
+  }
+}
+
+.college-search {
+  .results-header {
+    h2 {
+      @include auto;
+      border-bottom: 1px solid $borderRule;
+      margin-bottom: $elementSpace;
+      max-width: $textMax;
+      padding-bottom: 1rem;
+      width: 100%;
+    }
+  }
+
+  .view-content,
+  .view-empty {
+    @include auto;
+    margin-bottom: $elementSpace;
+    max-width: $textMax;
+    width: 100%;
+  }
+
+  .views-row {
+    &:not(:last-child) {
+      margin-bottom: $elementSpace;
+    }
+
+    .views-field-title {
+      margin-bottom: $spaceXxs;
+    }
+
+    .views-field-body-1 {
+      .search-highlight {
+        background: none;
+        font-weight: $heavy;
+      }
+    }
+  }
+
+  .pager {
+    @include auto;
+    max-width: $textMax;
+  }
+}
