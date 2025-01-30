@@ -54,6 +54,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_campus
+  city:
+    label: City
+    datasource_id: 'entity:node'
+    property_path: 'field_address:locality'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_address
   evening_weekend:
     label: 'Offers evening & weekend courses'
     datasource_id: 'entity:node'
@@ -120,6 +128,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_type
+  zip:
+    label: Zipcode
+    datasource_id: 'entity:node'
+    property_path: 'field_address:postal_code'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_address
 datasource_settings:
   'entity:node':
     bundles:
@@ -145,11 +161,13 @@ processor_settings:
       - area_study
       - award_levels
       - campus
+      - city
       - geographic_setting
       - meta_description
       - size
       - title
       - type
+      - zip
     title: true
     alt: true
     tags:
@@ -170,11 +188,13 @@ processor_settings:
       - area_study
       - award_levels
       - campus
+      - city
       - geographic_setting
       - meta_description
       - size
       - title
       - type
+      - zip
     ignorable: "['¿¡!?,.:;]"
     ignorable_classes:
       - Pc
@@ -194,11 +214,13 @@ processor_settings:
       - area_study
       - award_levels
       - campus
+      - city
       - geographic_setting
       - meta_description
       - size
       - title
       - type
+      - zip
   language_with_fallback: {  }
   rendered_item: {  }
   stemmer:
@@ -299,11 +321,13 @@ processor_settings:
       - area_study
       - award_levels
       - campus
+      - city
       - geographic_setting
       - meta_description
       - size
       - title
       - type
+      - zip
 tracker_settings:
   default:
     indexing_order: fifo
