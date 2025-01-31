@@ -20,6 +20,10 @@ categories: {  }
 elements: |-
   container_left:
     '#type': container
+    '#attributes':
+      class:
+        - container
+        - container-50
     address:
       '#type': webform_markup
       '#markup': '<p>Visit us</p><p><span style="white-space:pre-wrap;"><strong>Minnesota Office of Higher Education</strong></span><br><span style="white-space:pre-wrap;">1450 Energy Park Drive, Suite 350</span><br><span style="white-space:pre-wrap;">St. Paul, MN 55108-5227</span></p>'
@@ -31,6 +35,10 @@ elements: |-
       '#markup': '<p>Get in touch by fax</p><p><strong>(651) 642-0675</strong></p>'
   container_right:
     '#type': container
+    '#attributes':
+      class:
+        - container
+        - container-50
     name:
       '#type': webform_name
       '#title': Name
