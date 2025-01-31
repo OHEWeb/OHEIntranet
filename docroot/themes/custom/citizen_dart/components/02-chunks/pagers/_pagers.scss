@@ -118,7 +118,7 @@ $pagerLine: 3rem;
 
   .disabled {
     a {
-      color: $midGrey;
+      color: $pagerNumberDisabled;
       pointer-events: none;
     }
   }

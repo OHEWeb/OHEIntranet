@@ -16,6 +16,7 @@ $adminFuchsia : #c028bb;
 $adminGreen : #018901;
 $adminGrey : #676767;
 $adminTransGrey : rgba(92, 96, 98, .92);
+$adminTabsText : $black;
 
 /* ===========================
     COMPONENT SPECIFIC COLORS
@@ -45,6 +46,7 @@ $buttonBackActive : color.adjust($grey, $lightness: 6%);
 $buttonText : $navy;
 $buttonTextHover : $black;
 $buttonTextActive : $black;
+$buttonOutline : $green;
 $submitBack : $link;
 $submitText : $white;
 $submitBackHover : $grey;
@@ -60,9 +62,14 @@ $cautionTextHover : $black;
 
 /* SYSTEM
 --------------------- */
+$highlight : $highlightYellow;
+// Header
 $siteBack : $white;
 $unpub : $adminPink;
+$logoLink : $black;
 $headerBack : $offWhite;
+
+// Footer
 $prefooterBack : $darkGrey;
 $prefooterText : $offWhite;
 $prefooterLink : $adminGold;
@@ -71,7 +78,11 @@ $footerBack : $black;
 $footerText : $offWhite;
 $footerLink : $adminGold;
 $footerLinkHover : $adminWhiteGold;
+
+// Rules
 $borderRule : $black;
+
+// Modals
 $modalBack : $adminTransGrey;
 $modalContent : $baseText;
 $modalContentBack : $siteBack;
@@ -84,8 +95,12 @@ $modalGalButtonHover : $link;
 $modalGalButtonBackHover : transparent;
 $modalGalButtonShadow : $transBlack;
 $modalGalButtonShadowHover : $transBlack;
+
+// Hamburger Menu
 $hamburger : $black;
 $hamburgerActive : $black;
+
+// Search
 $searchIcon : $black;
 $searchIconHover : $link;
 $searchDropBack : rgba(35, 35, 35, 0.97);
@@ -103,12 +118,18 @@ $searchCloseBackHover : $black;
 
 /* FORMS
 --------------------- */
+$labelText : $black;
+$validation : $brightRed;
+$passwordShow : $midGrey;
+
+// Text Input
 $inputBorderColor : $borderRule;
 $inputBorderHover : $borderRule;
 $inputBorderFocus : $link;
 $placeColor : $adminGrey;
 $placeFocusColor : $placeColor;
-$validation : $brightRed;
+
+// Checkbox
 $checkbox : $link;
 $checkboxHover : $link;
 $checkboxBackHover : $lightGrey;
@@ -116,16 +137,28 @@ $checkboxChecked : $link;
 $checkboxCheckedHover : $midGrey;
 $checkboxCheckedBack : $link;
 $checkboxCheckedBackHover : $midGrey;
+$checkboxCheckedBefore : $grey;
+$checkboxCheckedAfter : $midGrey;
+
+// Selectbox
 $selectArrow : $midGrey;
 $selectHighlight : $link;
+$selectSearchText : $darkGrey;
+$selectChosenBack : $offWhite;
+
+// Form Progress Bar
 $progressBar : $grey;
 $progressMarker : $grey;
 $progressMarkerText : $black;
 $progressMarkerActive : $darkGrey;
 $progressMarkerActiveText : $white;
+
+// Slider
 $sliderTrack : $grey;
 $sliderTrackHover : $link;
 $sliderKnob : $white;
+
+// Datepicker
 $datepickerHeader : $red;
 $datepickerHeaderElement : $white;
 $datepickerDays : $black;
@@ -155,6 +188,16 @@ $oddRowText : $baseText;
 ---------------- */
 $horizontalRule : $lightGrey;
 $verticalRule : $lightGrey;
+
+/* MEDIA
+---------------- */
+$imageBorder : $lightGrey;
+$imageBorderHover : $borderRule;
+$captionText : $midGrey;
+
+/* WYSIWYG
+---------------- */
+$wysiwygWarning : $red;
 
 /* SUPERFISH
 ---------------------- */
@@ -196,13 +239,6 @@ $menuChildHover : $hoverLink;
 $menuChildActive : $link;
 $menuChildActiveHover : $hoverLink;
 
-/* WIDGET ANCHORS
----------------------- */
-$anchors : $white;
-$anchorsBack : $link;
-$anchorsHover : $transWhite;
-$anchorsRules : $white;
-
 /* PAGERS
 --------------------- */
 $pagerBorder : $borderRule;
@@ -215,6 +251,7 @@ $pagerNumberActive : $white;
 $pagerNumberActiveBack : $link;
 $pagerNumberActiveHover : $white;
 $pagerNumberActiveBackHover : $hoverLink;
+$pagerNumberDisabled : $midGrey;
 $pagerLink : $link;
 $pagerLinkBack : transparent;
 $pagerLinkHover : $hoverLink;
@@ -238,10 +275,27 @@ $accordActiveBorderHover : $darkGrey;
 $accordActiveBack : $black;
 $accordActiveBackHover : $darkGrey;
 
+/* CALLOUT BOX
+--------------------- */
+$calloutBackground : $lightGrey;
+
+/* LAYOUTS
+--------------------- */
+$anchors : $white;
+$anchorsBack : $link;
+$anchorsHover : $transWhite;
+$anchorsRules : $white;
+$layoutBackLightGrey : $offWhite;
+$layoutBackLightBlue : $iceBlue;
+
 /* LEADINS
 ------------------- */
 $leadinOverlay : $navy;
 $leadinText : $baseTextInvert;
+
+/* PORTAL
+---------------------- */
+$portalImageBorder : $offWhite;
 
 /* MESSAGES
 ------------------ */

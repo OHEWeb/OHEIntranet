@@ -84,7 +84,7 @@
   }
 }
 
-@mixin outlineButton($outlineColor: $green) {
+@mixin outlineButton($outlineColor: $buttonOutline) {
   @include button;
   background: transparent;
   border: 1px solid $outlineColor;
