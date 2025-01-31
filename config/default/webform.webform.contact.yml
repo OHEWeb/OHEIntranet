@@ -17,30 +17,67 @@ id: contact
 title: Contact
 description: 'Basic email contact webform.'
 categories: {  }
-elements: |
-  name:
-    '#type': textfield
-    '#title': Name
-    '#title_display': inline
-    '#maxlength': 60
-    '#required': true
-  email:
-    '#type': email
-    '#title': 'Your Email'
-    '#title_display': inline
-    '#required': true
-  subject:
-    '#type': textfield
-    '#title': Subject
-    '#title_display': inline
-    '#required': true
-    '#test': 'Testing contact webform from [site:name]'
-  message:
-    '#type': textarea
-    '#title': Message
-    '#title_display': inline
-    '#required': true
-    '#test': 'Please ignore this email.'
+elements: |-
+  container_left:
+    '#type': container
+    address:
+      '#type': webform_markup
+      '#markup': '<p>Visit us</p><p><span style="white-space:pre-wrap;"><strong>Minnesota Office of Higher Education</strong></span><br><span style="white-space:pre-wrap;">1450 Energy Park Drive, Suite 350</span><br><span style="white-space:pre-wrap;">St. Paul, MN 55108-5227</span></p>'
+    phone:
+      '#type': webform_markup
+      '#markup': '<p>Get in touch by phone</p><p><strong>(651) 642-0567</strong> or <strong>(800) 657-3866</strong></p>'
+    fax:
+      '#type': webform_markup
+      '#markup': '<p>Get in touch by fax</p><p><strong>(651) 642-0675</strong></p>'
+  container_right:
+    '#type': container
+    name:
+      '#type': webform_name
+      '#title': Name
+      '#title_display': ''
+      '#wrapper_type': container
+      '#title__access': false
+      '#first__title': 'First Name'
+      '#first__placeholder': 'Enter your first name...'
+      '#first__title_display': before
+      '#first__required': true
+      '#middle__access': false
+      '#last__title': 'Last Name'
+      '#last__placeholder': 'Enter your last name...'
+      '#last__required': true
+      '#suffix__access': false
+      '#degree__access': false
+      '#flexbox': '1'
+    email:
+      '#type': email
+      '#title': 'Email Address'
+      '#title_display': inline
+      '#placeholder': 'Enter your email address...'
+      '#required': true
+    topic_type_of_inquiry:
+      '#type': select
+      '#title': 'Topic/Type of Inquiry'
+      '#options':
+        question: Question
+        mn_indian: 'MN Indian Scholarship'
+        self: 'SELF Loan'
+        tuition: 'Tuition Reciprocity'
+        childcare: 'Child Care Grant'
+        mn_state: 'MN State Grant'
+        workstudy: 'Work Study Program'
+        hea: 'Higher Education Accountability'
+        slr: 'School Licensure & Registration'
+        data: 'Data & Research'
+        teacher_shortage: 'MN Teacher Shortage Loan Repayment Program'
+      '#required': true
+    message:
+      '#type': textarea
+      '#title': Message
+      '#title_display': inline
+      '#placeholder': 'Enter your message...'
+      '#autocomplete': 'off'
+      '#required': true
+      '#test': 'Please ignore this email.'
 css: ''
 javascript: ''
 settings:
@@ -277,7 +314,7 @@ handlers:
     settings:
       states:
         - completed
-      to_mail: _default
+      to_mail: info.ohe@state.mn.us
       to_options: {  }
       bcc_mail: ''
       bcc_options: {  }
