@@ -199,36 +199,14 @@ $captionText : $darkGrey;
 ---------------- */
 $wysiwygWarning : $red;
 
-/* SUPERFISH
+/* TBMM COLORS
 ---------------------- */
-//desktop
-$sfTopLink : $black;
-$sfTopLinkHover : $black;
-$sfTopBackHover : $lightGrey;
-$sfTopActive : $link;
-$sfTopActiveHover : $link;
-$sfChildLink : $link;
-$sfChildLinkHover : $hoverLink;
-$sfChildActive : $black;
-$sfChildActiveHover : $hoverLink;
-$sfDropdown : $lightGrey;
-
-//mobile
-$sfMobileDrop : $white;
-$sfMobileDropBorder : $black;
-$sfMobileItemBorder : $borderRule;
-$sfMobileTop : $link;
-$sfMobileTopBack : $white;
-$sfMobileTopExpanded : $hoverLink;
-$sfMobileTopBackExpanded : $lightGrey;
-$sfMobileChild : $link;
-$sfMobileChildActive : $white;
 
 /* MENU BLOCK (Sidebar)
 --------------------- */
-$menuBlockTitle : $black;
+$menuBlockTitle : $navy;
 $menuBlockTitleHover : $hoverLink;
-$menuBlockTitleBack : $lightGrey;
+$menuBlockTitleBack : $siteBack;
 $menuBack : $siteBack;
 $menuTop : $link;
 $menuTopHover : $hoverLink;
@@ -241,17 +219,17 @@ $menuChildActiveHover : $hoverLink;
 
 /* PAGERS
 --------------------- */
-$pagerBorder : $borderRule;
+$pagerBorder : $lightMidGrey;
 $pagerBack : transparent;
-$pagerNumber : $link;
+$pagerNumber : $midGrey;
 $pagerNumberBack : transparent;
 $pagerNumberHover : $hoverLink;
 $pagerNumberBackHover : transparent;
-$pagerNumberActive : $white;
-$pagerNumberActiveBack : $link;
-$pagerNumberActiveHover : $white;
+$pagerNumberActive : $navy;
+$pagerNumberActiveBack : $darkIce;
+$pagerNumberActiveHover : $navy;
 $pagerNumberActiveBackHover : $hoverLink;
-$pagerNumberDisabled : $midGrey;
+$pagerNumberDisabled : $lightGrey;
 $pagerLink : $link;
 $pagerLinkBack : transparent;
 $pagerLinkHover : $hoverLink;
@@ -260,19 +238,19 @@ $resultsText : $baseText;
 
 /* ACCORDIONS
 ------------------- */
-$accordHeader : $baseText;
-$accordHeaderHover : $white;
+$accordHeader : $navy;
+$accordHeaderHover : $navy;
 $accordHeaderBorder : $darkGrey;
 $accordHeaderBorderHover : $darkGrey;
 $accordHeaderBack : $siteBack;
-$accordHeaderBackHover : $darkGrey;
+$accordHeaderBackHover : $siteBack;
 $accordContentBack : $siteBack;
 $accordContentBorder : transparent;
-$accordActive : $white;
-$accordActiveHover : $white;
-$accordActiveBorder : $black;
+$accordActive : $navy;
+$accordActiveHover : $navy;
+$accordActiveBorder : $siteBack;
 $accordActiveBorderHover : $darkGrey;
-$accordActiveBack : $black;
+$accordActiveBack : $siteBack;
 $accordActiveBackHover : $darkGrey;
 
 /* CALLOUT BOX
@@ -308,3 +286,10 @@ $messageErrorBorder : $adminFuchsia;
 /* EMBEDDED DOC ICONS
 ------------------- */
 $fileIcon: $midGrey;
+
+/* SOCIAL MEDIA ICONS
+------------------- */
+$socialIconText: $baseTextInvert;
+$socialIconHoverText: $river;
+$socialIconBack: $river;
+$socialIconHoverBack: $grass;
