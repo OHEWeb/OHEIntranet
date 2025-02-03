@@ -3,6 +3,8 @@
 use Drupal\Core\Ajax\AjaxResponse;
 use Drupal\Core\Ajax\InvokeCommand;
 use Drupal\Core\Ajax\ReplaceCommand;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\webform\WebformSubmissionInterface;
@@ -784,6 +786,24 @@ function citizen_forms_get_student_data_json(FormStateInterface $form_state) {
       $form_state->setValue('student_data_json', $data['student_data_json']);
     } else {
       $form_state->setValue('student_data_json', json_encode([]));
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_view_alter().
+ *
+ * Protect a specific basic page node by replacing its content with a password form.
+ */
+function citizen_forms_entity_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
+  // Adjust the conditions to target the specific node(s) you want to protect.
+  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'page' && $entity->id() == 626) {
+    $session = \Drupal::request()->getSession();
+
+    // Check if the user has already provided the correct password.
+    if (!$session->get('sleds_unlocked')) {
+      // Replace the node's render array with our custom password form.
+      $build = \Drupal::formBuilder()->getForm('Drupal\citizen_forms\Form\SledsPasswordForm');
     }
   }
 }

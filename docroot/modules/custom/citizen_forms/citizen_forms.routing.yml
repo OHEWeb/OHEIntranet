@@ -1,7 +1,0 @@
-#citizen_forms.sleds_training:
-#  path: '/sleds-network-training'
-#  defaults:
-#    _controller: '\Drupal\citizen_forms\Controller\SledsTrainingController::content'
-#    _title: 'SLEDS Network Training Resources'
-#  requirements:
-#    _permission: 'access content'

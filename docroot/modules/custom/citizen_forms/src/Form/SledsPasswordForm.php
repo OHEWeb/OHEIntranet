@@ -49,12 +49,12 @@ class SledsPasswordForm extends FormBase {
 
     if ($input_password === $stored_password) {
       // Store session variable to unlock content.
-      $this->requestStack->getCurrentRequest()->getSession()->set('content_unlocked', TRUE);
-      $this->requestStack->getCurrentRequest()->getSession()->set('content_unlocked_time', time());
+      $this->requestStack->getCurrentRequest()->getSession()->set('sleds_unlocked', TRUE);
+      $this->requestStack->getCurrentRequest()->getSession()->set('sleds_unlocked_time', time());
 
 
       // Reload the page.
-      $form_state->setRedirect('citizen_forms.protected_page');
+      $form_state->setRedirect('<current>');
     } else {
       \Drupal::messenger()->addError($this->t('Invalid password.'));
     }
