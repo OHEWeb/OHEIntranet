@@ -25,12 +25,13 @@ $adminTabsText : $black;
 ---------------------- */
 $baseText : $darkGrey;
 $baseTextInvert : $white;
-$link : $red;
-$activeLink : $black;
-$hoverLink : $midGrey;
+$link : $navy;
+$linkUnderline : $green;
+$activeLink : $midGrey;
+$hoverLink : $navy;
 $breadLink : $link;
 $breadLinkHover : $hoverLink;
-$breadCurrent : $darkGrey;
+$breadCurrent : $link;
 
 /* BLOCKS
 ---------------------- */
@@ -40,24 +41,24 @@ $blockText : $white;
 /* BUTTONS
 ---------------------- */
 $buttonBack : $grass;
-$buttonBackHover : $grey;
-$buttonBackActive : color.adjust($grey, $lightness: 6%);
+$buttonBackHover : $white;
+$buttonBackActive : $white;
 $buttonText : $navy;
-$buttonTextHover : $black;
-$buttonTextActive : $black;
+$buttonTextHover : $navy;
+$buttonTextActive : $navy;
 $buttonOutline : $green;
-$submitBack : $link;
-$submitText : $white;
-$submitBackHover : $grey;
-$submitTextHover : $black;
-$resetBack : $darkGrey;
-$resetText : $white;
-$resetBackHover : $grey;
-$resetTextHover : $black;
-$cautionBack : $midGrey;
-$cautionText : $white;
-$cautionBackHover : $grey;
-$cautionTextHover : $black;
+$submitBack : $grass;
+$submitBackHover : $white;
+$submitText : $navy;
+$submitTextHover : $navy;
+$resetBack : $grass;
+$resetBackHover : $white;
+$resetText : $navy;
+$resetTextHover : $navy;
+$cautionBack : $grass;
+$cautionBackHover : $white;
+$cautionText : $navy;
+$cautionTextHover : $navy;
 
 /* SYSTEM
 --------------------- */
@@ -66,30 +67,30 @@ $highlight : $highlightYellow;
 $siteBack : $white;
 $unpub : $adminPink;
 $logoLink : $black;
-$headerBack : $offWhite;
+$headerBack : $white;
 
 // Footer
-$prefooterBack : $darkGrey;
-$prefooterText : $offWhite;
-$prefooterLink : $adminGold;
-$prefooterLinkHover : $adminWhiteGold;
-$footerBack : $black;
-$footerText : $offWhite;
-$footerLink : $adminGold;
-$footerLinkHover : $adminWhiteGold;
+$prefooterBack : $darkIce;
+$prefooterText : $navy;
+$prefooterLink : $navy;
+$prefooterLinkHover : $navy;
+$footerBack : $navy;
+$footerText : $baseTextInvert;
+$footerLink : $baseTextInvert;
+$footerLinkHover : $baseTextInvert;
 
 // Rules
-$borderRule : $black;
+$borderRule : $lightMidGrey;
 
 // Modals
-$modalBack : $adminTransGrey;
+$modalBack : $darkIce;
 $modalContent : $baseText;
 $modalContentBack : $siteBack;
-$modalHeader : $white;
-$modalHeaderBack : $darkGrey;
-$modalHeaderClose : $white;
+$modalHeader : $baseTextInvert;
+$modalHeaderBack : $navy;
+$modalHeaderClose : $baseTextInvert;
 $modalHeaderCloseHover : $grey;
-$modalGalButton : $white;
+$modalGalButton : $baseTextInvert;
 $modalGalButtonHover : $link;
 $modalGalButtonBackHover : transparent;
 $modalGalButtonShadow : $transBlack;
@@ -158,7 +159,7 @@ $sliderTrackHover : $link;
 $sliderKnob : $white;
 
 // Datepicker
-$datepickerHeader : $red;
+$datepickerHeader : $navy;
 $datepickerHeaderElement : $white;
 $datepickerDays : $black;
 $datepickerDaysBack : $lightGrey;
@@ -185,14 +186,14 @@ $oddRowText : $baseText;
 
 /* RULES
 ---------------- */
-$horizontalRule : $lightGrey;
-$verticalRule : $lightGrey;
+$horizontalRule : $borderRule;
+$verticalRule : $borderRule;
 
 /* MEDIA
 ---------------- */
 $imageBorder : $lightGrey;
 $imageBorderHover : $borderRule;
-$captionText : $midGrey;
+$captionText : $darkGrey;
 
 /* WYSIWYG
 ---------------- */
