@@ -96,7 +96,7 @@ form:not(.layout-builder-add-block):not(.layout-builder-update-block) {
     input:checked+label::after {
       opacity: 1;
       background-color: $checkboxChecked;
-      color: $white;
+      color: $baseTextInvert;
     }
 
     input:hover+label::before,
@@ -104,7 +104,7 @@ form:not(.layout-builder-add-block):not(.layout-builder-update-block) {
       box-shadow: 0 0 0 2px $checkboxChecked;
       outline: 3px solid transparent;
       /* For Windows high contrast mode. */
-      background-color: $grey;
+      background-color: $checkboxCheckedBefore;
     }
 
     input:checked:hover+label::after,
@@ -112,7 +112,7 @@ form:not(.layout-builder-add-block):not(.layout-builder-update-block) {
       box-shadow: 0 0 0 2px $checkboxChecked;
       outline: 3px solid transparent;
       /* For Windows high contrast mode. */
-      background-color: $midGrey;
+      background-color: $checkboxCheckedAfter;
     }
 
   }

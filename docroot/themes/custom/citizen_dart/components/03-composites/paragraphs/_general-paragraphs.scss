@@ -24,11 +24,11 @@
       padding-top: $elementSpace;
 
       &.light-grey {
-        background: $offWhite;
+        background: $layoutBackLightGrey;
       }
 
       &.light-blue {
-        background: $iceBlue;
+        background: $layoutBackLightBlue;
       }
 
       & + .backless {

@@ -22,15 +22,16 @@
 
 /*  FAMILIES
 -------------------- */
-$header : "Open Sans", Helvetica, Arial, sans-serif;
-$displayHeader: "Open Sans", Helvetica, Arial, sans-serif;
-$bodyFont : "Open Sans", Helvetica, Arial, sans-serif;
+$header : "Brandon Grotesque", Helvetica, Arial, sans-serif;
+$displayHeader: "Brandon Grotesque", Helvetica, Arial, sans-serif;
+$bodyFont : "Montserrat", Helvetica, Arial, sans-serif;
 $serif : Georgia, "Times New Roman", Times, serif;
 
 /*  WEIGHTS
 -------------------- */
 $light: 300;
-$regular: 400;
+$regular: 500;
+$semibold: 600;
 $heavy: 700;
 $x-heavy: 900;
 
@@ -45,7 +46,7 @@ $socialIcons: 4rem;
 //h1 sizes
 $h1Sm: 4rem;
 $h1Mid: 5.5rem;
-$h1Lg: 7rem;
+$h1Lg: 9rem;
 
 //h2 sizes
 $h2Sm: 3rem;

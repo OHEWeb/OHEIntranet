@@ -80,7 +80,7 @@
   font-family: $header;
   font-size: $formLabelSize;
   font-weight: $formLabelWeight;
-  color: $black;
+  color: $labelText;
   display: block;
   margin-bottom: $spaceXs;
   padding-bottom: 0;
@@ -155,11 +155,11 @@
       border-radius: 50%;
 
       &:checked {
-        background-color: $red;
+        background-color: $checkboxCheckedBack;
 
         &:hover,
         &:focus {
-          background-color: $midGrey;
+          background-color: $checkboxCheckedHover;
         }
       }
     }

@@ -5,7 +5,7 @@
 
 .paragraph--type--callout-box {
   @include textConstrain;
-  background: $lightGrey;
+  background: $calloutBackground;
   padding: 20px;
 
   .field-callout-text {
