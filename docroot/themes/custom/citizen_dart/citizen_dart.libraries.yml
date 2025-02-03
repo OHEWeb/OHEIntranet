@@ -30,6 +30,8 @@ fonts:
   css:
     theme:
       https://fonts.googleapis.com/css?family=Open+Sans:ital,wght@0,400;;0,700;1,400: { type: external, preprocess: false }
+      https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,300;0,800;1,300;1,800: { type: external, preprocess: false }
+
 forms:
   js:
     components/01-parts/forms/forms.js: {}
