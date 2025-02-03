@@ -159,3 +159,17 @@ display:
         - 'languages:language_interface'
         - 'user.node_grants:view'
       tags: {  }
+  all_programs:
+    id: all_programs
+    display_title: Embed
+    display_plugin: embed
+    position: 1
+    display_options:
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+      tags: {  }

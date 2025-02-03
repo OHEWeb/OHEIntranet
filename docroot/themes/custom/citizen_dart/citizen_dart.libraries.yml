@@ -29,7 +29,7 @@ featherlight:
 fonts:
   css:
     theme:
-      https://fonts.googleapis.com/css?family=Open+Sans:ital,wght@0,400;;0,700;1,400: { type: external, preprocess: false }
+      https://use.typekit.net/owv6trq.css: { type: external, preprocess: false }
 forms:
   js:
     components/01-parts/forms/forms.js: {}
