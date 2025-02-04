@@ -16,7 +16,6 @@
 
       a {
         display: block;
-        color: $prefooterLink;
 
         .footer-v1 & {
           text-decoration: underline;
@@ -24,7 +23,6 @@
 
         &:hover,
         &:focus {
-          color: $prefooterLinkHover;
           @include transAll(.3s);
 
           .footer-v1 & {
