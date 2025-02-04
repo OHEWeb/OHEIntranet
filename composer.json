@@ -188,7 +188,8 @@
         },
         "patches": {
           "drupal/core": {
-            "Media library won't allow media in two fields with the same name on nodes": "https://www.drupal.org/files/issues/2023-02-28/3345064.patch"
+            "Media library won't allow media in two fields with the same name on nodes": "https://www.drupal.org/files/issues/2023-02-28/3345064.patch",
+            "#2797583: Provide bulk operations for content moderation": "https://www.drupal.org/files/issues/2023-03-10/2797583-218.patch"
           }
         }
     },
