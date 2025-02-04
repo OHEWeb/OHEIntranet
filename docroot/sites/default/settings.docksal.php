@@ -14,17 +14,7 @@ $databases['default']['default'] = array (
   ],
 );
 
-$databases['migrate']['default'] = [
-  'database' => 'DrupalMost;Encrypt=false',
-  'username' => 'sa',
-  'password' => 'P@ssword',
-  'host' => '192.168.64.100',
-  'port' => '1433',
-  'namespace' => 'Drupal\\sqlsrv\\Driver\\Database\\sqlsrv',
-  'autoload' => 'modules/contrib/sqlsrv/src/Driver/Database/sqlsrv',
-  'prefix' => '',
-  'driver' => 'sqlsrv',
-];
+//$databases['migrate']['default'] = [];
 
 $settings['hash_salt'] = 'I wish i were a boy in France.';
 
