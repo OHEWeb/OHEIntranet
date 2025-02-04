@@ -36,7 +36,7 @@
 
 /* COPYRIGHT
 -------------- */
-.block-4 {
+.block-1 {
   .copyright {
     text-align: center;
     font-size: 2rem;
@@ -70,13 +70,10 @@
 
       a {
         display: block;
-        color: $prefooterLink;
 
         &:hover,
         &:focus {
-          color: $prefooterLinkHover;
           @include transAll(.3s);
-
         }
       }
     }
