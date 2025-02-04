@@ -8,6 +8,7 @@ global:
   dependencies:
     - core/drupal
     - core/drupal.debounce
+    - core/drupal.dialog.ajax
     - core/drupalSettings
     - core/jquery
     - core/once

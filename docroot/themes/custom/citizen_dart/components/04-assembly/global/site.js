@@ -4,7 +4,7 @@
   ------------------ */
   Drupal.behaviors.backToTop = {
     attach: function (context, settings) {
-      once('backTop', 'html.js', context).forEach(backTop => {
+      once('backTop', 'html.js', context).forEach(() => {
         window.addEventListener('scroll', function () {
           var back = window.innerHeight * 0.8;
           if (window.scrollY > back) {

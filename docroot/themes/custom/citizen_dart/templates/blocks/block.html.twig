@@ -43,14 +43,14 @@
   {% set idClass = 'block-' ~ elements.content['#block_content'].id() %}
 {% endif %}
 
-{% set drupalClasses = [
+{% set drupalClasses = classes|default([])|merge([
   'block',
   pluginClass,
   bundleClass,
   titleClass,
   idClass,
   plClasses
-] %}
+]) %}
 
 
 {% block blockAttributes %}
