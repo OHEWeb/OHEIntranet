@@ -10,7 +10,9 @@ dependencies:
     - field.field.node.financial_program.field_related_attachments
     - field.field.node.financial_program.field_topic
     - node.type.financial_program
+    - workflows.workflow.editorial
   module:
+    - content_moderation
     - layout_paragraphs
     - media_library
     - text
@@ -111,4 +113,8 @@ hidden:
   langcode: true
   path: true
   promote: true
+  publish_on: true
+  publish_state: true
   uid: true
+  unpublish_on: true
+  unpublish_state: true
