@@ -138,7 +138,7 @@ display:
               autosubmit_textfield_delay: 500
               autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
-              input_required: true
+              input_required: false
               allow_secondary: false
               secondary_label: 'Advanced options'
               secondary_open: false
