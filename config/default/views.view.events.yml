@@ -302,7 +302,7 @@ display:
       exposed_form:
         type: basic
         options:
-          submit_button: Apply
+          submit_button: Search
           reset_button: true
           reset_button_label: Reset
           exposed_sorts_label: 'Sort by'
@@ -909,7 +909,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: combine
-          operator: '='
+          operator: word
           value: ''
           group: 1
           exposed: true
