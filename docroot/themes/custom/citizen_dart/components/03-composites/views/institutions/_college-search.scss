@@ -4,6 +4,20 @@
 
 @use '../../../00-base' as *;
 
+.view.college-search {
+  @include desk {
+    @include safeFlex(row, no-wrap, start, justify);
+  }
+}
+
+.view.college-search .views-exposed-form {
+  width: 100%;
+  @include desk{
+    width: $sideBar;
+  }
+}
+
+.view.college-search .views-exposed-form,
 .block-views-exposed-filter-blockcollege-search-institutes-block {
   position: relative;
   padding: $spaceLg 0 $spaceXs;
