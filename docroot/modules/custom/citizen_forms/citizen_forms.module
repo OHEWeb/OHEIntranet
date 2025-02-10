@@ -46,6 +46,11 @@ function citizen_forms_theme($existing, $type, $theme, $path) {
         'data' => [],
       ],
     ],
+    'sleds_password' => [
+      'path' => $path . '/templates',
+      'render element' => 'element',
+      'template' => 'sleds-password', // Corresponds to sleds-password.html.twig.
+    ],
   ];
 }
 
@@ -797,13 +802,16 @@ function citizen_forms_get_student_data_json(FormStateInterface $form_state) {
  */
 function citizen_forms_entity_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
   // Adjust the conditions to target the specific node(s) you want to protect.
-  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'page' && $entity->id() == 626) {
+  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'page' && $entity->id() == 636) {
     $session = \Drupal::request()->getSession();
 
     // Check if the user has already provided the correct password.
     if (!$session->get('sleds_unlocked')) {
       // Replace the node's render array with our custom password form.
       $build = \Drupal::formBuilder()->getForm('Drupal\citizen_forms\Form\SledsPasswordForm');
+
+      // Add the missing '#node' element so that EntityViewController->buildTitle() doesn't complain.
+      $build['#node'] = $entity;
     }
   }
 }
