@@ -44,6 +44,7 @@ dependencies:
     - node
     - path
     - responsive_preview
+    - scheduler
     - shortcut
     - smart_date_recur
     - system
@@ -215,6 +216,7 @@ permissions:
   - 'revert news revisions'
   - 'revert page revisions'
   - 'revert report revisions'
+  - 'schedule publishing of nodes'
   - 'switch shortcut sets'
   - 'update any media'
   - 'update media'
@@ -244,4 +246,5 @@ permissions:
   - 'view own webform submission'
   - 'view page revisions'
   - 'view report revisions'
+  - 'view scheduled content'
   - 'view the administration theme'

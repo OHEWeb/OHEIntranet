@@ -39,11 +39,12 @@
         "drupal/core-recommended": "^10",
         "drupal/crop": "^2.1",
         "drupal/ctools": "^4.0",
+        "drupal/date_popup": "^2.0",
         "drupal/default_content": "^2.0",
         "drupal/devel": "^5.0",
         "drupal/drupal-extension": "^5.0@RC",
         "drupal/easy_breadcrumb": "^2.0",
-        "drupal/embed": "^1.6",
+        "drupal/embed": "^1.10",
         "drupal/entity": "^1.1",
         "drupal/entity_print": "^2.15",
         "drupal/entity_reference_revisions": "^1.8",
@@ -74,6 +75,8 @@
         "drupal/redirect": "^1.6",
         "drupal/responsive_preview": "^2.0",
         "drupal/role_delegation": "^1.1",
+        "drupal/scheduler": "^2.2",
+        "drupal/scheduler_content_moderation_integration": "^3.0",
         "drupal/search_api": "^1.18",
         "drupal/smart_date": "^4.0",
         "drupal/stable": "^2.0",
@@ -188,7 +191,8 @@
         },
         "patches": {
           "drupal/core": {
-            "Media library won't allow media in two fields with the same name on nodes": "https://www.drupal.org/files/issues/2023-02-28/3345064.patch"
+            "Media library won't allow media in two fields with the same name on nodes": "https://www.drupal.org/files/issues/2023-02-28/3345064.patch",
+            "#2797583: Provide bulk operations for content moderation": "https://www.drupal.org/files/issues/2023-03-10/2797583-218.patch"
           }
         }
     },

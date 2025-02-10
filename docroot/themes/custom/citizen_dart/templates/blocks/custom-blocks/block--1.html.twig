@@ -35,6 +35,6 @@
     '#format': content.body.0['#format'],
   } : "" %}
   <div class="field body copyright text-long">
-    <span class="copyright-year">©{{ "now"|date('Y') -}}</span> {{- copyright -}}
+    <span class="copyright-year">© {{ "now"|date('Y') -}}</span> {{- copyright|render|striptags -}}
   </div>
 {% endblock %}
