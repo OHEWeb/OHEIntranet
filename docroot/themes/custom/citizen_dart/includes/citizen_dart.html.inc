@@ -45,16 +45,10 @@ function citizen_dart_theme_suggestions_page_alter(array &$suggestions, array $v
     $vid = $node_revision->getRevisionId();
   }
   if ($node) {
-    if (!$node instanceof \Drupal\node\NodeInterface) {
-      if (isset($vid)) {
+    if ((!$node instanceof NodeInterface) && (isset($vid))) {
       $node = \Drupal::entityTypeManager()->getStorage('node')->loadRevision($vid);
-    } else {
-        $node = \Drupal::entityTypeManager()->getStorage('node')->load($node);
-      }
     }
-    if ($node instanceof \Drupal\node\NodeInterface) {
-      $suggestions[] = 'page__' . $node->getType();
-    }
+    $suggestions[] = 'page__' . $node->getType();
   }
   if (\Drupal::routeMatch()->getRouteName() == 'entity.taxonomy_term.canonical' && $tid = \Drupal::routeMatch()->getRawParameter('taxonomy_term')) {
     $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);
