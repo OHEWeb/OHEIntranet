@@ -113,7 +113,8 @@ p {
 
 a {
   color: $link;
-  text-decoration: none;
+  font-weight: $heavy;
+  text-decoration: underline;
 
   &:hover,
   &:focus {
@@ -122,8 +123,15 @@ a {
 
     .text-with-summary &,
     .text-long & {
+      @include gradientLightBlue;
       @include transAll(.3s);
+
     }
+  }
+  .text-with-summary &,
+  .text-long & {
+    @include transAll(.3s);
+
   }
 }
 
