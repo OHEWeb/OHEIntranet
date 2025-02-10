@@ -80,6 +80,10 @@
 
 }
 
+@mixin gradientLightBlue() {
+  @include gradient('left', $darkIce, 0, $water);
+}
+
 @mixin triangle($triDirection, $triHeight, $triWidth, $triColor) {
   width: 0;
   height: 0;
