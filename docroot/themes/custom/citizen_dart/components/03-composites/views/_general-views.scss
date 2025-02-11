@@ -56,7 +56,7 @@
 }
 
 .view-content {
-  @include safeFlex(row, wrap, start, start);
+  @include safeFlex(column, wrap, start, start);
 
   & > * {
     width: 100%;
