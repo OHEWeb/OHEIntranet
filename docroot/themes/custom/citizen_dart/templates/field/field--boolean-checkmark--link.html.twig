@@ -40,7 +40,7 @@
 {% block fieldLabelClasses %}
   <div{{ attributes.addClass(classes) }}>
     {%- if (label_display == 'inline') -%}
-      <span class="inline-label">{% if view_filter %}<a href="/college-search?{{ view_filter }}=1">{% endif %}{{- label -}}{% if view_filter %}</a>{% endif %}</span>
+      <span class="inline-label">{% if view_link and view_filter %}<a href="/{{ view_link }}?{{ view_filter }}=1">{% endif %}{{- label -}}{% if view_link and view_filter %}</a>{% endif %}</span>
     {% elseif (label_display == 'visually_hidden') %}
       <div class="label visually-hidden">{{- label -}}</div>
     {%- else -%}
