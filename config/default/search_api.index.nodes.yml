@@ -65,18 +65,6 @@ field_settings:
         - field.storage.paragraph.field_long_text
       module:
         - paragraphs
-  accordion_title:
-    label: 'Accordions Title'
-    datasource_id: 'entity:node'
-    property_path: 'field_paragraphs:entity:field_accordion_items:entity:field_widget_title'
-    type: text
-    dependencies:
-      config:
-        - field.storage.node.field_paragraphs
-        - field.storage.paragraph.field_accordion_items
-        - field.storage.paragraph.field_widget_title
-      module:
-        - paragraphs
   address:
     label: Address
     datasource_id: 'entity:node'
@@ -147,6 +135,17 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_audience
+  field_widget_title:
+    label: 'Widget Title'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_widget_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_widget_title
+      module:
+        - paragraphs
   geographic_setting:
     label: 'Geographic Setting'
     datasource_id: 'entity:node'
@@ -305,6 +304,7 @@ datasource_settings:
     bundles:
       default: true
       selected:
+        - alert
         - bios
         - event
         - news
@@ -324,7 +324,9 @@ processor_settings:
       preprocess_query: -47
     all_fields: false
     fields:
+      - accordion_long_text
       - body
+      - paragraph_long_text
     title: true
     alt: true
     tags:
@@ -344,7 +346,6 @@ processor_settings:
     fields:
       - accordion_header
       - accordion_long_text
-      - accordion_title
       - address
       - area_study
       - audience_name
@@ -352,6 +353,7 @@ processor_settings:
       - body
       - campus
       - field_audience
+      - field_widget_title
       - geographic_setting
       - gs_type
       - meta_description
@@ -383,7 +385,6 @@ processor_settings:
     fields:
       - accordion_header
       - accordion_long_text
-      - accordion_title
       - address
       - area_study
       - audience_name
@@ -391,6 +392,7 @@ processor_settings:
       - body
       - campus
       - field_audience
+      - field_widget_title
       - geographic_setting
       - gs_type
       - meta_description
@@ -415,13 +417,13 @@ processor_settings:
     fields:
       - accordion_header
       - accordion_long_text
-      - accordion_title
       - address
       - area_study
       - audience_name
       - award_level_name
       - body
       - campus
+      - field_widget_title
       - geographic_setting
       - gs_type
       - meta_description
@@ -446,13 +448,13 @@ processor_settings:
     fields:
       - accordion_header
       - accordion_long_text
-      - accordion_title
       - address
       - area_study
       - audience_name
       - award_level_name
       - body
       - campus
+      - field_widget_title
       - geographic_setting
       - gs_type
       - meta_description
@@ -478,7 +480,6 @@ processor_settings:
     fields:
       - accordion_header
       - accordion_long_text
-      - accordion_title
       - address
       - area_study
       - audience_name
@@ -486,6 +487,7 @@ processor_settings:
       - body
       - campus
       - field_audience
+      - field_widget_title
       - geographic_setting
       - gs_type
       - meta_description
