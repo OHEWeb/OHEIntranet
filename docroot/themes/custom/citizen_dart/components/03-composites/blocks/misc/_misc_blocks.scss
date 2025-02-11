@@ -10,9 +10,17 @@
 
   ul:not(.contextual-links) {
     @include listReset;
+    @include menuTop(true, true);
 
     li {
+      height: 5rem;
+      margin-bottom: 4rem;
       position: relative;
+
+      @include tab {
+        height: auto;
+        margin-bottom: 0;
+      }
 
       a {
         display: block;
@@ -38,12 +46,8 @@
 -------------- */
 .block-1 {
   .copyright {
-    text-align: center;
+    text-align: left;
     font-size: 2rem;
-
-    @include tab {
-      text-align: left;
-    }
 
     & > span:first-child {
       padding-right: .25em;
@@ -69,11 +73,15 @@
       position: relative;
 
       a {
+        @include transAll(.3s);
         display: block;
+        font-size: $button;
+        font-weight: $regular;
+        text-decoration: none;
 
         &:hover,
         &:focus {
-          @include transAll(.3s);
+          text-decoration: underline;
         }
       }
     }
