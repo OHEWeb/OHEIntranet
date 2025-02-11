@@ -45,21 +45,6 @@
       display: block;
       margin: 0;
     }
-    input.form-submit.button.views-reset {
-      background: transparent;
-      border: none;
-      color: $link;
-      display: block;
-      font-weight: $regular;
-      height: auto;
-      margin: $spaceXs 0;
-      padding: 0;
-      text-transform: none;
-      &:hover {
-        background: transparent;
-        color: $hoverLink;
-      }
-    }
   }
 }
 
