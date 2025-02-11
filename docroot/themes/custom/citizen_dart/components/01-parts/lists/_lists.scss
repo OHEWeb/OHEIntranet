@@ -4,20 +4,7 @@
 @use '../../00-base' as *;
 
 ul {
-  list-style: none;
-  position: relative;
-  li:before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-top: 11px;
-    position: absolute;
-    left: 10px;
-    background-image: url('../images/elements/bullet.svg');
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-  }
+  list-style: disc;
 }
 
 ol {
@@ -34,6 +21,23 @@ ol {
 
 .text-with-summary,
 .text-long {
+
+  ul {
+    list-style: none;
+    position: relative;
+    li:before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-top: 11px;
+      position: absolute;
+      left: 10px;
+      background-image: url('../images/elements/bullet.svg');
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+  }
 
   ul,
   ol {
