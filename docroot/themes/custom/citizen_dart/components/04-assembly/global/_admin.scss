@@ -251,7 +251,9 @@
       #edit-revert,
       a#edit-cancel {
         @include warningButton;
-        margin-top: 1rem;
+        & {
+          margin-top: 1rem;
+        }
       }
     }
   }

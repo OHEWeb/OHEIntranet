@@ -38,30 +38,71 @@
   }
 }
 
+// To ensure new Sass rules about mixing declarations is followed, any button
+// that wants to have the arrow appearing after it should add this mixin after
+// button().
+@mixin buttonPseudos {
+  padding-right: 9rem;
+  &:before {
+    @include transition(rotate, .3s, ease);
+    content: '';
+    background: no-repeat center center / 13px 13px url('../images/elements/arrow-right-navy.svg');
+    display: block;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 47px;
+    z-index: 2;
+  }
+
+  &:after {
+    @include transition(background-color, .3s, ease);
+    content: '';
+    background-color: $green;
+    border-left: 1px solid $green;
+    border-radius: 0 4px 4px 0;
+    display: block;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 47px;;
+  }
+}
+
 @mixin button {
+  @include transition(background-color, .3s, ease);
   background-color: $buttonBack;
-  border: 1px solid $buttonBack;
+  border: 1px solid $buttonOutline;
+  border-radius: 4px;
   color: $buttonText;
-  line-height: 1.15;
-  padding: $buttonPadding;
   display: inline-block;
-  vertical-align: top;
-  text-decoration: none;
-  text-align: center;
-  text-transform: uppercase;
   font-family: $header;
   font-weight: $heavy;
   font-size: $button;
+  letter-spacing: 1.5px;
+  line-height: 1.15;
   margin-bottom: $spaceMd;
+  padding: $buttonPadding;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  vertical-align: middle;
 
   &:hover,
   &:focus {
     color: $buttonTextHover;
-    background-color: $buttonBackHover;
-    border-color: $buttonBackHover;
-    @include transAll(.3s);
+    background: $buttonBackHover;
     text-decoration: none;
     outline: 0;
+    &:before {
+      rotate: -45deg;
+    }
+    &:after {
+      background-color: $buttonBackHover;
+    }
   }
 
   &:active {
@@ -84,43 +125,48 @@
   }
 }
 
+@mixin outlineButtonPseudos($outlineColor: $buttonOutline) {
+  &:after {
+    background-color: $buttonBackHover;
+  }
+  &:hover,
+  &:focus {
+    &:after {
+      background-color: $outlineColor;
+    }
+  }
+}
+
 @mixin outlineButton($outlineColor: $buttonOutline) {
   @include button;
-  background: transparent;
+  background: $buttonBackHover;
   border: 1px solid $outlineColor;
-  color: $buttonText;
+  color: $buttonTextHover;
+
 
   &:hover,
   &:focus {
-    background: $buttonBackHover;
-    color: $buttonTextHover;
-    border-color: $buttonBackHover;
-    @include transAll(.3s);
+    background: $buttonBack;
+    color: $buttonText;
+    &:after {
+      background-color: $outlineColor;
+    }
   }
 
   &:active {
     background: $buttonBackActive;
     color: $buttonTextActive;
-    border-color: $buttonBackActive;
-  }
-
-  .text-with-summary &,
-  .text-long & {
-    padding: 0;
-    background: none;
-    border: none;
-    width: auto;
   }
 }
 
 @mixin submitButton {
   @include button;
+  @include safeFlex(column, nowrap, center, center);
   background: $submitBack;
   color: $submitText;
   padding: $submitPadding;
   height: 44px;
   line-height: 1;
-  @include safeFlex(column, nowrap, center, center);
   min-width: 120px;
   cursor: pointer;
 
@@ -161,8 +207,6 @@
 @mixin warningButton {
   @include submitButton;
   background: $resetBack;
-  color: $resetText;
-  border-color: $resetBack;
 
   &:hover,
   &:focus {

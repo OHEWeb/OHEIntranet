@@ -5,6 +5,13 @@
 
 .ec-button {
   @include button;
+  @include buttonPseudos;
+}
+
+.ec-button-alt {
+  @include outlineButton;
+  @include buttonPseudos;
+  @include outlineButtonPseudos;
 }
 
 .button-danger-robinson {
@@ -13,10 +20,13 @@
 
 a.button {
   @include button;
+  @include buttonPseudos;
 }
 
 a.button--outline {
   @include outlineButton;
+  @include buttonPseudos;
+  @include outlineButtonPseudos;
 }
 
 /* SECONDARY TASK BUTTONS
