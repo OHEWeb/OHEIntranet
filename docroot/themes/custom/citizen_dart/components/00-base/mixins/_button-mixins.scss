@@ -161,25 +161,19 @@
 
 @mixin submitButton {
   @include button;
-  @include safeFlex(column, nowrap, center, center);
   background: $submitBack;
   color: $submitText;
   padding: $submitPadding;
-  height: 44px;
-  line-height: 1;
-  min-width: 120px;
   cursor: pointer;
 
   &:hover,
   &:focus {
     background: $buttonBackHover;
-    border-color: $buttonBackHover;
     color: $buttonTextHover;
   }
 
   &:active {
     background: $buttonBackActive;
-    border-color: $buttonBackActive;
     color: $buttonTextActive;
   }
 }

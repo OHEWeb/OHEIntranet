@@ -36,15 +36,10 @@
     input.form-submit.button {
       @include submitButton;
 
-      & {
-        margin: 0 10px;
-      }
-
       &.views-reset {
-        @include warningButton;
-
+        @include outlineButton;
         & {
-          margin: 0 10px;
+          padding: $submitPadding;
         }
       }
     }
