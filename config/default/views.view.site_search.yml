@@ -408,7 +408,14 @@ display:
           admin_label: ''
           plugin_id: search_api_options
           operator: or
-          value: {  }
+          value:
+            financial_program: financial_program
+            grant: grant
+            grant_scholarship: grant_scholarship
+            institution: institution
+            landing_page: landing_page
+            page: page
+            report: report
           group: 1
           exposed: true
           expose:
@@ -430,7 +437,7 @@ display:
               site_manager: '0'
               content_manager: '0'
               editor: '0'
-            reduce: false
+            reduce: true
           is_grouped: false
           group_info:
             label: ''
