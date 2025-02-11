@@ -174,8 +174,11 @@
     input.js-form-submit,
     input.form-submit {
       @include submitButton;
-      font-size: 1.5rem;
-      padding: 1rem 4rem;
+
+      & {
+        font-size: 1.5rem;
+        padding: 1rem 4rem;
+      }
     }
 
     // "Allowed upload file types" description.

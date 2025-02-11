@@ -111,7 +111,7 @@ p {
   }
 }
 
-a {
+a:not(.button, .ec-button, .ec-button-alt) {
   color: $link;
   font-weight: $heavy;
   text-decoration: underline;
