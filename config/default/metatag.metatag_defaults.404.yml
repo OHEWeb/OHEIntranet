@@ -7,7 +7,8 @@ _core:
 id: '404'
 label: '404 page not found'
 tags:
+  canonical_url: '[site:url]'
+  generator: 'Drupal 10 (http://drupal.org)'
+  robots: 'noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate'
   shortlink: '[site:url]'
   title: '[site:name] | [site:slogan]'
-  robots: 'noindex, nofollow, noarchive, nosnippet, noodp, noydir, noimageindex, notranslate'
-  canonical_url: '[site:url]'
