@@ -26,16 +26,6 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          99b03849-aec7-4950-80e3-315c9fb3a4e6:
-            uuid: 99b03849-aec7-4950-80e3-315c9fb3a4e6
-            region: content
-            configuration:
-              id: 'extra_field_block:node:grant:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 3
-            additional: {  }
           d4507ca4-342d-4189-88ed-1d0675170995:
             uuid: d4507ca4-342d-4189-88ed-1d0675170995
             region: content
@@ -129,12 +119,12 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_entity_view
                 label: hidden
                 settings:
-                  link: true
+                  view_mode: default
                 third_party_settings: {  }
-            weight: 0
+            weight: 2
             additional: {  }
         third_party_settings: {  }
 id: node.grant.default
@@ -197,5 +187,8 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   langcode: true
   search_api_excerpt: true

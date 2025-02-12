@@ -5,9 +5,6 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--content-placer {
-  &.custom-views-list {
-    @include textConstrain;
-  }
 
   .field-widget-title {
     text-align: left;

@@ -9,7 +9,11 @@ third_party_settings:
     available_menus:
       - ancillary
       - footer
+      - gr-main
+      - mgc-main
       - main
+      - p20-main
+      - self-main
       - secondary
     parent: 'main:'
 _core:

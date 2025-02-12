@@ -4,7 +4,7 @@
 @use '../../00-base' as *;
 
 ul {
-  list-style-type: disc;
+  list-style: disc;
 }
 
 ol {
@@ -22,16 +22,33 @@ ol {
 .text-with-summary,
 .text-long {
 
+  ul {
+    list-style: none;
+    position: relative;
+    li:before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-top: 11px;
+      position: absolute;
+      left: 10px;
+      background-image: url('../images/elements/bullet.svg');
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+  }
+
   ul,
   ol {
     // Overflow hidden is needed for lists next to floated elements.
     overflow: hidden;
-    margin: $spaceXs 0 $spaceMd;
+    margin: $spaceXs 0 $spaceXs;
     padding: 0 0 0 3.5rem;
 
     ul,
     ol {
-      margin: $spaceXs 0;
+      margin: 0;
       padding: 0 0 0 2.5rem;
     }
   }

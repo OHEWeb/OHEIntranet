@@ -1,0 +1,13 @@
+uuid: a4da21d5-0d3e-4840-95e3-2dcf69abc8e4
+langcode: en
+status: true
+dependencies:
+  theme:
+    - citizen_dart
+  menu:
+    - main
+id: main__citizen_dart
+menu: main
+theme: citizen_dart
+block_config: '{"animation":"none","duration":400,"delay":200,"style":"","auto-arrow":"1","always-show-submenu":"1","number-columns":1}'
+menu_config: '{"menu_link_content:7a022e9c-951b-41e0-9745-217d9136b1a3":{"rows_content":[[{"col_content":[{"plugin_id":"menu_link_content:823b21aa-d059-49ba-bb6e-19c0e37c72c2","type":"menu_item","tb_item_config":[],"weight":"-50"},{"plugin_id":"menu_link_content:06be201b-e421-4278-896e-e40459406ea2","type":"menu_item","tb_item_config":[],"weight":"-49"}],"col_config":{"width":"12","class":"","hidewcol":"0","showblocktitle":"1"}}]],"submenu_config":{"width":"","class":"","group":"0"},"item_config":{"class":"","xicon":"","caption":"","alignsub":"","group":"0","hidewcol":"0","hidesub":"0","label":""}},"menu_link_content:823b21aa-d059-49ba-bb6e-19c0e37c72c2":{"rows_content":[],"submenu_config":{"width":"","class":"","group":"0"},"item_config":{"class":"","xicon":"","caption":"","alignsub":"","group":"0","hidewcol":"0","hidesub":"0","label":""}},"menu_link_content:06be201b-e421-4278-896e-e40459406ea2":{"rows_content":[],"submenu_config":{"width":"","class":"","group":"0"},"item_config":{"class":"","xicon":"","caption":"","alignsub":"","group":"0","hidewcol":"0","hidesub":"0","label":""}}}'

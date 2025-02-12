@@ -16,6 +16,24 @@
     }
   }
 
+  .block-field-address {
+    &:nth-child(3){
+      .field-address{
+        margin-top: -$spaceMd;
+      }
+    }
+
+    .organization{
+      font-weight: $heavy;
+    }
+  }
+
+  .block-field-link {
+    &:not(:nth-child(2)) {
+      margin-top: -$spaceMd;
+    }
+  }
+
   .block-field-dates {
     @include metaText;
   }

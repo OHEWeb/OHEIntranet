@@ -15,6 +15,9 @@ settings:
       value: all_news
       label: 'All News'
     -
+      value: home_news
+      label: 'Home Page News'
+    -
       value: custom
       label: Custom
   allowed_values_function: ''

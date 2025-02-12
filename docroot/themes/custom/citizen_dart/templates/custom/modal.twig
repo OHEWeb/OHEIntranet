@@ -1,0 +1,55 @@
+{#
+/**
+ * @file
+ * Custom modal component.
+ *
+ * To use, {% embed %} this component with the following variables included:
+ * - modalIdentifier: a unique id of this modal (can match modalId).
+ * - modalContent: the HTML (or render array) to appear in the modal.
+ *
+ * The following variables are optional:
+ * - intro: text that appears above the modalTrigger, outside of the modal.
+ * - modalTrigger: causes a button that triggers the modal to be created with modalTrigger as text.
+ * - modalHeader: heading text.
+ * - modalIntro: introductory text in the modal.
+ * - embedForm: separate HTML or render array that includes form elements.
+ * - hrefTarget: the href attribute of the anchor tag you want to open a modal.
+ */
+#}
+<div class="modal">
+	<div class="modal-lead" data-attribute-id="{{ modalIdentifier }}" {% if hrefTarget %}data-href-target="{{ hrefTarget }}"{% endif %}>
+		{% if intro %}
+			{{- intro -}}
+		{% endif %}
+
+		{% if modalTrigger %}
+			<button id="modal-trigger-{{ modalIdentifier }}" class="ec-modal-trigger" aria-controls="modal-outer-{{ modalIdentifier }}">{{- modalTrigger -}}</button>
+		{% endif %}
+	</div>
+	<dialog class="modal-wrapper" id="modal-outer-{{ modalIdentifier }}" aria-modal="true">
+		<div class="modal-inner" id="modal-inner-{{ modalIdentifier }}" tabindex="-1">
+			<button class="modal-close" id="modal-close-{{ modalIdentifier }}">✕<span class="visually-hidden">{{ "Close"|t }}</span></button>
+			{% if modalHeader %}
+				<div class="modal-header">
+					<h2>{{- modalHeader -}}</h2>
+				</div>
+			{% endif %}
+			<div class="modal-content">
+				{% if modalIntro %}
+					<div class="modal-intro text-long">
+						{{- modalIntro -}}
+					</div>
+				{% endif %}
+				{% if embedForm %}
+					<div class="form-embed">
+						{% autoescape false %}
+							{{- embedForm -}}
+						{% endautoescape %}
+					</div>
+				{% else %}
+					{{- modalContent -}}
+				{% endif %}
+			</div>
+		</div>
+	</dialog>
+</div>

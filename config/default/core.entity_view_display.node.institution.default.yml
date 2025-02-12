@@ -13,11 +13,13 @@ dependencies:
     - field.field.node.institution.field_college_navigator
     - field.field.node.institution.field_county
     - field.field.node.institution.field_evening_weekend
+    - field.field.node.institution.field_fice_code
     - field.field.node.institution.field_financial_aid
     - field.field.node.institution.field_geographic_setting
     - field.field.node.institution.field_has_online_courses
     - field.field.node.institution.field_housing
     - field.field.node.institution.field_image
+    - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
     - field.field.node.institution.field_licensor
@@ -38,15 +40,21 @@ dependencies:
     - field.field.node.institution.field_type
     - field.field.node.institution.field_website
     - node.type.institution
+  content:
+    - 'block_content:basic:498917ce-de98-47b8-beb9-618b3005b475'
   module:
     - address
+    - block_content
     - datetime
     - entity_reference_revisions
     - layout_builder
     - layout_discovery
     - link
     - options
+    - system
     - user
+  theme:
+    - citizen_dart
 third_party_settings:
   layout_builder:
     enabled: true
@@ -57,199 +65,358 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          2f823fe1-4a85-4609-bc42-1d8bc84e205c:
-            uuid: 2f823fe1-4a85-4609-bc42-1d8bc84e205c
+          8e0946c1-5622-4bd4-9b26-628120114caa:
+            uuid: 8e0946c1-5622-4bd4-9b26-628120114caa
             region: content
             configuration:
-              id: 'field_block:node:institution:field_logo'
+              id: system_breadcrumb_block
+              label: Breadcrumbs
               label_display: '0'
+              provider: system
+              context_mapping: {  }
+            weight: 4
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: two_column_staggered_join
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          2f823fe1-4a85-4609-bc42-1d8bc84e205c:
+            uuid: 2f823fe1-4a85-4609-bc42-1d8bc84e205c
+            region: second
+            configuration:
+              id: 'field_block:node:institution:field_logo'
+              label: Logo
+              label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_label
-                label: above
+                type: entity_reference_entity_view
+                label: hidden
                 settings:
-                  link: true
+                  view_mode: thumbnail_cropped
                 third_party_settings: {  }
             weight: 0
             additional: {  }
           356196a3-f684-47dc-a9ac-b2df705d1409:
             uuid: 356196a3-f684-47dc-a9ac-b2df705d1409
-            region: content
+            region: fourth
             configuration:
               id: 'field_block:node:institution:field_image'
+              label: Image
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_label
-                label: above
+                type: entity_reference_entity_view
+                label: hidden
                 settings:
-                  link: true
+                  view_mode: media.800x496
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          7cfb04f9-82cd-4951-a716-588111e2b495:
+            uuid: 7cfb04f9-82cd-4951-a716-588111e2b495
+            region: third
+            configuration:
+              id: 'field_block:node:institution:field_website'
+              label: Website
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: link
+                label: hidden
+                settings:
+                  trim_length: 80
+                  url_only: false
+                  url_plain: false
+                  rel: '0'
+                  target: '0'
+                third_party_settings: {  }
+            weight: 3
+            additional: {  }
+          85676a55-fd71-4dee-aebd-cfa346bfb6a9:
+            uuid: 85676a55-fd71-4dee-aebd-cfa346bfb6a9
+            region: content
+            configuration:
+              id: 'field_block:node:institution:title'
+              label: Title
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          d917bae1-a53d-4114-bd41-5a6ee7f674f6:
+            uuid: d917bae1-a53d-4114-bd41-5a6ee7f674f6
+            region: fourth
+            configuration:
+              id: 'field_block:node:institution:field_meta_description'
+              label: 'Meta Description'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: basic_string
+                label: hidden
+                settings: {  }
                 third_party_settings: {  }
             weight: 1
             additional: {  }
-          beadd28b-ccaa-4c01-927a-ec97d01e7689:
-            uuid: beadd28b-ccaa-4c01-927a-ec97d01e7689
-            region: content
+          7d983cfd-3f36-4765-aa51-29e25c756ada:
+            uuid: 7d983cfd-3f36-4765-aa51-29e25c756ada
+            region: fourth
             configuration:
-              id: 'field_block:node:institution:field_meta_description'
+              id: 'field_block:node:institution:field_apply'
+              label: 'Application Link'
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: basic_string
-                label: above
+                type: link
+                label: hidden
+                settings:
+                  trim_length: 80
+                  url_only: false
+                  url_plain: false
+                  rel: '0'
+                  target: '0'
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+          3368eae2-1077-4446-a320-ca3bd2defd04:
+            uuid: 3368eae2-1077-4446-a320-ca3bd2defd04
+            region: fifth
+            configuration:
+              id: 'field_block:node:institution:field_award_levels'
+              label: 'Award Levels'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: inline
+                settings:
+                  link: false
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          030624a8-f5e3-4ced-b3ec-13ff93795c26:
+            uuid: 030624a8-f5e3-4ced-b3ec-13ff93795c26
+            region: fifth
+            configuration:
+              id: 'field_block:node:institution:field_area_study'
+              label: 'Areas of Study'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: inline
+                settings:
+                  link: false
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          6034cf6f-527a-4a59-9398-6205cdbf562f:
+            uuid: 6034cf6f-527a-4a59-9398-6205cdbf562f
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_address'
+              label: Address
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: address_default
+                label: inline
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          57798533-385d-41ea-9c18-6c1dc7a87dd9:
+            uuid: 57798533-385d-41ea-9c18-6c1dc7a87dd9
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_phone'
+              label: Phone
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: telephone_link
+                label: inline
+                settings:
+                  title: ''
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          4c6fa689-bb1d-4526-b31c-dfa771034eb2:
+            uuid: 4c6fa689-bb1d-4526-b31c-dfa771034eb2
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_toll_free'
+              label: 'Toll Free'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: telephone_link
+                label: inline
+                settings:
+                  title: ''
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+          5242dbe7-6d0b-43fa-abfa-8d1d9d0bf668:
+            uuid: 5242dbe7-6d0b-43fa-abfa-8d1d9d0bf668
+            region: third
+            configuration:
+              id: 'field_block:node:institution:field_address'
+              label: Address
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: address_default
+                label: hidden
                 settings: {  }
                 third_party_settings: {  }
             weight: 2
             additional: {  }
           a20a88dd-9c0d-4500-8eea-3832914050e4:
             uuid: a20a88dd-9c0d-4500-8eea-3832914050e4
-            region: content
+            region: fifth
             configuration:
               id: 'field_block:node:institution:field_type'
+              label: Type
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: list_default
-                label: above
+                label: inline
                 settings: {  }
                 third_party_settings: {  }
-            weight: 3
+            weight: 2
             additional: {  }
-          3368eae2-1077-4446-a320-ca3bd2defd04:
-            uuid: 3368eae2-1077-4446-a320-ca3bd2defd04
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_award_levels'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 4
-            additional: {  }
-          030624a8-f5e3-4ced-b3ec-13ff93795c26:
-            uuid: 030624a8-f5e3-4ced-b3ec-13ff93795c26
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_area_study'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 5
-            additional: {  }
-          6034cf6f-527a-4a59-9398-6205cdbf562f:
-            uuid: 6034cf6f-527a-4a59-9398-6205cdbf562f
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_address'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: address_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 6
-            additional: {  }
-          57798533-385d-41ea-9c18-6c1dc7a87dd9:
-            uuid: 57798533-385d-41ea-9c18-6c1dc7a87dd9
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_phone'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 7
-            additional: {  }
-          4c6fa689-bb1d-4526-b31c-dfa771034eb2:
-            uuid: 4c6fa689-bb1d-4526-b31c-dfa771034eb2
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_toll_free'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 8
-            additional: {  }
-          7cfb04f9-82cd-4951-a716-588111e2b495:
-            uuid: 7cfb04f9-82cd-4951-a716-588111e2b495
-            region: content
+          01097f25-7b62-4117-8c21-d7be2320e0cc:
+            uuid: 01097f25-7b62-4117-8c21-d7be2320e0cc
+            region: sixth
             configuration:
               id: 'field_block:node:institution:field_website'
+              label: Website
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: link
-                label: above
+                label: inline
                 settings:
                   trim_length: 80
                   url_only: false
                   url_plain: false
-                  rel: ''
-                  target: ''
+                  rel: '0'
+                  target: '0'
                 third_party_settings: {  }
-            weight: 9
+            weight: 3
             additional: {  }
           72e54d88-b0ef-4343-b2a6-0b0d82f3fdad:
             uuid: 72e54d88-b0ef-4343-b2a6-0b0d82f3fdad
-            region: content
+            region: seventh
             configuration:
               id: 'field_block:node:institution:field_campus'
+              label: Campus
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: string
-                label: above
+                label: inline
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 10
+            weight: 0
+            additional: {  }
+          2e6f4978-cd00-45fa-b5ef-468ae49c34d8:
+            uuid: 2e6f4978-cd00-45fa-b5ef-468ae49c34d8
+            region: seventh
+            configuration:
+              id: 'field_block:node:institution:field_closed_date'
+              label: 'Closed Date'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: datetime_default
+                label: inline
+                settings:
+                  timezone_override: ''
+                  format_type: medium
+                third_party_settings: {  }
+            weight: 3
             additional: {  }
           419cda73-90b7-4e4d-95a7-9440c1561248:
             uuid: 419cda73-90b7-4e4d-95a7-9440c1561248
-            region: content
+            region: seventh
             configuration:
               id: 'field_block:node:institution:field_geographic_setting'
+              label: 'Geographic Setting'
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: list_default
-                label: above
+                label: inline
                 settings: {  }
                 third_party_settings: {  }
-            weight: 11
+            weight: 1
             additional: {  }
           8f4c61c1-7abe-43a8-97a4-ab2bde7157e1:
             uuid: 8f4c61c1-7abe-43a8-97a4-ab2bde7157e1
-            region: content
+            region: seventh
             configuration:
               id: 'field_block:node:institution:field_size'
               label_display: '0'
@@ -260,380 +427,281 @@ third_party_settings:
                 label: above
                 settings: {  }
                 third_party_settings: {  }
-            weight: 12
-            additional: {  }
-          20514dbc-635f-48a1-8e57-2b73049f83b4:
-            uuid: 20514dbc-635f-48a1-8e57-2b73049f83b4
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_housing'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 13
-            additional: {  }
-          32ba119f-1ae1-43a3-85bd-eca393092593:
-            uuid: 32ba119f-1ae1-43a3-85bd-eca393092593
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_county'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: number_integer
-                label: above
-                settings:
-                  thousand_separator: ''
-                  prefix_suffix: true
-                third_party_settings: {  }
-            weight: 14
-            additional: {  }
-          2e6f4978-cd00-45fa-b5ef-468ae49c34d8:
-            uuid: 2e6f4978-cd00-45fa-b5ef-468ae49c34d8
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_closed_date'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: datetime_default
-                label: above
-                settings:
-                  timezone_override: ''
-                  format_type: medium
-                third_party_settings: {  }
-            weight: 15
-            additional: {  }
-          1364433f-ed36-428e-8c60-049d409f52c9:
-            uuid: 1364433f-ed36-428e-8c60-049d409f52c9
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_ohe_license'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: string
-                label: above
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 16
-            additional: {  }
-          15b141aa-2fdb-47c2-9805-0ea12c46fa9f:
-            uuid: 15b141aa-2fdb-47c2-9805-0ea12c46fa9f
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_is_title_iv'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 17
-            additional: {  }
-          14da7446-5f9e-40b4-90c6-bf24be089423:
-            uuid: 14da7446-5f9e-40b4-90c6-bf24be089423
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_licensor'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: string
-                label: above
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 18
-            additional: {  }
-          99773bbe-ebf4-46b2-bb90-66c2db4c61b2:
-            uuid: 99773bbe-ebf4-46b2-bb90-66c2db4c61b2
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_online_only'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 19
-            additional: {  }
-          22de4401-14c2-42bf-ad8b-3628400b7153:
-            uuid: 22de4401-14c2-42bf-ad8b-3628400b7153
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_has_online_courses'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 20
-            additional: {  }
-          9127a41b-8666-4085-8fcb-5d7124ed6802:
-            uuid: 9127a41b-8666-4085-8fcb-5d7124ed6802
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_evening_weekend'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 21
-            additional: {  }
-          b73bbea7-1fee-448b-989a-3fcc9f05ad19:
-            uuid: b73bbea7-1fee-448b-989a-3fcc9f05ad19
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_sara'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 22
-            additional: {  }
-          9467908b-168d-4613-b011-d04415e863e6:
-            uuid: 9467908b-168d-4613-b011-d04415e863e6
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_child_care'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 23
-            additional: {  }
-          c5634a28-42ea-4c3a-b32a-61c5051aaf8d:
-            uuid: c5634a28-42ea-4c3a-b32a-61c5051aaf8d
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_self_loan'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 24
+            weight: 2
             additional: {  }
           ebe8ddf6-3951-4ffd-b94b-826d53bd5765:
             uuid: ebe8ddf6-3951-4ffd-b94b-826d53bd5765
-            region: content
+            region: eighth
             configuration:
               id: 'field_block:node:institution:field_scholarship'
+              label: Scholarship
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_label
-                label: above
+                type: entity_reference_entity_view
+                label: hidden
                 settings:
-                  link: true
+                  view_mode: default
                 third_party_settings: {  }
-            weight: 25
-            additional: {  }
-          4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a:
-            uuid: 4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_scholarship_link'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: link
-                label: above
-                settings:
-                  trim_length: 80
-                  url_only: false
-                  url_plain: false
-                  rel: ''
-                  target: ''
-                third_party_settings: {  }
-            weight: 26
-            additional: {  }
-          44aa2fa8-a014-4291-b128-1ad11cbd92fd:
-            uuid: 44aa2fa8-a014-4291-b128-1ad11cbd92fd
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_iseek_code'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: number_integer
-                label: above
-                settings:
-                  thousand_separator: ''
-                  prefix_suffix: true
-                third_party_settings: {  }
-            weight: 27
-            additional: {  }
-          08282aee-1758-4783-b70a-516f7cdc3b8c:
-            uuid: 08282aee-1758-4783-b70a-516f7cdc3b8c
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_college_navigator'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: link
-                label: above
-                settings:
-                  trim_length: 80
-                  url_only: false
-                  url_plain: false
-                  rel: ''
-                  target: ''
-                third_party_settings: {  }
-            weight: 28
-            additional: {  }
-          7d983cfd-3f36-4765-aa51-29e25c756ada:
-            uuid: 7d983cfd-3f36-4765-aa51-29e25c756ada
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_apply'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: link
-                label: above
-                settings:
-                  trim_length: 80
-                  url_only: false
-                  url_plain: false
-                  rel: ''
-                  target: ''
-                third_party_settings: {  }
-            weight: 29
-            additional: {  }
-          3a59c752-1c05-486f-8d10-5be0c4a3cad4:
-            uuid: 3a59c752-1c05-486f-8d10-5be0c4a3cad4
-            region: content
-            configuration:
-              id: 'field_block:node:institution:field_net_price'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: link
-                label: above
-                settings:
-                  trim_length: 80
-                  url_only: false
-                  url_plain: false
-                  rel: ''
-                  target: ''
-                third_party_settings: {  }
-            weight: 30
+            weight: 4
             additional: {  }
           c10cde2f-02b4-41b5-b59e-a6960d2afccc:
             uuid: c10cde2f-02b4-41b5-b59e-a6960d2afccc
-            region: content
+            region: sidebar
             configuration:
               id: 'field_block:node:institution:field_financial_aid'
-              label_display: '0'
+              label: 'Financial Aid Contact'
+              label_display: visible
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: entity_reference_revisions_entity_view
-                label: above
+                label: hidden
                 settings:
                   view_mode: default
-                  link: ''
                 third_party_settings: {  }
-            weight: 31
+            weight: 0
             additional: {  }
           3cd4bcc7-7efc-4210-bb64-1025678e1104:
             uuid: 3cd4bcc7-7efc-4210-bb64-1025678e1104
-            region: content
+            region: sidebar
             configuration:
               id: 'field_block:node:institution:field_student_records'
-              label_display: '0'
+              label: 'Student Record Contact'
+              label_display: visible
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: entity_reference_revisions_entity_view
-                label: above
+                label: hidden
                 settings:
                   view_mode: default
-                  link: ''
                 third_party_settings: {  }
-            weight: 32
+            weight: 1
             additional: {  }
-          4fb0222d-0d7f-476d-a726-cd79a0866e7b:
-            uuid: 4fb0222d-0d7f-476d-a726-cd79a0866e7b
-            region: content
+          20514dbc-635f-48a1-8e57-2b73049f83b4:
+            uuid: 20514dbc-635f-48a1-8e57-2b73049f83b4
+            region: ninth
             configuration:
-              id: 'field_block:node:institution:field_list_widget'
+              id: 'field_block:node:institution:field_housing'
+              label: 'Has Housing'
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_label
-                label: above
+                type: boolean
+                label: inline
                 settings:
-                  link: true
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
                 third_party_settings: {  }
-            weight: 33
+            weight: 0
+            additional: {  }
+          99773bbe-ebf4-46b2-bb90-66c2db4c61b2:
+            uuid: 99773bbe-ebf4-46b2-bb90-66c2db4c61b2
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_online_only'
+              label: 'Online only'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          22de4401-14c2-42bf-ad8b-3628400b7153:
+            uuid: 22de4401-14c2-42bf-ad8b-3628400b7153
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_has_online_courses'
+              label: 'Offers online courses'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+          9127a41b-8666-4085-8fcb-5d7124ed6802:
+            uuid: 9127a41b-8666-4085-8fcb-5d7124ed6802
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_evening_weekend'
+              label: 'Offers evening & weekend courses'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 3
+            additional: {  }
+          c5634a28-42ea-4c3a-b32a-61c5051aaf8d:
+            uuid: c5634a28-42ea-4c3a-b32a-61c5051aaf8d
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_self_loan'
+              label: 'SELF Loan'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 7
+            additional: {  }
+          4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a:
+            uuid: 4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a
+            region: eighth
+            configuration:
+              id: 'field_block:node:institution:field_scholarship_link'
+              label: 'Scholarships Link'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: link
+                label: hidden
+                settings:
+                  trim_length: 80
+                  url_only: false
+                  url_plain: false
+                  rel: '0'
+                  target: '0'
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
+          515abf0b-dcdb-49fa-a442-06266951cbb1:
+            uuid: 515abf0b-dcdb-49fa-a442-06266951cbb1
+            region: sidebar
+            configuration:
+              id: 'block_content:498917ce-de98-47b8-beb9-618b3005b475'
+              label: 'Apply for Financial Aid:'
+              label_display: visible
+              provider: block_content
+              status: true
+              info: ''
+              view_mode: full
+              context_mapping: {  }
+            weight: 2
+            additional: {  }
+          3d22677c-d0f6-4553-a9ed-928d818973c3:
+            uuid: 3d22677c-d0f6-4553-a9ed-928d818973c3
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_campus'
+              label: Campus
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: inline
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 4
+            additional: {  }
+          ca0ce512-3eba-4fd2-bf08-c4d9a71dcc21:
+            uuid: ca0ce512-3eba-4fd2-bf08-c4d9a71dcc21
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_geographic_setting'
+              label: 'Geographic Setting'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: list_default
+                label: inline
+                settings: {  }
+                third_party_settings: {  }
+            weight: 5
+            additional: {  }
+          cb74ca8b-06d4-4668-bc7c-d3a9e17b7bc7:
+            uuid: cb74ca8b-06d4-4668-bc7c-d3a9e17b7bc7
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_size'
+              label: 'Student Body Size'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: list_default
+                label: inline
+                settings: {  }
+                third_party_settings: {  }
+            weight: 6
+            additional: {  }
+          7408541b-2b91-442a-b368-9cf442c5bcd8:
+            uuid: 7408541b-2b91-442a-b368-9cf442c5bcd8
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_closed_date'
+              label: 'Closed Date'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: datetime_default
+                label: inline
+                settings:
+                  timezone_override: ''
+                  format_type: news_date_short
+                third_party_settings: {  }
+            weight: 7
             additional: {  }
         third_party_settings: {  }
 id: node.institution.default
@@ -641,6 +709,11 @@ targetEntityType: node
 bundle: institution
 mode: default
 content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
   field_address:
     type: address_default
     label: above
@@ -734,6 +807,14 @@ content:
     third_party_settings: {  }
     weight: 39
     region: content
+  field_fice_code:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
   field_financial_aid:
     type: entity_reference_revisions_entity_view
     label: above
@@ -777,6 +858,16 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_include_in_fa_forms:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 103
     region: content
   field_is_title_iv:
     type: boolean
@@ -958,5 +1049,8 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   langcode: true
   search_api_excerpt: true

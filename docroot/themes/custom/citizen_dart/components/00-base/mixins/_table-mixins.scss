@@ -2,6 +2,7 @@
 	 TABLES
 ============== */
 @use '../variables' as *;
+@use "sass:color";
 
 %tableSort {
   color: $white;
@@ -27,12 +28,12 @@
 
   .tablesort {
     background: none;
+    background-image: none;
     float: none;
-    position: absolute;
-    top: 4px;
     left: -18px;
     margin-left: 5px;
-    background-image: none;
+    position: absolute;
+    top: 4px;
     width: 2.25rem;
     height: 2.25rem;
 
@@ -55,9 +56,9 @@
 }
 
 %tableSortActive {
-  background: lighten($tableHeaderBack, 6%);
-  border-top-color: lighten($tableHeaderBack, 6%);
-  border-bottom-color: lighten($link, 10%);
+  background: color.adjust($tableHeaderBack, $lightness: 10%);
+  border-top-color: color.adjust($tableHeaderBack, $lightness: 6%);
+  border-bottom-color: color.adjust($tableHeaderBack, $lightness: 10%);
 
   &>a {
     color: $white;
@@ -71,9 +72,9 @@
 /* DEFAULT TABLE STYLES
 -------------------------- */
 @mixin table {
-  width: 100%;
   border-spacing: unset;
   border: 1px solid $rowBorder;
+  width: 100%;
 
   caption {
     font-weight: $heavy;
@@ -100,6 +101,7 @@
     padding: 2.5rem 2rem;
     text-align: left;
     border-bottom: 3px solid $tableHeaderBack;
+    font-weight: $heavy;
     vertical-align: top;
 
     a {

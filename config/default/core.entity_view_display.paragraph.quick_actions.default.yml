@@ -19,7 +19,7 @@ content:
     type: entity_reference_revisions_entity_view
     label: hidden
     settings:
-      view_mode: preview
+      view_mode: default
       link: ''
     third_party_settings: {  }
     weight: 1
@@ -33,6 +33,9 @@ content:
     weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_layout: true
   field_text_plain: true
   search_api_excerpt: true

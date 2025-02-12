@@ -1,0 +1,65 @@
+/* =============
+   INSTITUTION NODE
+================== */
+
+@use '../../../00-base' as *;
+
+.node-institution.node-full {
+
+  #node-section-1 {
+    @include auto;
+    max-width: $contentStop;
+  }
+
+  .block-title {
+    margin: 0;
+    text-align: left;
+  }
+
+  #node-section-2 {
+    .layout__region.layout--staggered-quarter-region,
+    .layout__region.layout--staggered-threequarter-region,
+    .layout__region.layout--staggered-full-region,
+    .layout__region.layout--staggered-half-region {
+      > * {
+        margin-bottom: 1rem;
+      }
+    }
+
+    h4 {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  .field-multi-item div {
+    margin-right: 15px;
+  }
+
+  .layout--twocol-staggered-container {
+
+    @include desk {
+      columns: 2;
+
+      .block-field-phone,
+      .block-field-toll-free,
+      .block-field-website {
+        break-before: avoid;
+      }
+    }
+  }
+
+}
+
+.node-institution.node-teaser,
+.node-institution.node-listing {
+  @include auto;
+  border-top: 1px solid $horizontalRule;
+  max-width: $textMax;
+  padding: 3rem 0;
+
+  .main-node-content {
+    @include safeFlex(row, wrap, justify, center);
+    width: 100%;
+  }
+}

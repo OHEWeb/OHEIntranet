@@ -4,12 +4,15 @@ status: true
 dependencies:
   config:
     - field.field.node.financial_program.body
+    - field.field.node.financial_program.field_include_in_fa_forms
     - field.field.node.financial_program.field_meta_description
     - field.field.node.financial_program.field_paragraphs
     - field.field.node.financial_program.field_related_attachments
     - field.field.node.financial_program.field_topic
     - node.type.financial_program
+    - workflows.workflow.editorial
   module:
+    - content_moderation
     - layout_paragraphs
     - media_library
     - text
@@ -27,6 +30,13 @@ content:
       summary_rows: 3
       placeholder: ''
       show_summary: false
+    third_party_settings: {  }
+  field_include_in_fa_forms:
+    type: boolean_checkbox
+    weight: 32
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_meta_description:
     type: string_textarea
@@ -103,4 +113,8 @@ hidden:
   langcode: true
   path: true
   promote: true
+  publish_on: true
+  publish_state: true
   uid: true
+  unpublish_on: true
+  unpublish_state: true

@@ -1,0 +1,16 @@
+/* =================
+   MENU BUTTON CONTENT BLOCK
+=================== */
+@use '../../../00-base' as *;
+
+.block.block-menu-button {
+  > a {
+    @include button;
+    text-transform: none;
+
+    .field-additional-text {
+      font-weight: $regular;
+      font-style: italic;
+    }
+  }
+}

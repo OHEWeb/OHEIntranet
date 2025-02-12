@@ -7,7 +7,9 @@ dependencies:
     - field.field.node.event.field_address
     - field.field.node.event.field_category
     - field.field.node.event.field_dates
+    - field.field.node.event.field_link
     - field.field.node.event.field_list_widget
+    - field.field.node.event.field_location
     - field.field.node.event.field_meta_description
     - field.field.node.event.field_microsite
     - field.field.node.event.field_paragraphs
@@ -19,7 +21,10 @@ dependencies:
     - content_moderation
     - field_group
     - layout_paragraphs
+    - link
     - path
+    - scheduler
+    - scheduler_content_moderation_integration
     - smart_date
     - smart_date_recur
     - text
@@ -27,7 +32,9 @@ third_party_settings:
   field_group:
     group_location:
       children:
+        - field_location
         - field_address
+        - field_link
       label: Location
       region: content
       parent_name: ''
@@ -61,14 +68,14 @@ content:
         hide_guidelines: '1'
   field_address:
     type: address_default
-    weight: 2
+    weight: 8
     region: content
     settings:
       wrapper_type: fieldset
     third_party_settings: {  }
   field_category:
     type: options_select
-    weight: 7
+    weight: 8
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -102,6 +109,20 @@ content:
           WEEKLY: WEEKLY
           MONTHLY: MONTHLY
           YEARLY: YEARLY
+  field_link:
+    type: link_default
+    weight: 9
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_location:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_meta_description:
     type: string_textarea
     weight: 2
@@ -130,19 +151,36 @@ content:
     third_party_settings: {  }
   moderation_state:
     type: moderation_state_default
-    weight: 10
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }
   path:
     type: path
-    weight: 9
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  publish_on:
+    type: datetime_timestamp_no_default
+    weight: 52
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  publish_state:
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 8
+    weight: 9
     region: content
     settings:
       display_label: true
@@ -154,6 +192,18 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  unpublish_on:
+    type: datetime_timestamp_no_default
+    weight: 54
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  unpublish_state:
+    type: scheduler_moderation
+    weight: 55
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   created: true

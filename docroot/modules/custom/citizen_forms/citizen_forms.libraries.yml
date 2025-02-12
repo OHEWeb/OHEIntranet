@@ -1,0 +1,18 @@
+citizen_forms:
+  version: 1.x
+  js:
+    js/citizen_forms.js: {}
+  css:
+    theme:
+      css/forms.css: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+citizen_forms_student_refund:
+  css:
+    theme:
+      css/citizen_forms_student_refund.css: {}
+  dependencies:
+    - core/drupal
+

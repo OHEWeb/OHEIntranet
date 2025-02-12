@@ -23,12 +23,21 @@ targetEntityType: paragraph
 bundle: section_leadin
 mode: preview
 content:
+  field_image:
+    type: entity_reference_entity_view
+    label: inline
+    settings:
+      view_mode: paragraph_preview
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
   field_leadin_type:
     type: list_default
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   field_widget_title:
     type: string
@@ -36,10 +45,12 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
 hidden:
-  field_image: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_leadin_portals: true
   field_leadin_quick_actions: true
   field_text_plain: true

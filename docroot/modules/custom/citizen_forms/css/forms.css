@@ -1,0 +1,26 @@
+.form-actions {
+  display: flex !important; /* Use flex layout */
+  /*flex-direction: column !important; !* Stack buttons vertically *!*/
+  align-items: flex-start !important; /* Align buttons to the left */
+  gap: 10px; /* Add equal vertical spacing between rows */
+  justify-content: flex-start !important;
+  margin-bottom: 20px;
+}
+
+.form-actions .form-submit#edit-actions-submit {
+  order: 1; /* Save button at the top-left */
+}
+
+.form-actions .form-submit#edit-actions-save-and-print {
+  order: 2; /* Save and Print (PDF) button next to Save */
+}
+
+.error {
+  border-color: red;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}

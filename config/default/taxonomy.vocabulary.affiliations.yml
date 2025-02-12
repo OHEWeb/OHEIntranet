@@ -1,9 +1,0 @@
-uuid: 19eafe30-53a9-42e0-9f9b-1a12c3eaf678
-langcode: en
-status: true
-dependencies: {  }
-name: Affiliations
-vid: affiliations
-description: 'Used for bio affiliation (like MN20).'
-weight: 0
-new_revision: false

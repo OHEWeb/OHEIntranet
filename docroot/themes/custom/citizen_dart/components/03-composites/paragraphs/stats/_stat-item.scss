@@ -1,0 +1,13 @@
+/* ================
+  STATS WIDGET
+======================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--stat-item {
+}
+
+.paragraph--type--stat-item .field-number {
+  font-size: $h1Lg;
+  font-weight: $heavy;
+}

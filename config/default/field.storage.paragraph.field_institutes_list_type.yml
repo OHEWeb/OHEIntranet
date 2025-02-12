@@ -1,4 +1,4 @@
-uuid: 2ad8fed4-e6aa-4d06-bfe7-84280ee69fe9
+uuid: 013d17aa-9a44-48cc-b9cf-f0c6e43ec693
 langcode: en
 status: true
 dependencies:
@@ -12,22 +12,22 @@ type: list_string
 settings:
   allowed_values:
     -
-      value: institutes_search
+      value: college_search
       label: 'College Search'
     -
-      value: licensed_institutions
-      label: 'Licensed/Registered Institutions'
+      value: licensed
+      label: Licensed/Registered
     -
-      value: campus_directory
+      value: title_iv
       label: 'Title IV Schools'
     -
-      value: scholarships_offered
+      value: child_care
       label: 'Childcare Grant Schools'
     -
-      value: potentially_registered_colleges
+      value: sara
       label: SARA
     -
-      value: approved_degrees
+      value: self
       label: SELF
     -
       value: closed

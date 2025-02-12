@@ -17,12 +17,12 @@
 {% extends 'block.html.twig' %}
 
 {% block blockContent %}
-	<a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home">
+	<a href="{{ site_link|default(path('<front>')) }}" title="{{ logo_alt|default('Home'|t) }}" rel="home">
 		{% if site_logo %}
-	  		<img class="logo" src="{{ site_logo }}" alt="{{ 'Home'|t }}" width="300" height="92" />
+	  		<img class="logo" src="{{ site_logo }}" alt="{{ logo_alt|default('Home'|t) }}" width="300" height="92" />
 		{% endif %}
-		{% if site_name %}
-			<span class="site-name">{{ site_name }}</span>
+		{% if microsite_name %}
+			<span class="site-name">{{ microsite_name }}</span>
 		{% endif %}
 	</a>
 	{% if site_slogan %}

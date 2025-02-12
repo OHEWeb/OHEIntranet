@@ -1,0 +1,13 @@
+uuid: fe0d3030-8de9-4c54-8f15-3ea317eb5ed9
+langcode: en
+status: true
+dependencies:
+  theme:
+    - citizen_dart
+  menu:
+    - p20-main
+id: p20-main__citizen_dart
+menu: p20-main
+theme: citizen_dart
+block_config: '{"animation":"none","duration":400,"delay":200,"style":"","auto-arrow":"1","always-show-submenu":"1","number-columns":null}'
+menu_config: '{"menu_link_content:cc052895-a83a-487b-8861-4e441be6071e":{"rows_content":[],"submenu_config":{"width":"","class":"","group":"0"},"item_config":{"class":"","xicon":"","caption":"","alignsub":"","group":"0","hidewcol":"0","hidesub":"0","label":""}}}'

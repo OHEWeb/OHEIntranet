@@ -8,22 +8,19 @@
         // Hide select and limit fields that are not the content type (taxonomy)
         // field. These get displayed later depending on which content type is
         // selected.
-        console.log('what');
-        hideAllBut('.field--widget-options-select:not(.field--name-field-microsite), .field--name-field-limit-list', contentTypeField, context);
+        hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context);
         const contentTypeSelect = contentTypeField.querySelector("select");
-        // Store the "machine name" of the currently selected Content type.
         let typeName = getTypeString(contentTypeSelect);
 
         // If the Content Placer has already had options set, make sure the
         // appropriate fields are shown.
-        if (typeName && contentTypeSelect.selectedIndex != "_none") {
+        if (typeName && contentTypeSelect.selectedOptions[0].value != "_none") {
+          // Store the "machine name" of the currently selected Content type.
           context.querySelectorAll('.field--name-field-' + typeName + '-list-type').forEach(taxonomyListType => {
             taxonomyListType.style.display = 'block';
             taxonomyListSelect = taxonomyListType.querySelector("select");
-            if (taxonomyListSelect.selectedIndex != "_none" && getTypeString(taxonomyListSelect) == 'custom') {
-              context.querySelectorAll('.field--name-field-' + typeName + '-category, .field--name-field-limit-list').forEach(element => {
-                element.style.display = 'block';
-              });
+            if (taxonomyListSelect.selectedOptions[0].value == 'custom') {
+              hideShowAdditionalField(context, typeName, true);
             }
           });
         }
@@ -33,10 +30,10 @@
         contentTypeField.addEventListener("change", event => {
           // Re-hide any fields that may have been unhidden since the last
           // change.
-          hideAllBut('.field--widget-options-select:not(.field--name-field-microsite), .field--name-field-limit-list, .field--name-field-microsite', contentTypeField, context, true);
+          hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context, true);
 
           typeName = getTypeString(event.target);
-          if (typeName) {
+          if (typeName && context.querySelector('.field--name-field-' + typeName + '-list-type')) {
             context.querySelector('.field--name-field-' + typeName + '-list-type').style.display = 'block';
           }
         });
@@ -49,17 +46,39 @@
             if (typeName) {
               // If the list type is custom, show the matching category field.
               if (getTypeString(event.target) == 'custom') {
-                context.querySelectorAll('.field--name-field-' + typeName + '-category, .field--name-field-limit-list').forEach(element => {
-                  element.style.display = 'block';
-                });
+                hideShowAdditionalField(context, typeName, true);
               }
               else {
-                context.querySelectorAll('.field--name-field-' + typeName + '-category, .field--name-field-limit-list').forEach(element => {
-                  element.style.display = 'none';
-                });
+                hideShowAdditionalField(context, typeName);
               }
             }
           });
+        });
+      });
+      once('isLeadinSection', '.field--name-field-leadin-type', context).forEach(leadinTypeField => {
+        // Hide paragraphs fields depending on which type of Leadin Type is
+        // selected.
+        const leadinTypeSelect = leadinTypeField.querySelector("select");
+        let typeName = getTypeString(leadinTypeSelect, true);
+        hideAllBut('.field--widget-paragraphs', leadinTypeField, context);
+
+        // If the Leadin Section has already had a type set, make sure the
+        // appropriate fields are shown.
+        if (typeName && leadinTypeSelect.selectedIndex != "_none") {
+          context.querySelectorAll('.field--name-field-leadin-' + typeName).forEach(paragraphsType => {
+            paragraphsType.style.display = 'block';
+          });
+        }
+        // Watch the field to show/hide Paragraphs fields based on selection.
+        leadinTypeField.addEventListener("change", event => {
+          typeName = getTypeString(event.target, true);
+          // Re-hide any fields that may have been unhidden since the last
+          // change.
+          hideAllBut('.field--widget-paragraphs', leadinTypeField, context, true);
+
+          if (typeName && leadinTypeSelect.selectedIndex != "_none") {
+            context.querySelector('.field--name-field-leadin-' + typeName).style.display = 'block';
+          }
         });
       });
     }
@@ -83,14 +102,33 @@
   /**
    * Generates a machine name based on the selected option in a select element.
    * @param {HTMLSelectElement} selectTarget
+   * @param {boolean} byKey
    * @returns {string}
    */
-  function getTypeString(selectTarget) {
+  function getTypeString(selectTarget, byKey = false) {
     let returnString = null;
-    if (selectTarget?.options && selectTarget.options[selectTarget.selectedIndex]) {
-      returnString = selectTarget.options[selectTarget.selectedIndex].text.toLowerCase().replace(/_/g, '-');
+    if (selectTarget?.selectedOptions && selectTarget.selectedOptions[0]) {
+      const option = byKey ? selectTarget.selectedOptions[0].value : selectTarget.selectedOptions[0].text;
+      returnString = option.toLowerCase().replace(/_|\//g, '-');
     }
     return returnString;
+  }
+
+  /**
+   * Hides or shows Category and Affiliation links for Views displays.
+   * @param {HTMLSelectElement} context
+   * @param {string} typeName
+   * @param {boolean} show
+   */
+  function hideShowAdditionalField(context, typeName, show = false) {
+    fields = [
+      '.field--name-field-' + typeName + '-category',
+      '.field--name-field-microsite',
+      '.field--name-field-limit-list',
+    ].join(', ');
+    context.querySelectorAll(fields).forEach(element => {
+      element.style.display = show ? 'block' : 'none';
+    });
   }
 
   /**

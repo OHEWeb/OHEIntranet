@@ -9,23 +9,40 @@
  * Implements hook_preprocess_node().
  */
 function citizen_dart_preprocess_node(&$variables) {
+  $node = $variables['node'];
+  $node_type = $node->getType();
+
   if (isset($variables['elements']['#date_delta'])) {
     // Pass on stored date delta from views_view_unformatted.
     $variables['content']['field_dates']['#date_delta'] = $variables['elements']['#date_delta'];
   }
 
   switch ($variables['view_mode']) {
+
+    case 'full':
+      if ($node_type === 'landing_page') {
+        if ($node->get('field_image')->first()) {
+          $variables['attributes']['class'][] = 'has-image';
+        }
+      }
+
+      break;
+
     case 'teaser':
-      if ($variables['node']->getType() === 'event' && $variables['content']['field_dates']) {
+      if ($node_type === 'event' && $variables['content']['field_dates']) {
         // Pull the time out of the first Event date to display on the teaser.
         // If we later decide to display all times/dates, we need to loop
         // through $dates->get($i) and do the same, with a day attached.
         $time_format = 'g:i a';
         $dates = $variables['content']['field_dates']['#items'];
         $variables['date_times'] = [];
-        if ($dates->count() >= 1) {
-          $date = $dates->get(0);
-          if ($start_time = $date->__get('value') && $end_time = $date->__get('end_value')) {
+        if ($dates->count() >= 1 && $date = $dates->get($variables['content']['field_dates']['#date_delta'])) {
+          // Duration of 1439 means the event goes from 12:00am to 11:59pm, so
+          // it's an all-day event.
+          if ($date->__get("duration") == 1439) {
+            $variables['date_times'][] = t("All Day");
+          }
+          elseif (($start_time = $date->__get('value')) && ($end_time = $date->__get('end_value'))) {
             $variables['date_times'][] = date($time_format, $start_time) . " - " . date($time_format, $end_time);
           }
         }

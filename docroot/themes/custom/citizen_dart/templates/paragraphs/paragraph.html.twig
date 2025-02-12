@@ -37,20 +37,25 @@
  */
 #}
 
-<div{{ attributes|without('class') }} class="paragraph paragraph--type--{{ paragraph.bundle|clean_class  }}{% if id %} paragraphs-item-{{ paragraph.id.value }}{% endif %}">
-	{% block widget %}
-		{% block widgetTitle %}
-			{% if content.field_widget_title.0 %}
-				<div class="widget-title">{{- content.field_widget_title.0['#context'].value -}}</div>
-			{% endif %}
-		{% endblock %}
-		{% block widgetInner %}
-			<div class="widget-wrapper">
-				{% block widgetContent %}
-					{{- content|without('field_widget_title') -}}
-				{% endblock %}
-			</div>
-		{% endblock %}
-	{% endblock %}
-</div>
+{% set class = class|default([])|merge([
+  'paragraph',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  id ? 'paragraphs-item-' ~ paragraph.id.value : '',
+])|join(' ')|trim %}
 
+<div{{ attributes|without('class') }} class="{{ class }}">
+  {% block widget %}
+    {% block widgetTitle %}
+      {% if content.field_widget_title.0 %}
+        <div class="widget-title">{{- content.field_widget_title.0['#context'].value -}}</div>
+      {% endif %}
+    {% endblock %}
+    {% block widgetInner %}
+      <div class="widget-wrapper">
+        {% block widgetContent %}
+          {{- content|without('field_widget_title') -}}
+        {% endblock %}
+      </div>
+    {% endblock %}
+  {% endblock %}
+</div>

@@ -1,0 +1,13 @@
+uuid: fa09ae32-badf-461a-831c-dbcf575abfbe
+langcode: en
+status: true
+dependencies:
+  theme:
+    - citizen_dart
+  menu:
+    - self-main
+id: self-main__citizen_dart
+menu: self-main
+theme: citizen_dart
+block_config: '{"animation":"none","duration":400,"delay":200,"style":"","auto-arrow":"1","always-show-submenu":"1","number-columns":null}'
+menu_config: '{"menu_link_content:c71542d5-f70e-4be2-9ba8-83cf608ac404":{"rows_content":[],"submenu_config":{"width":"","class":"","group":"0"},"item_config":{"class":"","xicon":"","caption":"","alignsub":"","group":"0","hidewcol":"0","hidesub":"0","label":""}}}'

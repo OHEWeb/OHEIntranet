@@ -35,6 +35,10 @@
   .main-page-content {
     padding: 0;
   }
+
+  .gin--vertical-toolbar & {
+    overflow-x: unset;
+  }
 }
 
 .container-inline div {
@@ -75,5 +79,14 @@
     width: 100%;
     background: $siteBack;
     padding: .5rem 3rem;
+  }
+}
+
+/* ALIGN MODULE
+------------ */
+.align-left,
+.align-right {
+  @include onlyMobile {
+    float: none;
   }
 }

@@ -33,8 +33,13 @@
   ------------------------------------ */
   Drupal.behaviors.searchHighlight = {
     attach: function (context, settings) {
-      once('highlight', '#views-exposed-form-site-search-site-search-block', context).forEach(searchBlock => {
-        const searchInput = document.getElementById('edit-site-search-api-fulltext');
+      once('highlight', '#views-exposed-form-site-search-site-search-block', context).forEach(() => {
+        let searchInput = document.getElementById('edit-keywords');
+        if (!searchInput) {
+          // Sometimes Drupal decides the keywords field is the second one on
+          // the page.
+          searchInput = document.getElementById('edit-keywords--2');
+        }
 
         if (searchInput && searchInput.value) {
           const searchString = searchInput.value.split(' ');
@@ -48,7 +53,7 @@
             element.innerHTML = element.textContent.replace(regex, replacement);
           }
 
-          const bodyElements = document.querySelectorAll('.views-field-field-meta-description');
+          const bodyElements = document.querySelectorAll('.block-site-search .field-meta-description');
 
           if (bodyElements.length > 0) {
             bodyElements.forEach(function (element) {

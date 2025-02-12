@@ -48,7 +48,7 @@ function citizen_dart_theme_suggestions_page_alter(array &$suggestions, array $v
     if ((!$node instanceof NodeInterface) && (isset($vid))) {
       $node = \Drupal::entityTypeManager()->getStorage('node')->loadRevision($vid);
     }
-    $suggestions[] = 'page__' . $node->getTYpe();
+    $suggestions[] = 'page__' . $node->getType();
   }
   if (\Drupal::routeMatch()->getRouteName() == 'entity.taxonomy_term.canonical' && $tid = \Drupal::routeMatch()->getRawParameter('taxonomy_term')) {
     $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);

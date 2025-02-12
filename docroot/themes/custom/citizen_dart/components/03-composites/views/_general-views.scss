@@ -5,16 +5,11 @@
 @use '../../00-base' as *;
 
 #views-form-wrapper {
-  @include safeFlex(row, wrap, start, center);
-  @include bleed(padding, 20px);
+  @include safeFlex(row, wrap, start, justify);
+  gap: 1rem;
 
   .form-item {
     width: 100%;
-
-    @include smallTab {
-      width: 50%;
-      max-width: 300px;
-    }
 
     label {
       @include formLabel;
@@ -40,11 +35,12 @@
 
     input.form-submit.button {
       @include submitButton;
-      margin: 0 10px;
 
-      &[data-drupal-selector='edit-reset'] {
-        @include warningButton;
-        margin: 0 10px;
+      &.views-reset {
+        @include outlineButton;
+        & {
+          padding: $submitPadding;
+        }
       }
     }
   }
@@ -55,7 +51,7 @@
 }
 
 .view-content {
-  @include safeFlex(row, wrap, start, start);
+  @include safeFlex(column, wrap, start, start);
 
   & > * {
     width: 100%;

@@ -123,6 +123,49 @@
 	}//end layout region content
 }//end layout-twocol-quad-split
 
+/* CUSTOM TWO COLUMN STAGGERED LAYOUT
+------------------------------------ */
+.layout--twocol-staggered {
+	@include auto;
+	@include clearFix;
+  gap: 15px;
+	max-width: $contentStop;
+	width: 100%;
+
+  @include desk {
+    @include safeFlex(row, wrap, start, start);
+  }
+
+  h4 {
+    width: 100%;
+  }
+
+  .layout--twocol-staggered-left-col {
+    @include safeFlexSize(3, 1, 72%);
+    gap: 15px;
+
+    @include desk {
+      @include safeFlex(row, wrap, start, start);
+    }
+  }
+  .layout--twocol-staggered-right-col {
+    @include safeFlexSize(1, 1, 22%);
+  }
+
+  .layout--staggered-full-region {
+    @include safeFlexSize(2, 1, 100%);
+  }
+  .layout--staggered-half-region {
+    @include safeFlexSize(1, 1, 48%);
+  }
+  .layout--staggered-quarter-region {
+    @include safeFlexSize(1, 1, 22%);
+  }
+  .layout--staggered-threequarter-region {
+    @include safeFlexSize(3, 1, 72%);
+  }
+}
+
 /* TWO COLUMN SIDEBAR RIGHT */
 .layout--twocol-sideright{
 	width: 100%;

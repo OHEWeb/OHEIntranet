@@ -4,7 +4,7 @@
     attach: function (context) {
       once('section-menu', '.section-menu', context).forEach(sectionMenu => {
         const sectionMenuWrapper = sectionMenu.querySelector('.section-menu-wrapper');
-        const menuNavigation = sectionMenu.querySelector(".menu-main-navigation");
+        const menuNavigation = sectionMenu.querySelector("ul");
 
         sectionMenu.querySelector('.section-menu-toggle').addEventListener('click', event => {
           event.preventDefault();

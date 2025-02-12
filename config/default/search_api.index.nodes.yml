@@ -4,12 +4,36 @@ status: true
 dependencies:
   config:
     - field.storage.node.body
+    - field.storage.node.field_address
+    - field.storage.node.field_area_study
+    - field.storage.node.field_audience
+    - field.storage.node.field_award_levels
+    - field.storage.node.field_campus
+    - field.storage.node.field_evening_weekend
     - field.storage.node.field_exclude_search
+    - field.storage.node.field_geographic_setting
+    - field.storage.node.field_gs_type
+    - field.storage.node.field_has_online_courses
     - field.storage.node.field_meta_description
+    - field.storage.node.field_microsite
+    - field.storage.node.field_online_only
+    - field.storage.node.field_paragraphs
+    - field.storage.node.field_primary_attachment
+    - field.storage.node.field_program
+    - field.storage.node.field_related_attachments
+    - field.storage.node.field_report_type
+    - field.storage.node.field_size
+    - field.storage.node.field_topic
+    - field.storage.paragraph.field_accordion_header
+    - field.storage.paragraph.field_accordion_items
+    - field.storage.paragraph.field_long_text
+    - field.storage.paragraph.field_widget_title
     - search_api.server.local
   module:
+    - media
     - node
-    - search_api
+    - paragraphs
+    - taxonomy
 _core:
   default_config_hash: t2DsQd4U0dH3PyvGMWVR6HHEBwqdBqnnnMyMMGpL9EE
 id: nodes
@@ -17,6 +41,68 @@ name: Content
 description: 'Search settings for nodes, paragraphs, terms.'
 read_only: false
 field_settings:
+  accordion_header:
+    label: 'Accordion Header'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_accordion_items:entity:field_accordion_header'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_accordion_header
+        - field.storage.paragraph.field_accordion_items
+      module:
+        - paragraphs
+  accordion_long_text:
+    label: 'Accordion Text'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_accordion_items:entity:field_long_text'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_accordion_items
+        - field.storage.paragraph.field_long_text
+      module:
+        - paragraphs
+  address:
+    label: Address
+    datasource_id: 'entity:node'
+    property_path: field_address
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_address
+  area_study:
+    label: 'Areas of Study'
+    datasource_id: 'entity:node'
+    property_path: 'field_area_study:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_area_study
+      module:
+        - taxonomy
+  audience_name:
+    label: 'Audience Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_audience:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_audience
+      module:
+        - taxonomy
+  award_level_name:
+    label: 'Award Levels Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_award_levels:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_award_levels
+      module:
+        - taxonomy
   body:
     label: Body
     datasource_id: 'entity:node'
@@ -25,7 +111,15 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.body
-  field_exclude_search:
+  campus:
+    label: Campus
+    datasource_id: 'entity:node'
+    property_path: field_campus
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_campus
+  exclude_search:
     label: 'Exclude from Site Search'
     datasource_id: 'entity:node'
     property_path: field_exclude_search
@@ -33,7 +127,58 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_exclude_search
-  field_meta_description:
+  field_audience:
+    label: Audience
+    datasource_id: 'entity:node'
+    property_path: field_audience
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_audience
+  field_widget_title:
+    label: 'Widget Title'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_widget_title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_widget_title
+      module:
+        - paragraphs
+  geographic_setting:
+    label: 'Geographic Setting'
+    datasource_id: 'entity:node'
+    property_path: field_geographic_setting
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_geographic_setting
+  gs_type:
+    label: Type
+    datasource_id: 'entity:node'
+    property_path: field_gs_type
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_gs_type
+  has_evening_weekend:
+    label: 'Offers evening & weekend courses'
+    datasource_id: 'entity:node'
+    property_path: field_evening_weekend
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_evening_weekend
+  has_online_courses:
+    label: 'Offers online courses'
+    datasource_id: 'entity:node'
+    property_path: field_has_online_courses
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_has_online_courses
+  meta_description:
     label: 'Meta Description'
     datasource_id: 'entity:node'
     property_path: field_meta_description
@@ -42,6 +187,83 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_meta_description
+  microsite_name:
+    label: 'Microsite Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_microsite:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_microsite
+      module:
+        - taxonomy
+  online_only:
+    label: 'Online only'
+    datasource_id: 'entity:node'
+    property_path: field_online_only
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_online_only
+  paragraph_long_text:
+    label: 'Paragraph Text'
+    datasource_id: 'entity:node'
+    property_path: 'field_paragraphs:entity:field_long_text'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_paragraphs
+        - field.storage.paragraph.field_long_text
+      module:
+        - paragraphs
+  primary_attachment:
+    label: 'Primary Attachment Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_primary_attachment:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_primary_attachment
+      module:
+        - media
+  program:
+    label: 'Program Title'
+    datasource_id: 'entity:node'
+    property_path: 'field_program:entity:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_program
+      module:
+        - node
+  related_attachments_name:
+    label: 'Related Attachments Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_related_attachments:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_related_attachments
+      module:
+        - media
+  report_type_name:
+    label: 'Report Type Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_report_type:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_report_type
+      module:
+        - taxonomy
+  size:
+    label: 'Student Body Size'
+    datasource_id: 'entity:node'
+    property_path: field_size
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_size
   title:
     label: Title
     datasource_id: 'entity:node'
@@ -51,11 +273,38 @@ field_settings:
     dependencies:
       module:
         - node
+  topic:
+    label: Topic
+    datasource_id: 'entity:node'
+    property_path: field_topic
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_topic
+  topic_name:
+    label: 'Topic Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_topic:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_topic
+      module:
+        - taxonomy
+  type:
+    label: 'Content type'
+    datasource_id: 'entity:node'
+    property_path: type
+    type: text
+    dependencies:
+      module:
+        - node
 datasource_settings:
   'entity:node':
     bundles:
       default: true
       selected:
+        - alert
         - bios
         - event
         - news
@@ -75,7 +324,9 @@ processor_settings:
       preprocess_query: -47
     all_fields: false
     fields:
+      - accordion_long_text
       - body
+      - paragraph_long_text
     title: true
     alt: true
     tags:
@@ -93,9 +344,30 @@ processor_settings:
       preprocess_query: -43
     all_fields: true
     fields:
+      - accordion_header
+      - accordion_long_text
+      - address
+      - area_study
+      - audience_name
+      - award_level_name
       - body
-      - field_meta_description
+      - campus
+      - field_audience
+      - field_widget_title
+      - geographic_setting
+      - gs_type
+      - meta_description
+      - microsite_name
+      - paragraph_long_text
+      - primary_attachment
+      - program
+      - related_attachments_name
+      - report_type_name
+      - size
       - title
+      - topic
+      - topic_name
+      - type
     ignorable: "['¿¡!?,.:;]"
     ignorable_classes:
       - Pc
@@ -111,9 +383,30 @@ processor_settings:
       preprocess_query: -48
     all_fields: true
     fields:
+      - accordion_header
+      - accordion_long_text
+      - address
+      - area_study
+      - audience_name
+      - award_level_name
       - body
-      - field_meta_description
+      - campus
+      - field_audience
+      - field_widget_title
+      - geographic_setting
+      - gs_type
+      - meta_description
+      - microsite_name
+      - paragraph_long_text
+      - primary_attachment
+      - program
+      - related_attachments_name
+      - report_type_name
+      - size
       - title
+      - topic
+      - topic_name
+      - type
   language_with_fallback: {  }
   rendered_item: {  }
   stemmer:
@@ -122,9 +415,28 @@ processor_settings:
       preprocess_query: -46
     all_fields: true
     fields:
+      - accordion_header
+      - accordion_long_text
+      - address
+      - area_study
+      - audience_name
+      - award_level_name
       - body
-      - field_meta_description
+      - campus
+      - field_widget_title
+      - geographic_setting
+      - gs_type
+      - meta_description
+      - microsite_name
+      - paragraph_long_text
+      - primary_attachment
+      - program
+      - related_attachments_name
+      - report_type_name
+      - size
       - title
+      - topic_name
+      - type
     exceptions:
       mexican: mexic
       texan: texa
@@ -134,9 +446,28 @@ processor_settings:
       preprocess_query: -49
     all_fields: true
     fields:
+      - accordion_header
+      - accordion_long_text
+      - address
+      - area_study
+      - audience_name
+      - award_level_name
       - body
-      - field_meta_description
+      - campus
+      - field_widget_title
+      - geographic_setting
+      - gs_type
+      - meta_description
+      - microsite_name
+      - paragraph_long_text
+      - primary_attachment
+      - program
+      - related_attachments_name
+      - report_type_name
+      - size
       - title
+      - topic_name
+      - type
     spaces: ''
     ignored: ._-
     overlap_cjk: 1
@@ -147,9 +478,30 @@ processor_settings:
       preprocess_query: -50
     all_fields: true
     fields:
+      - accordion_header
+      - accordion_long_text
+      - address
+      - area_study
+      - audience_name
+      - award_level_name
       - body
-      - field_meta_description
+      - campus
+      - field_audience
+      - field_widget_title
+      - geographic_setting
+      - gs_type
+      - meta_description
+      - microsite_name
+      - paragraph_long_text
+      - primary_attachment
+      - program
+      - related_attachments_name
+      - report_type_name
+      - size
       - title
+      - topic
+      - topic_name
+      - type
   type_boost:
     weights:
       preprocess_index: -45
@@ -164,6 +516,7 @@ tracker_settings:
     indexing_order: fifo
 options:
   cron_limit: 50
+  delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
 server: local

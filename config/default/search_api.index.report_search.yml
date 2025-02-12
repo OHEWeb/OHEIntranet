@@ -3,15 +3,103 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.node.body
+    - field.storage.node.field_meta_description
+    - field.storage.node.field_primary_attachment
+    - field.storage.node.field_program
+    - field.storage.node.field_related_attachments
+    - field.storage.node.field_report_type
+    - field.storage.node.field_topic
     - search_api.server.local
   module:
+    - media
     - node
-    - search_api
+    - taxonomy
 id: report_search
 name: 'Report Search'
 description: 'Search settings for reports.'
 read_only: false
 field_settings:
+  attachment_2_title:
+    label: 'Related Attachments » Media » Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_related_attachments:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_related_attachments
+      module:
+        - media
+  attachment_title:
+    label: 'Primary Attachment » Media » Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_primary_attachment:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_primary_attachment
+      module:
+        - media
+  body:
+    label: Body
+    datasource_id: 'entity:node'
+    property_path: body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.body
+  field_meta_description:
+    label: 'Meta Description'
+    datasource_id: 'entity:node'
+    property_path: field_meta_description
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_meta_description
+  field_program:
+    label: Program
+    datasource_id: 'entity:node'
+    property_path: field_program
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_program
+  field_report_type:
+    label: 'Report Type'
+    datasource_id: 'entity:node'
+    property_path: field_report_type
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_report_type
+  field_topic:
+    label: Topic
+    datasource_id: 'entity:node'
+    property_path: field_topic
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_topic
+  program_name:
+    label: 'Program » Content » Title'
+    datasource_id: 'entity:node'
+    property_path: 'field_program:entity:title'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_program
+      module:
+        - node
+  report_type_name:
+    label: 'Report Type » Taxonomy term » Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_report_type:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_report_type
+      module:
+        - taxonomy
   title:
     label: Title
     datasource_id: 'entity:node'
@@ -21,11 +109,22 @@ field_settings:
     dependencies:
       module:
         - node
+  topic_name:
+    label: 'Topic » Taxonomy term » Name'
+    datasource_id: 'entity:node'
+    property_path: 'field_topic:entity:name'
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_topic
+      module:
+        - taxonomy
 datasource_settings:
   'entity:node':
     bundles:
       default: false
-      selected: {  }
+      selected:
+        - report
     languages:
       default: true
       selected: {  }
@@ -41,7 +140,14 @@ processor_settings:
       preprocess_query: -15
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
+      - body
+      - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     title: true
     alt: true
     tags:
@@ -58,7 +164,14 @@ processor_settings:
       preprocess_query: -10
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
+      - body
+      - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     ignorable: "['¿¡!?,.:;]"
     ignorable_classes:
       - Pc
@@ -74,7 +187,14 @@ processor_settings:
       preprocess_query: -20
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
+      - body
+      - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
   language_with_fallback: {  }
   rendered_item: {  }
   stemmer:
@@ -83,7 +203,14 @@ processor_settings:
       preprocess_query: 0
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
+      - body
+      - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     exceptions:
       mexican: mexic
       texan: texa
@@ -93,7 +220,14 @@ processor_settings:
       preprocess_query: -2
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
+      - body
+      - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     stopwords:
       - a
       - an
@@ -136,7 +270,14 @@ processor_settings:
       preprocess_query: -6
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
+      - body
+      - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
     spaces: ''
     ignored: ._-
     overlap_cjk: 1
@@ -147,12 +288,20 @@ processor_settings:
       preprocess_query: -20
     all_fields: true
     fields:
+      - attachment_2_title
+      - attachment_title
+      - body
+      - field_meta_description
+      - program_name
+      - report_type_name
       - title
+      - topic_name
 tracker_settings:
   default:
     indexing_order: lifo
 options:
   cron_limit: 50
+  delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
 server: local

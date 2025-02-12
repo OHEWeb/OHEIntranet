@@ -1,0 +1,27 @@
+/* ================
+  STATS WIDGET
+======================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--stats {
+}
+
+.paragraph--type--stats .field-stats {
+  margin-bottom: $spaceMd;
+  @include desk {
+    @include safeFlex(row, nowrap, center, start);
+    > div {
+      @include safeFlexSize(1, 1, 33%);
+    }
+  }
+}
+
+.paragraph--type--stats .field-text-plain {
+  margin-bottom: $spaceMd;
+  text-align: center;
+}
+
+.paragraph--type--stats .field-button {
+  text-align: center;
+}

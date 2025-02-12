@@ -1,0 +1,23 @@
+/* ===============
+   FEATURED CONTENT WIDGET
+==================== */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--featured-content {
+  @include clearFix;
+
+  &.featured-content--with-image .widget-wrapper {
+    @include safeFlex(row, no-wrap, center, start);
+    gap: $spaceSm;
+
+    @include onlyMobile {
+      display: block;
+    }
+  }
+  &.featured-content--image-right {
+    .featured-content-image {
+      @include safeFlexOrder(2)
+    }
+  }
+}
