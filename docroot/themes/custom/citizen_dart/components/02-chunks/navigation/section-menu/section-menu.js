@@ -67,7 +67,7 @@
           });
           // Find any active links and set their parents to be expanded and
           // active.
-          context.querySelectorAll('.menu-item--active-trail').forEach(activeItem => {
+          sectionMenuWrapper.querySelectorAll('.menu-item--active-trail').forEach(activeItem => {
             if (activeItem) {
               const childList = activeItem.querySelector(":scope > ul");
               if (childList) {
