@@ -23,20 +23,9 @@
       }
 
       a {
+        @include hoverline;
         display: block;
-
-        .footer-v1 & {
-          text-decoration: underline;
-        }
-
-        &:hover,
-        &:focus {
-          @include transAll(.3s);
-
-          .footer-v1 & {
-            text-decoration: none;
-          }
-        }
+        line-height: 2.75;
       }
     }
   }
