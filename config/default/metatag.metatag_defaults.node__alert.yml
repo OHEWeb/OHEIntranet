@@ -5,4 +5,5 @@ dependencies: {  }
 id: node__alert
 label: 'Content: Alert'
 tags:
+  generator: 'Drupal 10 (http://drupal.org)'
   robots: 'noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate'
