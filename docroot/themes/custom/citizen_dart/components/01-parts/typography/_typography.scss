@@ -111,7 +111,7 @@ p {
   }
 }
 
-a:not(.button, .ec-button, .ec-button-alt) {
+a {
   color: $link;
   font-weight: $heavy;
   text-decoration: underline;
@@ -123,9 +123,10 @@ a:not(.button, .ec-button, .ec-button-alt) {
 
     .text-with-summary &,
     .text-long & {
-      @include gradientLightBlue;
-      @include transAll(.3s);
-
+      &:not(.button, .ec-button, .ec-button-alt) {
+        @include gradientLightBlue;
+        @include transAll(.3s);
+      }
     }
   }
   .text-with-summary &,

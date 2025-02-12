@@ -46,6 +46,11 @@
 .site-footer {
   background: $footerBack;
   color: $footerText;
+  padding: 4rem 3rem 3rem;
+
+  @include desk {
+    padding: 8rem 5rem;
+  }
 
   a {
     color: $footerLink;
@@ -59,15 +64,17 @@
   }
 
   .footer-inner {
-    min-height: 204px;
-    padding: 32px $siteMarginMobile;
-    max-width: $contentStop + 40px;
     @include auto;
+    max-width: $contentStop + 40px;
+    min-height: 204px;
     position: relative;
 
     @include tab {
-      padding: 20px $siteMarginMobile;
+      background-size: 300px 33px;
       min-height: 0;
+    }
+    @include contentStop {
+      padding: 0 $siteMarginMobile;
     }
 
     & > div {
@@ -97,13 +104,18 @@
         }
       }
 
-      // About block.
-      .block-6 {
+      .block-address {
+        background: url('../logo-footer.svg') no-repeat scroll left top / 235px 25px transparent;
+        padding-top: 6rem;
         width: 100%;
 
         @include tab {
           grid-column: 1 / 2;
           grid-row: 1 / 3;
+        }
+        @include desk {
+          background-size: 300px 33px;
+          padding-top: 8.5rem;
         }
       }
 
