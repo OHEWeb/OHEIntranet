@@ -12,7 +12,6 @@
     max-width: $contentStop;
     @include auto;
     @include safeFlex(row, wrap, justify, center);
-    position: relative;
   }
 }
 

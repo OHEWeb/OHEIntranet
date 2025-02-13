@@ -19,6 +19,7 @@
   /* desktop */
   //top level bar and level one items
   .tbm-nav.level-0 {
+    gap: $spaceXs;
     justify-content: flex-end;
     .tbm-item.level-1 {
       border-right: 0;
@@ -43,10 +44,13 @@
         }
       }
       &.open {
-        .tbm-link.level-1:after {
-          bottom: 2px;
-          left: 5px;
-          rotate: 180deg;
+        .tbm-link.level-1 {
+          border-bottom-color: $buttonOutline;
+          &:after {
+            bottom: 2px;
+            left: 5px;
+            rotate: 180deg;
+          }
         }
       }
       .tbm-submenu-toggle {
@@ -54,25 +58,26 @@
         // and still have all of the usual TBMM functionality.
         display: none;
       }
-      > .tbm-submenu{
-        left: 0;
-        width: 100vw !important;
-        padding: 40px;
+      > .tbm-submenu {
         border: 0;
-        border-top: 1px solid black;
+        border-top: 1px solid $borderRule;
+        box-shadow: none;
+        left: 0;
+        padding: 40px;
+        top: auto;
+        width: 99vw !important;
         z-index: 15;
-        @include desk{
-          padding: 0 0 3rem 0;
-          border-top: 0;
+        @include desk {
           color: black;
+          padding: 0 0 3rem 0;
         }
-        .tbm-row{
+        .tbm-row {
           max-width: $contentStop;
           @include auto;
           .span2,.span3,.span4,.span5,.span6,.span7,.span8,.span9,.span10{
             padding-left: $spaceXxs;
             padding-right: $spaceXxs;
-            &:not(:last-of-type){
+            &:not(:last-of-type) {
               border-right: 2px solid black;
             }
           }
