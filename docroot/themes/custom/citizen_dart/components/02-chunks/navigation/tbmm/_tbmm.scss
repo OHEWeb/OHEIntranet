@@ -3,7 +3,7 @@
 ================ */
 @use '../../../00-base' as *;
 
-.tbm.tbm-main{
+.tbm.tbm-main {
   background-color: transparent;
   &:not(.tbm--mobile){
     position: static;
@@ -18,33 +18,43 @@
   }
   /* desktop */
   //top level bar and level one items
-  .tbm-nav.level-0{
+  .tbm-nav.level-0 {
     justify-content: flex-end;
-    .tbm-item.level-1{
+    .tbm-item.level-1 {
       border-right: 0;
-      .tbm-link.level-1{
-        color: black;
-        font-size: 2.5rem;
-        line-height: 1.4;
-        font-weight: $heavy;
-        text-decoration: none;
-        padding: 2.75rem 0 2.25rem 0;
-        margin: 0 1.2rem;
+      .tbm-link.level-1 {
+        @include menuTopLink;
         border-bottom: 4px solid transparent;
-        &:hover,&:focus{
-          background-color: $white;
-          border-bottom-color: black;
+        margin: 0 1.2rem;
+        padding: 3.75rem 0 3.25rem 0;
+        &:hover,
+        &:focus {
+          background-color: $siteBack;
+          border-bottom-color: $buttonOutline;
         }
         &:after{
-          content: '';
-          background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-navy.svg);
+          background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg);
           background-repeat: no-repeat;
-          width: 10px;
+          content: '';
           height: 7px;
-          margin-left: 6px;
+          left: 6px;
+          width: 10px;
+          position: relative;
         }
-      }//end top level 1 links
-      & > .tbm-submenu{
+      }
+      &.open {
+        .tbm-link.level-1:after {
+          bottom: 2px;
+          left: 5px;
+          rotate: 180deg;
+        }
+      }
+      .tbm-submenu-toggle {
+        // We have to leave the toggle button there to programmatically click
+        // and still have all of the usual TBMM functionality.
+        display: none;
+      }
+      > .tbm-submenu{
         left: 0;
         width: 100vw !important;
         padding: 40px;
