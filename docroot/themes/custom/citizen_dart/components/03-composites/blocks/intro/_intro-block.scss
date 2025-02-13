@@ -1,0 +1,67 @@
+/* =================
+   INTRO CONTENT BLOCK
+=================== */
+@use '../../../00-base' as *;
+
+.block.block-intro {
+  background-color: $blockBack;
+  overflow: hidden;
+  padding: 5rem $spaceSm;
+  position: relative;
+  &:before {
+    background-color: $blockBack;
+    content: '';
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    z-index: 2;
+  }
+  @include desk {
+    margin: 0 -5rem;
+    padding: 10rem 10rem 15rem;
+    &:before {
+      width: 50%;
+    }
+  }
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  h1,
+  .field.field-long-text {
+    color: $baseTextInvert;
+    text-align: left;
+    @include desk {
+      max-width: 48%;
+    }
+  }
+
+  h1 {
+    margin: 0 0 $spaceXs;
+    text-transform: uppercase;
+  }
+
+  .field.field-long-text {
+    margin-bottom: $spaceMd;
+  }
+
+  .field.field-image {
+    bottom: 0;
+    position: absolute;
+    right: 0;
+    width: auto;
+    z-index: 1;
+    @include desk {
+      bottom: auto;
+      top: 0;
+    }
+  }
+
+  .field.field-link a {
+    @include button;
+  }
+
+}

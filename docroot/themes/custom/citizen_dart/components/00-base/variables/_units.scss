@@ -1,5 +1,5 @@
 /* ============
-	UNIT VARIABLES
+  UNIT VARIABLES
 ======================= */
 
 $em-base: 8px;
@@ -11,7 +11,7 @@ $tab: 800px;
 $desk: 984px;
 $contentStop: 1200px;
 $largeScreen: 1600px;
-$textMax: 800px;
+$textMax: 680px;
 $onlyTab: $tab $desk - 1px;
 $onlySmall: max-width $tab - 1px;
 $onlyPhone: max-width $smallTab - 1px;
@@ -41,8 +41,8 @@ $inputBorderWidth: 1px;
 $elementSpace: $spaceLg;
 $siteBottomSpace: 12rem;
 
-$buttonPadding: 2rem 3.5rem;
-$submitPadding: 0 2rem;
+$buttonPadding: 1.875rem 3rem;
+$submitPadding: 1.875rem 2rem;
 
 $sideBar: 300px;
 $sectionGutter: 40px;

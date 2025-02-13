@@ -1,0 +1,25 @@
+uuid: 815a38a2-6bef-4565-84a7-59df6cb21a9a
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:newsletter:e11b41cc-26ce-45bd-ab7f-9456a39af0c7'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_examplenewsletterblock
+theme: citizen_dart
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:e11b41cc-26ce-45bd-ab7f-9456a39af0c7'
+settings:
+  id: 'block_content:e11b41cc-26ce-45bd-ab7f-9456a39af0c7'
+  label: 'Example Newsletter Block'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

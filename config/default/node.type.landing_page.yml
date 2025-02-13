@@ -6,8 +6,13 @@ dependencies:
     - menu_ui
 third_party_settings:
   menu_ui:
-    available_menus: {  }
-    parent: ''
+    available_menus:
+      - gr-main
+      - mgc-main
+      - main
+      - p20-main
+      - self-main
+    parent: 'main:'
 _core:
   default_config_hash: N5hiZ0hjQuWJ6-q3E9mEiuVCbwSlH2hWpUMHM51iAms
 name: 'Landing Page'

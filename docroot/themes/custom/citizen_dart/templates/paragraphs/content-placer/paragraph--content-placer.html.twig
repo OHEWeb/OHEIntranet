@@ -38,9 +38,13 @@
 #}
 
 
-{% set contentType = content.field_content_type.0['#title']|lower %}
-{% set listType = attribute(content, "field_" ~ contentType ~ "_list_type").0["#markup"] %}
+{% set contentType = content.field_content_type.0['#title']|clean_class|replace({'-' : '_'}) %}
+{% set listType = attribute(content, "field_" ~ contentType ~ "_list_type").0["#markup"]|default("all_" ~ contentType) %}
 
+{% if listType == 'college_search' %}
+  {% set contentType = 'college_search' %}
+  {% set listType = 'all_institutes' %}
+{% endif %}
 {# check for a paragraph id #}
 {% if paragraph.id.value %}
 	{# check if we need a custom list #}
@@ -58,7 +62,7 @@
   	{% if drupal_view(contentType,listType)|render|striptags|trim|length > 0 %}
   		<div class="paragraph paragraph--type--content-placer content-{{ contentType }}-{{ listType }}" data-quickedit-entity-id="paragraph/{{ paragraph.id.value }}">
 	  		{{ content.field_widget_title }}
-		  	{{ drupal_view(contentType,listType) }} 
+		  	{{ drupal_view(contentType,listType) }}
 		  	{{ content.field_link }}
 		  </div>
 	  {% endif %}
@@ -67,4 +71,3 @@
 {% else %}
 	<p><strong>Content placer widgets are not available in preview until the node is saved after they have been added.</strong></p>
 {% endif %}
-

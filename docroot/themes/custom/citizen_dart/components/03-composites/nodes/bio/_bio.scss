@@ -34,6 +34,10 @@
       float: left;
       @include edgeReset;
     }
+
+    img {
+      width: 100%;
+    }
   }
 
   .block-field.block-title {
@@ -50,6 +54,19 @@
     margin-top: -$spaceMd;
     text-align: center;
 
+    @include tab {
+      text-align: left;
+    }
+
+    &:not(:last-child) {
+      margin-bottom: $spaceMd;
+    }
+  }
+
+  .block-field-affiliations-label {
+    @extend %imageBio;
+    margin-top: -$spaceSm;
+    text-align: center;
     @include tab {
       text-align: left;
     }
@@ -89,5 +106,9 @@
 
   &.node-teaser .main-node-content {
     width: 100%;
+
+    .field-position {
+      font-weight: $heavy;
+    }
   }
 }

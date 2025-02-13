@@ -13,11 +13,13 @@ dependencies:
     - field.field.node.institution.field_college_navigator
     - field.field.node.institution.field_county
     - field.field.node.institution.field_evening_weekend
+    - field.field.node.institution.field_fice_code
     - field.field.node.institution.field_financial_aid
     - field.field.node.institution.field_geographic_setting
     - field.field.node.institution.field_has_online_courses
     - field.field.node.institution.field_housing
     - field.field.node.institution.field_image
+    - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
     - field.field.node.institution.field_licensor
@@ -59,7 +61,7 @@ third_party_settings:
       label: Classifications
       region: content
       parent_name: ''
-      weight: 4
+      weight: 5
       format_type: details
       format_settings:
         classes: ''
@@ -82,7 +84,7 @@ third_party_settings:
       label: 'General Information'
       region: content
       parent_name: ''
-      weight: 5
+      weight: 6
       format_type: details
       format_settings:
         classes: ''
@@ -102,10 +104,12 @@ third_party_settings:
         - field_sara
         - field_child_care
         - field_self_loan
+        - field_fice_code
+        - field_include_in_fa_forms
       label: 'Licenses, Codes & Offerings'
       region: content
       parent_name: ''
-      weight: 7
+      weight: 8
       format_type: details
       format_settings:
         classes: ''
@@ -121,14 +125,14 @@ mode: default
 content:
   field_address:
     type: address_default
-    weight: 8
+    weight: 14
     region: content
     settings:
       wrapper_type: fieldset
     third_party_settings: {  }
   field_apply:
     type: link_default
-    weight: 12
+    weight: 4
     region: content
     settings:
       placeholder_url: ''
@@ -136,7 +140,7 @@ content:
     third_party_settings: {  }
   field_area_study:
     type: entity_reference_autocomplete
-    weight: 7
+    weight: 16
     region: content
     settings:
       match_operator: CONTAINS
@@ -146,13 +150,13 @@ content:
     third_party_settings: {  }
   field_award_levels:
     type: options_select
-    weight: 5
+    weight: 15
     region: content
     settings: {  }
     third_party_settings: {  }
   field_campus:
     type: string_textfield
-    weight: 13
+    weight: 18
     region: content
     settings:
       size: 60
@@ -160,20 +164,20 @@ content:
     third_party_settings: {  }
   field_child_care:
     type: boolean_checkbox
-    weight: 29
+    weight: 30
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_closed_date:
     type: datetime_default
-    weight: 6
+    weight: 7
     region: content
     settings: {  }
     third_party_settings: {  }
   field_college_navigator:
     type: link_default
-    weight: 11
+    weight: 12
     region: content
     settings:
       placeholder_url: ''
@@ -181,17 +185,25 @@ content:
     third_party_settings: {  }
   field_county:
     type: number
-    weight: 18
+    weight: 22
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_evening_weekend:
     type: boolean_checkbox
-    weight: 27
+    weight: 28
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  field_fice_code:
+    type: string_textfield
+    weight: 32
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_financial_aid:
     type: paragraphs
@@ -200,33 +212,35 @@ content:
     settings:
       title: Paragraph
       title_plural: Paragraphs
-      edit_mode: open
+      edit_mode: closed
       closed_mode: summary
       autocollapse: none
       closed_mode_threshold: 0
-      add_mode: dropdown
+      add_mode: button
       form_display_mode: default
-      default_paragraph_type: ''
+      default_paragraph_type: _none
       features:
+        add_above: '0'
         collapse_edit_all: collapse_edit_all
+        convert: '0'
         duplicate: duplicate
     third_party_settings: {  }
   field_geographic_setting:
     type: options_select
-    weight: 14
+    weight: 19
     region: content
     settings: {  }
     third_party_settings: {  }
   field_has_online_courses:
     type: boolean_checkbox
-    weight: 26
+    weight: 27
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_housing:
     type: boolean_checkbox
-    weight: 16
+    weight: 21
     region: content
     settings:
       display_label: true
@@ -238,6 +252,13 @@ content:
     settings:
       media_types: {  }
     third_party_settings: {  }
+  field_include_in_fa_forms:
+    type: boolean_checkbox
+    weight: 33
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_is_title_iv:
     type: boolean_checkbox
     weight: 23
@@ -247,7 +268,7 @@ content:
     third_party_settings: {  }
   field_iseek_code:
     type: number
-    weight: 10
+    weight: 11
     region: content
     settings:
       placeholder: ''
@@ -293,34 +314,34 @@ content:
     third_party_settings: {  }
   field_online_only:
     type: boolean_checkbox
-    weight: 25
+    weight: 26
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_phone:
     type: telephone_default
-    weight: 9
+    weight: 15
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_sara:
     type: boolean_checkbox
-    weight: 28
+    weight: 29
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_scholarship:
     type: options_select
-    weight: 8
+    weight: 9
     region: content
     settings: {  }
     third_party_settings: {  }
   field_scholarship_link:
     type: link_default
-    weight: 9
+    weight: 10
     region: content
     settings:
       placeholder_url: ''
@@ -328,14 +349,14 @@ content:
     third_party_settings: {  }
   field_self_loan:
     type: boolean_checkbox
-    weight: 30
+    weight: 31
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_size:
     type: options_select
-    weight: 15
+    weight: 20
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -346,33 +367,35 @@ content:
     settings:
       title: Paragraph
       title_plural: Paragraphs
-      edit_mode: open
+      edit_mode: closed
       closed_mode: summary
       autocollapse: none
       closed_mode_threshold: 0
-      add_mode: dropdown
+      add_mode: button
       form_display_mode: default
-      default_paragraph_type: ''
+      default_paragraph_type: _none
       features:
+        add_above: '0'
         collapse_edit_all: collapse_edit_all
+        convert: '0'
         duplicate: duplicate
     third_party_settings: {  }
   field_toll_free:
     type: telephone_default
-    weight: 10
+    weight: 16
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_type:
     type: options_select
-    weight: 3
+    weight: 14
     region: content
     settings: {  }
     third_party_settings: {  }
   field_website:
     type: link_default
-    weight: 12
+    weight: 17
     region: content
     settings:
       placeholder_url: ''
@@ -410,6 +433,10 @@ hidden:
   field_list_widget: true
   langcode: true
   promote: true
+  publish_on: true
+  publish_state: true
   sticky: true
   uid: true
+  unpublish_on: true
+  unpublish_state: true
   url_redirects: true

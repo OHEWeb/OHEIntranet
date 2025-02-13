@@ -1,0 +1,25 @@
+uuid: 2d08331f-092a-41aa-ab53-897534faf56f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - tb_megamenu
+  theme:
+    - citizen_dart
+id: citizen_dart_mgcmain
+theme: citizen_dart
+region: header
+weight: 0
+provider: null
+plugin: 'tb_megamenu_menu_block:mgc-main'
+settings:
+  id: 'tb_megamenu_menu_block:mgc-main'
+  label: 'MGC Main'
+  label_display: '0'
+  provider: tb_megamenu
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/mgc\r\n/mgc/*"

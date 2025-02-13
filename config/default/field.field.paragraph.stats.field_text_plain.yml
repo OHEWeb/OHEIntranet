@@ -1,0 +1,19 @@
+uuid: 13c8c1e6-c3c5-4cf5-90b6-05e3b7a36fb9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.stats
+id: paragraph.stats.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: stats
+label: 'Additional Text'
+description: 'Add some additional context for the included statistics. One to two short sentences work best. '
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

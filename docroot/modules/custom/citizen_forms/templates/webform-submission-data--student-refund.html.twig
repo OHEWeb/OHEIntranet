@@ -1,0 +1,158 @@
+{#
+/**
+ * @file
+ * Custom theme implementation for webform submission data for the Student Return webform.
+ *
+ * Available variables:
+ * - webform_submission: The webform submission.
+ * - webform: The webform.
+ * - data: The webform submission submitted fields values.
+ */
+#}
+{%
+  set classes = [
+  'webform-submission-data',
+  'webform-submission-data--webform-student-refund',
+  view_mode ? 'webform-submission-data--view-mode-' ~ view_mode|clean_class,
+]
+%}
+<div{{ attributes.addClass(classes) }}>
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+    }
+
+    .page {
+      margin-top: 7px;
+      margin-bottom: 0;
+    }
+
+    .header-title {
+      font-size: 25px;
+      font-weight: bold;
+      color: #003865;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 45px;
+      color: #003865;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    .refund-block {
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table, th, td {
+      border: 1px solid black;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+
+    .address-title {
+      font-size: 13px;
+      margin-top: 100px;
+      text-align: left;
+      line-height: 1.0;
+    }
+
+    /* Address block styling */
+    .address-block {
+      font-size: 13px;
+      margin-top: 0;
+      text-align: left;
+      line-height: 1.0;
+      color: #003865;
+    }
+
+    footer {
+      text-align: left;
+      margin-top: 60px;
+      font-size: 16px;
+    }
+  </style>
+
+  <div class="page">
+    <h1 class="header-title">MN Office of Higher Education Refund Return Form</h1>
+    <p class="header-subtitle">for Returning Individual Student Refunds</p>
+
+    <h2>Returning Individual Student Refund(s)</h2>
+    <p class="refund-block">
+      <strong>School Name:</strong> {{ data.school_name }} ({{ data.fice_code }})<br>
+      <strong>Academic Year:</strong> {{ data.academic_year }}<br>
+      <strong>Aid Program:</strong> {{ data.aid_program }}<br>
+      <strong>Amount:</strong> ${{ data.amount }}<br>
+      <strong>Date Completed:</strong> {{ "now"|date("m/d/Y") }}
+    </p>
+
+    <h2>Submitted by:</h2>
+    <p>
+      {{ data.name }}<br>
+      {{ data.email }}<br>
+      {{ data.phone }}
+    </p>
+
+    <table>
+      <thead>
+      <tr>
+        <th>Student's Name</th>
+        <th>Student ID</th>
+        <th>Amount</th>
+        <th>Term</th>
+        <th>Reason</th>
+        <th>Enrollment Level at Disbursement</th>
+        <th>Current Enrollment Level</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% for student in data.students %}
+        <tr>
+          <td>{{ student.student_name }}</td>
+          <td>{{ student.mnaid_id_or_ssn }}</td>
+          <td>${{ student.student_amount }}</td>
+          <td>{{ student.term }}</td>
+          <td>{{ student.reason }}</td>
+          <td>{{ student.disbursement_enrollment_level }}</td>
+          <td>{{ student.current_enrollment_level }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="address-title">Return refund with form to:</div>
+    <div class="address-block">
+      Minnesota Office of Higher Education<br>
+      Administrative Services Division<br>
+      PO Box 64449<br>
+      St. Paul, MN 55164-0449
+    </div>
+  </div>
+  <footer>
+    Page: 1 of 1
+  </footer>
+</div>

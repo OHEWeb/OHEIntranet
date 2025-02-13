@@ -39,13 +39,11 @@
 {% extends 'paragraph.html.twig' %}
 
 {% block widgetContent %}
-	<div class="portal-item">
-		<a href="{{ content.field_link.0['#plain_text'] }}" class="portal-link">
-			{{ content.field_image }}
-			{{ content.field_headline }}
-		</a>
-		{{ content.field_long_text }}
-	</div>
+  <div class="portal-item">
+    <a href="{{ content.field_link.0['#plain_text'] }}" class="portal-link">
+      {{ content.field_image }}
+      {{ content.field_link['#items'].0.title }}
+    </a>
+    {{ content.field_text_plain }}
+  </div>
 {% endblock %}
-
-

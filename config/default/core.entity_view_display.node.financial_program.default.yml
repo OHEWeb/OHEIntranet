@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.financial_program.body
+    - field.field.node.financial_program.field_include_in_fa_forms
     - field.field.node.financial_program.field_meta_description
     - field.field.node.financial_program.field_paragraphs
     - field.field.node.financial_program.field_related_attachments
@@ -26,16 +27,6 @@ third_party_settings:
         layout_settings:
           label: ''
         components:
-          5d150dc2-a396-4e28-a6b4-250b75d6976a:
-            uuid: 5d150dc2-a396-4e28-a6b4-250b75d6976a
-            region: content
-            configuration:
-              id: 'extra_field_block:node:financial_program:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 6
-            additional: {  }
           3bef7220-27a8-45bd-a19b-17c89ac2ee2b:
             uuid: 3bef7220-27a8-45bd-a19b-17c89ac2ee2b
             region: content
@@ -110,7 +101,7 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_revisions_entity_view
+                type: layout_paragraphs
                 label: hidden
                 settings:
                   view_mode: default
@@ -129,10 +120,10 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_entity_view
                 label: hidden
                 settings:
-                  link: true
+                  view_mode: default
                 third_party_settings: {  }
             weight: 1
             additional: {  }
@@ -153,6 +144,16 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: -20
+    region: content
+  field_include_in_fa_forms:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 102
     region: content
   field_meta_description:
     type: basic_string
@@ -197,5 +198,8 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   langcode: true
   search_api_excerpt: true

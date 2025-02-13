@@ -80,7 +80,7 @@
   font-family: $header;
   font-size: $formLabelSize;
   font-weight: $formLabelWeight;
-  color: $black;
+  color: $labelText;
   display: block;
   margin-bottom: $spaceXs;
   padding-bottom: 0;
@@ -91,7 +91,7 @@
     content: '*';
     color: $validation;
     position: relative;
-    top: -1px;
+    top: -4px;
     right: -.5rem;
     font-size: 1.5rem;
   }
@@ -155,11 +155,11 @@
       border-radius: 50%;
 
       &:checked {
-        background-color: $red;
+        background-color: $checkboxCheckedBack;
 
         &:hover,
         &:focus {
-          background-color: $midGrey;
+          background-color: $checkboxCheckedHover;
         }
       }
     }
@@ -174,8 +174,11 @@
     input.js-form-submit,
     input.form-submit {
       @include submitButton;
-      font-size: 1.5rem;
-      padding: 1rem 4rem;
+
+      & {
+        font-size: 1.5rem;
+        padding: 1rem 4rem;
+      }
     }
 
     // "Allowed upload file types" description.

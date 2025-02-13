@@ -1,8 +1,7 @@
 @use 'colors' as *;
+@use "sass:color";
 
 /* HIDDEN FROM PL SWATCHES BUT USED ON SITE */
-$white : #fff;
-$adminPink : #f8e8f1;
 
 $transWhite : rgba(255, 255, 255, 0.7);
 $transBlack : rgba(35, 35, 35, 0.7);
@@ -12,9 +11,11 @@ $transTint : rgba(35, 35, 35, 0.4);
 $adminGold : #fcd105;
 $adminWhiteGold : #fefbc7;
 $adminFuchsia : #c028bb;
+$adminPink : #f8e8f1;
 $adminGreen : #018901;
 $adminGrey : #676767;
 $adminTransGrey : rgba(92, 96, 98, .92);
+$adminTabsText : $black;
 
 /* ===========================
     COMPONENT SPECIFIC COLORS
@@ -23,62 +24,83 @@ $adminTransGrey : rgba(92, 96, 98, .92);
 /* TEXT
 ---------------------- */
 $baseText : $darkGrey;
-$link : $red;
-$activeLink : $black;
-$hoverLink : $midGrey;
+$baseTextInvert : $white;
+$link : $navy;
+$linkUnderline : $green;
+$activeLink : $midGrey;
+$hoverLink : $navy;
 $breadLink : $link;
 $breadLinkHover : $hoverLink;
-$breadCurrent : $darkGrey;
+$breadCurrent : $link;
+
+/* BLOCKS
+---------------------- */
+$blockBack : $navy;
+$blockText : $white;
 
 /* BUTTONS
 ---------------------- */
-$buttonBack : $link;
-$buttonBackHover : $grey;
-$buttonBackActive : darken($grey, 5%);
-$buttonText : $white;
-$buttonTextHover : $black;
-$buttonTextActive : $black;
-$submitBack : $link;
-$submitText : $white;
-$submitBackHover : $grey;
-$submitTextHover : $black;
-$resetBack : $darkGrey;
-$resetText : $white;
-$resetBackHover : $grey;
-$resetTextHover : $black;
-$cautionBack : $midGrey;
-$cautionText : $white;
-$cautionBackHover : $grey;
-$cautionTextHover : $black;
+$buttonBack : $grass;
+$buttonBackHover : $white;
+$buttonBackActive : $white;
+$buttonText : $navy;
+$buttonTextHover : $navy;
+$buttonTextActive : $navy;
+$buttonOutline : $green;
+$submitBack : $grass;
+$submitBackHover : $white;
+$submitText : $navy;
+$submitTextHover : $navy;
+$resetBack : $grass;
+$resetBackHover : $white;
+$resetText : $navy;
+$resetTextHover : $navy;
+$cautionBack : $grass;
+$cautionBackHover : $white;
+$cautionText : $navy;
+$cautionTextHover : $navy;
 
 /* SYSTEM
 --------------------- */
+$highlight : $highlightYellow;
+// Header
 $siteBack : $white;
 $unpub : $adminPink;
-$headerBack : $offWhite;
-$prefooterBack : $darkGrey;
-$prefooterText : $offWhite;
-$prefooterLink : $adminGold;
-$prefooterLinkHover : $adminWhiteGold;
-$footerBack : $black;
-$footerText : $offWhite;
-$footerLink : $adminGold;
-$footerLinkHover : $adminWhiteGold;
-$borderRule : $black;
-$modalBack : $adminTransGrey;
+$logoLink : $black;
+$headerBack : $white;
+
+// Footer
+$prefooterBack : $darkIce;
+$prefooterText : $navy;
+$prefooterLink : $navy;
+$prefooterLinkHover : $navy;
+$footerBack : $navy;
+$footerText : $baseTextInvert;
+$footerLink : $baseTextInvert;
+$footerLinkHover : $baseTextInvert;
+
+// Rules
+$borderRule : $lightMidGrey;
+
+// Modals
+$modalBack : $darkIce;
 $modalContent : $baseText;
 $modalContentBack : $siteBack;
-$modalHeader : $white;
-$modalHeaderBack : $darkGrey;
-$modalHeaderClose : $white;
+$modalHeader : $baseTextInvert;
+$modalHeaderBack : $navy;
+$modalHeaderClose : $baseTextInvert;
 $modalHeaderCloseHover : $grey;
-$modalGalButton : $white;
+$modalGalButton : $baseTextInvert;
 $modalGalButtonHover : $link;
 $modalGalButtonBackHover : transparent;
 $modalGalButtonShadow : $transBlack;
 $modalGalButtonShadowHover : $transBlack;
+
+// Hamburger Menu
 $hamburger : $black;
 $hamburgerActive : $black;
+
+// Search
 $searchIcon : $black;
 $searchIconHover : $link;
 $searchDropBack : rgba(35, 35, 35, 0.97);
@@ -96,12 +118,18 @@ $searchCloseBackHover : $black;
 
 /* FORMS
 --------------------- */
+$labelText : $black;
+$validation : $brightRed;
+$passwordShow : $midGrey;
+
+// Text Input
 $inputBorderColor : $borderRule;
 $inputBorderHover : $borderRule;
 $inputBorderFocus : $link;
 $placeColor : $adminGrey;
 $placeFocusColor : $placeColor;
-$validation : $brightRed;
+
+// Checkbox
 $checkbox : $link;
 $checkboxHover : $link;
 $checkboxBackHover : $lightGrey;
@@ -109,17 +137,29 @@ $checkboxChecked : $link;
 $checkboxCheckedHover : $midGrey;
 $checkboxCheckedBack : $link;
 $checkboxCheckedBackHover : $midGrey;
+$checkboxCheckedBefore : $grey;
+$checkboxCheckedAfter : $midGrey;
+
+// Selectbox
 $selectArrow : $midGrey;
 $selectHighlight : $link;
+$selectSearchText : $darkGrey;
+$selectChosenBack : $offWhite;
+
+// Form Progress Bar
 $progressBar : $grey;
 $progressMarker : $grey;
 $progressMarkerText : $black;
 $progressMarkerActive : $darkGrey;
 $progressMarkerActiveText : $white;
+
+// Slider
 $sliderTrack : $grey;
 $sliderTrackHover : $link;
 $sliderKnob : $white;
-$datepickerHeader : $red;
+
+// Datepicker
+$datepickerHeader : $navy;
 $datepickerHeaderElement : $white;
 $datepickerDays : $black;
 $datepickerDaysBack : $lightGrey;
@@ -134,46 +174,39 @@ $detailsWrapperBack : $offWhite;
 
 /* TABLES
 ---------------- */
-$tableHeaderBack : $darkGrey;
+$tableHeaderBack : $navy;
 $tableHeaderText : $white;
-$tableRowHeaderBack : $grey;
+$tableRowHeaderBack : $lightMidGrey;
 $tableRowHeaderText : $black;
 $rowBorder : $borderRule;
-$evenRowBack : $siteBack;
-$evenRowText : $baseText;
-$oddRowBack : $lightGrey;
+$oddRowBack : $siteBack;
 $oddRowText : $baseText;
+$evenRowBack : $lightGrey;
+$evenRowText : $baseText;
 
-/* SUPERFISH
+/* RULES
+---------------- */
+$horizontalRule : $borderRule;
+$verticalRule : $borderRule;
+
+/* MEDIA
+---------------- */
+$imageBorder : $lightGrey;
+$imageBorderHover : $borderRule;
+$captionText : $darkGrey;
+
+/* WYSIWYG
+---------------- */
+$wysiwygWarning : $red;
+
+/* TBMM COLORS
 ---------------------- */
-//desktop
-$sfTopLink : $black;
-$sfTopLinkHover : $black;
-$sfTopBackHover : $lightGrey;
-$sfTopActive : $link;
-$sfTopActiveHover : $link;
-$sfChildLink : $link;
-$sfChildLinkHover : $hoverLink;
-$sfChildActive : $black;
-$sfChildActiveHover : $hoverLink;
-$sfDropdown : $lightGrey;
-
-//mobile
-$sfMobileDrop : $white;
-$sfMobileDropBorder : $black;
-$sfMobileItemBorder : $borderRule;
-$sfMobileTop : $link;
-$sfMobileTopBack : $white;
-$sfMobileTopExpanded : $hoverLink;
-$sfMobileTopBackExpanded : $lightGrey;
-$sfMobileChild : $link;
-$sfMobileChildActive : $white;
 
 /* MENU BLOCK (Sidebar)
 --------------------- */
-$menuBlockTitle : $black;
+$menuBlockTitle : $navy;
 $menuBlockTitleHover : $hoverLink;
-$menuBlockTitleBack : $lightGrey;
+$menuBlockTitleBack : $siteBack;
 $menuBack : $siteBack;
 $menuTop : $link;
 $menuTopHover : $hoverLink;
@@ -184,25 +217,19 @@ $menuChildHover : $hoverLink;
 $menuChildActive : $link;
 $menuChildActiveHover : $hoverLink;
 
-/* WIDGET ANCHORS
----------------------- */
-$anchors : $white;
-$anchorsBack : $link;
-$anchorsHover : $transWhite;
-$anchorsRules : $white;
-
 /* PAGERS
 --------------------- */
-$pagerBorder : $borderRule;
+$pagerBorder : $lightMidGrey;
 $pagerBack : transparent;
-$pagerNumber : $link;
+$pagerNumber : $midGrey;
 $pagerNumberBack : transparent;
 $pagerNumberHover : $hoverLink;
 $pagerNumberBackHover : transparent;
-$pagerNumberActive : $white;
-$pagerNumberActiveBack : $link;
-$pagerNumberActiveHover : $white;
+$pagerNumberActive : $navy;
+$pagerNumberActiveBack : $darkIce;
+$pagerNumberActiveHover : $navy;
 $pagerNumberActiveBackHover : $hoverLink;
+$pagerNumberDisabled : $lightGrey;
 $pagerLink : $link;
 $pagerLinkBack : transparent;
 $pagerLinkHover : $hoverLink;
@@ -211,20 +238,42 @@ $resultsText : $baseText;
 
 /* ACCORDIONS
 ------------------- */
-$accordHeader : $baseText;
-$accordHeaderHover : $white;
+$accordHeader : $navy;
+$accordHeaderHover : $navy;
 $accordHeaderBorder : $darkGrey;
 $accordHeaderBorderHover : $darkGrey;
 $accordHeaderBack : $siteBack;
-$accordHeaderBackHover : $darkGrey;
+$accordHeaderBackHover : $siteBack;
 $accordContentBack : $siteBack;
 $accordContentBorder : transparent;
-$accordActive : $white;
-$accordActiveHover : $white;
-$accordActiveBorder : $black;
+$accordActive : $navy;
+$accordActiveHover : $navy;
+$accordActiveBorder : $siteBack;
 $accordActiveBorderHover : $darkGrey;
-$accordActiveBack : $black;
+$accordActiveBack : $siteBack;
 $accordActiveBackHover : $darkGrey;
+
+/* CALLOUT BOX
+--------------------- */
+$calloutBackground : $lightGrey;
+
+/* LAYOUTS
+--------------------- */
+$anchors : $white;
+$anchorsBack : $link;
+$anchorsHover : $transWhite;
+$anchorsRules : $white;
+$layoutBackLightGrey : $offWhite;
+$layoutBackLightBlue : $iceBlue;
+
+/* LEADINS
+------------------- */
+$leadinOverlay : $navy;
+$leadinText : $baseTextInvert;
+
+/* PORTAL
+---------------------- */
+$portalImageBorder : $offWhite;
 
 /* MESSAGES
 ------------------ */
@@ -237,3 +286,10 @@ $messageErrorBorder : $adminFuchsia;
 /* EMBEDDED DOC ICONS
 ------------------- */
 $fileIcon: $midGrey;
+
+/* SOCIAL MEDIA ICONS
+------------------- */
+$socialIconText: $baseTextInvert;
+$socialIconHoverText: $river;
+$socialIconBack: $river;
+$socialIconHoverBack: $grass;

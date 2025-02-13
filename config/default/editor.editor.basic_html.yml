@@ -166,8 +166,8 @@ settings:
           label: Button
           element: '<a class="ec-button">'
         -
-          label: 'Arrow Link'
-          element: '<a class="arrow-link">'
+          label: 'Button Alternate'
+          element: '<a class="ec-button-alt">'
     linkit_extension:
       linkit_enabled: true
       linkit_profile: wysiwyg

@@ -5,6 +5,7 @@
  * Custom hooks and preprocesses for Citizen Custom module.
  */
 
+use Drupal\Core\Block\BlockPluginInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\paragraphs\Entity\Paragraph;
@@ -53,6 +54,31 @@ function citizen_custom_theme() {
       ],
     ],
   ];
+}
+
+/**
+ * Implements hook_block_view_BASE_BLOCK_ID_alter().
+ */
+function citizen_custom_block_view_system_branding_block_alter(array &$build, BlockPluginInterface $block) {
+  // Ensure the Branding block is not cached so it can change logos and links
+  // based on route.
+  // @see /themes/custom/citizen_dart/includes/citizen_dart.block.inc:48.
+  $build['#cache']['max-age'] = 0;
+}
+
+/**
+ * Implements hook_block_view_BASE_BLOCK_ID_alter().
+ */
+function citizen_custom_block_view_menu_block_alter(array &$build, BlockPluginInterface $block) {
+  // Ensure the Secondary Menu block is not cached so it can change links based
+  // on route.
+  // @see /themes/custom/citizen_dart/includes/citizen_dart.menu.inc:22.
+  switch ($block->getPluginId()) {
+    case "menu_block:secondary":
+      $build['#cache']['max-age'] = 0;
+
+      break;
+  }
 }
 
 /**
@@ -112,14 +138,12 @@ function citizen_custom_form_node_form_alter(&$form, FormStateInterface $form_st
   // Change promotion text to something more contextual.
   switch ($node->getType()) {
     case 'news':
-      $form['promote']['widget']['value']['#title'] = 'Add to Featured News';
-      $form['promote']['widget']['value']['#description'] = t('Should have a news image.');
+      $form['promote']['widget']['value']['#title'] = 'Add to Home Page News';
 
       break;
 
     case 'event':
       $form['promote']['widget']['value']['#title'] = 'Add to Featured Events';
-      $form['promote']['widget']['value']['#description'] = t('Should have a news image.');
 
       break;
   }
@@ -183,6 +207,7 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
 
   // List of valid views for the Content Placer paragraph, by name => displays.
   $content_placer_views = [
+    "bios" => ["bios_list"],
     "events" => ["events_list"],
     "news" => ["news_list"],
   ];
@@ -206,29 +231,23 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
       }
     }
     // If a valid view was found, $view_name and $view_display should contain
-    // the name and display, respectively.
-    if ($is_valid_view && $view->args[0]) {
+    // the name and display, respectively, and a paragraph ID should be passed
+    // via arguments.
+    if ($is_valid_view && !empty($args[0])) {
       $filters = $view->display_handler->getOption('filters');
-      $paragraph = Paragraph::load($view->args[0]);
+      $paragraph = Paragraph::load($args[0]);
+
+      // Unset or alter microsite filter, which should apply to all views placed
+      // with Content Placer.
+      _citizen_custom_set_or_empty_filter($filters, $paragraph, 'field_microsite', 'field_microsite_target_id');
+
       switch ($view_name) {
+
         case "events":
           switch ($view_display) {
             case "events_list":
               // Unset or alter categories filter.
-              if ($paragraph->field_events_category[0]) {
-                // Make an array out of the category set in the paragraph.
-                $categories = [];
-                foreach ($paragraph->field_events_category as $category) {
-                  $categories[] = $category->target_id;
-                }
-                // Replace the category_tid filter with the paragraph category.
-                $filters['field_category_target_id']['value'] = $categories;
-              }
-              elseif ($filters['field_category_target_id']) {
-                // If the category field is not used, then unset the category
-                // filter.
-                unset($filters['field_category_target_id']);
-              }
+              _citizen_custom_set_or_empty_filter($filters, $paragraph, 'field_events_category', 'field_category_target_id');
 
               break;
 
@@ -239,20 +258,8 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
           switch ($view_display) {
             case "news_list":
               // Unset or alter categories filter.
-              if ($paragraph->field_news_category[0]) {
-                // Make an array out of the category set in the paragraph.
-                $categories = [];
-                foreach ($paragraph->field_news_category as $category) {
-                  $categories[] = $category->target_id;
-                }
-                // Replace the category_tid filter with the paragraph category.
-                $filters['field_category_target_id']['value'] = $categories;
-              }
-              elseif ($filters['field_category_target_id']) {
-                // If the category field is not used, then unset the category
-                // filter.
-                unset($filters['field_category_target_id']);
-              }
+              _citizen_custom_set_or_empty_filter($filters, $paragraph, 'field_news_category', 'field_category_target_id');
+
               break;
 
           }
@@ -274,5 +281,28 @@ function citizen_custom_views_pre_view($view, $display_id, &$args) {
 
     }
 
+  }
+}
+
+/**
+ * Filters by field set in Content Placer or removes filter altogether.
+ */
+function _citizen_custom_set_or_empty_filter(&$filters, $paragraph, $fieldname, $targetname) {
+  // Unset or alter categories filter.
+  $categories = [];
+  if ($paragraph->{$fieldname}) {
+    // Make an array out of the category set in the paragraph.
+    foreach ($paragraph->{$fieldname} as $category) {
+      $categories[] = $category->target_id;
+    }
+    if (!empty($categories) && isset($filters[$targetname])) {
+      // Replace the category_tid filter with the paragraph category.
+      $filters[$targetname]['value'] = $categories;
+    }
+  }
+  if (empty($categories)) {
+    // If the category field is not used, then unset the category
+    // filter.
+    unset($filters[$targetname]);
   }
 }

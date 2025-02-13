@@ -1,5 +1,14 @@
 _core:
   default_config_hash: 4JgD6tv0zwCdtLA1bu0gbOWgnAtZGUIxAOb_Hvh-Nmg
+mode: simple
 ignored_config_entities:
-  - 'webform.webform.*'
   - geolocation_google_maps.settings
+  - 'tb_megamenu.menu_config.*'
+  - 'webform.webform.*'
+  - ~webform.webform.contact
+  - ~webform.webform.end_of_year_return
+  - ~webform.webform.financial_education_reimagined
+  - ~webform.webform.get_ready_student_success
+  - ~webform.webform.launch_guide
+  - ~webform.webform.launch_guide_es
+  - ~webform.webform.student_refund

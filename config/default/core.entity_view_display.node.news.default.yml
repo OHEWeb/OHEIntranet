@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.news.field_microsite
     - field.field.node.news.field_paragraphs
     - node.type.news
+    - views.view.news
   module:
     - citizen_custom
     - entity_reference_revisions
@@ -20,8 +21,7 @@ dependencies:
     - layout_discovery
     - system
     - user
-  theme:
-    - citizen_dart
+    - views
 third_party_settings:
   layout_builder:
     enabled: true
@@ -44,61 +44,16 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          1eb82c46-fd94-4fa7-afc9-2f7ee63e28be:
-            uuid: 1eb82c46-fd94-4fa7-afc9-2f7ee63e28be
-            region: content
-            configuration:
-              id: 'field_block:node:news:field_microsite'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
-          8e4b4d71-e8a9-4e6f-a6db-34817e94a2fe:
-            uuid: 8e4b4d71-e8a9-4e6f-a6db-34817e94a2fe
-            region: content
-            configuration:
-              id: 'extra_field_block:node:news:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 4
-            additional: {  }
         third_party_settings: {  }
       -
-        layout_id: two_column_quad_split
+        layout_id: layout_onecol
         layout_settings:
           label: ''
           context_mapping: {  }
         components:
-          224b3b9a-1662-4aa0-a25d-6394ed9c4c9e:
-            uuid: 224b3b9a-1662-4aa0-a25d-6394ed9c4c9e
-            region: first
-            configuration:
-              id: 'field_block:node:news:field_image'
-              label: 'News Image'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_entity_view
-                label: hidden
-                settings:
-                  view_mode: views_card
-                third_party_settings: {  }
-            weight: 0
-            additional: {  }
           fe065ea1-4929-4c86-9ce3-5e7b71bdba13:
             uuid: fe065ea1-4929-4c86-9ce3-5e7b71bdba13
-            region: first
+            region: content
             configuration:
               id: 'field_block:node:news:created'
               label: 'Authored on'
@@ -111,7 +66,7 @@ third_party_settings:
                 type: timestamp
                 label: hidden
                 settings:
-                  date_format: number_date_short
+                  date_format: news_date_short
                   custom_date_format: ''
                   timezone: ''
                   tooltip:
@@ -123,23 +78,13 @@ third_party_settings:
                     past_format: '@interval ago'
                     granularity: 2
                     refresh: 60
+                    description: ''
                 third_party_settings: {  }
-            weight: 2
-            additional: {  }
-          e90b7d2e-11d6-4920-aa46-7e39a29b35b7:
-            uuid: e90b7d2e-11d6-4920-aa46-7e39a29b35b7
-            region: second
-            configuration:
-              id: social_share
-              label: 'Social Share'
-              label_display: '0'
-              provider: citizen_custom
-              context_mapping: {  }
             weight: 0
             additional: {  }
           50f174b2-fda4-4a54-8726-6c47ac03b570:
             uuid: 50f174b2-fda4-4a54-8726-6c47ac03b570
-            region: third
+            region: content
             configuration:
               id: 'field_block:node:news:title'
               label: Title
@@ -154,7 +99,7 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 0
+            weight: 1
             additional: {  }
           76f2e370-06e7-46d8-a377-786eea17051e:
             uuid: 76f2e370-06e7-46d8-a377-786eea17051e
@@ -172,23 +117,56 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 0
+            weight: 3
+            additional: {  }
+          224b3b9a-1662-4aa0-a25d-6394ed9c4c9e:
+            uuid: 224b3b9a-1662-4aa0-a25d-6394ed9c4c9e
+            region: content
+            configuration:
+              id: 'field_block:node:news:field_image'
+              label: 'News Image'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_entity_view
+                label: hidden
+                settings:
+                  view_mode: media.800x496
+                third_party_settings: {  }
+            weight: 4
             additional: {  }
           36408302-7cf0-47fb-98bc-067e526e9495:
             uuid: 36408302-7cf0-47fb-98bc-067e526e9495
-            region: first
+            region: content
             configuration:
               id: 'field_block:node:news:field_caption'
+              label: 'Image caption'
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
                 type: string
-                label: above
+                label: hidden
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 1
+            weight: 5
+            additional: {  }
+          a254f8ef-f1e5-479b-90b4-f39e0d7e9c5d:
+            uuid: a254f8ef-f1e5-479b-90b4-f39e0d7e9c5d
+            region: content
+            configuration:
+              id: social_share
+              label: 'Social Share'
+              label_display: '0'
+              provider: citizen_custom
+              context_mapping: {  }
+            weight: 2
             additional: {  }
         third_party_settings: {  }
       -
@@ -202,16 +180,38 @@ third_party_settings:
             region: content
             configuration:
               id: 'field_block:node:news:field_paragraphs'
+              label: Sections
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_revisions_entity_view
-                label: above
+                type: layout_paragraphs
+                label: hidden
                 settings:
                   view_mode: default
-                  link: ''
                 third_party_settings: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
+          34ed02dd-046e-4a4d-98ab-468b96d4bc66:
+            uuid: 34ed02dd-046e-4a4d-98ab-468b96d4bc66
+            region: content
+            configuration:
+              id: 'views_block:news-related_news'
+              label: ''
+              label_display: visible
+              provider: views
+              context_mapping: {  }
+              views_label: ''
+              items_per_page: '3'
             weight: 0
             additional: {  }
         third_party_settings: {  }
@@ -270,6 +270,9 @@ content:
     region: content
 hidden:
   body: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_category: true
   field_image: true
   field_meta_description: true

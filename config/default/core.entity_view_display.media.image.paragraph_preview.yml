@@ -1,0 +1,50 @@
+uuid: 8f1fd236-36a0-4aa8-831c-43f6bd6bd871
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.paragraph_preview
+    - field.field.media.image.field_media_image
+    - image.style.paragraph_preview
+    - lazy.settings
+    - media.type.image
+  module:
+    - image
+    - layout_builder
+    - lazy
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+_core:
+  default_config_hash: 1iCnAlf6G1vE96vB1vuUJGlz4MdnNTVZm8NhaG1lxTg
+id: media.image.paragraph_preview
+targetEntityType: media
+bundle: image
+mode: paragraph_preview
+content:
+  field_media_image:
+    type: lazy_image
+    label: hidden
+    settings:
+      image_style: paragraph_preview
+      image_link: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings:
+      lazy:
+        lazy_image: '0'
+        placeholder_style: ''
+        data_uri: false
+    weight: 0
+    region: content
+hidden:
+  created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  thumbnail: true
+  uid: true

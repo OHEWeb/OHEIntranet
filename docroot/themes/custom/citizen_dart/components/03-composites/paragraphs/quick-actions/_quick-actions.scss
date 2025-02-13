@@ -1,0 +1,19 @@
+/* ===============
+   FEATURED CONTENT WIDGET
+==================== */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--quick-actions {
+
+  .field-quick-actions {
+    @include safeFlex(row, no-wrap, center, start);
+    gap: $spaceSm;
+    @include onlyMobile {
+      display: block;
+    }
+    > div {
+      @include safeFlexSize(1, 1, 24%);
+    }
+  }
+}

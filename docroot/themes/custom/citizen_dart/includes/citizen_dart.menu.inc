@@ -11,7 +11,38 @@
 function citizen_dart_preprocess_menu(&$variables) {
   switch ($variables['menu_name']) {
     case 'main':
+    case 'gr-main':
+    case 'mgc-main':
+    case 'p20-main':
+    case 'self-main':
       _menu_item_classes_recursive($variables['items']);
+
+      break;
+
+    case 'secondary':
+      $node = \Drupal::routeMatch()->getParameter('node');
+      $remove_home = TRUE;
+      if ($node && $node->hasField('field_microsite')) {
+        $term_field = $node->get('field_microsite');
+        // Check if the current node has a microsite set.
+        if ($term_field && $term_field->first()) {
+          // Remove the "About Us" link as it should only appear on the main
+          // site.
+          $remove_home = FALSE;
+          foreach ($variables['items'] as $item_key => $menu_item) {
+            if ($menu_item['title'] === 'About Us') {
+              unset($variables['items'][$item_key]);
+            }
+          }
+        }
+      }
+      if ($remove_home) {
+        foreach ($variables['items'] as $item_key => $menu_item) {
+          if ($menu_item['url']->getRouteName() === '<front>') {
+            unset($variables['items'][$item_key]);
+          }
+        }
+      }
 
       break;
   }

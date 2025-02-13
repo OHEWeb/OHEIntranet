@@ -12,25 +12,62 @@
     max-width: 100%;
 
     h1 {
-      text-align: left;
+      text-align: center;
     }
   }
 
   .block-created {
     @include metaText;
   }
+
+  #node-section-2 {
+    max-width: $contentStop;
+    text-align: center;
+
+    .block-field.block-title,
+    .block-field.block-body,
+    .block-social-share {
+      max-width: $textMax;
+      @include auto;
+    }
+
+    .block-social-share .social-share{
+      justify-content: center;
+    }
+
+    .block-field-caption {
+      text-align: left;
+    }
+  }
+
+  #node-section-3 {
+    max-width: $textMax;
+    @include auto;
+  }
+
+  .block-related-news {
+    .block-title {
+      max-width: 100%;
+      text-align: left;
+    }
+  }
 }
+
 
 .node-news.node-teaser {
   .date {
     @include metaText;
-    margin-bottom: $spaceXxs;
+    & {
+      margin-bottom: $spaceXxs;
+    }
   }
 }
 
 .node-news.node-listing {
   .date {
     @include metaText;
-    margin-bottom: $spaceXxs;
+    & {
+      margin-bottom: $spaceXxs;
+    }
   }
 }

@@ -9,22 +9,37 @@
   z-index: 2;
   padding: $spaceLg 0 $spaceXs;
 
-  &::after {
-    @include fullBack($lightGrey);
-  }
-
   #views-form-wrapper {
-    @include safeFlex(row, wrap, center, start);
+    @include safeFlex(column, no-wrap, center, start);
     @include auto;
 
-    .js-form-type-textfield {
-      label {
-        @include visuallyHidden;
+
+    .form-item {
+      width: 100%;
+
+      @include smallTab {
+        width: 100%;
       }
     }
 
     .form-actions {
+      display: block;
       margin: 0;
+    }
+    input.form-submit.button.views-reset {
+      background: transparent;
+      border: none;
+      color: $link;
+      display: block;
+      font-weight: $regular;
+      height: auto;
+      margin: $spaceXs 0;
+      padding: 0;
+      text-transform: none;
+      &:hover {
+        background: transparent;
+        color: $hoverLink;
+      }
     }
   }
 }

@@ -3,15 +3,130 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.storage.node.field_address
+    - field.storage.node.field_area_study
+    - field.storage.node.field_award_levels
+    - field.storage.node.field_campus
+    - field.storage.node.field_evening_weekend
+    - field.storage.node.field_geographic_setting
+    - field.storage.node.field_has_online_courses
+    - field.storage.node.field_meta_description
+    - field.storage.node.field_online_only
+    - field.storage.node.field_size
+    - field.storage.node.field_type
     - search_api.server.local
   module:
     - node
-    - search_api
 id: college_search
 name: 'College Search'
 description: 'Search settings for institutes college finder.'
 read_only: false
 field_settings:
+  address:
+    label: Address
+    datasource_id: 'entity:node'
+    property_path: field_address
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_address
+  area_study:
+    label: 'Areas of Study'
+    datasource_id: 'entity:node'
+    property_path: field_area_study
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_area_study
+  area_study_name:
+    label: 'Areas of Study Fulltext'
+    datasource_id: 'entity:node'
+    property_path: field_area_study
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_area_study
+  award_levels:
+    label: 'Award Levels'
+    datasource_id: 'entity:node'
+    property_path: field_award_levels
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_award_levels
+  award_levels_name:
+    label: 'Award Levels Fulltext'
+    datasource_id: 'entity:node'
+    property_path: field_award_levels
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_award_levels
+  campus:
+    label: Campus
+    datasource_id: 'entity:node'
+    property_path: field_campus
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_campus
+  city:
+    label: City
+    datasource_id: 'entity:node'
+    property_path: 'field_address:locality'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_address
+  evening_weekend:
+    label: 'Offers evening & weekend courses'
+    datasource_id: 'entity:node'
+    property_path: field_evening_weekend
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_evening_weekend
+  geographic_setting:
+    label: 'Geographic Setting'
+    datasource_id: 'entity:node'
+    property_path: field_geographic_setting
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_geographic_setting
+  has_online_courses:
+    label: 'Offers online courses'
+    datasource_id: 'entity:node'
+    property_path: field_has_online_courses
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_has_online_courses
+  meta_description:
+    label: 'Meta Description'
+    datasource_id: 'entity:node'
+    property_path: field_meta_description
+    type: text
+    boost: 5.0
+    dependencies:
+      config:
+        - field.storage.node.field_meta_description
+  online_only:
+    label: 'Online only'
+    datasource_id: 'entity:node'
+    property_path: field_online_only
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_online_only
+  size:
+    label: 'Student Body Size'
+    datasource_id: 'entity:node'
+    property_path: field_size
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_size
   title:
     label: Title
     datasource_id: 'entity:node'
@@ -21,11 +136,28 @@ field_settings:
     dependencies:
       module:
         - node
+  type:
+    label: Type
+    datasource_id: 'entity:node'
+    property_path: field_type
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_type
+  zip:
+    label: Zipcode
+    datasource_id: 'entity:node'
+    property_path: 'field_address:postal_code'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_address
 datasource_settings:
   'entity:node':
     bundles:
       default: false
-      selected: {  }
+      selected:
+        - institution
     languages:
       default: true
       selected: {  }
@@ -41,7 +173,17 @@ processor_settings:
       preprocess_query: -15
     all_fields: true
     fields:
+      - address
+      - area_study_name
+      - award_levels_name
+      - campus
+      - city
+      - geographic_setting
+      - meta_description
+      - size
       - title
+      - type
+      - zip
     title: true
     alt: true
     tags:
@@ -58,7 +200,17 @@ processor_settings:
       preprocess_query: -10
     all_fields: true
     fields:
+      - address
+      - area_study_name
+      - award_levels_name
+      - campus
+      - city
+      - geographic_setting
+      - meta_description
+      - size
       - title
+      - type
+      - zip
     ignorable: "['¿¡!?,.:;]"
     ignorable_classes:
       - Pc
@@ -74,7 +226,17 @@ processor_settings:
       preprocess_query: -20
     all_fields: true
     fields:
+      - address
+      - area_study_name
+      - award_levels_name
+      - campus
+      - city
+      - geographic_setting
+      - meta_description
+      - size
       - title
+      - type
+      - zip
   language_with_fallback: {  }
   rendered_item: {  }
   stemmer:
@@ -83,7 +245,15 @@ processor_settings:
       preprocess_query: 0
     all_fields: true
     fields:
+      - address
+      - area_study_name
+      - award_levels_name
+      - campus
+      - geographic_setting
+      - meta_description
+      - size
       - title
+      - type
     exceptions:
       mexican: mexic
       texan: texa
@@ -93,7 +263,15 @@ processor_settings:
       preprocess_query: -2
     all_fields: true
     fields:
+      - address
+      - area_study_name
+      - award_levels_name
+      - campus
+      - geographic_setting
+      - meta_description
+      - size
       - title
+      - type
     stopwords:
       - a
       - an
@@ -136,7 +314,15 @@ processor_settings:
       preprocess_query: -6
     all_fields: true
     fields:
+      - address
+      - area_study_name
+      - award_levels_name
+      - campus
+      - geographic_setting
+      - meta_description
+      - size
       - title
+      - type
     spaces: ''
     ignored: ._-
     overlap_cjk: 1
@@ -147,12 +333,23 @@ processor_settings:
       preprocess_query: -20
     all_fields: true
     fields:
+      - address
+      - area_study_name
+      - award_levels_name
+      - campus
+      - city
+      - geographic_setting
+      - meta_description
+      - size
       - title
+      - type
+      - zip
 tracker_settings:
   default:
     indexing_order: fifo
 options:
   cron_limit: 50
+  delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
 server: local

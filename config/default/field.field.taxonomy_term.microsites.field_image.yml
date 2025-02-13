@@ -1,0 +1,29 @@
+uuid: cee7cc79-9b58-4d1a-ae78-6f08a0db17b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_image
+    - media.type.image
+    - taxonomy.vocabulary.microsites
+id: taxonomy_term.microsites.field_image
+field_name: field_image
+entity_type: taxonomy_term
+bundle: microsites
+label: Logo
+description: '<strong>Optimal image size:</strong> 270x30px'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

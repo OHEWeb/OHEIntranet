@@ -97,7 +97,7 @@
       margin-bottom: $spaceXs;
       border: 1px solid $borderRule;
       font-weight: $heavy;
-      color: $black;
+      color: $adminTabsText;
 
       &:hover,
       &:focus {
@@ -251,7 +251,9 @@
       #edit-revert,
       a#edit-cancel {
         @include warningButton;
-        margin-top: 1rem;
+        & {
+          margin-top: 1rem;
+        }
       }
     }
   }

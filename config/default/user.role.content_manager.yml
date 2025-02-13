@@ -23,7 +23,6 @@ dependencies:
     - node.type.news
     - node.type.page
     - node.type.report
-    - taxonomy.vocabulary.affiliations
     - taxonomy.vocabulary.areas_study
     - taxonomy.vocabulary.audiences
     - taxonomy.vocabulary.award_levels
@@ -45,6 +44,7 @@ dependencies:
     - node
     - path
     - responsive_preview
+    - scheduler
     - shortcut
     - smart_date_recur
     - system
@@ -69,7 +69,6 @@ permissions:
   - 'administer mgc-main menu items'
   - 'administer p20-main menu items'
   - 'administer self-main menu items'
-  - 'administer self-refi-main menu items'
   - 'cancel smart date recur instances'
   - 'change own username'
   - 'create basic block content'
@@ -92,7 +91,6 @@ permissions:
   - 'create report content'
   - 'create scholarship block content'
   - 'create social_media_links block content'
-  - 'create terms in affiliations'
   - 'create terms in areas_study'
   - 'create terms in audiences'
   - 'create terms in award_levels'
@@ -148,7 +146,6 @@ permissions:
   - 'delete own webform submission'
   - 'delete page revisions'
   - 'delete report revisions'
-  - 'delete terms in affiliations'
   - 'delete terms in areas_study'
   - 'delete terms in audiences'
   - 'delete terms in award_levels'
@@ -192,7 +189,6 @@ permissions:
   - 'edit own remote_video media'
   - 'edit own report content'
   - 'edit own webform submission'
-  - 'edit terms in affiliations'
   - 'edit terms in areas_study'
   - 'edit terms in audiences'
   - 'edit terms in award_levels'
@@ -220,6 +216,7 @@ permissions:
   - 'revert news revisions'
   - 'revert page revisions'
   - 'revert report revisions'
+  - 'schedule publishing of nodes'
   - 'switch shortcut sets'
   - 'update any media'
   - 'update media'
@@ -249,4 +246,5 @@ permissions:
   - 'view own webform submission'
   - 'view page revisions'
   - 'view report revisions'
+  - 'view scheduled content'
   - 'view the administration theme'

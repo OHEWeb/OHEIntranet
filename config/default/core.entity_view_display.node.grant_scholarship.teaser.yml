@@ -38,6 +38,9 @@ content:
 hidden:
   body: true
   content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_gs_type: true
   field_paragraphs: true
   field_related_attachments: true

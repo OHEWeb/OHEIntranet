@@ -1,0 +1,8 @@
+name: 'Citizen Forms'
+type: module
+description: 'Custom forms for the client.'
+package: 'Custom'
+core_version_requirement: ^10
+dependencies:
+  - drupal:webform
+  - drupal:entity_print

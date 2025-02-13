@@ -1,0 +1,19 @@
+uuid: 8c371c99-4f25-4690-81f5-2037b060b440
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_affiliations_label
+    - node.type.bios
+id: node.bios.field_affiliations_label
+field_name: field_affiliations_label
+entity_type: node
+bundle: bios
+label: Affiliations
+description: 'If there is more than one affiliation enter as a comma separated list.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,25 @@
+uuid: 64833fec-74af-43b0-a9a3-17e393027655
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - tb_megamenu
+  theme:
+    - citizen_dart
+id: citizen_dart_p20main
+theme: citizen_dart
+region: header
+weight: 0
+provider: null
+plugin: 'tb_megamenu_menu_block:p20-main'
+settings:
+  id: 'tb_megamenu_menu_block:p20-main'
+  label: 'P20 Main'
+  label_display: '0'
+  provider: tb_megamenu
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/p-20\r\n/p-20/*"

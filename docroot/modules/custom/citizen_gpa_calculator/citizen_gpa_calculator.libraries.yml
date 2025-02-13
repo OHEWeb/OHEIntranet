@@ -1,0 +1,8 @@
+citizen_gpa_calculator:
+  css:
+    theme:
+      css/citizen_gpa_calculator.css: {}
+  js:
+    js/citizen_gpa_calculator.js: {}
+  dependencies:
+    - core/drupal

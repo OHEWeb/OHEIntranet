@@ -4,7 +4,7 @@
 
 /* hide default drupal preview button
 ---------------------------- */
-#edit-gin-actions input[data-drupal-selector="edit-preview"] {
+#edit-gin-actions input[data-drupal-selector="edit-preview"],#edit-gin-sticky-actions input[data-drupal-selector="edit-preview"]{
   display: none;
 }
 
@@ -53,6 +53,14 @@ button.disabled:hover {
 
 [data-drupal-views-infinite-scroll-pager="automatic"] {
   bottom: 0;
+}
+
+/* hide document filters in other media library forms */
+.media-library-view .views-exposed-form[action="/admin/content/media-widget/image"] .form-item--field-year-target-id,
+.media-library-view .views-exposed-form[action="/admin/content/media-widget/image"] .form-item--field-topic-target-id,
+.media-library-view .views-exposed-form[action="/admin/content/media-widget/remote_video"] .form-item--field-year-target-id,
+.media-library-view .views-exposed-form[action="/admin/content/media-widget/remote_video"] .form-item--field-topic-target-id{
+  display: none;
 }
 
 /* ADJUST UI DIALOG CLOSE X */

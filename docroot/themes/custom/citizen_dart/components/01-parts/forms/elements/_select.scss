@@ -148,7 +148,7 @@ body,
         height: 28px;
 
         input.select2-search__field {
-          color: $darkGrey;
+          color: $selectSearchText;
           @include placeholder;
 
           &:focus {
@@ -164,7 +164,7 @@ body,
 
       .select2-selection__choice {
         border-radius: 0;
-        background-color: $offWhite;
+        background-color: $selectChosenBack;
       }
     }
 
@@ -223,7 +223,7 @@ body,
 }
 
 .select2-container--default .select2-results__option[aria-selected="true"] {
-  background-color: $offWhite;
+  background-color: $selectChosenBack;
 }
 
 .select2-container--default .select2-results__option--highlighted[aria-selected] {

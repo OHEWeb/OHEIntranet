@@ -4,7 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.bios.body
-    - field.field.node.bios.field_affiliation
+    - field.field.node.bios.field_affiliations_label
     - field.field.node.bios.field_bio_order
     - field.field.node.bios.field_email
     - field.field.node.bios.field_first_name
@@ -43,16 +43,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          4bc1da8e-626f-42fa-87df-8341adbc97b8:
-            uuid: 4bc1da8e-626f-42fa-87df-8341adbc97b8
-            region: content
-            configuration:
-              id: 'extra_field_block:node:bios:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 6
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
@@ -77,7 +67,7 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 6
+            weight: 7
             additional: {  }
           96b798b4-02ea-424c-975c-eacfedc89041:
             uuid: 96b798b4-02ea-424c-975c-eacfedc89041
@@ -95,7 +85,7 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 7
+            weight: 9
             additional: {  }
           fb3202c4-36eb-49e3-8179-3a93348ab6a9:
             uuid: fb3202c4-36eb-49e3-8179-3a93348ab6a9
@@ -114,7 +104,7 @@ third_party_settings:
                 settings:
                   title: ''
                 third_party_settings: {  }
-            weight: 8
+            weight: 10
             additional: {  }
           b8f1809e-7a20-4e59-a3c8-33097218a597:
             uuid: b8f1809e-7a20-4e59-a3c8-33097218a597
@@ -132,21 +122,24 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 9
+            weight: 11
             additional: {  }
           9a493358-144f-475c-bab4-b05866757dfe:
             uuid: 9a493358-144f-475c-bab4-b05866757dfe
             region: content
             configuration:
               id: 'field_block:node:bios:field_image'
+              label: Headshot
               label_display: '0'
+              provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
+                view_mode: view_mode
               formatter:
-                type: entity_reference_label
-                label: above
+                type: entity_reference_entity_view
+                label: hidden
                 settings:
-                  link: true
+                  view_mode: square
                 third_party_settings: {  }
             weight: 4
             additional: {  }
@@ -167,7 +160,26 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 5
+            weight: 6
+            additional: {  }
+          ab75236d-5427-4322-b824-241c34656e9a:
+            uuid: ab75236d-5427-4322-b824-241c34656e9a
+            region: content
+            configuration:
+              id: 'field_block:node:bios:field_affiliations_label'
+              label: Affiliations
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings: {  }
+            weight: 8
             additional: {  }
         third_party_settings: {  }
 _core:
@@ -189,13 +201,13 @@ content:
     third_party_settings: {  }
     weight: -20
     region: content
-  field_affiliation:
-    type: entity_reference_label
+  field_affiliations_label:
+    type: string
     label: above
     settings:
-      link: true
+      link_to_entity: false
     third_party_settings: {  }
-    weight: 2
+    weight: 111
     region: content
   field_bio_order:
     type: number_integer
@@ -278,6 +290,9 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_list_widget: true
   langcode: true
   search_api_excerpt: true

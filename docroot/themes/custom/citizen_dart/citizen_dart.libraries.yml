@@ -5,10 +5,10 @@ global:
       dist/style.css: {}
   js:
     components/04-assembly/global/site.js: {}
-    components/02-chunks/navigation/main-navigation/main-navigation.js: {}
   dependencies:
     - core/drupal
     - core/drupal.debounce
+    - core/drupal.dialog.ajax
     - core/drupalSettings
     - core/jquery
     - core/once
@@ -30,10 +30,13 @@ featherlight:
 fonts:
   css:
     theme:
-      https://fonts.googleapis.com/css?family=Open+Sans:ital,wght@0,400;;0,700;1,400: { type: external, preprocess: false }
+      https://use.typekit.net/owv6trq.css: { type: external, preprocess: false }
 forms:
   js:
     components/01-parts/forms/forms.js: {}
+form-placer:
+  js:
+    components/03-composites/paragraphs/form-placer/form-placer.js: {}
 galleries:
   js:
     components/03-composites/paragraphs/gallery/gallery.js: {}
@@ -74,6 +77,9 @@ table:
   js:
     components/01-parts/tables/tables.js: {}
     components-addons/basictable/jquery.basictable.min.js: { minified: true }
+toc:
+  js:
+    components/02-chunks/navigation/toc/toc.js: {}
 views:
   js:
     components/03-composites/views/views.js: {}

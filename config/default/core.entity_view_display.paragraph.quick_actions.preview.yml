@@ -12,7 +12,6 @@ dependencies:
   module:
     - entity_reference_revisions
     - layout_builder
-    - options
 third_party_settings:
   layout_builder:
     enabled: false
@@ -22,36 +21,27 @@ targetEntityType: paragraph
 bundle: quick_actions
 mode: preview
 content:
-  field_layout:
-    type: list_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
-    region: content
   field_quick_actions:
     type: entity_reference_revisions_entity_view
-    label: above
+    label: inline
     settings:
-      view_mode: default
+      view_mode: preview
       link: ''
-    third_party_settings: {  }
-    weight: 3
-    region: content
-  field_text_plain:
-    type: basic_string
-    label: above
-    settings: {  }
     third_party_settings: {  }
     weight: 1
     region: content
   field_widget_title:
     type: string
-    label: above
+    label: inline
     settings:
       link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_layout: true
+  field_text_plain: true
   search_api_excerpt: true
