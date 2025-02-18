@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "92ee568246a6a740394c7371711f4963",
+    "content-hash": "77f1c4cc4da0d8bd3150807b523346e2",
     "packages": [
         {
             "name": "acquia/drupal-environment-detector",
@@ -15279,11 +15279,11 @@
         },
         {
             "name": "electriccitizen/citizen_migrate",
-            "version": "dev-main",
+            "version": "dev-OHE",
             "source": {
                 "type": "git",
                 "url": "git@github.com:electriccitizen/citizen_migrate.git",
-                "reference": "b534c2e8806be526dbb29c85913cd7ac8225f99a"
+                "reference": "0845e8ae3ab5037c52a341e2d0ab719e0e1af022"
             },
             "require": {
                 "drupal/core": "^10",
@@ -15310,7 +15310,7 @@
                 }
             ],
             "description": "EC's custom module base for custom migration code.",
-            "time": "2025-01-10T19:29:31+00:00"
+            "time": "2025-02-18T16:20:47+00:00"
         },
         {
             "name": "mglaman/phpstan-drupal",
@@ -17440,7 +17440,9 @@
         "drupal/config_sync_without_site_uuid": 10,
         "drupal/drupal-extension": 5,
         "drupal/entity_usage": 10,
-        "drupal/openai": 10
+        "drupal/openai": 10,
+        "drupal/tb_megamenu": 15,
+        "electriccitizen/citizen_migrate": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
