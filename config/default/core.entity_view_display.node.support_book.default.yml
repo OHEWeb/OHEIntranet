@@ -42,16 +42,6 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-          f36cee6e-3ed3-4db8-9f64-3f8eed9e1b6a:
-            uuid: f36cee6e-3ed3-4db8-9f64-3f8eed9e1b6a
-            region: content
-            configuration:
-              id: 'extra_field_block:node:support_book:content_moderation_control'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 1
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: two_column_sidebar_left
@@ -71,7 +61,7 @@ third_party_settings:
               follow: false
               follow_parent: active
               label_link: true
-              label_type: parent
+              label_type: root
               level: 2
               depth: 0
               expand_all_items: true

@@ -17,7 +17,18 @@
     color: $menuBlockTitle;
     max-width: none;
     margin-bottom: 0;
+    .node-support-book & {
+      border-bottom: 1px solid $navy;
 
+      a {
+        text-decoration: none;
+
+        &:hover,&:focus {
+          text-decoration: underline;
+          background: $sky;
+        }
+      }
+    }
     @include onlyMobile {
       padding: 2rem 2.5rem;
       @include edgeToEdge;
@@ -105,6 +116,8 @@
         &:hover,
         &:focus {
           color: $menuTopHover;
+          background: $sky;
+          text-decoration: underline;
         }
 
         &.is-active {
