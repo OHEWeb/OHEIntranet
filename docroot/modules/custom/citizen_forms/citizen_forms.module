@@ -93,11 +93,17 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
   $target_webforms = [
     'webform_submission_end_of_year_return_add_form',
     'webform_submission_student_refund_add_form',
+    'webform_submission_online_complaint_submission_add_form'
   ];
 
   if (in_array($form_id, $target_webforms)) {
     // Update the form fields dynamically.
     citizen_forms_update_school_name_options($form);
+
+    if ($form_id === 'webform_submission_online_complaint_submission_add_form' ) {
+      return;
+    }
+
     citizen_forms_update_aid_program_options($form);
     citizen_forms_update_academic_year_options($form);
 
