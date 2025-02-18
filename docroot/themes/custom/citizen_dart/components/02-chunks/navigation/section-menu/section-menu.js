@@ -6,6 +6,10 @@
         const sectionMenuWrapper = sectionMenu.querySelector('.section-menu-wrapper');
         const menuNavigation = sectionMenu.querySelector("ul");
 
+        if (sectionMenuWrapper && context.querySelector("body").classList.contains("size-desk")) {
+          slideDown(sectionMenuWrapper, 0);
+        }
+
         sectionMenu.querySelector('.section-menu-toggle').addEventListener('click', event => {
           event.preventDefault();
           if (event.target.classList.contains('active-nav')) {
@@ -23,6 +27,7 @@
             slideDown(sectionMenuWrapper, 200);
           }
         });
+        mobileSectionNav();
 
         window.addEventListener('resize', Drupal.debounce(mobileSectionNav, 150, false));
 
@@ -59,27 +64,17 @@
               menuList.prepend(expander);
               childList.setAttribute('aria-hidden', 'true');
             }
-
-            // Find any active links and set their parents to be expanded and
-            // active.
-            menuList.querySelectorAll('.is-active').forEach(activeItem => {
-              activeItem.removeAttribute('href');
-              const activeList = activeItem.parentNode.querySelector("ul");
-              if (activeList) {
-                slideDown(activeList, 200);
-                parentsUntil(activeList, '.section-menu-wrapper > ul', (element) => {
-                  element.classList.add('active-trail', 'expanded');
-                  const parentExpander = element.querySelector(":scope > .expander");
-                  const parentList = element.querySelector(':scope > li > ul');
-                  if (parentExpander) {
-                    parentExpander.setAttribute("aria-expanded", true);
-                  }
-                  if (parentList) {
-                    parentList.setAttribute('aria-hidden', false)
-                  }
-                })
+          });
+          // Find any active links and set their parents to be expanded and
+          // active.
+          sectionMenuWrapper.querySelectorAll('.menu-item--active-trail').forEach(activeItem => {
+            if (activeItem) {
+              const childList = activeItem.querySelector(":scope > ul");
+              if (childList) {
+                slideDown(activeItem.querySelector(":scope > ul"), 0);
+                activeItem.classList.add('active-trail', 'expanded');
               }
-            });
+            }
           });
         };
       });
@@ -152,27 +147,14 @@
   }
 
   /**
-   * Step upwards through a Node list and apply a callback until a selector.
-   * @param {HTMLElement} element
-   * @param {string} untilSelector
-   * @param {function} callback
-   */
-  function parentsUntil(element, untilSelector, callback) {
-    if (!element.matches(untilSelector)) {
-      callback(element);
-      parentsUntil(element.parentNode, untilSelector, callback);
-    }
-  }
-
-  /**
    * Update ARIA roles for mobile menu depending on if we're at mobile size.
    */
   function mobileSectionNav() {
 
     const sectionMenuToggle = document.querySelector(".section-menu-toggle");
-    const sectionMenuWrapper = document.querySelector("#section-menu-wrapper");
+    const sectionMenuWrapper = document.querySelector(".section-menu-wrapper");
 
-    if (window.outerWidth < 980) {
+    if (document.querySelector("body").classList.contains("size-mobile")) {
       // If ARIA settings not already on the toggle due to the user clicking it,
       // add them.
       if (!sectionMenuToggle.hasAttribute('aria-controls')) {

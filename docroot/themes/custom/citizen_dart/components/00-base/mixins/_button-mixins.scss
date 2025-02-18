@@ -110,6 +110,12 @@
     background-color: $buttonBackActive;
     border-color: $buttonBackActive;
   }
+  &:visited {
+    color: $buttonText;
+    &:hover {
+      color: $buttonTextHover;
+    }
+  }
 
   .text-with-summary &,
   .text-long & {

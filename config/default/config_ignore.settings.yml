@@ -11,4 +11,5 @@ ignored_config_entities:
   - ~webform.webform.get_ready_student_success
   - ~webform.webform.launch_guide
   - ~webform.webform.launch_guide_es
+  - ~webform.webform.online_complaint_submission
   - ~webform.webform.student_refund

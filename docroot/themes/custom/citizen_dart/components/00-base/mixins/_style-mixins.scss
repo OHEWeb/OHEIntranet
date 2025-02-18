@@ -214,3 +214,13 @@
     display: inline-block;
   }
 }
+
+@mixin hoverline() {
+  padding-bottom: $hoverlineWidth;
+  &:hover,
+  &:active {
+    border-bottom: $hoverlineWidth solid $linkUnderline;
+    padding-bottom: 0;
+    text-decoration: none;
+  }
+}
