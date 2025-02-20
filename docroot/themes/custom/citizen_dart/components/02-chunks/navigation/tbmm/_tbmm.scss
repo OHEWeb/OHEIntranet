@@ -31,9 +31,9 @@
         &:hover,
         &:focus {
           background-color: $siteBack;
-          border-bottom-color: $buttonOutline;
+          border-bottom-color: $tbmmTopHoverBorder;
         }
-        &:after{
+        &:after {
           background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg);
           background-repeat: no-repeat;
           content: '';
@@ -45,7 +45,7 @@
       }
       &.open {
         .tbm-link.level-1 {
-          border-bottom-color: $buttonOutline;
+          border-bottom-color: $tbmmTopHoverBorder;
           &:after {
             bottom: 2px;
             left: 5px;
@@ -60,80 +60,61 @@
       }
       > .tbm-submenu {
         border: 0;
-        border-top: 1px solid $borderRule;
-        box-shadow: none;
+        border-top: 1px solid $tbmmBorderTop;
+        box-shadow: 0 30px 30px 0 $shadow;
         left: 0;
         padding: 40px;
         top: auto;
         width: 99vw !important;
         z-index: 15;
         @include desk {
-          color: black;
-          padding: 0 0 3rem 0;
+          @include roundCorner;
+          padding: $spaceMd 0 $spaceMdlg;
         }
-        .tbm-row {
-          max-width: $contentStop;
+        > .tbm-row {
           @include auto;
-          .span2,.span3,.span4,.span5,.span6,.span7,.span8,.span9,.span10{
-            padding-left: $spaceXxs;
-            padding-right: $spaceXxs;
+          max-width: $contentStop;
+          > .tbm-column {
+            padding-left: $spaceSm;
+            padding-right: $spaceSm;
             &:not(:last-of-type) {
-              border-right: 2px solid black;
+              border-left: 1px solid $tbmmBorderColumn;
             }
           }
         }
       }
     }//end top level 1 items
 
-    //level 2 links (parents and solos)
-    .tbm-link.level-2{
-      font-weight: $heavy;
-      color: black;
-      text-decoration: none;
-      font-size: 2rem;
-      letter-spacing: -.25px;
-      text-transform: none;
-      max-width: fit-content;
-      padding-bottom: 0;
-      border-bottom: 2px solid transparent;
-      position: relative;
-      &:hover,&:focus{
-        background-color: transparent;
-        border-bottom: 2px solid black;
-        &::after{
-      		content: '';
-      		@include transAll(.3s);
-      		background-image: url(/themes/custom/citizen_dart/images/elements/arrow-right-navy.svg);
-      		background-repeat: no-repeat;
-      		height: 10px;
-      		width: 10px;
-      		margin-left: $spaceXxs;
-      		transition-delay: 50ms;
-          position: relative;
-  				display: inline-block;
-      	}
+    .tbm-subnav > .tbm-item {
+      margin-bottom: $spaceXxs;
+      .tbm-link-container {
+        display: block;
       }
     }
-    //submeun dropdowns
-    .tbm-item.level-2 .tbm-group-container{
+
+    .tbm-group-container {
       border-top: 0;
     }
 
-    //level 3 links
-    .tbm-link.level-3{
-      color: black;
-      margin-left: 1rem;
+    //level 2 links (parents and solos)
+    .tbm-link.level-2 {
+      color: $tbmmTopLink;
       text-decoration: none;
-      font-size: 2rem;
-      letter-spacing: -.25px;
-      padding-top: 6px;
-      padding-bottom: 6px;
-      text-transform: none;
-      &:hover,&:focus{
-        text-decoration: underline;
-        background-color: transparent;
-        color: black;
-      }
+      font-family: $header;
+      font-size: $menuSubhead;
+      font-weight: $heavy;
+      letter-spacing: 1px;
+      margin-bottom: $spaceXs;
+      text-transform: uppercase;
+    }
+
+    //level 3 links
+    .tbm-link.level-3 {
+      @include hoverline;
+      color: $tbmmSubLink;
+      display: inline;
+      font-size: $menuSublink;
+      line-height: 1.5;
     }
     .menu-image-link{
       position: relative;

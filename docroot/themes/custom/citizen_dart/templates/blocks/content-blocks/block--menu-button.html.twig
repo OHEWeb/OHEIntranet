@@ -45,5 +45,5 @@
       {{ content|without('field_link') }}
     {% endblock %}
 
-    {% if content.field_link.0['#url'] %}</a>{% endif %}
+    {% if content.field_link.0['#url'] %}<span class="button-arrow"></span></a>{% endif %}
   {% endblock %}
