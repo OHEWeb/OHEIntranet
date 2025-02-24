@@ -35,3 +35,7 @@
 {% extends 'block--menu-block--section-menu.html.twig' %}
 
 {% set menu_title = "Support Book"|t %}
+
+{% block sectionMenuToggle %}
+  {{ configuration.label }}
+{% endblock %}

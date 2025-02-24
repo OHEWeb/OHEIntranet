@@ -461,3 +461,24 @@ details.form-wrapper {
     }
   }
 }
+
+/* SLEDS TRAINING RESOURCES
+---------------------- */
+.sleds-form-wrapper{
+  max-width: $textMax;
+  @include auto;
+
+  h1 {
+    margin-bottom: $elementSpace;
+  }
+
+  #sleds-password-form {
+    max-width: 400px;
+    margin-bottom: $elementSpace;
+
+    input.form-submit {
+      @include submitButton;
+    }
+  }
+
+}

@@ -10,23 +10,26 @@
           slideDown(sectionMenuWrapper, 0);
         }
 
-        sectionMenu.querySelector('.section-menu-toggle').addEventListener('click', event => {
-          event.preventDefault();
-          if (event.target.classList.contains('active-nav')) {
-            event.target.setAttribute('aria-expanded', false);
-            event.target.classList.remove('active-nav');
-            event.target.querySelector('.material-icons').innerHTML = 'menu';
-            menuNavigation.classList.remove('accordion-open');
-            slideUp(sectionMenuWrapper, 200);
-          }
-          else {
-            event.target.setAttribute('aria-expanded', true);
-            event.target.classList.add('active-nav');
-            event.target.querySelector('.material-icons').innerHTML = 'close';
-            menuNavigation.classList.add('accordion-open');
-            slideDown(sectionMenuWrapper, 200);
-          }
-        });
+        const sectionMenuToggle = sectionMenu.querySelector('.section-menu-toggle');
+        if (sectionMenuToggle){
+          sectionMenuToggle.addEventListener('click', event => {
+            event.preventDefault();
+            if (event.target.classList.contains('active-nav')) {
+              event.target.setAttribute('aria-expanded', false);
+              event.target.classList.remove('active-nav');
+              event.target.querySelector('.material-icons').innerHTML = 'menu';
+              menuNavigation.classList.remove('accordion-open');
+              slideUp(sectionMenuWrapper, 200);
+            }
+            else {
+              event.target.setAttribute('aria-expanded', true);
+              event.target.classList.add('active-nav');
+              event.target.querySelector('.material-icons').innerHTML = 'close';
+              menuNavigation.classList.add('accordion-open');
+              slideDown(sectionMenuWrapper, 200);
+            }
+          });
+        }
         mobileSectionNav();
 
         window.addEventListener('resize', Drupal.debounce(mobileSectionNav, 150, false));
@@ -154,23 +157,25 @@
     const sectionMenuToggle = document.querySelector(".section-menu-toggle");
     const sectionMenuWrapper = document.querySelector(".section-menu-wrapper");
 
-    if (document.querySelector("body").classList.contains("size-mobile")) {
-      // If ARIA settings not already on the toggle due to the user clicking it,
-      // add them.
-      if (!sectionMenuToggle.hasAttribute('aria-controls')) {
-        sectionMenuToggle.setAttribute('href', '#');
-        sectionMenuToggle.setAttribute('aria-controls', 'section-menu-wrapper');
-        sectionMenuToggle.setAttribute('aria-expanded', false);
-        sectionMenuWrapper.setAttribute('aria-hidden', true);
+    if (sectionMenuToggle){
+      if (document.querySelector("body").classList.contains("size-mobile")) {
+        // If ARIA settings not already on the toggle due to the user clicking it,
+        // add them.
+        if (!sectionMenuToggle.hasAttribute('aria-controls')) {
+          sectionMenuToggle.setAttribute('href', '#');
+          sectionMenuToggle.setAttribute('aria-controls', 'section-menu-wrapper');
+          sectionMenuToggle.setAttribute('aria-expanded', false);
+          sectionMenuWrapper.setAttribute('aria-hidden', true);
+        }
       }
-    }
-    else {
-      // Strip all ARIA attributes and prevent clicking it.
-      sectionMenuToggle.removeAttribute('aria-controls');
-      sectionMenuToggle.removeAttribute('aria-expanded');
-      sectionMenuToggle.removeAttribute('role');
-      sectionMenuToggle.removeAttribute('href');
-      sectionMenuWrapper.removeAttribute('aria-hidden');
+      else {
+        // Strip all ARIA attributes and prevent clicking it.
+        sectionMenuToggle.removeAttribute('aria-controls');
+        sectionMenuToggle.removeAttribute('aria-expanded');
+        sectionMenuToggle.removeAttribute('role');
+        sectionMenuToggle.removeAttribute('href');
+        sectionMenuWrapper.removeAttribute('aria-hidden');
+      }
     }
   }
 
