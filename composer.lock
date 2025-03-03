@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "54585425488496616654759b1149e025",
+    "content-hash": "b621af9b73a46d69e28a2f3f7f94d916",
     "packages": [
         {
             "name": "acquia/drupal-environment-detector",
@@ -17016,7 +17016,7 @@
     "platform": {
         "php": ">=8.2"
     },
-    "platform-dev": [],
+    "platform-dev": {},
     "platform-overrides": {
         "php": "8.2"
     },
