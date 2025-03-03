@@ -11,8 +11,7 @@
   & > div {
     max-width: $contentStop;
     @include auto;
-    @include safeFlex(row, wrap, null, center);
-    position: relative;
+    @include safeFlex(row, wrap, justify, center);
   }
 }
 

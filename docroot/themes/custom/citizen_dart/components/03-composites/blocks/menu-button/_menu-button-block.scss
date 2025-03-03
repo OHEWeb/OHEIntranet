@@ -6,11 +6,54 @@
 .block.block-menu-button {
   > a {
     @include button;
+    color: $tbmmButtonText;
+    border-radius: 0;
+    border-width: 2px 0 0 0;
+    display: inline-grid;
+    grid-template-columns: 1fr $spaceLg;
+    grid-auto-flow: column;
+    grid-template-areas: "a c" "b c";
+    padding-right: $spaceXxs;
+    padding-top: $spaceXxs;
+    padding-bottom: $spaceXxs;
+    text-align: left;
     text-transform: none;
+
+    .block-description {
+      font-family: $bodyFont;
+      margin-top: $spaceXxs;
+    }
 
     .field-additional-text {
       font-weight: $regular;
       font-style: italic;
+    }
+    .button-arrow {
+      @include transAll(.3s);
+      background-color: $tbmmButtonArrowBack;
+      border-radius: 4px;
+      &:after {
+        @include transAll(.3s);
+        content: '';
+        display: block;
+        background: no-repeat center center / 14px 14px url('../images/elements/arrow-right-navy.svg');
+        height: $spaceLg;
+        width: $spaceLg;
+      }
+    }
+
+    &:visited,
+    &:active,
+    &:hover {
+      background-color: $buttonBack;
+      color: $tbmmButtonText;
+    }
+
+    &:hover .button-arrow {
+      background-color: $buttonBackHover;
+      &:after {
+        rotate: -45deg;
+      }
     }
   }
 }

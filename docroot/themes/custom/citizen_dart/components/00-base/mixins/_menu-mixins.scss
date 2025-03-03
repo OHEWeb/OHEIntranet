@@ -4,21 +4,20 @@
 
 @use '../variables' as *;
 
-@mixin menuTop($invert: false, $decoration: false) {
-  > li > a {
-    color: $menuBlockTitle;
-    font-size: $button;
-    letter-spacing: 1.5px;
-    text-decoration: none;
-    text-transform: uppercase;
+@mixin menuTopLink($invert: false, $decoration: false) {
+  color: $menuBlockTitle;
+  font-family: $displayHeader;
+  font-size: $button;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  text-transform: uppercase;
 
-    @if $invert {
-      color: $menuBlockTitleInvert;
-    }
-    @if $decoration {
-      &:hover {
-        text-decoration: underline;
-      }
+  @if $invert {
+    color: $menuBlockTitleInvert;
+  }
+  @if $decoration {
+    &:hover {
+      text-decoration: underline;
     }
   }
 }

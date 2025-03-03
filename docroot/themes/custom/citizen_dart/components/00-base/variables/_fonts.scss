@@ -22,8 +22,8 @@
 
 /*  FAMILIES
 -------------------- */
-$header : "Brandon Grotesque", Helvetica, Arial, sans-serif;
-$displayHeader: "Brandon Grotesque", Helvetica, Arial, sans-serif;
+$header : brandon-grotesque, Helvetica, Arial, sans-serif;
+$displayHeader: brandon-grotesque, Helvetica, Arial, sans-serif;
 $bodyFont : "Montserrat", Helvetica, Arial, sans-serif;
 $serif : Georgia, "Times New Roman", Times, serif;
 
@@ -40,7 +40,9 @@ $x-heavy: 900;
 $baseSize: 2.25rem;
 $formLabelSize: 2.5rem;
 $formLabelWeight: 700;
-$button: 14px;
+$button: 1.75rem;
+$menuSubhead: 1.5rem;
+$menuSublink: 1.75rem;
 $socialIcons: 4rem;
 
 //h1 sizes
