@@ -3,7 +3,11 @@
 ================ */
 @use '../../../00-base' as *;
 
-.tbm.tbm-main {
+.tbm.tbm-main,
+.tbm.tbm-gr-main,
+.tbm.tbm-mgc-main,
+.tbm.tbm-p20-main,
+.tbm.tbm-self-main {
   background-color: transparent;
   &:not(.tbm--mobile){
     position: static;
@@ -116,10 +120,10 @@
       font-size: $menuSublink;
       line-height: 1.5;
     }
-    .menu-image-link{
+    .menu-image-link {
       position: relative;
       display: block;
-      &::after{
+      &::after {
     		content: '';
     		@include transAll(.3s);
     		background-image: url(/themes/custom/citizen_dart/images/elements/arrow-right-white-lg.svg);
@@ -133,12 +137,13 @@
     		transition-delay: 50ms;
         z-index: 1;
     	}
-    	&:hover,&:focus{
+    	&:hover,
+      &:focus {
     		&::after{
     			right: 5rem;
     		}
     	}
-      .block-title{
+      .block-title {
         margin: 0;
         position: absolute;
         bottom: 0;
@@ -155,13 +160,14 @@
         padding-left: $spaceSm;
         z-index: 1;
       }
-      .field-image{
+      .field-image {
         img{
           border-radius: $spaceXs;
         }
       }
-      &:hover,&:focus{
-        .block-title{
+      &:hover,
+      &:focus {
+        .block-title {
           text-decoration: underline;
         }
       }
@@ -169,101 +175,134 @@
   }//end tbm-nav level 0
 
   //mobile
-  &.tbm--mobile{
-    position: static;
+  &.tbm--mobile {
     @include safeFlex(row,wrap,end,center);
-    .tbm-nav.level-0{
-      .tbm-item.level-1{
+    position: static;
+
+    .block-menu-button a {
+      border-top: 0;
+      border-radius: 4px;
+      margin-bottom: $spaceXxs;
+    }
+    .tbm-nav.level-0 {
+      .tbm-item.level-1 {
         border-top: 0;
-        border-bottom: 2px solid black;
-        .tbm-link-container{
-          a{
+        .tbm-link-container {
+          a {
             border-bottom: 0;
-            padding: 2.25rem 0 $spaceXs;
+            font-size: $h6Sm;
+            padding: $spaceXxs 0;
             margin-left: 0;
-            &::after{
+            &::after {
               display: none;
             }
           }
-          button{
+          button {
             background-color: transparent;
             border-left: none;
-            &::before{
+            &::before {
               display: none;
             }
-            &::after{
-          		content: '';
-          		@include transAll(.3s);
-          		background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-navy.svg);
-          		background-repeat: no-repeat;
-          		height: 7px;
-          		width: 10px;
-          		position: absolute;
-              right: 3px;
-              top: 50%;
-          	}
-            &[aria-expanded="true"]{
-              &::after{
-                @include rotate(180);
+          }
+          .tbm-submenu-toggle {
+            background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
+            display: block;
+            width: 18px;
+          }
+        }//end link container
+        & > .tbm-submenu {
+          background: transparent;
+          border-top: 4px solid $tbmmTopHoverBorder;
+          box-shadow: none;
+          padding: $spaceSm 0 0 0;
+          width: auto !important;
+          .tbm-row .span2:not(:last-of-type) {
+            border-right: 0;
+          }
+          > .tbm-row {
+            @include safeFlex(column, no-wrap, null, null);
+            > .tbm-column {
+              padding: 0;
+              &:not(:last-of-type) {
+                border-left: 0;
+                order: 1;
+              }
+              &:last-of-type {
+                order: 0;
+                .tbm-block {
+                  padding: 0;
+                }
               }
             }
           }
-        }//end link container
-        & > .tbm-submenu{
-          width: 100% !important;
-          background: transparent;
-          .tbm-row .span2:not(:last-of-type){
-            border-right: 0;
+          .tbm-subnav {
+            margin-left: 0;
           }
         }
       }//end level 1
       .tbm-item.level-2,
-      .tbm-item.level-3{
+      .tbm-item.level-3 {
         border-top: 0;
-        .tbm-link-container{
-          a{
-            padding: 1.5rem 0 1.5rem;
+        .tbm-link-container {
+          a,
+          span {
+            padding: $spaceXxs 0;
+          }
+        }
+      }
+      .tbm-item.level-2 {
+        .tbm-link-container {
+          a,
+          span {
+            font-size: 12px;
+            margin-bottom: $spaceXxs;
+          }
+        }
+      }
+      .tbm-item.level-3 {
+        .tbm-link-container {
+          a,
+          span {
+            font-size: 14px;
           }
         }
       }
     }//end level 0
-    .tbm-button{
+    .tbm-button {
       width: 40px;
       height: 40px;
-      border: 1px solid black;
+      border: 0;
       background-color: $siteBack;
-      border-radius: 50%;
       @include safeFlex(column,nowrap,center,center);
-      .tbm-button-container{
-        height: 1.75rem;
+      .tbm-button-container {
+        height: 17px;
+        width: 24px;
         span{
-          background-color: black;
-          height: .3rem;
+          background-color: $tbmmMobileIcon;
+          height: 3px;
           border-radius: 0;
         }
       }
     }//end tbmm button
     //main dropdown container
-    .tbm-collapse{
-      left: -3rem;
-      padding-left: 6rem;
-      padding-right: 6rem;
-      padding-top: 100px;
-      padding-bottom: 60px;
-      width: calc(100% + 6rem);
-      border-top: 1px solid black;
-      background: linear-gradient(to top, black 0,$white 12%);
+    .tbm-collapse {
+      border-top: 1px solid $tbmmBorderTop;
+      left: 0;
+      padding-left: $spaceSm;
+      padding-right: $spaceSm;
+      padding-top: $spaceSm;
+      padding-bottom: $spaceMdlg;
+      position: fixed;
+      top: $headingMobileHeight;
+      width: 100%;
+      .toolbar-fixed & {
+        top: ($headingMobileHeight + 90px);
+      }
       & > .tbm-nav{
         background: transparent;
       }
       .span4:first-child{
         display: none;
-      }
-      .tbm-item.level-1{
-        .tbm-column{
-          padding-left: 1rem;
-          padding-right: 1rem;
-        }
       }
     }
     .mobile-secondary{
@@ -337,5 +376,11 @@
         }
       }
     }//end mobile secondary
+    li.secondary-addon a {
+      @include menuTopLink;
+      display: block;
+      font-size: $h6Sm;
+      padding: $spaceXxs 0;
+    }
   }//end tbm--mobile
 }//end tbm-main
