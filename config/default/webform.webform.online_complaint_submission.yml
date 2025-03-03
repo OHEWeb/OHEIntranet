@@ -21,20 +21,25 @@ elements: |-
   name:
     '#type': textfield
     '#title': Name
+    '#required': true
   email_address:
     '#type': email
     '#title': 'Email Address:'
+    '#required': true
   your_mailing_address:
     '#type': webform_address
     '#title': 'Your Mailing Address:'
     '#address_2__access': false
     '#country__access': false
+    '#required': true
   phone_number:
     '#type': tel
     '#title': 'Phone Number:'
+    '#required': true
   best_contact_times:
     '#type': textfield
     '#title': 'Best Contact Times:'
+    '#required': true
   markup_01:
     '#type': webform_markup
     '#markup': '<h2>School Information</h2>'
@@ -43,6 +48,7 @@ elements: |-
     '#title': 'Select School Name'
     '#options':
       _none: Select
+    '#required': true
   markup_02:
     '#type': webform_markup
     '#markup': '<h3>Complaint Information</h3>'
@@ -51,29 +57,37 @@ elements: |-
   incident_date:
     '#type': date
     '#title': 'When did the incident resulting in your complaint occur?'
+    '#required': true
   term_start_date:
     '#type': date
     '#title': 'School term scheduled start date:'
+    '#required': true
   term_end_date:
     '#type': date
     '#title': 'School term scheduled end date:'
+    '#required': true
   program_or_major:
     '#type': textfield
     '#title': 'What is your school program or major?'
+    '#required': true
   complaint_class:
     '#type': textfield
     '#title': 'If the complaint involves a specific class, what class?'
+    '#required': true
   complaint_name:
     '#type': textfield
     '#title': 'If the complaint involves a specific person, what is his/her name and title?'
+    '#required': true
   school_complaint_process:
     '#type': textarea
     '#title': "Please explain what happened when you used the school's complaint process?"
+    '#required': true
   complaint_outline:
     '#type': textarea
     '#title': 'Please provide an outline of your complaint or issues you would like addressed. Please include:'
     '#description': '<ul><li>Times and dates</li><li>Locations</li><li>Names of people involved</li><li>Copies of supporting documentation</li></ul>'
     '#description_display': before
+    '#required': true
   actions:
     '#type': webform_actions
     '#title': 'Submit button(s)'
@@ -261,5 +275,42 @@ access:
     roles: {  }
     users: {  }
     permissions: {  }
-handlers: {  }
+handlers:
+  email:
+    id: email
+    handler_id: email
+    label: Email
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: brian@electriccitizen.com
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: _default
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
 variants: {  }
