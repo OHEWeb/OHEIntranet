@@ -189,9 +189,23 @@ function citizen_forms_update_school_name_options(&$form): void {
     ->getQuery()
     ->condition('type', 'institution')
     ->condition('status', 1)
-    ->condition('field_include_in_fa_forms', 1)
+//    ->condition('field_include_in_fa_forms', 1)
     ->sort('title', 'ASC')
     ->accessCheck(TRUE);
+
+  if ($form['#form_id'] === 'webform_submission_online_complaint_submission_add_form') {
+    $today = date("Y-m-d");
+    $orGroup = $query->orConditionGroup()
+      ->notExists('field_closed_date')
+      ->condition('field_closed_date', $today, '>');
+
+    $query->condition($orGroup);
+    $query->condition('field_ohe_license', ['141','PIR'], 'IN');
+
+
+  } else {
+    $query->condition('field_include_in_fa_forms', 1);
+  }
 
   $nids = $query->execute();
   $school_options = [];
