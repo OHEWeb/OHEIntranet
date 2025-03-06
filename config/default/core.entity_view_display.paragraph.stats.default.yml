@@ -26,7 +26,7 @@ content:
       rel: ''
       target: ''
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   field_stats:
     type: entity_reference_revisions_entity_view
@@ -35,7 +35,7 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   field_text_plain:
     type: basic_string
