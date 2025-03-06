@@ -1,0 +1,21 @@
+uuid: 6b28a0dd-3866-4bd6-903d-8b1332b0eb1d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_search_keywords
+field_name: field_search_keywords
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 3
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

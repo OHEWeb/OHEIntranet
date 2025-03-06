@@ -22,6 +22,7 @@ dependencies:
     - field.storage.node.field_program
     - field.storage.node.field_related_attachments
     - field.storage.node.field_report_type
+    - field.storage.node.field_search_keywords
     - field.storage.node.field_size
     - field.storage.node.field_topic
     - field.storage.paragraph.field_accordion_header
@@ -135,6 +136,15 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_audience
+  field_search_keywords:
+    label: 'Search Keywords'
+    datasource_id: 'entity:node'
+    property_path: field_search_keywords
+    type: text
+    boost: 21.0
+    dependencies:
+      config:
+        - field.storage.node.field_search_keywords
   field_widget_title:
     label: 'Widget Title'
     datasource_id: 'entity:node'
@@ -183,7 +193,7 @@ field_settings:
     datasource_id: 'entity:node'
     property_path: field_meta_description
     type: text
-    boost: 8.0
+    boost: 3.0
     dependencies:
       config:
         - field.storage.node.field_meta_description
@@ -269,7 +279,7 @@ field_settings:
     datasource_id: 'entity:node'
     property_path: title
     type: text
-    boost: 21.0
+    boost: 8.0
     dependencies:
       module:
         - node
@@ -307,7 +317,6 @@ datasource_settings:
         - alert
         - bios
         - event
-        - news
         - support_book
     languages:
       default: true
@@ -353,6 +362,7 @@ processor_settings:
       - body
       - campus
       - field_audience
+      - field_search_keywords
       - field_widget_title
       - geographic_setting
       - gs_type
@@ -392,6 +402,7 @@ processor_settings:
       - body
       - campus
       - field_audience
+      - field_search_keywords
       - field_widget_title
       - geographic_setting
       - gs_type
@@ -423,6 +434,7 @@ processor_settings:
       - award_level_name
       - body
       - campus
+      - field_search_keywords
       - field_widget_title
       - geographic_setting
       - gs_type
@@ -440,6 +452,71 @@ processor_settings:
     exceptions:
       mexican: mexic
       texan: texa
+  stopwords:
+    weights:
+      preprocess_index: -5
+      preprocess_query: -2
+    all_fields: true
+    fields:
+      - accordion_header
+      - accordion_long_text
+      - address
+      - area_study
+      - audience_name
+      - award_level_name
+      - body
+      - campus
+      - field_search_keywords
+      - field_widget_title
+      - geographic_setting
+      - gs_type
+      - meta_description
+      - microsite_name
+      - paragraph_long_text
+      - primary_attachment
+      - program
+      - related_attachments_name
+      - report_type_name
+      - size
+      - title
+      - topic_name
+      - type
+    stopwords:
+      - a
+      - an
+      - and
+      - are
+      - as
+      - at
+      - be
+      - but
+      - by
+      - for
+      - if
+      - in
+      - into
+      - is
+      - it
+      - 'no'
+      - not
+      - of
+      - 'on'
+      - or
+      - s
+      - such
+      - t
+      - that
+      - the
+      - their
+      - then
+      - there
+      - these
+      - they
+      - this
+      - to
+      - was
+      - will
+      - with
   tokenizer:
     weights:
       preprocess_index: -49
@@ -454,6 +531,7 @@ processor_settings:
       - award_level_name
       - body
       - campus
+      - field_search_keywords
       - field_widget_title
       - geographic_setting
       - gs_type
@@ -487,6 +565,7 @@ processor_settings:
       - body
       - campus
       - field_audience
+      - field_search_keywords
       - field_widget_title
       - geographic_setting
       - gs_type
@@ -510,6 +589,7 @@ processor_settings:
         datasource_boost: 1.0
         bundle_boosts:
           landing_page: 5.0
+          news: 0.3
           page: 3.0
 tracker_settings:
   default:
