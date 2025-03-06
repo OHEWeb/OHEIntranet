@@ -34,21 +34,16 @@
       &.light-blue {
         background: $layoutBackLightBlue;
       }
-      &.blue---left,
-      &.blue---right {
-        @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
-        border-radius: $spaceMdlg $spaceMdlg 0 0;
-      }
 
       &.blue---left {
-        border-top-right-radius: 0;
+        @include roundedBlue;
         @include desk {
           margin-left: $spaceMdlg;
         }
       }
 
       &.blue---right {
-        border-top-left-radius: 0;
+        @include roundedBlue('right');
         @include desk {
           margin-right: $spaceMdlg;
         }

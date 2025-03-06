@@ -226,6 +226,13 @@
   }
 }
 
-@mixin roundCorner() {
-  border-radius: 0 0 $spaceSm 0;
+@mixin roundedBlue($direction: "left", $radius: $spaceMdlg) {
+  @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
+
+  @if $direction == 'left' {
+    border-top-left-radius: $radius;
+  }
+  @else if $direction == 'right' {
+    border-top-right-radius: $radius;
+  }
 }
