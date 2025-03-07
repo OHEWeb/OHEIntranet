@@ -414,6 +414,7 @@ display:
             grant_scholarship: grant_scholarship
             institution: institution
             landing_page: landing_page
+            news: news
             page: page
             report: report
           group: 1

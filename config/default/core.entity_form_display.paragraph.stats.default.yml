@@ -18,7 +18,7 @@ mode: default
 content:
   field_button:
     type: link_default
-    weight: 2
+    weight: 3
     region: content
     settings:
       placeholder_url: ''
@@ -26,7 +26,7 @@ content:
     third_party_settings: {  }
   field_stats:
     type: paragraphs
-    weight: 1
+    weight: 2
     region: content
     settings:
       title: Paragraph

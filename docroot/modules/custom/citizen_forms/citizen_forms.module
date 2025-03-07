@@ -91,16 +91,22 @@ function citizen_forms_preprocess_webform_submission_data__student_refund(array 
 function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_id): void {
   // Define webforms targeted.
   $target_webforms = [
-    'webform_submission_end_of_year_return_add_form',
-    'webform_submission_student_refund_add_form',
-    'webform_submission_online_complaint_submission_add_form'
+    'webform_submission_end_of_year_return',
+    'webform_submission_student_refund',
+    'webform_submission_online_complaint_submission'
   ];
+
+  foreach ($target_webforms as $target_webform) {
+    if (str_contains($form_id, $target_webform)) {
+      $form_id = $target_webform;
+    }
+  }
 
   if (in_array($form_id, $target_webforms)) {
     // Update the form fields dynamically.
     citizen_forms_update_school_name_options($form);
 
-    if ($form_id === 'webform_submission_online_complaint_submission_add_form' ) {
+    if ($form_id === 'webform_submission_online_complaint_submission' ) {
       return;
     }
 
@@ -144,7 +150,7 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
       ],
     ];
 
-    if ($form_id === 'webform_submission_student_refund_add_form') {
+    if ($form_id === 'webform_submission_student_refund') {
       citizen_forms_customize_student_refund_form($form, $form_state);
     }
   }
@@ -189,9 +195,22 @@ function citizen_forms_update_school_name_options(&$form): void {
     ->getQuery()
     ->condition('type', 'institution')
     ->condition('status', 1)
-    ->condition('field_include_in_fa_forms', 1)
     ->sort('title', 'ASC')
     ->accessCheck(TRUE);
+
+  if (str_contains($form['#form_id'],'webform_submission_online_complaint_submission' ))  {
+    $today = date("Y-m-d");
+    $orGroup = $query->orConditionGroup()
+      ->notExists('field_closed_date')
+      ->condition('field_closed_date', $today, '>');
+
+    $query->condition($orGroup);
+    $query->condition('field_ohe_license', ['141','PIR'], 'IN');
+
+
+  } else {
+    $query->condition('field_include_in_fa_forms', 1);
+  }
 
   $nids = $query->execute();
   $school_options = [];
