@@ -34,6 +34,8 @@
         }
         deskWidth = deskWidth.replace("px", "");
         let currentSize = "";
+        const primary_menu = $('#block-citizen-dart-mainnavigation', context).find('ul.level-0');
+        const secondary_menu = $('#block-secondary-menu > ul', context);
         widthCheck();
 
         window.addEventListener('resize', widthCheck);
@@ -42,9 +44,19 @@
           const oldSize = currentSize;
           if ($(window).width() >= deskWidth) {
             currentSize = "desk";
+            if (oldSize !== currentSize) {
+              // We've changed to desktop, so move the secondary menu items
+              // back.
+              primary_menu.find('li.secondary-addon').removeClass('tbm-item level-1').appendTo(secondary_menu);
+            }
           }
           else {
             currentSize = "mobile";
+            if (oldSize !== currentSize) {
+              // We've changed to mobile, so move the secondary menu items into
+              // the primary menu.
+              secondary_menu.children('li').addClass('tbm-item level-1 secondary-addon').appendTo(primary_menu);
+            }
           }
           if (oldSize !== currentSize) {
             $("body").removeClass("size-" + oldSize);

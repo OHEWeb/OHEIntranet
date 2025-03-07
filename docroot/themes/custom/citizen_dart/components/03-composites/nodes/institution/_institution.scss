@@ -61,5 +61,13 @@
   .main-node-content {
     @include safeFlex(row, wrap, justify, center);
     width: 100%;
+
+    .field-address {
+      margin-bottom: $spaceSm;
+    }
+
+    .field--boolean-checkmark span.inline-label{
+      font-weight: $regular;
+    }
   }
 }

@@ -10,7 +10,6 @@
 
   ul:not(.contextual-links) {
     @include listReset;
-    @include menuTop(true, true);
 
     li {
       height: 5rem;
@@ -23,6 +22,7 @@
       }
 
       a {
+        @include menuTopLink(true, true);
         @include hoverline;
         display: block;
         line-height: 2.75;

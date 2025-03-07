@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.landing_page.field_meta_description
     - field.field.node.landing_page.field_microsite
     - field.field.node.landing_page.field_paragraphs
+    - field.field.node.landing_page.field_search_keywords
     - field.field.node.landing_page.field_topic
     - field.field.node.landing_page.layout_builder__layout
     - node.type.landing_page
@@ -199,6 +200,14 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 104
+    region: content
+  field_search_keywords:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 103
     region: content
   field_topic:
     type: entity_reference_label
