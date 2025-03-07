@@ -5,11 +5,13 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--image {
+  @include auto;
+  max-width: $textMax;
 
   .image-wrapper {
-    @include auto;
     img {
       @include roundedCorner;
+      max-width: 100%;
     }
     &.image-size-original {
       img {
