@@ -8,23 +8,18 @@
 }
 
 .accordion-item {
+  border: solid $accordHeaderBorder;
+  border-width: 0 0 1px 0;
 
   .accordion-header {
+    padding: $spaceSm 0;
     a {
-      padding: 1rem 3rem 1rem 2.5rem;
-      display: block;
+      @include hoverline;
+      background: $accordHeaderBack;
       color: $accordHeader;
+      font-size: $baseSize;
       font-weight: $heavy;
       position: relative;
-      font-size: 2.5rem;
-      border: 2px solid $accordHeaderBorder;
-      margin-top: -2px;
-      background: $accordHeaderBack;
-
-      @include tab {
-        padding: 1rem 4rem 1rem 3.5rem;
-        font-size: 2.75rem;
-      }
 
       &:after {
         position: absolute;
@@ -37,18 +32,17 @@
         }
       }
 
-      &:hover,
-      &:focus {
-        color: $accordHeaderHover;
-        background: $accordHeaderBackHover;
-        border-color: $accordHeaderBorderHover;
-        @include transAll(.3s);
-      }
+    }
+  }
+
+  &:first-child {
+    .accordion-header a {
+      padding-top: 0;
     }
   }
 
   // Accordion content.
-  .field-long-text {
+  .accordion-content {
     max-height: 0;
     transition: max-height .6s ease-out;
     overflow: hidden;
@@ -66,7 +60,7 @@
   }
 
   // Active accordion.
-  &.accord-active {
+  &.expanded {
     .accordion-header {
       a {
         color: $accordActive;
