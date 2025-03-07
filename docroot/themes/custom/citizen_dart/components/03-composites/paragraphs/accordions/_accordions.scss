@@ -12,7 +12,17 @@
   border-width: 0 0 1px 0;
 
   .accordion-header {
+    @include safeFlex(row, no-wrap, justify, center);
+    cursor: pointer;
     padding: $spaceSm 0;
+    &:after {
+      @include transAll(.3s);
+      background: url('../images/elements/caret-down-green-dark.svg') no-repeat scroll center center transparent;
+      content: '';
+      display: inline-block;
+      height: 16px;
+      width: 16px;
+    }
     a {
       @include hoverline;
       background: $accordHeaderBack;
@@ -20,18 +30,6 @@
       font-size: $baseSize;
       font-weight: $heavy;
       position: relative;
-
-      &:after {
-        position: absolute;
-        right: 2.5rem;
-        top: 1rem;
-        content: "+";
-
-        @include tab {
-          right: 3.5rem;
-        }
-      }
-
     }
   }
 
@@ -43,8 +41,8 @@
 
   // Accordion content.
   .accordion-content {
-    max-height: 0;
     transition: max-height .6s ease-out;
+    max-height: 0;
     overflow: hidden;
 
     &.show-content {
@@ -52,33 +50,15 @@
     }
 
     .inner-text {
-      padding: 2.5rem 4rem;
+      padding: 0 0 $spaceSm;
       background: $accordContentBack;
-      border-left: 1px solid $accordContentBorder;
-      border-right: 1px solid $accordContentBorder;
     }
   }
 
   // Active accordion.
   &.expanded {
-    .accordion-header {
-      a {
-        color: $accordActive;
-        background: $accordActiveBack;
-        border-color: $accordActiveBorder;
-        border-bottom: 0;
-
-        &:after {
-          content: "–";
-        }
-
-        &:hover,
-        &:focus {
-          color: $accordActiveHover;
-          background: $accordActiveBackHover;
-          border-color: $accordActiveBorderHover;
-        }
-      }
+    .accordion-header:after {
+      transform: rotate(180deg);
     }
   }
 }
