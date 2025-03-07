@@ -13,8 +13,9 @@
   }
 
   .view-content {
-    margin-bottom: -$spaceLg;
     @include bleed(padding, 40px);
+    @include safeFlex(row, wrap, start, center);
+    margin-bottom: -$spaceLg;
   }
 
   .views-row {
