@@ -4,23 +4,27 @@
 
 @use '../../../00-base' as *;
 
-.paragraph--type--image{
+.paragraph--type--image {
 
-  .image-wrapper{
+  .image-wrapper {
     @include auto;
-    &.image-size-original{
-      img{
+    img {
+      @include roundedCorner;
+    }
+    &.image-size-original {
+      img {
         width: auto;
         max-width: 100%;
         @include auto;
       }
     }
-    figcaption{
+    figcaption {
+      font-size: $captionSize;
       margin-top: $spaceXxs;
+      text-align: left;
     }
-    a{
-    
-      img{
+    a {
+      img {
         @include imageHover;
       }
     }
