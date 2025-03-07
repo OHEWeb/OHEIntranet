@@ -1,0 +1,43 @@
+/* =================
+   TABLE OF CONTENTS BLOCK
+=================== */
+
+@use '../../../00-base' as *;
+
+.section-table-of-contents {
+  @include roundedBlue('right', $spaceMd);
+  padding: $spaceMd;
+
+  .toc-section-title {
+    background: url('../images/elements/arrow-down-navy.svg') no-repeat 3px 2px transparent;
+    color: $headingTextAlt;
+    font-family: $header;
+    font-size: $menuSubhead;
+    font-weight: $heavy;
+    letter-spacing: 1px;
+    padding-left: $spaceSm;
+    text-transform: uppercase;
+  }
+
+  ul.section-toc-wrapper {
+    border-left: 1px solid $borderRuleAlt;
+    list-style: none;
+    margin: $spaceSm 0 0;
+    padding: 0;
+    @include desk {
+      columns: 2;
+      column-gap: 0;
+      column-rule: 1px solid $borderRuleAlt;
+    }
+    > li {
+      margin-bottom: $spaceXxs;
+      margin-left: $spaceSm;
+      a {
+        @include hoverline;
+        font-size: $menuSublink;
+        font-weight: $heavy;
+        text-decoration: none;
+      }
+    }
+  }
+}
