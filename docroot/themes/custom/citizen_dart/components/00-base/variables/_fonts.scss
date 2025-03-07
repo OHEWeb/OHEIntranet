@@ -131,14 +131,14 @@ $h6Sm: 2rem;
 }
 
 @mixin blockTitle {
+  @include auto;
   @include headerGlobals;
-  font-size: 2.5rem;
+  font-size: $h2Md;
+  margin-bottom: $spaceMd;
+  max-width: $textMax;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-align: center;
-  max-width: $textMax;
-  margin-bottom: $spaceMd;
-  @include auto;
+  text-align: left;
 }
 
 @mixin inlineBlockTitle {

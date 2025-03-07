@@ -61,9 +61,7 @@ h6+ul {
 /* BLOCK, SECTION AND WIDGET HEADINGS
 -------------------------- */
 .block-title {
-  max-width: $textMax;
-  text-align: center;
-  @include auto;
+  @include blockTitle;
 }
 
 h2.block-title {
@@ -79,8 +77,18 @@ h2.section-title {
 .widget-title,
 .field-widget-title {
   @include blockTitle;
+
+  color: $headingTextAlt;
+  font-size: $h2Sm;
   letter-spacing: 0;
-  text-transform: none;
+
+  @include tab {
+    font-size: $h2Md;
+  }
+
+  @include contentStop {
+    font-size: $h2Lg;
+  }
 }
 
 /* TEXT STYLES
