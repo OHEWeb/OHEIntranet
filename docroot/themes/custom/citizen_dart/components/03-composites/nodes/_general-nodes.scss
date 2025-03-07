@@ -58,6 +58,13 @@ body .layout-content {
 
 /* GLOBAL VIEW MODES
 -------------------- */
+.node-full {
+  h1.page-title {
+    color: $headingTextAlt;
+    text-transform: uppercase;
+  }
+}
+
 .node-teaser {
   width: 100%;
 

@@ -11,6 +11,9 @@
 .layout__region{
 	& > *{
 		margin-bottom: $elementSpace;
+    &:last-child {
+      margin-bottom: 0;
+    }
 	}
 }
 

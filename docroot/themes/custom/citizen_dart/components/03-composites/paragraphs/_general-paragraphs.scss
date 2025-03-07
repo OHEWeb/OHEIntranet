@@ -11,7 +11,6 @@
 /* WIDGETS
 --------------------- */
 .widget {
-  width: 100%;
   padding: 0 $siteMarginMobile;
   position: relative;
 
@@ -21,7 +20,12 @@
 
   &.layout-section {
     &.background {
+      margin-top: $spaceMdlg;
+      padding-bottom: $elementSpace;
       padding-top: $elementSpace;
+      @include desk {
+        margin-top: $spaceXxl;
+      }
 
       &.light-grey {
         background: $layoutBackLightGrey;
@@ -29,6 +33,20 @@
 
       &.light-blue {
         background: $layoutBackLightBlue;
+      }
+
+      &.blue---left {
+        @include roundedBlue;
+        @include desk {
+          margin-left: $spaceMdlg;
+        }
+      }
+
+      &.blue---right {
+        @include roundedBlue('right');
+        @include desk {
+          margin-right: $spaceMdlg;
+        }
       }
 
       & + .backless {

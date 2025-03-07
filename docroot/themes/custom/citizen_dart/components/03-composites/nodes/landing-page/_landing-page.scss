@@ -32,7 +32,11 @@
     }
 
     .block-field.block-nid {
-      break-after: column;
+      width: 100%;
+      @include desk {
+        break-after: column;
+        width: auto;
+      }
     }
 
     .block-title,
