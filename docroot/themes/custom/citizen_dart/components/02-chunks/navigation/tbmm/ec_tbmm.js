@@ -7,8 +7,10 @@
       once('ec_tbmm', '.tbm', context).forEach(() => {
         document.querySelectorAll('a.tbm-link.level-1.tbm-toggle').forEach((element) => {
           element.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.target.parentElement.querySelector(':scope > .tbm-submenu-toggle').click();
+            if (document.body.classList.contains('size-desk')) {
+              e.preventDefault();
+              e.target.parentElement.querySelector(':scope > .tbm-submenu-toggle').click();
+            }
           });
         })
       });
