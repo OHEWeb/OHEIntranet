@@ -287,12 +287,15 @@
     //main dropdown container
     .tbm-collapse {
       border-top: 1px solid $tbmmBorderTop;
+
+      border-radius: 0 0 $spaceSm 0;
+      box-shadow: 0 30px 30px 0 $shadow;
       left: 0;
       padding-left: $spaceSm;
       padding-right: $spaceSm;
       padding-top: $spaceSm;
       padding-bottom: $spaceMdlg;
-      position: fixed;
+      position: absolute;
       top: $headingMobileHeight;
       width: 100%;
       .toolbar-fixed & {
