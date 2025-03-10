@@ -31,11 +31,11 @@ dependencies:
     - node
     - path
     - responsive_preview
+    - scheduler
     - shortcut
     - smart_date_recur
     - system
     - toolbar
-    - webform
 _core:
   default_config_hash: Ll59o8IA_l1l0OGl1kaVGXZB6aWUYs9gxEck7J5Q4us
 id: editor
@@ -50,7 +50,6 @@ permissions:
   - 'access responsive preview'
   - 'access toolbar'
   - 'access user profiles'
-  - 'access webform overview'
   - 'administer gr-main menu items'
   - 'administer main menu items'
   - 'administer mgc-main menu items'
@@ -73,7 +72,6 @@ permissions:
   - 'create remote_video media'
   - 'create report content'
   - 'create url aliases'
-  - 'create webform'
   - 'delete all revisions'
   - 'delete any bios content'
   - 'delete any event content'
@@ -104,8 +102,6 @@ permissions:
   - 'delete own news content'
   - 'delete own page content'
   - 'delete own report content'
-  - 'delete own webform'
-  - 'delete own webform submission'
   - 'delete page revisions'
   - 'delete report revisions'
   - 'edit any bios content'
@@ -121,7 +117,6 @@ permissions:
   - 'edit any page content'
   - 'edit any remote_video media'
   - 'edit any report content'
-  - 'edit any webform'
   - 'edit layout paragraphs plugin config'
   - 'edit own bios content'
   - 'edit own document media'
@@ -136,7 +131,6 @@ permissions:
   - 'edit own page content'
   - 'edit own remote_video media'
   - 'edit own report content'
-  - 'edit own webform submission'
   - 'make smart dates recur'
   - 'reschedule smart date recur instances'
   - 'revert all revisions'
@@ -150,6 +144,7 @@ permissions:
   - 'revert news revisions'
   - 'revert page revisions'
   - 'revert report revisions'
+  - 'schedule publishing of nodes'
   - 'switch shortcut sets'
   - 'update any media'
   - 'update media'
@@ -159,7 +154,7 @@ permissions:
   - 'use text format limited_html'
   - 'use text format webform_default'
   - 'view all revisions'
-  - 'view any webform submission'
+  - 'view any unpublished content'
   - 'view bios revisions'
   - 'view event revisions'
   - 'view financial_program revisions'
@@ -167,9 +162,10 @@ permissions:
   - 'view grant_scholarship revisions'
   - 'view institution revisions'
   - 'view landing_page revisions'
+  - 'view latest version'
   - 'view news revisions'
   - 'view own unpublished content'
-  - 'view own webform submission'
   - 'view page revisions'
   - 'view report revisions'
+  - 'view scheduled content'
   - 'view the administration theme'

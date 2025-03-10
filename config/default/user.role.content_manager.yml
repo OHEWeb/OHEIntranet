@@ -37,6 +37,7 @@ dependencies:
     - block_content
     - citizen_custom
     - content_moderation
+    - entity_usage
     - filter
     - help
     - media
@@ -58,6 +59,7 @@ permissions:
   - 'access administration pages'
   - 'access block library'
   - 'access content overview'
+  - 'access entity usage statistics'
   - 'access help pages'
   - 'access media overview'
   - 'access responsive preview'
@@ -233,6 +235,7 @@ permissions:
   - 'view any newsletter block content history'
   - 'view any scholarship block content history'
   - 'view any social_media_links block content history'
+  - 'view any unpublished content'
   - 'view any webform submission'
   - 'view bios revisions'
   - 'view event revisions'
@@ -241,6 +244,7 @@ permissions:
   - 'view grant_scholarship revisions'
   - 'view institution revisions'
   - 'view landing_page revisions'
+  - 'view latest version'
   - 'view news revisions'
   - 'view own unpublished content'
   - 'view own webform submission'
