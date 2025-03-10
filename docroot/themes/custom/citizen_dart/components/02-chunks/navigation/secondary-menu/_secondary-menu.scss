@@ -4,12 +4,69 @@
 @use '../../../00-base' as *;
 
 .block-secondary-menu {
-  width: 100%;
-  padding-bottom: 40px;
+  @include bleed(padding, $siteMarginMobile);
+  position: relative;
+  & {
+    background-color: $secondaryBack;
+    padding: 0 $siteMarginMobile;
+  }
   & > ul:not(.contextual-links) {
     @include listReset;
-    @include safeFlex(row,nowrap,end,start);
+    @include safeFlex(row, nowrap, end, center);
     gap: 2rem;
+    height: $spaceMdlg;
+
+    > li {
+      overflow: hidden;
+      &.menu-item--expanded:after {
+        background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-light.svg);
+        background-repeat: no-repeat;
+        content: '';
+        display: inline-block;
+        height: 7px;
+        width: 10px;
+      }
+      > a {
+        @include menuTopLink(true);
+        padding: ($spaceXxl 0);
+      }
+      > .tbm-submenu-toggle {
+        @include desk {
+          display: none;
+        }
+      }
+      > ul {
+        background: $siteBack;
+        border-radius: 0 0 $spaceSm 0;
+        border-top: 2px solid $tbmmTopHoverBorder;
+        box-shadow: 0 30px 30px 0 $shadow;
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: $spaceMd $spaceMdlg;
+        position: absolute;
+        right: $spaceXl;
+        top: calc(100% - 2px);
+        width: 265px;
+        z-index: 999;
+        li {
+          margin: 0;
+          padding: 0;
+          a {
+            @include menuSubLink;
+          }
+        }
+      }
+      &:hover {
+        overflow: visible;
+        &:after {
+          transform: rotate(180deg);
+        }
+        > ul {
+          display: block;
+        }
+      }
+    }
   }
   @include onlyMobile() {
     display: none;

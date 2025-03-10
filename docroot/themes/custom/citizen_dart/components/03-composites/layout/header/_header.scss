@@ -5,7 +5,7 @@
 @use '../../../00-base' as *;
 
 .site-header {
-  padding: 20px $siteMarginMobile;
+  padding: 0 $siteMarginMobile 20px;
   background: $headerBack;
 
   & > div {
