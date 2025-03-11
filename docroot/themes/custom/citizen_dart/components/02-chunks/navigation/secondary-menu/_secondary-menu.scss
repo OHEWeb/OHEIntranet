@@ -5,6 +5,9 @@
 
 .block-secondary-menu {
   @include bleed(padding, $headingMarginDesk * 2);
+  @include contentStop {
+    @include bleed(padding, 100%);
+  }
   & {
     background-color: $secondaryBack;
     padding: 0 $spaceMdlg;
@@ -15,6 +18,12 @@
     @include safeFlex(row, nowrap, end, center);
     gap: 2rem;
     height: $spaceMdlg;
+    @include contentStop {
+      box-sizing: border-box;
+      max-width: $contentStop;
+      margin: 0 auto;
+      padding: 0 $siteMarginMobile;
+    }
 
     > li {
       @include safeFlex(row, no-wrap, center, center);
