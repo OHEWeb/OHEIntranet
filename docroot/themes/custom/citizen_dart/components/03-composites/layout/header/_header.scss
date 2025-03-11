@@ -18,18 +18,17 @@
 /* BRANDING BLOCK PLACEMENT
 ------------------- */
 .block-system-branding-block {
-  // Leave room for search toogle and menu hamburger on mobile.
+  // Leave room for search toggle and menu hamburger on mobile.
   width: calc(100% - 70px);
   position: relative;
   z-index: 10;
 
   @include desk {
-    width: 240px;
+    width: 270px;
   }
 
   a {
     img {
-      max-width: 160px;
       margin-right: 4px;
 
       @include desk {

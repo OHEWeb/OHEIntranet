@@ -4,11 +4,11 @@
 @use '../../../00-base' as *;
 
 .block-secondary-menu {
-  @include bleed(padding, $siteMarginMobile);
-  position: relative;
+  @include bleed(padding, $headingMarginDesk * 2);
   & {
     background-color: $secondaryBack;
-    padding: 0 $siteMarginMobile;
+    padding: 0 $spaceMdlg;
+    position: relative;
   }
   & > ul:not(.contextual-links) {
     @include listReset;
