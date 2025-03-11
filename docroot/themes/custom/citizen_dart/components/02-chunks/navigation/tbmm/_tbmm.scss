@@ -37,7 +37,7 @@
           background-color: $siteBack;
           border-bottom-color: $tbmmTopHoverBorder;
         }
-        &:after {
+        &.tbm-toggle:after {
           background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg);
           background-repeat: no-repeat;
           content: '';
@@ -54,6 +54,10 @@
             bottom: 2px;
             left: 5px;
             rotate: 180deg;
+          }
+          &:hover {
+            border-bottom-width: 6px;
+            padding-bottom: calc(3.25rem - 2px);
           }
         }
       }
@@ -95,6 +99,9 @@
       .tbm-link-container {
         display: block;
       }
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
 
     .tbm-group-container {
@@ -103,6 +110,7 @@
 
     //level 2 links (parents and solos)
     .tbm-link.level-2 {
+      @include hoverline(1px);
       color: $tbmmTopLink;
       text-decoration: none;
       font-family: $header;

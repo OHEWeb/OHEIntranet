@@ -5,8 +5,9 @@
 @use '../../../00-base' as *;
 
 .site-header {
-  padding: 0 $siteMarginMobile 20px;
   background: $headerBack;
+  border-bottom: 1px solid $tbmmBorderTop;
+  padding: 0 $siteMarginMobile;
 
   & > div {
     max-width: $contentStop;
