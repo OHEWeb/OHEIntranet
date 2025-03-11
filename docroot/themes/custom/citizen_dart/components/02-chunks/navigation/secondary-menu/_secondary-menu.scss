@@ -18,6 +18,7 @@
 
     > li {
       @include safeFlex(row, no-wrap, center, center);
+      border: 2px solid transparent;
       height: 100%;
       overflow: hidden;
       &.menu-item--expanded:after {
@@ -25,6 +26,8 @@
         content: '';
         display: inline-block;
         height: 7px;
+        position: relative;
+        top: -2px;
         width: 20px;
       }
       > .tbm-link-container {
@@ -69,12 +72,25 @@
         }
       }
       &:hover {
+        border-bottom: 2px solid $linkUnderline;
         overflow: visible;
         &:after {
+          top: -1px;
           transform: rotate(180deg);
         }
         > .secondary-subnav {
           display: block;
+        }
+      }
+      a[href="/site-search"] {
+        &:before {
+          background: url('../images/elements/search-green.svg') no-repeat scroll left center transparent;
+          content: '';
+          display: inline-block;
+          height: 13px;
+          position: relative;
+          top: -1px;
+          width: 17px;
         }
       }
     }
