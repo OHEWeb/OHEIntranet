@@ -309,25 +309,25 @@
       .toolbar-fixed & {
         top: ($headingMobileHeight + 90px);
       }
-      & > .tbm-nav{
+      & > .tbm-nav {
         background: transparent;
       }
-      .span4:first-child{
+      .span4:first-child {
         display: none;
       }
     }
-    .mobile-secondary{
+    .mobile-secondary {
       padding-left: 0;
-      a{
-        &:hover,&:focus{
+      a {
+        &:hover,&:focus {
           background-color: transparent;
         }
       }
-      li.item-level-1{
+      li.item-level-1 {
         list-style: none;
         border-bottom: 2px solid black;
         position: relative;
-        & > a{
+        & > a {
           border-bottom: 0;
           padding: 2.25rem 0 2rem;
           align-items: center;
@@ -341,7 +341,7 @@
           text-decoration: none;
         }
       }//end top level items
-      button.secondary-toggle{
+      button.secondary-toggle {
         @include buttonWipe;
         background-color: transparent;
         border-left: none;
@@ -353,7 +353,7 @@
         &::before{
           display: none;
         }
-        &::after{
+        &::after {
           content: '';
           @include transAll(.3s);
           background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-navy.svg);
@@ -364,17 +364,17 @@
           right: 3px;
           top: 50%;
         }
-        &[aria-expanded="true"]{
+        &[aria-expanded="true"] {
           &::after{
             @include rotate(180);
           }
         }
       }
-      ul.submenu{
+      ul.submenu {
         @include listReset;
         padding-bottom: 12px;
         display: none;
-        a{
+        a {
           color: black;
           margin-left: 1rem;
           text-decoration: none;
