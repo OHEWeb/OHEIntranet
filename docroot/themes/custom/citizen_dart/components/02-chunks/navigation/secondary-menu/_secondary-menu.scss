@@ -17,25 +17,32 @@
     height: $spaceMdlg;
 
     > li {
+      @include safeFlex(row, no-wrap, center, center);
+      height: 100%;
       overflow: hidden;
       &.menu-item--expanded:after {
-        background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-light.svg);
-        background-repeat: no-repeat;
+        background: url(../images/elements/caret-down-green-light.svg) no-repeat scroll center center transparent;
         content: '';
         display: inline-block;
         height: 7px;
-        width: 10px;
+        width: 20px;
       }
-      > a {
-        @include menuTopLink(true);
-        padding: ($spaceXxl 0);
-      }
-      > .tbm-submenu-toggle {
-        @include desk {
-          display: none;
+      > .tbm-link-container {
+        > a {
+          @include menuTopLink(true);
+          padding: 0;
+          &:hover,
+          &:focus {
+            background-color: transparent;
+          }
+        }
+        .tbm-secondary-toggle {
+          @include desk {
+            display: none;
+          }
         }
       }
-      > ul {
+      > .secondary-subnav {
         background: $siteBack;
         border-radius: 0 0 $spaceSm 0;
         border-top: 2px solid $tbmmTopHoverBorder;
@@ -52,9 +59,13 @@
         li {
           margin: 0;
           padding: 0;
-          a {
-            @include menuSubLink;
+          .tbm-link-container {
+            display: block;
           }
+        }
+
+        .tbm-subnav > .tbm-item > .tbm-link-container > .tbm-link {
+          @include menuSubLink;
         }
       }
       &:hover {
@@ -62,7 +73,7 @@
         &:after {
           transform: rotate(180deg);
         }
-        > ul {
+        > .secondary-subnav {
           display: block;
         }
       }
