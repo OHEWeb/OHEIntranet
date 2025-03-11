@@ -54,8 +54,13 @@
             currentSize = "mobile";
             if (oldSize !== currentSize) {
               // We've changed to mobile, so move the secondary menu items into
-              // the primary menu.
-              secondary_menu.children('li').addClass('tbm-item level-1 secondary-addon').appendTo(primary_menu);
+              // the primary menu, and be sure it functions just like a TBMM
+              // menu item.
+              secondary_menu.children('li').addClass('tbm-item level-1 secondary-addon').appendTo(primary_menu).find('.tbm-secondary-toggle').on("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                e.target.parentElement.parentElement.classList.toggle('open');
+              });
             }
           }
           if (oldSize !== currentSize) {

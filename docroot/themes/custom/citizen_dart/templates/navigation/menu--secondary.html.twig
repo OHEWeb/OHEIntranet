@@ -32,7 +32,7 @@
     {% if menu_level == 0 %}
       <ul{{ attributes }}>
     {% else %}
-      <ul>
+      <ul class='tbm-subnav level-{{ menu_level}}'>
     {% endif %}
     {% for item in items %}
       {%
@@ -42,13 +42,26 @@
           item.is_collapsed ? 'menu-item--collapsed',
           item.in_active_trail ? 'menu-item--active-trail',
           'item-level-' ~ (menu_level + 1),
+          menu_level > 0 ? 'tbm-item level-' ~ (menu_level + 1),
         ]
       %}
       <li{{ item.attributes.addClass(classes) }}>
-        <a href="{{ "nolink" not in item.link_classes ? item.url : "#" }}" class="{{ item['link_classes']|join(' ') }}">{{ item.title }}</a>
+        <div class="tbm-link-container">
+          <a href="{{ "nolink" not in item.link_classes ? item.url : "#" }}" class="{{ item['link_classes']|join(' ') }} tbm-link level-{{ menu_level + 1 }} tbm-toggle">{{ item.title }}</a>
+          {% if item.below %}
+            <button class="tbm-secondary-toggle always-show" aria-expanded="false"><span class="visually-hidden">{{ "Expand Menu Item"|t }}</span></button>
+          {% endif %}
+        </div>
         {% if item.below %}
-          <button class="tbm-submenu-toggle always-show" aria-expanded="false"><span class="visually-hidden">{{ "Expand Menu Item"|t }}</span></button>
-          {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+          <div class="tbm-submenu tbm-item-child" role="list">
+            <div class="tbm-row">
+              <div class="tbm-column span12">
+                <div class="tbm-column-inner">
+                  {{ menus.menu_links(item.below, attributes, menu_level + 2) }}
+                </div>
+              </div>
+            </div>
+          </div>
         {% endif %}
       </li>
     {% endfor %}

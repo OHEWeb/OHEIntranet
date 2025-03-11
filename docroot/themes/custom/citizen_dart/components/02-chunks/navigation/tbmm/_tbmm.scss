@@ -57,7 +57,8 @@
           }
         }
       }
-      .tbm-submenu-toggle {
+      .tbm-submenu-toggle,
+      .tbm-secondary-toggle {
         // We have to leave the toggle button there to programmatically click
         // and still have all of the usual TBMM functionality.
         display: none;
@@ -204,13 +205,17 @@
               display: none;
             }
           }
-          .tbm-submenu-toggle {
+          .tbm-submenu-toggle,
+          .tbm-secondary-toggle {
             background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
+            border: 0;
+            cursor: pointer;
             display: block;
             width: 20px;
           }
         }
-        &.open .tbm-submenu-toggle {
+        &.open .tbm-submenu-toggle,
+        &.open .tbm-secondary-toggle {
           transform: rotate(180deg);
         }
         > .tbm-submenu {
@@ -381,12 +386,6 @@
           display: inline-block;
         }
       }
-    }//end mobile secondary
-    li.secondary-addon a {
-      @include menuTopLink;
-      display: block;
-      font-size: $h6Sm;
-      padding: $spaceXxs 0;
     }
   }//end tbm--mobile
 }//end tbm-main
