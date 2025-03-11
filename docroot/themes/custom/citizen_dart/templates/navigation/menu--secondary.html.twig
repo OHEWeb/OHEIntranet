@@ -47,7 +47,12 @@
       %}
       <li{{ item.attributes.addClass(classes) }}>
         <div class="tbm-link-container">
-          <a href="{{ "nolink" not in item.link_classes ? item.url : "#" }}" class="{{ item['link_classes']|join(' ') }} tbm-link level-{{ menu_level + 1 }} tbm-toggle">{{ item.title }}</a>
+          {% set link_classes = item['link_classes']|default([])|merge([
+            'tbm-link',
+            'level-' ~ (menu_level + 1),
+            item.below ? 'tbm-toggle',
+          ])|join(' ') %}
+          <a href="{{ "nolink" not in item.link_classes ? item.url : "#" }}" class="{{ link_classes }}">{{ item.title }}</a>
           {% if item.below %}
             <button class="tbm-secondary-toggle always-show" aria-expanded="false"><span class="visually-hidden">{{ "Expand Menu Item"|t }}</span></button>
           {% endif %}

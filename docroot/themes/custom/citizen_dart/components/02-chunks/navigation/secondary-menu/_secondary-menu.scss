@@ -18,7 +18,6 @@
 
     > li {
       @include safeFlex(row, no-wrap, center, center);
-      border: 2px solid transparent;
       height: 100%;
       overflow: hidden;
       &.menu-item--expanded:after {
@@ -33,10 +32,12 @@
       > .tbm-link-container {
         > a {
           @include menuTopLink(true);
+          border: 2px solid transparent;
           padding: 0;
           &:hover,
           &:focus {
             background-color: transparent;
+            border-bottom: 2px solid $linkUnderline;
           }
         }
         .tbm-secondary-toggle {
@@ -71,8 +72,8 @@
           @include menuSubLink;
         }
       }
-      &:hover {
-        border-bottom: 2px solid $linkUnderline;
+      &:hover,
+      &.open {
         overflow: visible;
         &:after {
           top: -1px;

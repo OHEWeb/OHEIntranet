@@ -14,7 +14,27 @@
           });
         })
       });
+      once('ec_tbmm_secondary', '.block-secondary-menu', context).forEach((secondary_menu) => {
+
+        secondary_menu.querySelectorAll('.tbm-secondary-toggle').forEach((element) => {
+          element.addEventListener("click", open_tbmm_element);
+        });
+        secondary_menu.querySelectorAll('.tbm-toggle').forEach((element) => {
+          element.addEventListener('keydown', event => {
+            if (event.keyCode === 13) {
+              console.log('Enter!');
+              open_tbmm_element(event);
+            }
+          })
+        })
+      })
     }
+  }
+
+  function open_tbmm_element(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.target.parentElement.parentElement.classList.toggle('open');
   }
 
 })(jQuery, Drupal, once);
