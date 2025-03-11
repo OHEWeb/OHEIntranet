@@ -22,7 +22,6 @@
         secondary_menu.querySelectorAll('.tbm-toggle').forEach((element) => {
           element.addEventListener('keydown', event => {
             if (event.keyCode === 13) {
-              console.log('Enter!');
               open_tbmm_element(event);
             }
           })
