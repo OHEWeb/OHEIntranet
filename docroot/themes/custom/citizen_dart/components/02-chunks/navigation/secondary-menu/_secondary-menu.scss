@@ -4,7 +4,7 @@
 @use '../../../00-base' as *;
 
 .block-secondary-menu {
-  @include bleed(padding, $headingMarginDesk * 2);
+  @include bleed(padding, $headingMarginDesk);
   @include contentStop {
     @include bleed(padding, 100%);
   }

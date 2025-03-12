@@ -34,7 +34,7 @@
         }
         deskWidth = deskWidth.replace("px", "");
         let currentSize = "";
-        const primary_menu = $('#block-citizen-dart-mainnavigation', context).find('ul.level-0');
+        const primary_menu = $('.block-main-nav', context).find('ul.level-0');
         const secondary_menu = $('#block-secondary-menu > ul', context);
         widthCheck();
 

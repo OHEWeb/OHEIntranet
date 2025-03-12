@@ -313,11 +313,8 @@
       padding-top: $spaceSm;
       padding-bottom: $spaceMdlg;
       position: absolute;
-      top: $headingMobileHeight;
+      top: 100%;
       width: 100%;
-      .toolbar-fixed & {
-        top: ($headingMobileHeight + 90px);
-      }
       & > .tbm-nav {
         background: transparent;
       }

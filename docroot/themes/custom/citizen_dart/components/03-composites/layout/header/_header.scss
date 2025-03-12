@@ -7,17 +7,24 @@
 .site-header {
   background: $headerBack;
   border-bottom: 1px solid $tbmmBorderTop;
-  padding: 0 $siteMarginMobile;
+  padding: $spaceSmMd $siteMarginMobile;
+  position: relative;
 
   @include desk {
     max-height: none;
+    padding-bottom: 0;
+    padding-top: 0;
+  }
+
+  @include contentStop {
+    padding-bottom: 0;
+    padding-top: 0;
   }
 
   & > div {
     @include auto;
     @include safeFlex(row, wrap, justify, center);
     max-width: $contentStop;
-    height: 80px;
   }
 }
 
@@ -25,22 +32,24 @@
 ------------------- */
 .block-system-branding-block {
   // Leave room for search toggle and menu hamburger on mobile.
-  width: 190px;
+  max-width: 190px;
   position: relative;
+  width: auto;
   z-index: 10;
 
   @include desk {
-    width: 270px;
+    max-width: 270px;
   }
 
   a {
     img {
       margin-right: 4px;
+      max-height: $headingMobileHeight;
 
       @include desk {
+        margin-bottom: $spaceSmMd;
+        margin-top: $spaceSmMd;
         max-width: 100%;
-        max-height: 92px;
-        width: auto;
       }
     }
   }

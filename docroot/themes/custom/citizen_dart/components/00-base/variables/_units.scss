@@ -28,6 +28,7 @@ $onlyMobile: max-width $desk - 1px;
 ----------------------------- */
 $spaceXxs: 1rem;
 $spaceXs : 2rem;
+$spaceSmMd: 2.5rem;
 $spaceSm : 3rem;
 $spaceMd : 4rem;
 $spaceMdlg : 5rem;
@@ -37,7 +38,7 @@ $spaceXxl : 10rem;
 
 $siteMarginMobile: 3rem;
 $siteMarginDesk: 6rem;
-$headingMobileHeight: 48px;
+$headingMobileHeight: 80px;
 $headingMarginDesk: 5rem;
 
 $formElementSpace: $spaceMd;
