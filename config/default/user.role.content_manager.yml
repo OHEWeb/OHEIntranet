@@ -50,7 +50,6 @@ dependencies:
     - smart_date_recur
     - system
     - taxonomy
-    - webform
 id: content_manager
 label: 'Content Manager'
 weight: -6
@@ -65,7 +64,6 @@ permissions:
   - 'access responsive preview'
   - 'access taxonomy overview'
   - 'access user profiles'
-  - 'access webform overview'
   - 'administer gr-main menu items'
   - 'administer main menu items'
   - 'administer mgc-main menu items'
@@ -102,7 +100,6 @@ permissions:
   - 'create terms in topics'
   - 'create terms in years'
   - 'create url aliases'
-  - 'create webform'
   - 'delete all revisions'
   - 'delete any basic block content'
   - 'delete any basic block content revisions'
@@ -144,8 +141,6 @@ permissions:
   - 'delete own news content'
   - 'delete own page content'
   - 'delete own report content'
-  - 'delete own webform'
-  - 'delete own webform submission'
   - 'delete page revisions'
   - 'delete report revisions'
   - 'delete terms in areas_study'
@@ -175,7 +170,6 @@ permissions:
   - 'edit any report content'
   - 'edit any scholarship block content'
   - 'edit any social_media_links block content'
-  - 'edit any webform'
   - 'edit layout paragraphs plugin config'
   - 'edit own bios content'
   - 'edit own document media'
@@ -190,7 +184,6 @@ permissions:
   - 'edit own page content'
   - 'edit own remote_video media'
   - 'edit own report content'
-  - 'edit own webform submission'
   - 'edit terms in areas_study'
   - 'edit terms in audiences'
   - 'edit terms in award_levels'
@@ -236,7 +229,6 @@ permissions:
   - 'view any scholarship block content history'
   - 'view any social_media_links block content history'
   - 'view any unpublished content'
-  - 'view any webform submission'
   - 'view bios revisions'
   - 'view event revisions'
   - 'view financial_program revisions'
@@ -247,7 +239,6 @@ permissions:
   - 'view latest version'
   - 'view news revisions'
   - 'view own unpublished content'
-  - 'view own webform submission'
   - 'view page revisions'
   - 'view report revisions'
   - 'view scheduled content'
