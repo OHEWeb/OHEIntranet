@@ -26,6 +26,7 @@ dependencies:
     - node.type.news
     - node.type.page
     - node.type.report
+    - node.type.support_book
     - taxonomy.vocabulary.areas_study
     - taxonomy.vocabulary.audiences
     - taxonomy.vocabulary.award_levels
@@ -41,6 +42,7 @@ dependencies:
     - citizen_custom
     - content_moderation
     - contextual
+    - entity_usage
     - file
     - filter
     - help
@@ -55,6 +57,7 @@ dependencies:
     - smart_date_recur
     - system
     - taxonomy
+    - tb_megamenu
     - webform
 _core:
   default_config_hash: JotecaDH6FqenwPpGTB370LYSGcRJAdLfXPZkjhsM64
@@ -67,6 +70,7 @@ permissions:
   - 'access block library'
   - 'access content overview'
   - 'access contextual links'
+  - 'access entity usage statistics'
   - 'access help pages'
   - 'access media overview'
   - 'access responsive preview'
@@ -84,6 +88,7 @@ permissions:
   - 'administer secondary menu items'
   - 'administer self-main menu items'
   - 'administer support-book menu items'
+  - 'administer tb_megamenu'
   - 'administer url aliases'
   - 'administer users'
   - 'administer webform element access'
@@ -115,6 +120,7 @@ permissions:
   - 'create report content'
   - 'create scholarship block content'
   - 'create social_media_links block content'
+  - 'create support_book content'
   - 'create terms in areas_study'
   - 'create terms in audiences'
   - 'create terms in award_levels'
@@ -150,6 +156,7 @@ permissions:
   - 'delete any scholarship block content revisions'
   - 'delete any social_media_links block content'
   - 'delete any social_media_links block content revisions'
+  - 'delete any support_book content'
   - 'delete any webform'
   - 'delete any webform submission'
   - 'delete bios revisions'
@@ -172,10 +179,12 @@ permissions:
   - 'delete own news content'
   - 'delete own page content'
   - 'delete own report content'
+  - 'delete own support_book content'
   - 'delete own webform'
   - 'delete own webform submission'
   - 'delete page revisions'
   - 'delete report revisions'
+  - 'delete support_book revisions'
   - 'delete terms in areas_study'
   - 'delete terms in audiences'
   - 'delete terms in award_levels'
@@ -204,6 +213,7 @@ permissions:
   - 'edit any report content'
   - 'edit any scholarship block content'
   - 'edit any social_media_links block content'
+  - 'edit any support_book content'
   - 'edit any webform'
   - 'edit any webform submission'
   - 'edit layout paragraphs plugin config'
@@ -221,6 +231,7 @@ permissions:
   - 'edit own page content'
   - 'edit own remote_video media'
   - 'edit own report content'
+  - 'edit own support_book content'
   - 'edit own webform'
   - 'edit own webform submission'
   - 'edit terms in areas_study'
@@ -251,6 +262,7 @@ permissions:
   - 'revert news revisions'
   - 'revert page revisions'
   - 'revert report revisions'
+  - 'revert support_book revisions'
   - 'schedule publishing of nodes'
   - 'switch shortcut sets'
   - 'update any media'
@@ -272,6 +284,7 @@ permissions:
   - 'view any newsletter block content history'
   - 'view any scholarship block content history'
   - 'view any social_media_links block content history'
+  - 'view any unpublished content'
   - 'view any webform submission'
   - 'view bios revisions'
   - 'view event revisions'
@@ -280,10 +293,12 @@ permissions:
   - 'view grant_scholarship revisions'
   - 'view institution revisions'
   - 'view landing_page revisions'
+  - 'view latest version'
   - 'view news revisions'
   - 'view own unpublished content'
   - 'view own webform submission'
   - 'view page revisions'
   - 'view report revisions'
   - 'view scheduled content'
+  - 'view support_book revisions'
   - 'view the administration theme'

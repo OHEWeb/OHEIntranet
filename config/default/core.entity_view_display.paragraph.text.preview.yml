@@ -22,9 +22,10 @@ bundle: text
 mode: preview
 content:
   field_long_text:
-    type: text_default
+    type: text_trimmed
     label: inline
-    settings: {  }
+    settings:
+      trim_length: 240
     third_party_settings: {  }
     weight: 0
     region: content

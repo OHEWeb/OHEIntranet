@@ -34,7 +34,7 @@ content:
     weight: 3
     region: content
     settings:
-      rows: 9
+      rows: 4
       summary_rows: 3
       placeholder: ''
       show_summary: false

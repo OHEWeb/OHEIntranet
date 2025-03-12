@@ -39,10 +39,12 @@
     {% endblock %}
     {{ title_suffix }}
     {% block blockContent %}
-      {% if elements['#configuration'].label %}
-        <span class="block-description">{{ elements['#configuration'].label }}</span>
-      {% endif %}
-      {{ content|without('field_link') }}
+      <span class="button-content">
+        {% if elements['#configuration'].label %}
+          <span class="block-description">{{ elements['#configuration'].label }}</span>
+        {% endif %}
+        {{ content|without('field_link') }}
+      </span>
     {% endblock %}
 
     {% if content.field_link.0['#url'] %}<span class="button-arrow"></span></a>{% endif %}

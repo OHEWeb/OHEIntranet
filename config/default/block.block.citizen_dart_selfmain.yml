@@ -10,7 +10,7 @@ dependencies:
 id: citizen_dart_selfmain
 theme: citizen_dart
 region: header
-weight: 0
+weight: -5
 provider: null
 plugin: 'tb_megamenu_menu_block:self-main'
 settings:

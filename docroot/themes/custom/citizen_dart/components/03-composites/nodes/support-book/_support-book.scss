@@ -5,6 +5,12 @@
 @use '../../../00-base' as *;
 
 .node-support-book {
+  .block-system-breadcrumb-block{
+    margin-bottom: $elementSpace;
+  }
+  .block--system-menu{
+    margin-bottom: $spaceXs;
+  }
   .block-field.block-body {
     max-width: 100%;
   }
