@@ -4,6 +4,10 @@
 @use '../../../00-base' as *;
 
 .block.block-menu-button {
+  margin-bottom: $spaceSm;
+  &:last-child {
+    margin-bottom: 0;
+  }
   > a {
     @include button;
     color: $tbmmButtonText;
@@ -13,6 +17,7 @@
     grid-template-columns: 1fr 7rem;
     grid-auto-flow: column;
     letter-spacing: normal;
+    margin-bottom: 0;
     padding-right: $spaceXxs;
     padding-top: $spaceXxs;
     padding-bottom: $spaceXxs;
