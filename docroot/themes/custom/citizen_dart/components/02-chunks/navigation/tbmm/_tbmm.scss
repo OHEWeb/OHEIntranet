@@ -110,7 +110,6 @@
 
     //level 2 links (parents and solos)
     .tbm-link.level-2 {
-      @include hoverline(1px);
       color: $tbmmTopLink;
       text-decoration: none;
       font-family: $header;
@@ -119,6 +118,9 @@
       letter-spacing: 1px;
       margin-bottom: $spaceXs;
       text-transform: uppercase;
+    }
+    a.tbm-link.level-2 {
+      @include hoverline(1px);
     }
 
     //level 3 links
