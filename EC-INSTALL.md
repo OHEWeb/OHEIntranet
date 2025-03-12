@@ -6,87 +6,70 @@ Created by Broeker, 2024-11-26
 - **NAME:** ohe
 - **URL:** http://ohewebsitedev.prod.acquia-sites.com/
 - **LOCAL URL:** http://ohe.docksal.site
-- **BRANCH:** maain
+- **BRANCH:** main
 - **HOSTING:** [Aqcuia Cloud Next](http://ohewebsitedev.prod.acquia-sites.com/)
 - **Acquia Pipelines:** [Jobs](https://cloud.acquia.com/a/applications/727c66a7-c787-421b-9f08-dc518e37079c/pipelines)
 
 ## Requirements and platform docs
+- This project relies on [DDEV](https://ddev.readthedocs.io/en/stable/) for local development
 
-- [EC: Local development requirements](https://docs.google.com/document/d/1_yeISu5bW5637TCeXByi82LUUfD1jeeSDHh5IeiPz4o/edit?usp=sharing)
-- [TBD Acquia platform doc]
+# Initial Local Development Setup
 
-# Local Development Setup
-
-Follow these steps to install a local development environment.
+Follow these steps to set up a local development environment with DDEV.
 
 `cd ~/Projects`
 
-`git clonegit@github.com:electriccitizen/ohe.git`
+`git clone git@github.com:electriccitizen/ohe.git bme`
 
-`cd ohe`
-
-`fin start`
-
-`fin composer install`
-
-NOTE: If you have issues with your containers not reaching a healthy state, try running `fin init` instead.
-
-`fin hosts add`
+```
+cd ohe
+ddev start
+ddev auth ssh
+ddev composer install
+```
 
 ## Download and import the database
 
-Note: the extra options on the sql-dump command are to avoid SQL syntax error in dump file:
+`ddev drush @ohewebsite.dev sql-dump > dev.sql`
 
-https://acquia.my.site.com/s/article/1500002909602-Drush-throws-an-Access-denied-you-need-at-least-one-of-the-PROCESS-privilege-s-error-message
+`ddev import-db --file=dev.sql`
 
-`fin drush @ohewebsite.dev sql-dump --extra-dump="--set-gtid-purged=off --column-statistics=0 --no-tablespaces" > database.sql`
-
-`fin db import database.sql`
-
-`fin drush cr`
-
-NOTE: if you get an error at this point about "SQLSTATE No such file or directory", remove /docroot/sites/default/settings/local.settings.php, then clear your cache again.
+`ddev drush cr`
 
 ## Import local configuration
 
-`fin drush cim`
+`ddev drush cim`
 
 ## Log into website as admin
 
-`fin drush uli`
+`ddev drush uli`
 
 Open the generated login URL and you should be set to go.
 
 # Refreshing your local environment
+
 Whenever you start a new task, you'll want to refresh your local environment to pull in the latest changes from other developers.
 
-`cd ~/Projects/ohe`
+```
+cd ~/Projects/ohe
+git checkout main
+git pull
+ddev composer install
+```
+```
+DB Pull (Optional)
+ddev drush @ohewebsite.dev sql-dump > dev.sql
+ddev import-db --file=dev.sql`
+```
+`ddev drush cr`
 
-`git checkout main`
-
-`git pull`
-
-`fin restart`
-
-`fin composer install`
-
-DB Pull - Optional
-
-See note above about the extra sql-dump options
-
-`fin drush @ohewebsite.dev sql-dump --extra-dump="--set-gtid-purged=off --column-statistics=0 --no-tablespaces" > database.sql`
-
-`fin db import database.sql`
-
-End DB Pull
-
-`fin drush cr`
-
-`fin drush cim`
-
-`fin drush uli`
+`ddev drush cim`
 
 Open the generated login URL and you should be set to go.
+
+`ddev drush uli`
+
+
 
 # Deploying to Acquia
 
@@ -95,7 +78,7 @@ Open the generated login URL and you should be set to go.
   * Note: the standard post-deploy drush commands, like updb, cr, and cim are run automatically after pipelines on Dev and CDEs by Acquia Cloud Hooks. They currently do not run automatically on Stage or Prod, although that could be added later
   * Note: fin drush cim fails on CDEs whether run by CLoud Hooks or manually. Root cause is still being investigated.
 * When the PR is merged in GitHub, two more pipelines jobs are run.
-  * The first behaves differently depending upon whether or not the `pipelines-build-maain` branch is currently deployed to Dev (and it should be, since we are treating it as the default branch of the Acquia repo for pipelines deploys).
+  * The first behaves differently depending upon whether or not the `pipelines-build-main` branch is currently deployed to Dev (and it should be, since we are treating it as the default branch of the Acquia repo for pipelines deploys).
     * If it is, then after the PR is merged (into `main` on GitHub, and into the Acquia repo's `pipelines-build-main` branch), it will deploy the latest commit of `pipelines-build-master` branch to Dev. From there it can be tagged and deployed to Stg and/or Prod, using the Acquia Cloud Next UI.
       * In the logs for this job, you may see an error similar to:
         `SyncDbs error: Unexpected HTTP Status 409: Failed to sync databases for app 3a99bc58-c5f8-41cb-8122-81dce6bd0a9d: Error message: A database cannot be copied from an environment to itself.`
@@ -109,22 +92,6 @@ Open the generated login URL and you should be set to go.
 ## Deploying directly to main branch/DEV
 
 f you push directly to the `main` branch in GitHub this will trigger a new Pipelines build that deploys your code directly to the `pipelines-build-main` branch and deploy the Acquia Dev server with no CDE creation.
-
-# Code Standards
-This project will automatically check any committed code to ensure that it
-aligns with [Drupal Coding Standards](https://www.drupal.org/docs/develop/standards/php/php-coding-standards)
-and will reject any commit that does not follow these standards.
-
-There are many ways to configure your IDE to hint, format, and detect errors in
-your Drupal code:
-
-* [VSCode](https://marketplace.visualstudio.com/items?itemName=Stanislav.vscode-drupal)
-* [PHPStorm](https://www.jetbrains.com/help/phpstorm/drupal-support.html)
-* [Sublime Text](https://github.com/enzolutions/sublime-drupal)
-
-To manually check from the command line, run the following command:
-
-`composer run code-sniff`
 
 # Theming
 The active theme for this project is **citizen_dart**:
@@ -163,39 +130,21 @@ Once you have updated the local alias file, you can interact with this environme
 @ohewebsite.ode20
 ```
 
-# Project Legend
+# Enabling Xdebug
 
-## Docksal Images
-- CLI - docksal/cli:php8.2-3.8
+Enable xdebug by running `ddev xdebug`. It will remain enabled for the entirety of your session and you can re-enable when needed. This should remain off in the DDEV config.
 
-See `~/Projects/ohe/.docksal/docksal.env`
+Auto Configuration for PHPStorm:
 
-## settings.docksal.php
-- database connection
-- hash_salt
-- base_url
-- development services
-- error level
-- CSS/JS aggregation
-- rebuild_access
-- permissions_hardening
-- trusted_host_pattern
-- file paths
+1. Turn on the listener in PHPStorm
+2. Add a breakpoint at the top of web/index.php
+3. Visit a page on the
+4. This should prompt a dialog that sets up your server
+5. The defaults should work
 
-# Enabling Xdebug [ignore this for now, may be obsolete]
+For other platforms and documentation see:
 
-Copy the `.docksal/docksal-local.yml.default` file to the .docksal folder as `docksal-local.yml` and ensure that `XDEBUG_ENABLED=1`
-
-Open `.docksal/etc/php/php.ini` and uncomment the three lines of code directly under [xdebug]:
-
-```
-[xdebug]
-xdebug.mode=debug
-xdebug.discover_client_host=1
-xdebug.client_host=192.168.64.100
-```
-
-Run `fin restart` to restart the Docksal project.
+[DDEV DOCS](https://ddev.readthedocs.io/en/stable/users/debugging-profiling/step-debugging/)
 
 # Backstop Testing
 
