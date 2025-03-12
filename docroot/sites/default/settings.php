@@ -927,13 +927,6 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
   // LOCAL
   $config['config_split.config_split.local']['status'] = TRUE;
 
-  /**
-   * If there is a docksal settings file, then include it
-   */
-  $docksal_settings =$repoRoot . "/docroot/sites/default/settings.docksal.php";
-  if (file_exists($docksal_settings)) {
-    include $docksal_settings;
-  }
 }
 
 
