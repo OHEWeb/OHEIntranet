@@ -9,10 +9,15 @@
   border-bottom: 1px solid $tbmmBorderTop;
   padding: 0 $siteMarginMobile;
 
+  @include desk {
+    max-height: none;
+  }
+
   & > div {
-    max-width: $contentStop;
     @include auto;
     @include safeFlex(row, wrap, justify, center);
+    max-width: $contentStop;
+    height: 80px;
   }
 }
 
@@ -20,7 +25,7 @@
 ------------------- */
 .block-system-branding-block {
   // Leave room for search toggle and menu hamburger on mobile.
-  width: calc(100% - 70px);
+  width: 190px;
   position: relative;
   z-index: 10;
 
