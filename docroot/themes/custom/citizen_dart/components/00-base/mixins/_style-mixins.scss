@@ -225,13 +225,16 @@
   }
 }
 
-@mixin roundedBlue($direction: "left", $radius: $spaceMdlg) {
-  @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
-
+@mixin roundedCorner($direction: "right", $radius: $spaceMdlg) {
   @if $direction == 'left' {
     border-top-left-radius: $radius;
   }
   @else if $direction == 'right' {
     border-top-right-radius: $radius;
   }
+}
+
+@mixin roundedBlue($direction: "right", $radius: $spaceMdlg) {
+  @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
+  @include roundedCorner($direction, $radius);
 }

@@ -36,14 +36,14 @@
       }
 
       &.blue---left {
-        @include roundedBlue;
+        @include roundedBlue('left');
         @include desk {
           margin-left: $spaceMdlg;
         }
       }
 
       &.blue---right {
-        @include roundedBlue('right');
+        @include roundedBlue;
         @include desk {
           margin-right: $spaceMdlg;
         }

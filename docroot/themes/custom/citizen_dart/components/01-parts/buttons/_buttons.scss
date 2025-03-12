@@ -29,6 +29,10 @@ a.button--outline {
   @include outlineButtonPseudos;
 }
 
+input.button {
+  @include button;
+}
+
 /* SECONDARY TASK BUTTONS
 ------------------ */
 #block-citizen-dart-local-tasks .tabs.secondary a {
