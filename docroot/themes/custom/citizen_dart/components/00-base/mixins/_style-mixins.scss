@@ -215,13 +215,12 @@
   }
 }
 
-@mixin hoverline() {
-  padding-bottom: $hoverlineWidth;
+@mixin hoverline($width: $hoverlineWidth) {
+  border-bottom: $width solid transparent;
   text-decoration: none;
   &:hover,
   &:active {
-    border-bottom: $hoverlineWidth solid $linkUnderline;
-    padding-bottom: 0;
+    border-bottom: $width solid $linkUnderline;
     text-decoration: none;
   }
 }

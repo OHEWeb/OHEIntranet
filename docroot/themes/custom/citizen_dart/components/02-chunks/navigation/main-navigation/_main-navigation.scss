@@ -3,6 +3,9 @@
 ================ */
 @use '../../../00-base' as *;
 
+// Most of the rest of the styles for the main navigation are found in
+// 02-chunks/navigation/tbmm/_tbmm.scss as we used TBMM for navigation.
+
 #block-main-menu {
   @include desk {
     bottom: -20px;

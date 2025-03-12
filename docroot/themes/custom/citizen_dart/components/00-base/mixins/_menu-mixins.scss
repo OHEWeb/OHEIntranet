@@ -3,12 +3,13 @@
 ======================= */
 
 @use '../variables' as *;
+@use '../mixins/style-mixins' as *;
 
 @mixin menuTopLink($invert: false, $decoration: false) {
   color: $menuBlockTitle;
   font-family: $displayHeader;
   font-size: $button;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   text-decoration: none;
   text-transform: uppercase;
 
@@ -20,4 +21,12 @@
       text-decoration: underline;
     }
   }
+}
+
+@mixin menuSubLink() {
+  @include hoverline;
+  color: $tbmmSubLink;
+  display: inline;
+  font-size: $menuSublink;
+  line-height: 1.5;
 }
