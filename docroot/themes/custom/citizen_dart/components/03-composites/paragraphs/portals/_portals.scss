@@ -57,10 +57,8 @@
       }
 
       .portal-item-text {
-        border-left: 1px solid $borderRuleAlt;
-        display: block;
+        @include sideRule("left", $spaceSm);
         flex: 1;
-        padding-left: $spaceSm;
       }
 
       .portal-item-headline {

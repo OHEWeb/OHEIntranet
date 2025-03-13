@@ -233,3 +233,15 @@
   @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
   @include roundedCorner($direction, $radius);
 }
+
+@mixin sideRule($direction: "left", $padding: $spaceMdlg) {
+  display: block;
+  @if $direction == "left" {
+    border-left: 1px solid $borderRuleAlt;
+    padding-left: $padding;
+  }
+  @if $direction == "right" {
+    border-right: 1px solid $borderRuleAlt;
+    padding-right: $padding;
+  }
+}
