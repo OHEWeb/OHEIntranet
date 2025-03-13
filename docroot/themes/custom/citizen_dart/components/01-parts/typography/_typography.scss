@@ -136,7 +136,7 @@ a {
 
     .text-with-summary &,
     .text-long & {
-      &:not(.button, .ec-button, .ec-button-alt) {
+      &:not(.button, .ec-button, .ec-button-alt, .ec-link-arrow) {
         @include gradientLightBlue;
         @include transAll(.3s);
       }
@@ -149,6 +149,22 @@ a {
   &:active,
   &:visited {
     color: $activeLink;
+  }
+
+  &.ec-link-arrow {
+    @include hoverline;
+    display: inline-block;
+    font-size: 2.25rem;
+    font-weight: $heavy;
+    text-decoration: none;
+    &:after {
+      content: '';
+      background: url('../images/elements/arrow-right-green.svg') no-repeat scroll center center transparent;
+      display: inline-block;
+      height: 12px;
+      margin-left: $spaceXxs;
+      width: 12px;
+    }
   }
 }
 
