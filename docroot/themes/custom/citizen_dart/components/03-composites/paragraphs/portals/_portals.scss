@@ -72,8 +72,9 @@
       }
 
       .field-text-plain {
+        color: $captionText;
         margin-top: $spaceXxs;
-        font-size: $baseText;
+        font-size: $captionSize;
         font-weight: $regular;
         line-height: 1.5;
       }
