@@ -7,7 +7,7 @@
 .paragraph--type--portals {
   .field-portals {
     @include safeFlex(row, wrap, center, stretch);
-    @include bleed(padding, 32px);
+    @include bleed(padding, $spaceSm);
     & {
       margin-bottom: 0 - $spaceMd;
       margin-top: $spaceMdlg;
