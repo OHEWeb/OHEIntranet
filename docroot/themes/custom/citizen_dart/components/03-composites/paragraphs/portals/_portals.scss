@@ -43,7 +43,9 @@
 
     .field-headline {
       @include heading4;
-      text-align: center;
+      & {
+        text-align: center;
+      }
     }
 
     .field-long-text {

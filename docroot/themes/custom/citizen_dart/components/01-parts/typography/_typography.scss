@@ -15,7 +15,7 @@ h2 {
 
   .text-long &,
   .text-with-summary & {
-    margin-bottom: $spaceLg;
+    margin-bottom: $spaceXs;
   }
 }
 
@@ -24,7 +24,7 @@ h3 {
 
   .text-long &,
   .text-with-summary & {
-    margin-bottom: $spaceMd;
+    margin-bottom: $spaceXs;
   }
 }
 
@@ -33,7 +33,7 @@ h4 {
 
   .text-long &,
   .text-with-summary & {
-    margin-bottom: $spaceSm;
+    margin-bottom: $spaceXs;
   }
 }
 
@@ -48,6 +48,11 @@ h5 {
 
 h6 {
   @include heading6;
+
+  .text-long &,
+  .text-with-summary & {
+    margin-bottom: $spaceXs;
+  }
 }
 
 h2+ul,
