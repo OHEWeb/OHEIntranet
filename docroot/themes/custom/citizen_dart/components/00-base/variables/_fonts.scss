@@ -61,11 +61,12 @@ $h3Sm: 3rem;
 $h3Mid: 3rem;
 
 //h4 sizes
-$h4Sm: 2.5rem;
-$h4Lg: 2.75rem;
+$h4Sm: 3rem;
+$h4Lg: 3rem;
 
 //h5 sizes
-$h5Sm: 2.75rem;
+$h5Sm: 2.5rem;
+$h5Lg: 2.75rem;
 
 //h6 sizes
 $h6Sm: 2rem;
@@ -97,6 +98,7 @@ $h6Sm: 2rem;
 @mixin heading2 {
   @include headerGlobals;
   font-size: $h2Sm;
+  text-transform: uppercase;
 
   @include tab {
     font-size: $h2Md;
@@ -119,11 +121,21 @@ $h6Sm: 2rem;
 @mixin heading4 {
   @include headerGlobals;
   font-size: $h4Sm;
+  text-transform: uppercase;
+
+  @include tab {
+    font-size: $h4Lg;
+  }
 }
 
 @mixin heading5 {
   @include headerGlobals;
   font-size: $h5Sm;
+  text-transform: uppercase;
+
+  @include tab {
+    font-size: $h5Lg;
+  }
 }
 
 @mixin heading6 {

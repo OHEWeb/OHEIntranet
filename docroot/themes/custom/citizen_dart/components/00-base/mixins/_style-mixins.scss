@@ -3,6 +3,7 @@
 ======================= */
 
 @use '../variables' as *;
+@use 'general-mixins' as *;
 @use 'sass:math';
 
 @mixin overlay($overlayColor) {
@@ -187,31 +188,25 @@
   height: #{$height};
 }
 
-@mixin arrowLink{
+@mixin arrowLink {
+  @include hoverline;
   color: $link;
-  margin-bottom: 16px;
   display: inline-block;
+  font-size: 2.25rem;
+  font-weight: $heavy;
   text-decoration: none;
-  &:hover,&:focus{
-    text-decoration: underline;
-    background-color: transparent;
-    &::after{
-      right: -16px;
-    }
-  }
-  &::after{
+  &:after {
+    @include transAll(.1s);
+    color: $link;
     content: '';
-    transition: all .3s ease;
-    background-image: url(/themes/custom/citizen_dart/images/elements/arrow-right-navy.svg);
-    background-repeat: no-repeat;
-    height: 15px;
-    width: 15px;
-    margin-left: 16px;
-    top: -2px;
-    right: 0;
-    transition-delay: 50ms;
-    position: relative;
+    background: url('../images/elements/arrow-right-green.svg') no-repeat scroll center center transparent;
     display: inline-block;
+    height: 12px;
+    margin-left: $spaceXxs;
+    width: 12px;
+  }
+  &:hover:after {
+    transform: rotate(-45deg);
   }
 }
 
