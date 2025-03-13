@@ -18,4 +18,19 @@
       margin-bottom: 0;
     }
   }
+
+  .views-form-wrapper {
+    @include desk {
+      @include safeFlex(row, wrap, start, start);
+      gap: $spaceSm;
+
+      .form-item {
+        margin-bottom: 0;
+        width: auto;
+      }
+      .form-actions {
+        width: 100%;
+      }
+    }
+  }
 }

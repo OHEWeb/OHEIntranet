@@ -26,6 +26,7 @@ $adminTabsText : $black;
 $baseText : $darkGrey;
 $baseTextInvert : $white;
 $link : $navy;
+$linkInvert : $white;
 $linkUnderline : $green;
 $activeLink : $midGrey;
 $hoverLink : $navy;
@@ -67,6 +68,7 @@ $cautionTextHover : $navy;
 $highlight : $highlightYellow;
 // Header
 $siteBack : $white;
+$secondaryBack : $navy;
 $unpub : $adminPink;
 $logoLink : $black;
 $headerBack : $white;
@@ -252,7 +254,7 @@ $resultsText : $baseText;
 ------------------- */
 $accordHeader : $navy;
 $accordHeaderHover : $navy;
-$accordHeaderBorder : $darkGrey;
+$accordHeaderBorder : $lightMidGrey;
 $accordHeaderBorderHover : $darkGrey;
 $accordHeaderBack : $siteBack;
 $accordHeaderBackHover : $siteBack;

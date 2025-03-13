@@ -35,7 +35,7 @@
         "drupal/config_split": "^2.0",
         "drupal/config_sync_without_site_uuid": "^1.0@beta",
         "drupal/core-composer-scaffold": "^10",
-        "drupal/core-project-message": "10.3.*",
+        "drupal/core-project-message": "^10",
         "drupal/core-recommended": "^10",
         "drupal/crop": "^2.1",
         "drupal/ctools": "^4.0",
@@ -48,7 +48,7 @@
         "drupal/entity": "^1.1",
         "drupal/entity_print": "^2.15",
         "drupal/entity_reference_revisions": "^1.8",
-        "drupal/entity_usage": "2.0.0-beta16",
+        "drupal/entity_usage": "^2.0@beta",
         "drupal/extlink": "^2.0",
         "drupal/field_group": "^3.1",
         "drupal/focal_point": "^2.0",
@@ -86,6 +86,7 @@
         "drupal/turnstile": "^1.1",
         "drupal/twig_tweak": "^3.1",
         "drupal/views_bulk_operations": "^4.0",
+        "drupal/views_infinite_scroll": "^2.0",
         "drupal/viewsreference": "^2.0",
         "drupal/webform": "^6.2",
         "drupal/webform_xlsx_export": "^1.5",
@@ -195,9 +196,6 @@
           },
           "drupal/focal_point": {
             "Require jquery_ui_draggable": "https://www.drupal.org/files/issues/2023-04-03/3351521-2.patch"
-          },
-          "drupal/entity_usage": {
-            "Undefined array key bug": "https://www.drupal.org/files/issues/2023-11-29/3383042-3-re-rolling-undefined-array-key.patch"
           }
         }
     },

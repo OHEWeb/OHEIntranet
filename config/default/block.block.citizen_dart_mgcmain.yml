@@ -10,7 +10,7 @@ dependencies:
 id: citizen_dart_mgcmain
 theme: citizen_dart
 region: header
-weight: 0
+weight: -7
 provider: null
 plugin: 'tb_megamenu_menu_block:mgc-main'
 settings:
@@ -22,4 +22,4 @@ visibility:
   request_path:
     id: request_path
     negate: false
-    pages: "/mgc\r\n/mgc/*"
+    pages: "/mngoestocollege\r\n/mngoestocollege/*"
