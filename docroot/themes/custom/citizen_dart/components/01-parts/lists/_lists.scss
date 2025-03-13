@@ -43,11 +43,11 @@ ol {
   ol {
     // Overflow hidden is needed for lists next to floated elements.
     overflow: hidden;
-    margin: $spaceXs 0;
+    margin: 0 0 $spaceMd;
     padding: 0 0 0 $spaceSm;
 
     li {
-      margin: $spaceXxs 0;
+      margin: $spaceXxs 0 0;
     }
 
     ul,
