@@ -53,6 +53,7 @@
 		{% if drupal_view(contentType,contentType~'_list', paragraph.id.value)|render|striptags|trim|length > 0 %}
 			<div class="paragraph paragraph--type--content-placer content-{{ contentType ~ '-list'}} custom-views-list" data-quickedit-entity-id="paragraph/{{ paragraph.id.value }}">
 				{{ content.field_widget_title }}
+        {{ content.field_text_plain }}
 				{{ drupal_view(contentType,contentType~'_list', paragraph.id.value) }}
 				{{ content.field_link }}
 			</div>
