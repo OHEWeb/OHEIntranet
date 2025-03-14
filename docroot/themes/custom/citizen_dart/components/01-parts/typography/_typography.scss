@@ -12,45 +12,30 @@ h1 {
 
 h2 {
   @include heading2;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceXs;
-  }
 }
 
 h3 {
   @include heading3;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceXs;
-  }
 }
 
 h4 {
   @include heading4;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceXs;
-  }
 }
 
 h5 {
   @include heading5;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceXs;
-  }
 }
 
 h6 {
   @include heading6;
+}
 
-  .text-long &,
-  .text-with-summary & {
+// WYSIWYG-specific.
+.text-long,
+.text-with-summary {
+  h1, h2, h3, h4, h5, h6 {
+    color: $headingTextAlt;
+    font-family: $bodyFont;
     margin-bottom: $spaceXs;
   }
 }
@@ -139,16 +124,12 @@ a {
       &:not(.button, .ec-button, .ec-button-alt, .ec-link-arrow) {
         @include gradientLightBlue;
         @include transAll(.3s);
+        &:active,
+        &:visited {
+          color: $activeLink;
+        }
       }
     }
-  }
-  .text-with-summary &,
-  .text-long & {
-    @include transAll(.3s);
-  }
-  &:active,
-  &:visited {
-    color: $activeLink;
   }
 
   &.ec-link-arrow {

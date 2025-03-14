@@ -37,7 +37,11 @@
  */
 #}
 
-{% set classes = 'field ' ~ field_name|clean_class ~ ' ' ~ field_type|clean_class %}
+{% set classes = classes|default([])|merge([
+  'field ' ~ field_name|clean_class,
+  field_type|clean_class,
+])|sort|join(' ')|trim
+%}
 
 {% block field_preface %}{% endblock %}
 

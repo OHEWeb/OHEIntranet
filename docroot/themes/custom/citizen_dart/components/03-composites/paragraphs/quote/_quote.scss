@@ -30,6 +30,7 @@
   }
 
   .quote-text-wrapper {
+    @include sideRule;
     width: 100%;
 
     &:not(:first-child) {
@@ -44,18 +45,13 @@
   }
 
   .field-source {
-    text-align: right;
+    color: $headingTextAlt;
+    font-size: $h6Sm;
     position: relative;
-    font-weight: bold;
-    text-transform: uppercase;
+    font-weight: $heavy;
 
     &:before {
-      content: '–';
-      left: -2.5rem;
-    }
-
-    @include tab {
-      font-size: 2.25rem;
+      content: '—';
     }
   }
 }

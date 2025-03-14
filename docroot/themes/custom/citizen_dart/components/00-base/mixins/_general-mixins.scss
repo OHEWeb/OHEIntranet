@@ -71,7 +71,6 @@
   transition: all $time ease;
   -moz-transition: all $time ease;
   -webkit-transition: all $time ease;
-  -webkit-transform: translateZ(0);
 }
 
 @mixin transClear {
