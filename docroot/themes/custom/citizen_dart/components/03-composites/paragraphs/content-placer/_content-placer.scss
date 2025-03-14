@@ -19,7 +19,8 @@
     margin-top: $spaceLg;
 
     a {
-      @include button;
+      @include outlineButton;
+      @include outlineButtonPseudos;
       margin-bottom: 0;
     }
   }
