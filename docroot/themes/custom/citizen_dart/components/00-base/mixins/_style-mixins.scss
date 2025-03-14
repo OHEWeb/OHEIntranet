@@ -210,6 +210,18 @@
   }
 }
 
+@mixin smallLink {
+  color: $link;
+  font-size: 1.75rem;
+  font-weight: $regular;
+  text-decoration: none;
+  &:hover,
+  &:active {
+    color: $hoverLink;
+    text-decoration: underline;
+  }
+}
+
 @mixin hoverline($width: $hoverlineWidth) {
   border-bottom: $width solid transparent;
   text-decoration: none;

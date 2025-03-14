@@ -124,16 +124,12 @@ a {
       &:not(.button, .ec-button, .ec-button-alt, .ec-link-arrow) {
         @include gradientLightBlue;
         @include transAll(.3s);
+        &:active,
+        &:visited {
+          color: $activeLink;
+        }
       }
     }
-  }
-  .text-with-summary &,
-  .text-long & {
-    @include transAll(.3s);
-  }
-  &:active,
-  &:visited {
-    color: $activeLink;
   }
 
   &.ec-link-arrow {
