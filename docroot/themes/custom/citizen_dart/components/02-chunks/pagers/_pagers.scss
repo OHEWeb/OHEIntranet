@@ -92,6 +92,10 @@ $pagerLine: 4rem;
     }
   }
 
+  .pager__item--ellipsis {
+    color: $pagerNumberDisabled;
+  }
+
   .pager__item:not(.pager__item--previous):not(.pager__item--next) {
     a {
       @extend %pagerItemStyle;
