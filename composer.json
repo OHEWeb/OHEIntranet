@@ -12,7 +12,7 @@
     "require": {
         "php": ">=8.2",
         "acquia/drupal-environment-detector": "^1",
-        "acquia/drupal-recommended-settings": "^1.0",
+        "acquia/drupal-recommended-settings": "^1.1.1",
         "acquia/memcache-settings": "^1",
         "bower-asset/lazysizes": "^5.1",
         "composer/installers": "^2.1",
@@ -94,7 +94,7 @@
         "drupal/webform": "^6.3@beta",
         "drupal/webform_xlsx_export": "^1.5",
         "drush-ops/behat-drush-endpoint": "^9.4",
-        "drush/drush": "^12",
+        "drush/drush": "^13",
         "justinrainbow/json-schema": "^6.0",
         "mikehaertl/phpwkhtmltopdf": "~2.1",
         "oomphinc/composer-installers-extender": "^2.0",
