@@ -9,7 +9,6 @@
 
 .paragraph--type--section-leadin > .widget-wrapper {
   margin: 0 (-$siteMarginMobile);
-  overflow: hidden;
   position: relative;
   > * {
     position: relative;
@@ -27,11 +26,20 @@
     z-index: 1;
     img {
       object-fit: cover;
-      width: 100%;
     }
   }
   @include desk {
     margin: 0 -10rem;
+
+    > .field-image .field-media-image {
+      position: absolute;
+      right: 0;
+      width: 75%;
+      img {
+        max-width: none;
+        width: auto;
+      }
+    }
   }
 
   .widget-inner {
@@ -56,6 +64,16 @@
     @include desk {
       margin-top: 0;
       padding: 15.5rem 0 15rem 10rem;
+      &:before {
+        background-color: $leadinOverlay;
+        content: '';
+        display: block;
+        height: 100%;
+        position: absolute;
+        right: 100%;
+        top: 0;
+        width: 50vw;
+      }
       &:after {
         @include gradient('left', $leadinOverlay, 35%, $transparent);
         width: 75%;
