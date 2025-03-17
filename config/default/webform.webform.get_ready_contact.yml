@@ -29,6 +29,10 @@ elements: |-
     '#type': textarea
     '#title': 'Comments? Questions?'
     '#required': true
+  actions:
+    '#type': webform_actions
+    '#title': 'Submit button(s)'
+    '#submit__label': Send
 css: ''
 javascript: ''
 settings:
@@ -135,8 +139,8 @@ settings:
   draft_pending_multiple_message: ''
   confirmation_type: page
   confirmation_url: ''
-  confirmation_title: ''
-  confirmation_message: ''
+  confirmation_title: 'Contact Us'
+  confirmation_message: '<p>Contact Us</p><p>&nbsp;</p><p>Thank you!</p>'
   confirmation_attributes: {  }
   confirmation_back: true
   confirmation_back_label: ''
