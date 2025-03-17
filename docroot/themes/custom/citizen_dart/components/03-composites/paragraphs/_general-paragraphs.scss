@@ -11,8 +11,6 @@
 /* WIDGETS
 --------------------- */
 .widget {
-  padding: 0 $siteMarginMobile;
-  position: relative;
 
   &:not(.layout-section) {
     margin-bottom: $elementSpace;
@@ -23,33 +21,41 @@
     @include desk {
       margin-top: $spaceLg;
     }
+    .widget-section {
+      padding: 0 $siteMarginMobile;
+      position: relative;
+      @include desk {
+        padding: 0 $spaceXl;
+      }
+    }
     &.background {
-      padding-bottom: $elementSpace;
-      padding-top: $elementSpace;
       @include desk {
         margin-top: $spaceXxl;
       }
 
-      &.light-grey {
+      .widget-section {
+        padding-bottom: $spaceMdlg;
+        padding-top: $spaceMdlg;
+        @include desk {
+          padding-bottom: $spaceXl;
+          padding-top: $spaceXl;
+        }
+      }
+
+      &.light-grey .widget-section {
         background: $layoutBackLightGrey;
       }
 
-      &.light-blue {
+      &.light-blue .widget-section {
         background: $layoutBackLightBlue;
       }
 
-      &.blue---left {
+      &.blue---left .widget-section {
         @include roundedBlue('left');
-        @include desk {
-          margin-left: $spaceMdlg;
-        }
       }
 
-      &.blue---right {
+      &.blue---right .widget-section {
         @include roundedBlue;
-        @include desk {
-          margin-right: $spaceMdlg;
-        }
       }
 
       & + .backless {

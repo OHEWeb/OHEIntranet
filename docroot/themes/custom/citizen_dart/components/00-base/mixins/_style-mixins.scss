@@ -290,6 +290,33 @@
 @mixin roundedBlue($direction: "right", $radius: $spaceMdlg) {
   @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
   @include roundedCorner($direction, $radius);
+  position: relative;
+  @include desk {
+    @if $direction == "right" {
+      &:before {
+        background-color: $layoutBackBlueStart;
+        content: '';
+        display: block;
+        height: 100%;
+        position: absolute;
+        right: 100%;
+        top: 0;
+        width: 50vw;
+      }
+    }
+    @else if $direction == "left" {
+      &:after {
+        background-color: $layoutBackBlueEnd;
+        content: '';
+        display: block;
+        height: 100%;
+        left: 100%;
+        position: absolute;
+        width: 50vw;
+        top: 0;
+      }
+    }
+  }
 }
 
 @mixin sideRule($direction: "left", $padding: $spaceMdlg) {
