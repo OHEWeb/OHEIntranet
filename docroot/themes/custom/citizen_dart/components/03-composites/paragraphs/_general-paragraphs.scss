@@ -50,11 +50,11 @@
         background: $layoutBackLightBlue;
       }
 
-      &.blue---left .widget-section {
+      &.blue---right .widget-section {
         @include roundedBlue('left');
       }
 
-      &.blue---right .widget-section {
+      &.blue---left .widget-section {
         @include roundedBlue;
       }
 
