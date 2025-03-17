@@ -196,6 +196,9 @@
           },
           "drupal/focal_point": {
             "Require jquery_ui_draggable": "https://www.drupal.org/files/issues/2023-04-03/3351521-2.patch"
+          },
+          "drupal/webform": {
+              "3447608: Type of $entityTypeManager must be EntityTypeManagerInterface": "https://www.drupal.org/files/issues/2025-02-27/3447608-15.patch"
           }
         }
     },
