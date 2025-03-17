@@ -3,7 +3,14 @@
 // phpcs:ignoreFile
 use Acquia\Drupal\RecommendedSettings\Helpers\EnvironmentDetector;
 
+// Temporary module until Aqcuia upgrades to MySQL 8 for Drupal 11.
+require DRUPAL_ROOT . '/modules/contrib/mysql57/settings.inc';
+
 if (file_exists('/var/www/site-php')) {
+  // On Cloud Platform, this include file configures Drupal to use the correct
+  // database in each site environment (Dev, Stage, or Prod). To use this
+  // settings.php for development on your local workstation, set $databases
+  // (Drupal 7 or 9+) as described in comments above.
   require '/var/www/site-php/ohewebsite/ohewebsite-settings.inc';
 }
 
