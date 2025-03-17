@@ -198,16 +198,16 @@ $h6Sm: 2rem;
 }
 
 @mixin quote {
-  margin: 0 0 $spaceXs;
-  position: relative;
-  font-family: $serif;
-  font-style: italic;
+  color: $headingTextAlt;
+  font-family: $header;
   font-size: 3rem;
-  padding-bottom: $spaceXs;
+  font-weight: $heavy;
+  margin: 0 0 $spaceXxs;
+  position: relative;
+  text-transform: uppercase;
 
   @include tab {
     font-size: 4.5rem;
-    padding-bottom: 0;
   }
 
   p {
@@ -215,20 +215,8 @@ $h6Sm: 2rem;
   }
 
   .quote-pre {
-    color: $transBlack;
-    font-size: 14rem;
-    line-height: .1rem;
-    margin-right: 2rem;
-    vertical-align: -6.4rem;
-  }
-
-  .quote-post {
-    color: $transBlack;
-    content: "”";
-    font-size: 8rem;
-    line-height: .1rem;
-    vertical-align: -3.2rem;
-    display: inline-block;
+    position: absolute;
+    left: -16px;
   }
 }
 
