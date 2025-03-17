@@ -149,3 +149,4 @@ For other platforms and documentation see:
 # Backstop Testing
 
 Refer to [EC-BACKSTOP.md](/tests/backstop/EC-BACKSTOP.md) for complete instructions for Visual Regression Testing using Backstop JS.
+
