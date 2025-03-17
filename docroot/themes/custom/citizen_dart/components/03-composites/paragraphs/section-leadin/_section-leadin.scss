@@ -5,7 +5,6 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--section-leadin {
-
 }
 
 .paragraph--type--section-leadin > .widget-wrapper {
@@ -17,9 +16,11 @@
     z-index: 2;
   }
   > .field-image {
+    @include roundedCorner('right', 10rem);
     height: 100%;
     margin: 0;
     left: 0;
+    overflow: hidden;
     position: absolute;
     top: 0;
     width: 100%;
@@ -36,7 +37,7 @@
   .widget-inner {
     color: $leadinText;
     margin-top: 10rem;
-    padding: 25rem $siteMarginMobile 5rem;
+    padding: 25rem $siteMarginMobile 10rem;
     > * {
       position: relative;
       z-index: 2;
@@ -54,31 +55,37 @@
     }
     @include desk {
       margin-top: 0;
-      padding: 15.5rem 0 20.5rem 10rem;
+      padding: 15.5rem 0 15rem 10rem;
       &:after {
         @include gradient('left', $leadinOverlay, 35%, $transparent);
         width: 75%;
+      }
+      .widget-title {
+        max-width: 560px;
+      }
+      .field-text-plain {
+        max-width: 400px;
       }
     }
   }
 }
 
 .paragraph--type--section-leadin h2.widget-title {
+  color: $baseTextInvert;
   font-size: $h2Lg;
   margin: 0 0 $spaceXs;
   text-align: left;
   text-transform: uppercase;
 }
 
-.paragraph--type--section-leadin .field-leadin-quick-actions,
-.paragraph--type--section-leadin .field-leadin-portals {
-  > div {
-    margin-top: $spaceMd;
-  }
+.paragraph--type--section-leadin .leadin-subsection {
+  margin-top: 0 - $spaceMdlg;
+  position: relative;
+  z-index: 5;
   @include desk {
-    @include safeFlex(row, no-wrap, start, start);
+    @include safeFlex(row, no-wrap, start, stretch);
     gap: $spaceSm;
-    > div {
+    > .paragraph {
       @include safeFlexSize(1, 1, 33%);
     }
   }

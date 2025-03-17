@@ -19,8 +19,11 @@
   }
 
   &.layout-section {
+    margin-top: $spaceMdlg;
+    @include desk {
+      margin-top: $spaceLg;
+    }
     &.background {
-      margin-top: $spaceMdlg;
       padding-bottom: $elementSpace;
       padding-top: $elementSpace;
       @include desk {
