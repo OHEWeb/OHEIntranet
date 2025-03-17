@@ -6,49 +6,91 @@
 
 .paragraph--type--portals {
   .field-portals {
-    margin-bottom: -$spaceMd;
-    @include safeFlex(row, wrap, center, start);
-    @include bleed(padding, 32px);
+    @include safeFlex(row, wrap, center, stretch);
+    @include bleed(padding, $spaceSm);
+    & {
+      margin-bottom: 0 - $spaceMd;
+      margin-top: $spaceMdlg;
+    }
 
-    & > div {
+    .widget-wrapper,
+    .portal-item,
+    .portal-link {
+      height: 100%;
+    }
+
+    .paragraph--type--portal {
       margin-bottom: $spaceMd;
-      max-width: 308px;
       width: 100%;
     }
 
-    a {
+    @include tab {
+      .paragraph--type--portal {
+        width: 50%;
+      }
+    }
+
+    @include desk {
+      .paragraph--type--portal {
+        width: 33%;
+      }
+
+      &.portals-count--1,
+      &.portals-count--2,
+      &.portals-count--4 {
+        .paragraph--type--portal {
+          width: 50%;
+        }
+      }
+    }
+
+    a.portal-link {
+      @include safeFlex(column, no-wrap, start, start);
       text-decoration: none;
+
+      .field-image {
+        margin-bottom: $spaceSm;
+        img {
+          @include roundedCorner;
+          @include transAll(.3s);
+        }
+      }
+
+      .portal-item-text {
+        @include sideRule("left", $spaceSm);
+        flex: 1;
+      }
+
+      .portal-item-headline {
+        @include arrowLink;
+        display: block;
+        &:hover:after {
+          transform: none;
+        }
+      }
+
+      .field-text-plain {
+        color: $captionText;
+        margin-top: $spaceXxs;
+        font-size: $captionSize;
+        font-weight: $regular;
+        line-height: 1.5;
+      }
 
       &:hover,
       &:focus {
         .field-image img {
           border-color: $borderRule;
           opacity: .7;
-          @include transAll(.3s);
         }
 
-        .field-headline {
-          text-decoration: underline;
+        .portal-item-headline {
+          border-bottom: 2px solid $linkUnderline;
+          &:after {
+            transform: rotate(-45deg);
+          }
         }
       }
-    }
-
-    .field-image {
-      margin-bottom: $spaceXxs;
-
-      img {
-        border: 1px solid $portalImageBorder;
-      }
-    }
-
-    .field-headline {
-      @include heading4;
-      text-align: center;
-    }
-
-    .field-long-text {
-      margin-top: $spaceXxs;
-      font-size: 2rem;
     }
   }
 }

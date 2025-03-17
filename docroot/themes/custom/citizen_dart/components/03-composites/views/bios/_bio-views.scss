@@ -16,7 +16,6 @@
     @include bleed(padding, 40px);
     & {
       @include safeFlex(row, wrap, start, center);
-      margin-bottom: -$spaceLg;
     }
   }
 
@@ -54,6 +53,8 @@
 
   .node-field-title {
     @include heading4;
-    margin-bottom: $spaceXxs;
+    & {
+      margin-bottom: $spaceXxs;
+    }
   }
 }

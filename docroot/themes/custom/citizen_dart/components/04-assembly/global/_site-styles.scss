@@ -17,8 +17,11 @@
 
 .overflow-guard {
   background: $siteBack;
-  overflow-x: hidden;
   width: 100%;
+
+  @include desk {
+    overflow-x: hidden;
+  }
 
   .unpublished & {
     background: $unpub;

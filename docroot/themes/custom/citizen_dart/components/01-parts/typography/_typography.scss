@@ -12,42 +12,32 @@ h1 {
 
 h2 {
   @include heading2;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceLg;
-  }
 }
 
 h3 {
   @include heading3;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceMd;
-  }
 }
 
 h4 {
   @include heading4;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceSm;
-  }
 }
 
 h5 {
   @include heading5;
-
-  .text-long &,
-  .text-with-summary & {
-    margin-bottom: $spaceXs;
-  }
 }
 
 h6 {
   @include heading6;
+}
+
+// WYSIWYG-specific.
+.text-long,
+.text-with-summary {
+  h1, h2, h3, h4, h5, h6 {
+    color: $headingTextAlt;
+    font-family: $bodyFont;
+    margin-bottom: $spaceXs;
+  }
 }
 
 h2+ul,
@@ -115,7 +105,7 @@ p {
   margin-top: 0;
 
   &:not(:last-child) {
-    margin-bottom: $spaceXs;
+    margin-bottom: $spaceMd;
   }
 }
 
@@ -131,19 +121,19 @@ a {
 
     .text-with-summary &,
     .text-long & {
-      &:not(.button, .ec-button, .ec-button-alt) {
+      &:not(.button, .ec-button, .ec-button-alt, .ec-link-arrow) {
         @include gradientLightBlue;
         @include transAll(.3s);
+        &:active,
+        &:visited {
+          color: $activeLink;
+        }
       }
     }
   }
-  .text-with-summary &,
-  .text-long & {
-    @include transAll(.3s);
-  }
-  &:active,
-  &:visited {
-    color: $activeLink;
+
+  &.ec-link-arrow {
+    @include arrowLink;
   }
 }
 
