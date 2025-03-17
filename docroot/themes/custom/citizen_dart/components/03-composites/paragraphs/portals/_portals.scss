@@ -6,17 +6,11 @@
 
 .paragraph--type--portals {
   .field-portals {
-    @include safeFlex(row, wrap, center, stretch);
+    @include safeFlex(row, wrap, start, stretch);
     @include bleed(padding, $spaceSm);
     & {
       margin-bottom: 0 - $spaceMd;
       margin-top: $spaceMdlg;
-    }
-
-    .widget-wrapper,
-    .portal-item,
-    .portal-link {
-      height: 100%;
     }
 
     .paragraph--type--portal {
@@ -40,55 +34,6 @@
       &.portals-count--4 {
         .paragraph--type--portal {
           width: 50%;
-        }
-      }
-    }
-
-    a.portal-link {
-      @include safeFlex(column, no-wrap, start, start);
-      text-decoration: none;
-
-      .field-image {
-        margin-bottom: $spaceSm;
-        img {
-          @include roundedCorner;
-          @include transAll(.3s);
-        }
-      }
-
-      .portal-item-text {
-        @include sideRule("left", $spaceSm);
-        flex: 1;
-      }
-
-      .portal-item-headline {
-        @include arrowLink;
-        display: block;
-        &:hover:after {
-          transform: none;
-        }
-      }
-
-      .field-text-plain {
-        color: $captionText;
-        margin-top: $spaceXxs;
-        font-size: $captionSize;
-        font-weight: $regular;
-        line-height: 1.5;
-      }
-
-      &:hover,
-      &:focus {
-        .field-image img {
-          border-color: $borderRule;
-          opacity: .7;
-        }
-
-        .portal-item-headline {
-          border-bottom: 2px solid $linkUnderline;
-          &:after {
-            transform: rotate(-45deg);
-          }
         }
       }
     }

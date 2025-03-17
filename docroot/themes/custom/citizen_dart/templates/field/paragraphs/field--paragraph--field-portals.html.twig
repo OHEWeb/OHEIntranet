@@ -37,26 +37,8 @@
  */
 #}
 
-{% extends 'field.html.twig' %}
+{% extends 'field--paragraph--no-empty-divs.html.twig' %}
 
 {% set classes = [
   'portals-count--' ~ items|length,
 ] %}
-
-{% block fieldMultiNoItems %}
-  {%- for item in items -%}
-      {% block fieldMultiNo %}
-        {{- item.content -}}
-      {% endblock %}
-  {%- endfor -%}
-{% endblock %}
-
-{% block fieldLabel %}
-  {%- for item in items -%}
-    <div{{- item.attributes -}}>
-      {% block fieldSingleLabel %}
-        {{- item.content -}}
-      {% endblock %}
-    </div>
-  {%- endfor -%}
-{% endblock %}
