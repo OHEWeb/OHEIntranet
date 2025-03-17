@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2240272627d9e0c7ead2cf90dae57752",
+    "content-hash": "803647a2e6fe537ef5b840d2b60c423b",
     "packages": [
         {
             "name": "acquia/drupal-environment-detector",
