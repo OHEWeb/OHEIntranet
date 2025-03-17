@@ -89,4 +89,24 @@
       @include safeFlexSize(1, 1, 33%);
     }
   }
+
+  &.field-leadin-quick-actions {
+    background-color: $siteBack;
+    margin-top: 0;
+    padding-top: $spaceMd;
+
+    @include desk {
+      @include roundedCorner("right", 7rem);
+      margin-top: 0 - $spaceMdlg;
+      padding: 7rem $spaceMdlg;
+    }
+
+    .paragraph--type--quick-action-item {
+      margin-bottom: $spaceMd;
+
+      @include desk {
+        margin-bottom: 0;
+      }
+    }
+  }
 }
