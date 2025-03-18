@@ -616,6 +616,7 @@ function citizen_forms_get_student_data_fieldset($form_state, $studentDataWrappe
     'student_amount' => [
       '#type' => 'number',
       '#title' => t('Amount'),
+      '#field_prefix' => '$',
     ],
     'term' => [
       '#type' => 'select',
