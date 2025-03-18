@@ -6,7 +6,7 @@
 
 .paragraph--type--quick-action-item {
 
-  @include tab {
+  @include desk {
     @include sideRule("left", $spaceSm);
   }
 

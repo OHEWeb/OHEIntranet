@@ -37,7 +37,7 @@
 
     .portal-item-text {
       flex: 1;
-      @include tab {
+      @include desk {
         @include sideRule("left", $spaceSm);
       }
     }
