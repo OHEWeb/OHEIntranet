@@ -1,0 +1,11 @@
+_core:
+  default_config_hash: vWp52CxKid6-swwAQfK4aeZuaCUQeMd8RKSwoMdSX6w
+analytics_url: 'https://app.searchstax.com'
+configure_via_searchstudio: true
+discard_parameters:
+  - highlight
+  - keys
+  - sort
+  - spellcheck
+js_version: '3'
+searches_via_searchstudio: false
