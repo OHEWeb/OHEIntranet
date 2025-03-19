@@ -4,12 +4,12 @@
 @use '../../../00-base' as *;
 
 .block.block-intro {
-  background-color: $blockBack;
+  @include roundedCorner("bottom-left", $spaceXl);
   overflow: hidden;
   padding: 5rem $spaceSm;
   position: relative;
   &:before {
-    background-color: $blockBack;
+    @include gradient('up', $blockBack, 25%, transparent);
     content: '';
     display: block;
     height: 100%;
@@ -22,7 +22,8 @@
     margin: 0 -5rem;
     padding: 10rem 10rem 15rem;
     &:before {
-      width: 50%;
+      @include gradient('left', $blockBack, 25%, transparent);
+      width: 90%;
     }
   }
   > * {
@@ -40,6 +41,7 @@
   }
 
   h1 {
+    font-size: $homeIntroSize;
     margin: 0 0 $spaceXs;
     text-transform: uppercase;
   }
@@ -50,10 +52,24 @@
 
   .field.field-image {
     bottom: 0;
+    height: 100%;
+    max-width: 80%;
     position: absolute;
     right: 0;
     width: auto;
     z-index: 1;
+    .media-item,
+    .field-media-image,
+    picture {
+      display: block;
+      height: 100%;
+    }
+
+    img {
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+    }
     @include desk {
       bottom: auto;
       top: 0;
@@ -62,6 +78,7 @@
 
   .field.field-link a {
     @include button;
+    @include buttonPseudos;
   }
 
 }
