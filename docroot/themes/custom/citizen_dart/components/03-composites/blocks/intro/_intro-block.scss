@@ -4,21 +4,24 @@
 @use '../../../00-base' as *;
 
 .block.block-intro {
-  @include roundedCorner("bottom-left", $spaceXl);
+  @include roundedCorner("bottom-left", $spaceSm);
+  margin: 0 (0 - $siteMarginMobile);
   overflow: hidden;
-  padding: 5rem $spaceSm;
+  padding: 5rem $spaceSm 220px;
   position: relative;
   &:before {
-    @include gradient('up', $blockBack, 25%, transparent);
+    @include gradient('top', $blockBack, 25%, transparent);
     content: '';
     display: block;
     height: 100%;
     left: 0;
     position: absolute;
     top: 0;
+    width: 100%;
     z-index: 2;
   }
   @include desk {
+    @include roundedCorner("bottom-left", $spaceXl);
     margin: 0 -5rem;
     padding: 10rem 10rem 15rem;
     &:before {
@@ -41,19 +44,22 @@
   }
 
   h1 {
-    font-size: $homeIntroSize;
+    font-size: $h2Lg;
     margin: 0 0 $spaceXs;
     text-transform: uppercase;
+    @include desk {
+      font-size: $homeIntroSize;
+    }
   }
 
   .field.field-long-text {
+    line-height: 1.5;
     margin-bottom: $spaceMd;
   }
 
   .field.field-image {
     bottom: 0;
     height: 100%;
-    max-width: 80%;
     position: absolute;
     right: 0;
     width: auto;
@@ -72,6 +78,7 @@
     }
     @include desk {
       bottom: auto;
+      max-width: 80%;
       top: 0;
     }
   }
