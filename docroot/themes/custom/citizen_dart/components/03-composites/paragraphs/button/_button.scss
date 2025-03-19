@@ -5,7 +5,7 @@
 
 .paragraph--type--button {
   @include textConstrain;
-  
+
   a.button {
     margin-bottom: 0;  
   }

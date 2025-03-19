@@ -44,7 +44,10 @@
   content.field_image and content.field_image_alignment.0['#markup'] ? 'featured-content--image-' ~ content.field_image_alignment.0['#markup'] : '',
 ] %}
 
+{% block widgetTitle %}{% endblock %}
+
 {% block widgetContent %}
+
   {% if content.field_image %}
     {% set image_class = [
       'featured-content-image',
@@ -54,6 +57,6 @@
     </div>
   {% endif %}
   <div class="featured-content-content">
-    {{- content|without('field_widget_title', 'field_image_alignment', 'field_image') -}}
+    {{- content|without( 'field_image_alignment', 'field_image') -}}
   </div>
 {% endblock %}
