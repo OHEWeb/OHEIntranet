@@ -24,7 +24,15 @@
     top: 0;
     width: 100%;
     z-index: 1;
+
+    .media-item.image,
+    .field-media-image,
+    .field-media-image picture {
+      display: block;
+      height: 100%;
+    }
     img {
+      height: 100%;
       object-fit: cover;
     }
   }
