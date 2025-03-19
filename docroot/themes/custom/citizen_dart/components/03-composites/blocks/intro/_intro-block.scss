@@ -29,6 +29,11 @@
       width: 90%;
     }
   }
+  @include contentStop {
+    width: 100vw;
+    max-width: $largeScreen;
+    margin: 0 -50vw;
+  }
   > * {
     position: relative;
     z-index: 2;
