@@ -1,0 +1,10 @@
+/* =============
+   CALLOUT BOX
+================ */
+@use '../../../00-base' as *;
+
+.paragraph--type--button {
+  a.button {
+    margin-bottom: 0;  
+  }
+}
