@@ -5,6 +5,47 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--contact {
+  @include textConstrain;
+  padding: 40px;
+  border-top-right-radius: 40px;
+  background: $darkIce;
+  color: $river;
+
+  .widget-section > .layout:not(.layout--onecol) & {
+    padding: 24px;
+
+    .field {
+      .inline-label {
+        display: block;
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  .widget-title {
+    font-size: 2.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .field {
+    font-size: 2rem;
+
+    &:not(:last-child) {
+      margin-bottom: 10px;
+    }
+
+    .inline-label {
+      font-family: $header;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+  }
+
+  .field-name {
+    font-weight: $heavy;
+  }
+
   a {
     word-break: break-word;
   }
