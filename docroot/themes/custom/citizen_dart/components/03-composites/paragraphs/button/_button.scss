@@ -4,6 +4,8 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--button {
+  @include textConstrain;
+  
   a.button {
     margin-bottom: 0;  
   }
