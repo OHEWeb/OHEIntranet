@@ -16,6 +16,10 @@
     .paragraph--type--portal {
       margin-bottom: $spaceMd;
       width: 100%;
+      .layout--twocol-section &,
+      .layout--threecol-section & {
+        min-width: 100%;
+      }
     }
 
     @include tab {

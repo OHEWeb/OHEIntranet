@@ -13,9 +13,15 @@
   border: solid $accordHeaderBorder;
   border-width: 0 0 1px 0;
 
+  .blue---left &,
+  .blue---right & {
+    border-color: $borderRuleAlt;
+  }
+
   .accordion-header {
     @include safeFlex(row, no-wrap, justify, center);
     cursor: pointer;
+    gap: $spaceXs;
     padding: $spaceSm 0;
     position: relative;
     &:after {
@@ -23,6 +29,7 @@
       background: url('../images/elements/caret-down-green-dark.svg') no-repeat scroll center center transparent;
       content: '';
       display: inline-block;
+      flex: 1 1 16px;
       height: 16px;
       width: 16px;
     }
@@ -41,6 +48,7 @@
     a {
       background: $accordHeaderBack;
       color: $accordHeader;
+      flex: 1 1 100%;
       font-size: $baseSize;
       font-weight: $heavy;
       position: relative;

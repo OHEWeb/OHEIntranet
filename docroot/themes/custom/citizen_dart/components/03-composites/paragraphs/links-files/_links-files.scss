@@ -27,5 +27,8 @@
     a {
       @include smallLink;
     }
+    & + .button {
+      margin-top: $spaceXs;
+    }
   }
 }

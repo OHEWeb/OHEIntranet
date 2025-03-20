@@ -6,7 +6,9 @@
 
 .paragraph--type--subscribe {
   .widget-title {
+    @include auto;
     margin-bottom: $spaceSm;
+    text-align: center;
   }
   .widget-wrapper {
 
