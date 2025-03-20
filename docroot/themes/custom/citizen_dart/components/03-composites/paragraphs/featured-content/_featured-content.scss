@@ -58,6 +58,7 @@
     }
 
     .field-links {
+      margin-bottom: $spaceSm;
       .widget-section > .layout--onecol &,
       .node-support-book &{ 
         @include desk {
@@ -67,7 +68,7 @@
       }
 
       & + .field-accordion-items {
-        padding-top: $spaceXs;
+        margin-top: -$spaceXxs;
       }
 
       & > div {
