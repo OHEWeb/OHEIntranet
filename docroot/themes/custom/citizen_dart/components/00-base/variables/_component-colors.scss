@@ -26,7 +26,9 @@ $adminTabsText : $black;
 $baseText : $darkGrey;
 $baseTextInvert : $white;
 $link : $navy;
+$linkInvert : $white;
 $linkUnderline : $green;
+$linkDisabled : $midGrey;
 $activeLink : $midGrey;
 $hoverLink : $navy;
 $breadLink : $link;
@@ -67,6 +69,7 @@ $cautionTextHover : $navy;
 $highlight : $highlightYellow;
 // Header
 $siteBack : $white;
+$secondaryBack : $navy;
 $unpub : $adminPink;
 $logoLink : $black;
 $headerBack : $white;
@@ -232,16 +235,16 @@ $menuChildActiveHover : $hoverLink;
 /* PAGERS
 --------------------- */
 $pagerBorder : $lightMidGrey;
-$pagerBack : transparent;
+$pagerBack : $siteBack;
 $pagerNumber : $midGrey;
-$pagerNumberBack : transparent;
+$pagerNumberBack : $siteBack;
 $pagerNumberHover : $hoverLink;
-$pagerNumberBackHover : transparent;
+$pagerNumberBackHover : $siteBack;
 $pagerNumberActive : $navy;
 $pagerNumberActiveBack : $darkIce;
-$pagerNumberActiveHover : $navy;
+$pagerNumberActiveHover : $siteBack;
 $pagerNumberActiveBackHover : $hoverLink;
-$pagerNumberDisabled : $lightGrey;
+$pagerNumberDisabled : $midGrey;
 $pagerLink : $link;
 $pagerLinkBack : transparent;
 $pagerLinkHover : $hoverLink;
@@ -267,7 +270,7 @@ $accordActiveBackHover : $darkGrey;
 
 /* CALLOUT BOX
 --------------------- */
-$calloutBackground : $lightGrey;
+$calloutBackground : $grass;
 
 /* LAYOUTS
 --------------------- */
@@ -277,8 +280,8 @@ $anchorsHover : $transWhite;
 $anchorsRules : $white;
 $layoutBackLightGrey : $offWhite;
 $layoutBackLightBlue : $iceBlue;
-$layoutBackBlueStart: $darkIce;
-$layoutBackBlueEnd: $water;
+$layoutBackBlueStart : $darkIce;
+$layoutBackBlueEnd : $water;
 
 /* LEADINS
 ------------------- */

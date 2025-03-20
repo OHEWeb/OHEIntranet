@@ -11,42 +11,57 @@
 /* WIDGETS
 --------------------- */
 .widget {
-  padding: 0 $siteMarginMobile;
-  position: relative;
 
   &:not(.layout-section) {
     margin-bottom: $elementSpace;
   }
 
   &.layout-section {
+    margin-top: $spaceMdlg;
+    @include desk {
+      margin-top: $spaceLg;
+    }
+    .widget-section {
+      padding: 0 $siteMarginMobile;
+      position: relative;
+      @include desk {
+        padding: 0 $spaceXl;
+      }
+    }
     &.background {
-      margin-top: $spaceMdlg;
-      padding-bottom: $elementSpace;
-      padding-top: $elementSpace;
       @include desk {
         margin-top: $spaceXxl;
       }
 
-      &.light-grey {
+      .widget-title {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .widget-section {
+        padding-bottom: $spaceMdlg;
+        padding-top: $spaceMdlg;
+        @include desk {
+          padding-bottom: $spaceXl;
+          padding-top: $spaceXl;
+        }
+      }
+
+      &.light-grey .widget-section {
         background: $layoutBackLightGrey;
       }
 
-      &.light-blue {
+      &.light-blue .widget-section {
         background: $layoutBackLightBlue;
       }
 
-      &.blue---left {
-        @include roundedBlue;
-        @include desk {
-          margin-left: $spaceMdlg;
-        }
+      &.blue---right .widget-section {
+        @include roundedBlue('left');
       }
 
-      &.blue---right {
-        @include roundedBlue('right');
-        @include desk {
-          margin-right: $spaceMdlg;
-        }
+      &.blue---left .widget-section {
+        @include roundedBlue;
       }
 
       & + .backless {
@@ -55,6 +70,13 @@
 
       &:last-child {
         margin-bottom: -$siteBottomSpace;
+      }
+    }
+    @include multicolumnNarrow {
+      .widget-title {
+        margin-left: 0;
+        margin-right: 0;
+        text-align: left;
       }
     }
   }

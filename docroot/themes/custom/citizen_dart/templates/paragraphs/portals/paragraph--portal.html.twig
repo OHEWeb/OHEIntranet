@@ -42,8 +42,10 @@
   <div class="portal-item">
     <a href="{{ content.field_link.0['#plain_text'] }}" class="portal-link">
       {{ content.field_image }}
-      {{ content.field_link['#items'].0.title }}
+      <span class="portal-item-text">
+        <span class="portal-item-headline">{{ content.field_link['#items'].0.title }}</span>
+        {{ content.field_text_plain }}
+      </span>
     </a>
-    {{ content.field_text_plain }}
   </div>
 {% endblock %}

@@ -6,7 +6,10 @@
 
 .section-table-of-contents {
   @include roundedBlue('right', $spaceMd);
-  padding: $spaceMd;
+
+  & {
+    padding: $spaceMd;
+  }
 
   .toc-section-title {
     background: url('../images/elements/arrow-down-navy.svg') no-repeat 3px 2px transparent;

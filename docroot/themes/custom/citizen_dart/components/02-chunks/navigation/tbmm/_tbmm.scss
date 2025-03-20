@@ -37,7 +37,7 @@
           background-color: $siteBack;
           border-bottom-color: $tbmmTopHoverBorder;
         }
-        &:after {
+        &.tbm-toggle:after {
           background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg);
           background-repeat: no-repeat;
           content: '';
@@ -55,9 +55,14 @@
             left: 5px;
             rotate: 180deg;
           }
+          &:hover {
+            border-bottom-width: 6px;
+            padding-bottom: calc(3.25rem - 2px);
+          }
         }
       }
-      .tbm-submenu-toggle {
+      .tbm-submenu-toggle,
+      .tbm-secondary-toggle {
         // We have to leave the toggle button there to programmatically click
         // and still have all of the usual TBMM functionality.
         display: none;
@@ -94,6 +99,9 @@
       .tbm-link-container {
         display: block;
       }
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
 
     .tbm-group-container {
@@ -102,6 +110,7 @@
 
     //level 2 links (parents and solos)
     .tbm-link.level-2 {
+      @include hoverline(1px);
       color: $tbmmTopLink;
       text-decoration: none;
       font-family: $header;
@@ -204,13 +213,20 @@
               display: none;
             }
           }
-          .tbm-submenu-toggle {
+          .tbm-submenu-toggle,
+          .tbm-secondary-toggle {
             background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
+            border: 0;
+            cursor: pointer;
             display: block;
-            width: 18px;
+            width: 20px;
           }
-        }//end link container
-        & > .tbm-submenu {
+        }
+        &.open .tbm-submenu-toggle,
+        &.open .tbm-secondary-toggle {
+          transform: rotate(180deg);
+        }
+        > .tbm-submenu {
           background: transparent;
           border-top: 4px solid $tbmmTopHoverBorder;
           box-shadow: none;
@@ -269,54 +285,55 @@
       }
     }//end level 0
     .tbm-button {
-      width: 40px;
-      height: 40px;
-      border: 0;
+      @include safeFlex(column, nowrap, center, center);
       background-color: $siteBack;
-      @include safeFlex(column,nowrap,center,center);
+      border: 0;
+      height: 40px;
+      margin-bottom: 0;
+      width: 40px;
       .tbm-button-container {
         height: 17px;
         width: 24px;
-        span{
+        span {
           background-color: $tbmmMobileIcon;
-          height: 3px;
           border-radius: 0;
+          height: 3px;
         }
       }
     }//end tbmm button
     //main dropdown container
     .tbm-collapse {
       border-top: 1px solid $tbmmBorderTop;
+
+      border-radius: 0 0 $spaceSm 0;
+      box-shadow: 0 30px 30px 0 $shadow;
       left: 0;
       padding-left: $spaceSm;
       padding-right: $spaceSm;
       padding-top: $spaceSm;
       padding-bottom: $spaceMdlg;
-      position: fixed;
-      top: $headingMobileHeight;
+      position: absolute;
+      top: 100%;
       width: 100%;
-      .toolbar-fixed & {
-        top: ($headingMobileHeight + 90px);
-      }
-      & > .tbm-nav{
+      & > .tbm-nav {
         background: transparent;
       }
-      .span4:first-child{
+      .span4:first-child {
         display: none;
       }
     }
-    .mobile-secondary{
+    .mobile-secondary {
       padding-left: 0;
-      a{
-        &:hover,&:focus{
+      a {
+        &:hover,&:focus {
           background-color: transparent;
         }
       }
-      li.item-level-1{
+      li.item-level-1 {
         list-style: none;
         border-bottom: 2px solid black;
         position: relative;
-        & > a{
+        & > a {
           border-bottom: 0;
           padding: 2.25rem 0 2rem;
           align-items: center;
@@ -330,7 +347,7 @@
           text-decoration: none;
         }
       }//end top level items
-      button.secondary-toggle{
+      button.secondary-toggle {
         @include buttonWipe;
         background-color: transparent;
         border-left: none;
@@ -342,7 +359,7 @@
         &::before{
           display: none;
         }
-        &::after{
+        &::after {
           content: '';
           @include transAll(.3s);
           background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-navy.svg);
@@ -353,17 +370,17 @@
           right: 3px;
           top: 50%;
         }
-        &[aria-expanded="true"]{
+        &[aria-expanded="true"] {
           &::after{
             @include rotate(180);
           }
         }
       }
-      ul.submenu{
+      ul.submenu {
         @include listReset;
         padding-bottom: 12px;
         display: none;
-        a{
+        a {
           color: black;
           margin-left: 1rem;
           text-decoration: none;
@@ -375,12 +392,6 @@
           display: inline-block;
         }
       }
-    }//end mobile secondary
-    li.secondary-addon a {
-      @include menuTopLink;
-      display: block;
-      font-size: $h6Sm;
-      padding: $spaceXxs 0;
     }
   }//end tbm--mobile
 }//end tbm-main

@@ -6,7 +6,18 @@
 
 .view.college-search {
   @include desk {
-    @include safeFlex(row, no-wrap, start, justify);
+    display: grid;
+    gap: $spaceXl;
+    grid-template-areas: "a b" "a c";
+    .views-exposed-form {
+      grid-area: a;
+    }
+    .view-content {
+      grid-area: b;
+    }
+    .pager {
+      grid-area: c;
+    }
   }
 }
 
@@ -83,10 +94,5 @@
         font-weight: $heavy;
       }
     }
-  }
-
-  .pager {
-    @include auto;
-    max-width: $textMax;
   }
 }

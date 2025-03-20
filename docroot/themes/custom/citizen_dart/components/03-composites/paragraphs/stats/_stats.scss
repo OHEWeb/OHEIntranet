@@ -5,20 +5,32 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--stats {
+  .widget-title {
+    margin-bottom: $spaceXs;
+  }
 }
 
 .paragraph--type--stats .field-stats {
-  margin-bottom: $spaceMd;
-  @include desk {
-    @include safeFlex(row, nowrap, center, start);
-    > div {
-      @include safeFlexSize(1, 1, 33%);
+  margin: $spaceMd 0;
+  @include tab {
+    margin: $spaceXl auto;
+    .layout--onecol > .layout__region > & {
+      @include safeFlex(row, nowrap, center, stretch);
+    }
+    > .paragraph {
+      @include auto;
+      margin-bottom: $spaceSm;
+      max-width: 330px;
+      .layout--onecol > .layout__region > & {
+        @include safeFlexSize(1, 1, 33%);
+        margin-bottom: 0;
+      }
     }
   }
 }
 
 .paragraph--type--stats .field-text-plain {
-  margin-bottom: $spaceMd;
+  font-size: $smallerSize;
   text-align: center;
 }
 

@@ -5,6 +5,8 @@
 @use '../../../00-base' as *;
 
 .node-page {
+  @include auto;
+  max-width: $contentStop;
   .breadcrumb {
     padding: 0;
   }

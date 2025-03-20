@@ -38,12 +38,16 @@ $x-heavy: 900;
 /*  SIZES
 -------------------- */
 $baseSize: 2.25rem;
+$smallerSize: 2rem;
 $formLabelSize: 2.5rem;
 $formLabelWeight: 700;
 $button: 1.75rem;
 $menuSubhead: 1.5rem;
 $menuSublink: 1.75rem;
 $socialIcons: 4rem;
+$captionSize: 1.75rem;
+$homeIntroSize: 9rem;
+$statSize: 9rem;
 
 //h1 sizes
 $h1Sm: 4.5rem;
@@ -60,11 +64,12 @@ $h3Sm: 3rem;
 $h3Mid: 3rem;
 
 //h4 sizes
-$h4Sm: 2.5rem;
-$h4Lg: 2.75rem;
+$h4Sm: 3rem;
+$h4Lg: 3rem;
 
 //h5 sizes
-$h5Sm: 2.75rem;
+$h5Sm: 2.5rem;
+$h5Lg: 2.75rem;
 
 //h6 sizes
 $h6Sm: 2rem;
@@ -96,6 +101,7 @@ $h6Sm: 2rem;
 @mixin heading2 {
   @include headerGlobals;
   font-size: $h2Sm;
+  text-transform: uppercase;
 
   @include tab {
     font-size: $h2Md;
@@ -118,11 +124,21 @@ $h6Sm: 2rem;
 @mixin heading4 {
   @include headerGlobals;
   font-size: $h4Sm;
+  text-transform: uppercase;
+
+  @include tab {
+    font-size: $h4Lg;
+  }
 }
 
 @mixin heading5 {
   @include headerGlobals;
   font-size: $h5Sm;
+  text-transform: uppercase;
+
+  @include tab {
+    font-size: $h5Lg;
+  }
 }
 
 @mixin heading6 {
@@ -131,14 +147,14 @@ $h6Sm: 2rem;
 }
 
 @mixin blockTitle {
+  @include auto;
   @include headerGlobals;
-  font-size: 2.5rem;
+  font-size: $h2Md;
+  margin-bottom: $spaceMd;
+  max-width: $textMax;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-align: center;
-  max-width: $textMax;
-  margin-bottom: $spaceMd;
-  @include auto;
+  text-align: left;
 }
 
 @mixin inlineBlockTitle {
@@ -185,16 +201,16 @@ $h6Sm: 2rem;
 }
 
 @mixin quote {
-  margin: 0 0 $spaceXs;
-  position: relative;
-  font-family: $serif;
-  font-style: italic;
+  color: $headingTextAlt;
+  font-family: $header;
   font-size: 3rem;
-  padding-bottom: $spaceXs;
+  font-weight: $heavy;
+  margin: 0 0 $spaceXxs;
+  position: relative;
+  text-transform: uppercase;
 
   @include tab {
     font-size: 4.5rem;
-    padding-bottom: 0;
   }
 
   p {
@@ -202,20 +218,8 @@ $h6Sm: 2rem;
   }
 
   .quote-pre {
-    color: $transBlack;
-    font-size: 14rem;
-    line-height: .1rem;
-    margin-right: 2rem;
-    vertical-align: -6.4rem;
-  }
-
-  .quote-post {
-    color: $transBlack;
-    content: "”";
-    font-size: 8rem;
-    line-height: .1rem;
-    vertical-align: -3.2rem;
-    display: inline-block;
+    position: absolute;
+    left: -16px;
   }
 }
 

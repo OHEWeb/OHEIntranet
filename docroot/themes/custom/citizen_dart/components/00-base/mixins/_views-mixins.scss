@@ -11,7 +11,9 @@
 
 @mixin viewsTitle {
   @include heading4;
-  margin-bottom: $spaceXxs;
+  & {
+    margin-bottom: $spaceXxs;
+  }
 }
 
 @mixin viewsMeta {

@@ -21,7 +21,7 @@ button:
   report: false
   institution: false
 message:
-  page: false
+  page: true
   event: false
   news: false
   profiles: false

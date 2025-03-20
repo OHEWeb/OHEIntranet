@@ -36,6 +36,8 @@ class Alerts extends ControllerBase {
   private function getCurrentAlertsNids() {
     $query = \Drupal::entityQuery('node');
 
+    $query->accessCheck(FALSE);
+
     // Current timestamp in the right timezone and format for an entity query.
     $now = new DrupalDateTime('now');
     $now = $now->format('U');
@@ -47,8 +49,7 @@ class Alerts extends ControllerBase {
     $query->condition('type', 'alert')
       ->condition('status', 1)
       ->condition($date_range_condition)
-      ->sort('field_date.value', 'DESC')
-      ->accessCheck(FALSE);
+      ->sort('field_date.value', 'DESC');
 
     // Render arrays expect 0-indexed arrays, while entityQuery returns an array
     // index on revision ID. array_values() replaces the original indices with

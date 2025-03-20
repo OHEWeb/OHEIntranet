@@ -9,7 +9,7 @@ dependencies:
 id: citizen_dart_alerts
 theme: citizen_dart
 region: alerts
-weight: -7
+weight: -11
 provider: null
 plugin: alerts
 settings:
