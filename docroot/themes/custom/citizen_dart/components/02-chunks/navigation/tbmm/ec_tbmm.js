@@ -13,9 +13,9 @@
             }
           });
         })
-      });
-      once('ec_tbmm_secondary', '.block-secondary-menu', context).forEach((secondary_menu) => {
 
+      });
+      once('ec_tbmm_secondary', '.block-secondary-menu, .secondary-addon', context).forEach((secondary_menu) => {
         secondary_menu.querySelectorAll('.tbm-secondary-toggle').forEach((element) => {
           element.addEventListener("click", open_tbmm_element);
         });
@@ -26,7 +26,7 @@
             }
           })
         })
-      })
+      });
     }
   }
 

@@ -55,9 +55,11 @@
             left: 5px;
             rotate: 180deg;
           }
-          &:hover {
-            border-bottom-width: 6px;
-            padding-bottom: calc(3.25rem - 2px);
+          @include desk {
+            &:hover {
+              border-bottom-width: 6px;
+              padding-bottom: calc(3.25rem - 2px);
+            }
           }
         }
       }
@@ -221,6 +223,7 @@
             border: 0;
             cursor: pointer;
             display: block;
+            overflow: hidden;
             width: 20px;
           }
         }
