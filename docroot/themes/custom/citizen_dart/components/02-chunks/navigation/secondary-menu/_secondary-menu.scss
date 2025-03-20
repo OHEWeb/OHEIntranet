@@ -13,11 +13,15 @@
     padding: 0 $spaceMdlg;
     position: relative;
   }
+  .contextual {
+    display: none;
+  }
   & > ul:not(.contextual-links) {
     @include listReset;
     @include safeFlex(row, nowrap, end, center);
     gap: 2rem;
     height: $spaceMdlg;
+    position: relative;
     @include contentStop {
       box-sizing: border-box;
       max-width: $contentStop;
@@ -28,7 +32,6 @@
     > li {
       @include safeFlex(row, no-wrap, center, center);
       height: 100%;
-      overflow: hidden;
       &.menu-item--expanded:after {
         background: url(../images/elements/caret-down-green-light.svg) no-repeat scroll center center transparent;
         content: '';

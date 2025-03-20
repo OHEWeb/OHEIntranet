@@ -37,35 +37,29 @@
           background-color: $siteBack;
           border-bottom-color: $tbmmTopHoverBorder;
         }
-        &.tbm-toggle:after {
-          background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg);
-          background-repeat: no-repeat;
-          content: '';
-          height: 7px;
-          left: 6px;
-          width: 10px;
-          position: relative;
-        }
       }
-      &.open {
-        .tbm-link.level-1 {
-          border-bottom-color: $tbmmTopHoverBorder;
-          &:after {
-            bottom: 2px;
-            left: 5px;
-            rotate: 180deg;
-          }
-          &:hover {
-            border-bottom-width: 6px;
-            padding-bottom: calc(3.25rem - 2px);
-          }
+      button {
+        background-color: transparent;
+        border-left: none;
+        &::before {
+          display: none;
         }
       }
       .tbm-submenu-toggle,
       .tbm-secondary-toggle {
-        // We have to leave the toggle button there to programmatically click
-        // and still have all of the usual TBMM functionality.
-        display: none;
+        background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
+        border: 0;
+        cursor: pointer;
+        display: block;
+        overflow: hidden;
+        width: 20px;
+      }
+      &.open {
+        .tbm-submenu-toggle,
+        .tbm-secondary-toggle {
+          background-position: 6px center;
+          transform: rotate(180deg);
+        }
       }
       > .tbm-submenu {
         border: 0;
@@ -110,7 +104,6 @@
 
     //level 2 links (parents and solos)
     .tbm-link.level-2 {
-      @include hoverline(1px);
       color: $tbmmTopLink;
       text-decoration: none;
       font-family: $header;
@@ -119,6 +112,9 @@
       letter-spacing: 1px;
       margin-bottom: $spaceXs;
       text-transform: uppercase;
+    }
+    a.tbm-link.level-2 {
+      @include hoverline(1px);
     }
 
     //level 3 links
@@ -148,7 +144,7 @@
     	}
     	&:hover,
       &:focus {
-    		&::after{
+    		&::after {
     			right: 5rem;
     		}
     	}
@@ -197,34 +193,17 @@
       .tbm-item.level-1 {
         border-top: 0;
         .tbm-link-container {
+          line-height: 1;
           a {
-            border-bottom: 0;
+            @include hoverline;
+            border-bottom: 2px solid transparent;
             font-size: $h6Sm;
-            padding: $spaceXxs 0;
+            padding: $spaceXxs 0 calc($spaceXxs - 2px);
             margin-left: 0;
             &::after {
               display: none;
             }
           }
-          button {
-            background-color: transparent;
-            border-left: none;
-            &::before {
-              display: none;
-            }
-          }
-          .tbm-submenu-toggle,
-          .tbm-secondary-toggle {
-            background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
-            border: 0;
-            cursor: pointer;
-            display: block;
-            width: 20px;
-          }
-        }
-        &.open .tbm-submenu-toggle,
-        &.open .tbm-secondary-toggle {
-          transform: rotate(180deg);
         }
         > .tbm-submenu {
           background: transparent;
@@ -232,6 +211,17 @@
           box-shadow: none;
           padding: $spaceSm 0 0 0;
           width: auto !important;
+          a.tbm-link {
+            @include hoverline;
+            display: inline-block;
+          }
+          a.tbm-link,
+          span.tbm-link {
+            padding-bottom: 0;
+            padding-top: 0;
+            margin-bottom: 1rem;
+            margin-top: 0;
+          }
           .tbm-row .span2:not(:last-of-type) {
             border-right: 0;
           }
@@ -247,39 +237,71 @@
                 order: 0;
                 .tbm-block {
                   padding: 0;
+                  a {
+                    margin-bottom: 0;
+                  }
                 }
               }
             }
           }
           .tbm-subnav {
             margin-left: 0;
+            > .tbm-item {
+              margin-bottom: 0;
+            }
+          }
+        }
+        &.open {
+          > .tbm-link-container > a {
+            border-bottom: 0;
+          }
+          .tbm-submenu-toggle {
+            background-position: 5px center;
           }
         }
       }//end level 1
       .tbm-item.level-2,
       .tbm-item.level-3 {
         border-top: 0;
-        .tbm-link-container {
-          a,
-          span {
-            padding: $spaceXxs 0;
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            padding: 0;
           }
         }
       }
       .tbm-item.level-2 {
-        .tbm-link-container {
-          a,
-          span {
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
             font-size: 12px;
-            margin-bottom: $spaceXxs;
+            margin: $spaceXs 0;
+          }
+          // Account for @hoverline.
+          > a.tbm-link {
+            margin-bottom: calc($spaceXs - 4px);
           }
         }
       }
       .tbm-item.level-3 {
-        .tbm-link-container {
-          a,
-          span {
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
             font-size: 14px;
+            margin: calc($spaceXxs / 2) 0;
+          }
+        }
+        &:first-child > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            margin-top: 0;
+          }
+        }
+        &:last-child > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            // line-height: 1;
+            margin-bottom: 0;
           }
         }
       }
