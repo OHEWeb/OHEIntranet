@@ -37,37 +37,29 @@
           background-color: $siteBack;
           border-bottom-color: $tbmmTopHoverBorder;
         }
-        &.tbm-toggle:after {
-          background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg);
-          background-repeat: no-repeat;
-          content: '';
-          height: 7px;
-          left: 6px;
-          width: 10px;
-          position: relative;
-        }
       }
-      &.open {
-        .tbm-link.level-1 {
-          border-bottom-color: $tbmmTopHoverBorder;
-          &:after {
-            bottom: 2px;
-            left: 5px;
-            rotate: 180deg;
-          }
-          @include desk {
-            &:hover {
-              border-bottom-width: 6px;
-              padding-bottom: calc(3.25rem - 2px);
-            }
-          }
+      button {
+        background-color: transparent;
+        border-left: none;
+        &::before {
+          display: none;
         }
       }
       .tbm-submenu-toggle,
       .tbm-secondary-toggle {
-        // We have to leave the toggle button there to programmatically click
-        // and still have all of the usual TBMM functionality.
-        display: none;
+        background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
+        border: 0;
+        cursor: pointer;
+        display: block;
+        overflow: hidden;
+        width: 20px;
+      }
+      &.open {
+        .tbm-submenu-toggle,
+        .tbm-secondary-toggle {
+          background-position: 6px center;
+          transform: rotate(180deg);
+        }
       }
       > .tbm-submenu {
         border: 0;
@@ -152,7 +144,7 @@
     	}
     	&:hover,
       &:focus {
-    		&::after{
+    		&::after {
     			right: 5rem;
     		}
     	}
@@ -203,34 +195,15 @@
         .tbm-link-container {
           line-height: 1;
           a {
-            border-bottom: 0;
+            @include hoverline;
+            border-bottom: 2px solid transparent;
             font-size: $h6Sm;
-            padding: $spaceXxs 0;
+            padding: $spaceXxs 0 calc($spaceXxs - 2px);
             margin-left: 0;
             &::after {
               display: none;
             }
           }
-          button {
-            background-color: transparent;
-            border-left: none;
-            &::before {
-              display: none;
-            }
-          }
-          .tbm-submenu-toggle,
-          .tbm-secondary-toggle {
-            background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
-            border: 0;
-            cursor: pointer;
-            display: block;
-            overflow: hidden;
-            width: 20px;
-          }
-        }
-        &.open .tbm-submenu-toggle,
-        &.open .tbm-secondary-toggle {
-          transform: rotate(180deg);
         }
         > .tbm-submenu {
           background: transparent;
@@ -276,6 +249,14 @@
             > .tbm-item {
               margin-bottom: 0;
             }
+          }
+        }
+        &.open {
+          > .tbm-link-container > a {
+            border-bottom: 0;
+          }
+          .tbm-submenu-toggle {
+            background-position: 5px center;
           }
         }
       }//end level 1

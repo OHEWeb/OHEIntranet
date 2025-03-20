@@ -4,17 +4,6 @@
   ------------------ */
   Drupal.behaviors.ec_tbmm = {
     attach: function (context, settings) {
-      once('ec_tbmm', '.tbm', context).forEach(() => {
-        document.querySelectorAll('a.tbm-link.level-1.tbm-toggle').forEach((element) => {
-          element.addEventListener('click', function (e) {
-            if (document.body.classList.contains('size-desk')) {
-              e.preventDefault();
-              e.target.parentElement.querySelector(':scope > .tbm-submenu-toggle').click();
-            }
-          });
-        })
-
-      });
       once('ec_tbmm_secondary', '.block-secondary-menu, .secondary-addon', context).forEach((secondary_menu) => {
         secondary_menu.querySelectorAll('.tbm-secondary-toggle').forEach((element) => {
           element.addEventListener("click", open_tbmm_element);
