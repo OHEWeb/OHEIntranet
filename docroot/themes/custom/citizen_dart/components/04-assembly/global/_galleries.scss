@@ -169,6 +169,7 @@
 
   .slick-list {
     @include listReset;
+    @include roundedCorner(right);
   }
 
   .slick-arrow {

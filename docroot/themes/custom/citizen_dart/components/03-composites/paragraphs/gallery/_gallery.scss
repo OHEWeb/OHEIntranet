@@ -30,9 +30,10 @@
         overflow: hidden;
         cursor: pointer;
         width: 100%;
-        max-width: 308px;
+        max-width: 270px;
 
         img {
+          @include roundedCorner(right, $spaceMd);
           width: 100%;
           @include imageHover;
         }
