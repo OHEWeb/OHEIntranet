@@ -135,6 +135,7 @@
 }
 
 @mixin outlineButtonPseudos($outlineColor: $buttonOutline) {
+  @include buttonPseudos;
   &:after {
     background-color: $buttonBackHover;
   }
