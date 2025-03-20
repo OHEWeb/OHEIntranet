@@ -12,10 +12,6 @@
 --------------------- */
 .widget {
 
-  &:not(.layout-section) {
-    margin-bottom: $elementSpace;
-  }
-
   &.layout-section {
     margin-top: $spaceMdlg;
     @include desk {
@@ -26,6 +22,15 @@
       position: relative;
       @include desk {
         padding: 0 $spaceXl;
+      }
+    }
+    .layout__region > .paragraph {
+      margin-bottom: $elementSpaceMobile;
+      @include tab {
+        margin-bottom: $elementSpaceTab;
+      }
+      @include desk {
+        margin-bottom: $elementSpaceDesk;
       }
     }
     &.background {
