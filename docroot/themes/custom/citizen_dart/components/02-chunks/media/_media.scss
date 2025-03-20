@@ -57,6 +57,10 @@ article+figcaption {
         width: 100%;
         text-align: left;
       }
+
+      &.remote-video {
+        width: 50%;
+      }
     }
   }
 
@@ -74,6 +78,10 @@ article+figcaption {
       &.document {
         width: 100%;
         text-align: right;
+      }
+
+      &.remote-video {
+        width: 50%;
       }
     }
   }
