@@ -59,15 +59,15 @@
   &:after {
     @include transition(background-color, .3s, ease);
     content: '';
-    background-color: $green;
-    border-left: 1px solid $green;
+    background-color: $buttonPseudoBack;
+    border-left: 1px solid $buttonPseudoBack;
     border-radius: 0 4px 4px 0;
     display: block;
     height: 100%;
     position: absolute;
     right: 0;
     top: 0;
-    width: 47px;;
+    width: 47px;
   }
 }
 

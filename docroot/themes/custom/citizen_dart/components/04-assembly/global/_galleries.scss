@@ -15,7 +15,6 @@
   }
 
   .slick-arrow {
-
     &.slick-prev {
       left: 0;
 
@@ -173,54 +172,51 @@
   }
 
   .slick-arrow {
-    z-index: 1;
+    @include buttonPseudos;
     height: 100%;
-    top: 0;
-    @include translate(0, 0);
-    width: 15%;
-    min-width: 60px;
+    padding-right: 0;
+    top: 50%;
+    width: 47px;
+    z-index: 1;
 
-    &:before {
+    &:before,
+    &:after {
       content: '';
       display: block;
+      height: 47px;
       position: absolute;
-      top: calc(50% - 10px);
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 47px;
+    }
+
+    &:before {
+      @include transition(rotate, .3s, ease);
+      background: no-repeat center center / 13px 13px url('../images/elements/arrow-right-navy.svg');
+      z-index: 2;
+    }
+
+    &:after {
+      @include transition(opacity, .3s, ease);
+      border-radius: 4px;
+      background-color: $siteBack;
+      border: 1px solid $green;
+      opacity: .7;
+    }
+    &:hover:after {
+      opacity: 1;
     }
 
     &.slick-prev {
-      left: 0;
-
+      left: $spaceXs;
       &:before {
-        left: 20px;
-        @include materialIcon('arrow_back');
-      }
-
-      &:hover,
-      &:focus {
-
-        &:before {
-          border-right-color: $link;
-          @include transition(border-right-color, 0.3s, ease);
-        }
+        transform: translateY(-50%) rotate(180deg);
       }
     }
 
     &.slick-next {
-      right: 0;
-
-      &:before {
-        right: 20px;
-        @include materialIcon('arrow_forward');
-      }
-
-      &:hover,
-      &:focus {
-
-        &:before {
-          border-left-color: $link;
-          @include transition(border-left-color, 0.3s, ease);
-        }
-      }
+      right: $spaceXs;
     }
   }
 

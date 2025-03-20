@@ -123,7 +123,6 @@
 
   a.ec-button-alt {
     @include outlineButton;
-    @include buttonPseudos;
     @include outlineButtonPseudos;
   }
 
