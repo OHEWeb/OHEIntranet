@@ -203,10 +203,10 @@
       border-radius: 4px;
       background-color: $siteBack;
       border: 1px solid $green;
-      opacity: .7;
+      opacity: 1;
     }
     &:hover:after {
-      opacity: 1;
+      opacity: .7;
     }
 
     &.slick-prev {
