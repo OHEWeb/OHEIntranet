@@ -2,6 +2,8 @@
    ACCORDIONS
 ================= */
 @use '../../../00-base' as *;
+@use 'sass:color';
+
 
 .paragraph--type--accordions {
   @include textConstrain;
@@ -15,6 +17,7 @@
     @include safeFlex(row, no-wrap, justify, center);
     cursor: pointer;
     padding: $spaceSm 0;
+    position: relative;
     &:after {
       @include transAll(.3s);
       background: url('../images/elements/caret-down-green-dark.svg') no-repeat scroll center center transparent;
@@ -23,13 +26,26 @@
       height: 16px;
       width: 16px;
     }
-    a {
-      @include hoverline;
+    &:hover {
+      &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: $green;
+      }
+    }
+    a { 
       background: $accordHeaderBack;
       color: $accordHeader;
       font-size: $baseSize;
       font-weight: $heavy;
       position: relative;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
     }
   }
 
@@ -50,7 +66,7 @@
     }
 
     .inner-text {
-      padding: 0 0 $spaceSm;
+      padding: 6px 0 $spaceSm;
       background: $accordContentBack;
     }
   }

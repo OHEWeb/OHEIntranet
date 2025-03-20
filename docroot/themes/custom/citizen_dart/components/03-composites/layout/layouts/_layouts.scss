@@ -248,14 +248,14 @@
 	&.layout--twocol-section--75-25{
 		& > .layout__region--first{
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk{
 				@include safeFlexSize(0,0,75%);
 				width: 75%;
 			}
 		}
 		& > .layout__region--second{
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk{
 				@include safeFlexSize(0,0,25%);
 				width: 25%;
 			}
@@ -265,14 +265,14 @@
 	&.layout--twocol-section--25-75{
 		& > .layout__region--first{
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk{
 				@include safeFlexSize(0,0,25%);
 				width: 25%;
 			}
 		}
 		& > .layout__region--second{
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk{
 				@include safeFlexSize(0,0,75%);
 				width: 75%;
 			}
