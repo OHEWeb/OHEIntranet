@@ -13,6 +13,11 @@
   border: solid $accordHeaderBorder;
   border-width: 0 0 1px 0;
 
+  .blue---left &,
+  .blue---right & {
+    border-color: $borderRuleAlt;
+  }
+
   .accordion-header {
     @include safeFlex(row, no-wrap, justify, center);
     cursor: pointer;
