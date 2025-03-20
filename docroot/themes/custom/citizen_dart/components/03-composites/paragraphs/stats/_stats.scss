@@ -6,7 +6,9 @@
 
 .paragraph--type--stats {
   .widget-title {
+    @include auto;
     margin-bottom: $spaceXs;
+    text-align: center;
   }
 }
 

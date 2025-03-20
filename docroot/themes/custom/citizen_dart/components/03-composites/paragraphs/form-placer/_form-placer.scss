@@ -5,6 +5,10 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--form-placer {
+  .widget-title {
+    @include auto;
+    text-align: center;
+  }
   .webform-submission-form {
     padding-top: 0;
   }

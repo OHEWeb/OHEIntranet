@@ -7,12 +7,17 @@
 .paragraph--type--gallery {
   max-width: 100%;
 
+  .widget-title {
+    @include auto;
+    text-align: center;
+  }
+
   .lightbox {
     .gallery-wrapper {
       margin-bottom: -$spaceMd;
       @include safeFlex(row, wrap, center, start);
       @include bleed(padding, 32px);
-      
+
 
       // Hide the content before lightbox.
       .featherlight-hidden {
