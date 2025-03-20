@@ -201,6 +201,7 @@
       .tbm-item.level-1 {
         border-top: 0;
         .tbm-link-container {
+          line-height: 1;
           a {
             border-bottom: 0;
             font-size: $h6Sm;
@@ -237,6 +238,17 @@
           box-shadow: none;
           padding: $spaceSm 0 0 0;
           width: auto !important;
+          a.tbm-link {
+            @include hoverline;
+            display: inline-block;
+          }
+          a.tbm-link,
+          span.tbm-link {
+            padding-bottom: 0;
+            padding-top: 0;
+            margin-bottom: 1rem;
+            margin-top: 0;
+          }
           .tbm-row .span2:not(:last-of-type) {
             border-right: 0;
           }
@@ -252,39 +264,63 @@
                 order: 0;
                 .tbm-block {
                   padding: 0;
+                  a {
+                    margin-bottom: 0;
+                  }
                 }
               }
             }
           }
           .tbm-subnav {
             margin-left: 0;
+            > .tbm-item {
+              margin-bottom: 0;
+            }
           }
         }
       }//end level 1
       .tbm-item.level-2,
       .tbm-item.level-3 {
         border-top: 0;
-        .tbm-link-container {
-          a,
-          span {
-            padding: $spaceXxs 0;
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            padding: 0;
           }
         }
       }
       .tbm-item.level-2 {
-        .tbm-link-container {
-          a,
-          span {
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
             font-size: 12px;
-            margin-bottom: $spaceXxs;
+            margin: $spaceXs 0;
+          }
+          // Account for @hoverline.
+          > a.tbm-link {
+            margin-bottom: calc($spaceXs - 4px);
           }
         }
       }
       .tbm-item.level-3 {
-        .tbm-link-container {
-          a,
-          span {
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
             font-size: 14px;
+            margin: calc($spaceXxs / 2) 0;
+          }
+        }
+        &:first-child > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            margin-top: 0;
+          }
+        }
+        &:last-child > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            // line-height: 1;
+            margin-bottom: 0;
           }
         }
       }

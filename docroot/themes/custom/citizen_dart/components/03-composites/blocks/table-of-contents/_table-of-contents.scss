@@ -7,10 +7,10 @@
 .section-table-of-contents {
   @include auto;
   @include roundedBlue('right', $spaceMd, false);
-  max-width: 480px;
-  margin-top: $spaceMdlg;
 
   & {
+    max-width: 480px;
+    margin-top: $spaceMdlg;
     padding: $spaceMd;
   }
 
