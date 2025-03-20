@@ -14,4 +14,8 @@
   .block-field.block-body {
     max-width: 100%;
   }
+
+  .block-field-paragraphs{
+    @include auto;
+  }
 }

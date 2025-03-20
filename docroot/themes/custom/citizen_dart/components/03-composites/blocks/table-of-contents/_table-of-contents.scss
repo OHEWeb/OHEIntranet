@@ -5,8 +5,20 @@
 @use '../../../00-base' as *;
 
 .section-table-of-contents {
-  @include roundedBlue('right', $spaceMd);
-  padding: $spaceMd;
+  @include auto;
+  @include roundedBlue('right', $spaceMd, false);
+  max-width: 480px;
+  margin-top: $spaceMdlg;
+
+  & {
+    padding: $spaceMd;
+  }
+
+  @include desk {
+    margin: 0;
+    margin-top: 0;
+    max-width: none;
+  }
 
   .toc-section-title {
     background: url('../images/elements/arrow-down-navy.svg') no-repeat 3px 2px transparent;

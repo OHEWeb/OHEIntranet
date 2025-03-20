@@ -42,7 +42,7 @@ filters:
     status: false
     weight: -50
     settings:
-      allowed_html: '<cite> <dl> <dt> <dd> <small> <mark> <blockquote cite> <span class> <div id data-* class> <iframe src title frameborder aria-describedby tabindex allowtransparency width height class> <a hreflang target id title class="ec-button ec-button-alt"> <ul type> <ol type> <h2 id class> <h3 id class> <h4 id class> <h5 id class> <h6 id class> <p class>'
+      allowed_html: '<cite> <dl> <dt> <dd> <small> <mark> <blockquote cite> <span class> <div id data-* class> <iframe src title frameborder aria-describedby tabindex allowtransparency width height class> <a hreflang target id title class="ec-button ec-button-alt ec-link-arrow"> <ul type> <ol type> <h2 id class> <h3 id class> <h4 id class> <h5 id class> <h6 id class> <p class>'
       filter_html_help: true
       filter_html_nofollow: false
   filter_html_escape:

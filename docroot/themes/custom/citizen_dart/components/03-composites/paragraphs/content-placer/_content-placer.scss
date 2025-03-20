@@ -8,14 +8,36 @@
 
   .field-widget-title {
     text-align: left;
+    margin-bottom: $spaceXxs;
+  }
+
+  .field-text-plain {
+    margin-bottom: $spaceXxs;
   }
 
   .field-link {
     margin-top: $spaceLg;
 
     a {
-      @include button;
+      @include outlineButton;
+      @include outlineButtonPseudos;
       margin-bottom: 0;
+    }
+  }
+
+  .views-form-wrapper {
+    margin-top: $spaceMdlg;
+    @include desk {
+      @include safeFlex(row, wrap, start, start);
+      gap: $spaceSm;
+
+      .form-item {
+        margin-bottom: 0;
+        width: auto;
+      }
+      .form-actions {
+        width: 100%;
+      }
     }
   }
 }

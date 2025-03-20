@@ -51,8 +51,11 @@
   .block-field-position {
     @extend %imageBio;
     @include heading4;
-    margin-top: -$spaceMd;
-    text-align: center;
+
+    & {
+      margin-top: -$spaceMd;
+      text-align: center;
+    }
 
     @include tab {
       text-align: left;

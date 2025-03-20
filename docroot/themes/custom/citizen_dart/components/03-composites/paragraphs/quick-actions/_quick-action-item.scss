@@ -1,0 +1,24 @@
+/* ===============
+   QUICK ACTION ITEM WIDGET
+==================== */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--quick-action-item {
+
+  @include desk {
+    @include sideRule("left", $spaceSm);
+  }
+
+  .field-link {
+    margin-bottom: $spaceXxs;
+    a {
+      @include arrowLink;
+    }
+  }
+
+  .field-text-plain {
+    font-size: $captionSize;
+    line-height: 1.5;
+  }
+}

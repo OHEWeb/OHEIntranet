@@ -6,49 +6,36 @@
 
 .paragraph--type--portals {
   .field-portals {
-    margin-bottom: -$spaceMd;
-    @include safeFlex(row, wrap, center, start);
-    @include bleed(padding, 32px);
+    @include safeFlex(row, wrap, start, stretch);
+    @include bleed(padding, $spaceSm);
+    & {
+      margin-bottom: 0 - $spaceMd;
+      margin-top: $spaceMdlg;
+    }
 
-    & > div {
+    .paragraph--type--portal {
       margin-bottom: $spaceMd;
-      max-width: 308px;
       width: 100%;
     }
 
-    a {
-      text-decoration: none;
-
-      &:hover,
-      &:focus {
-        .field-image img {
-          border-color: $borderRule;
-          opacity: .7;
-          @include transAll(.3s);
-        }
-
-        .field-headline {
-          text-decoration: underline;
-        }
+    @include tab {
+      .paragraph--type--portal {
+        width: 50%;
       }
     }
 
-    .field-image {
-      margin-bottom: $spaceXxs;
-
-      img {
-        border: 1px solid $portalImageBorder;
+    @include desk {
+      .paragraph--type--portal {
+        width: 33%;
       }
-    }
 
-    .field-headline {
-      @include heading4;
-      text-align: center;
-    }
-
-    .field-long-text {
-      margin-top: $spaceXxs;
-      font-size: 2rem;
+      &.portals-count--1,
+      &.portals-count--2,
+      &.portals-count--4 {
+        .paragraph--type--portal {
+          width: 50%;
+        }
+      }
     }
   }
 }
