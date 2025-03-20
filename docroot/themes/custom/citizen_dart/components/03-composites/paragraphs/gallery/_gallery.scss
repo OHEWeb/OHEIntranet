@@ -13,11 +13,14 @@
   }
 
   .lightbox {
+    @include bleed(padding, $spaceMd);
     .gallery-wrapper {
-      margin-bottom: -$spaceMd;
       @include safeFlex(row, wrap, center, start);
-      @include bleed(padding, 32px);
 
+      & {
+        margin-bottom: -$spaceMd;
+        gap: $spaceMd;
+      }
 
       // Hide the content before lightbox.
       .featherlight-hidden {
@@ -26,16 +29,16 @@
 
       // Lightbox-specific.
       .image-gal {
-        margin-bottom: $spaceMd;
-        overflow: hidden;
         cursor: pointer;
+        margin-bottom: $spaceMd;
+        max-width: 240px;
+        overflow: hidden;
         width: 100%;
-        max-width: 270px;
 
         img {
           @include roundedCorner(right, $spaceMd);
-          width: 100%;
           @include imageHover;
+          width: 100%;
         }
       }
     }
