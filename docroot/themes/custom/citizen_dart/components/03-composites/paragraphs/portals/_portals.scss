@@ -24,12 +24,6 @@
 
     @include tab {
       .paragraph--type--portal {
-        width: 50%;
-      }
-    }
-
-    @include desk {
-      .paragraph--type--portal {
         width: 33%;
       }
 

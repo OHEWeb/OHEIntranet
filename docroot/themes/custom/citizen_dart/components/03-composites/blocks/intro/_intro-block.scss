@@ -67,7 +67,7 @@
     height: 100%;
     position: absolute;
     right: 0;
-    width: auto;
+    width: 100%;
     z-index: 1;
     .media-item,
     .field-media-image,
@@ -80,6 +80,7 @@
       height: 100%;
       max-width: none;
       object-fit: cover;
+      width: 100%;
     }
     @include desk {
       bottom: auto;

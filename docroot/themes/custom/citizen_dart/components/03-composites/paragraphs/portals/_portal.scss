@@ -11,7 +11,7 @@
     margin-bottom: 0;
   }
 
-  @include desk {
+  @include tab {
     margin-bottom: 0;
   }
 
@@ -23,6 +23,8 @@
 
   a.portal-link {
     @include safeFlex(column, no-wrap, start, start);
+    @include auto;
+    max-width: 548px; // Same max width as images in field-image.
     text-decoration: none;
 
     .field-image {
@@ -37,7 +39,7 @@
 
     .portal-item-text {
       flex: 1;
-      @include desk {
+      @include tab {
         @include sideRule("left", $spaceSm);
       }
     }
