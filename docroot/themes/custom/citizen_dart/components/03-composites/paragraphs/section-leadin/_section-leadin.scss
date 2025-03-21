@@ -34,10 +34,12 @@
     img {
       height: 100%;
       object-fit: cover;
+      width: 100%;
     }
   }
-  @include desk {
-    margin: 0 -10rem;
+  @include tab {
+    margin: 0 (0 - $spaceXxl);
+    max-width: calc(100vw + $spaceMdlg);
 
     > .field-image .field-media-image {
       position: absolute;
@@ -45,7 +47,6 @@
       width: 75%;
       img {
         max-width: none;
-        width: auto;
       }
     }
   }
@@ -59,6 +60,7 @@
       z-index: 2;
     }
     &:after {
+      @include roundedCorner('right', 10rem);
       @include gradient('bottom', $leadinOverlay, 50%, $transparent);
       content: '';
       display: block;
@@ -69,7 +71,7 @@
       width: 100%;
       z-index: 1;
     }
-    @include desk {
+    @include tab {
       margin-top: 0;
       padding: 15.5rem 0 15rem 10rem;
       &:before {
@@ -108,7 +110,7 @@
   margin-top: 0 - $spaceMdlg;
   position: relative;
   z-index: 5;
-  @include desk {
+  @include tab {
     @include safeFlex(row, no-wrap, start, stretch);
     gap: $spaceSm;
     > .paragraph {
@@ -121,7 +123,7 @@
     margin-top: 0;
     padding-top: $spaceMd;
 
-    @include desk {
+    @include tab {
       @include roundedCorner("right", 7rem);
       margin-top: 0 - $spaceMdlg;
       padding: 7rem $spaceMdlg;
@@ -130,7 +132,7 @@
     .paragraph--type--quick-action-item {
       margin-bottom: $spaceMd;
 
-      @include desk {
+      @include tab {
         margin-bottom: 0;
       }
     }
