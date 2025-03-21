@@ -32,6 +32,9 @@
       @include desk {
         margin-bottom: $elementSpaceDesk;
       }
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
     &.background {
       @include desk {
