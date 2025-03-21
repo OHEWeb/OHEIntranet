@@ -6,6 +6,7 @@
 .breadcrumb {
   @include auto;
   height: max-content;
+  margin-bottom: $spaceMdlg;
   max-width: $contentStop;
   padding: $spaceXs 0;
   position: relative;

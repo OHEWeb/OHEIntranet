@@ -26,12 +26,6 @@
     @include clearFix;
   }
 
-  #node-section-2 {
-    @include onlyMobile {
-      margin-top: $spaceLg;
-    }
-  }
-
   .block-field-image {
     max-width: 320px;
     @include auto;

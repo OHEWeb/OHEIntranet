@@ -7,9 +7,6 @@
 .node-page {
   @include auto;
   max-width: $contentStop;
-  .breadcrumb {
-    padding: 0;
-  }
 
   .block-field-image {
     @include edgeToEdge;
