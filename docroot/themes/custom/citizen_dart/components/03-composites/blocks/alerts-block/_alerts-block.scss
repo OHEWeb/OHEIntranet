@@ -8,9 +8,30 @@
     max-height: 200px;
     opacity: 1;
     transition:  opacity 200ms ease-in-out, max-height 200ms ease-in-out 200ms;
+    background: $yellow;
+    position: relative;
+    
     &.hide {
       max-height: 0;
       opacity: 0;
+    }
+    .alerts-close {
+      position: absolute;
+      top: calc(50% - 12px);
+      right: 2rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      @include safeFlex(column,nowrap,center,center);
+
+      @include desk {
+        right: 5rem;
+      }
+
+      &:hover,&:focus {
+        @include gradientLightBlue;
+        @include transAll(.3s);
+      }
     }
   }
 }

@@ -9,6 +9,7 @@
   border-bottom: 1px solid $tbmmBorderTop;
   padding: $spaceSmMd $siteMarginMobile;
   position: relative;
+  z-index: 1;
 
   @include desk {
     max-height: none;
@@ -19,6 +20,13 @@
   @include contentStop {
     padding-bottom: 0;
     padding-top: 0;
+  }
+
+  @include onlyMobile {
+    body.node-type-landing-page & {
+      border-bottom: 0;
+      box-shadow: 1rem 1rem 7rem 0 $shadowLight;
+    }
   }
 
   & > div {

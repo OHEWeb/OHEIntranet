@@ -10,7 +10,6 @@
 
 .ec-button-alt {
   @include outlineButton;
-  @include buttonPseudos;
   @include outlineButtonPseudos;
 }
 
@@ -25,7 +24,6 @@ a.button {
 
 a.button--outline {
   @include outlineButton;
-  @include buttonPseudos;
   @include outlineButtonPseudos;
 }
 

@@ -72,6 +72,10 @@ h2.section-title {
   font-size: $h2Sm;
   letter-spacing: 0;
 
+  @include multicolumnNarrow("parent") {
+    font-size: $h5Lg;
+  }
+
   @include tab {
     font-size: $h2Md;
   }
@@ -117,7 +121,7 @@ a {
   &:hover,
   &:focus {
     color: $hoverLink;
-    text-decoration: underline;
+    text-decoration: none;
 
     .text-with-summary &,
     .text-long & {
