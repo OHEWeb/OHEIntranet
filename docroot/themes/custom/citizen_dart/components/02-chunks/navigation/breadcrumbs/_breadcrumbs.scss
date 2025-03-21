@@ -7,14 +7,23 @@
   @include auto;
   height: max-content;
   max-width: $contentStop;
-  overflow-x: auto;
   padding: $spaceXs 0;
   position: relative;
   scrollbar-width: none;
   white-space: nowrap;
 
+  @include onlyMobile {
+    @include bleed('padding', $siteMarginMobile * 2);
+    padding-left: $siteMarginMobile;
+    padding-right: $siteMarginMobile;
+    :not(body.node-type-landing-page) & {
+      box-shadow: 1rem 1rem 7rem 0 $shadowLight;
+    }
+  }
+
   ol {
     @include listReset;
+    overflow-x: auto;
   }
 
   li {
