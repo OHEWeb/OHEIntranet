@@ -28,7 +28,7 @@
   .views-form-wrapper {
     margin-top: $spaceMdlg;
     @include desk {
-      @include safeFlex(row, wrap, start, start);
+      @include safeFlex(row, wrap, start, end);
       gap: $spaceSm;
 
       .form-item {
