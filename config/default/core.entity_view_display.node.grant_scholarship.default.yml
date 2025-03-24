@@ -96,7 +96,7 @@ third_party_settings:
             configuration:
               id: 'field_block:node:grant_scholarship:field_related_attachments'
               label: 'Related Attachments'
-              label_display: '0'
+              label_display: visible
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
