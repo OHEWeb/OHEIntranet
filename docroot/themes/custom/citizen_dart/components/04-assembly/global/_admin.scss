@@ -73,6 +73,16 @@
     display: none;
   }
 
+  @include onlyMobile {
+    @include bleed('padding', $siteMarginMobile * 2);
+    & {
+      background-color: $siteBack;
+      padding-left: $siteMarginMobile;
+      padding-right: $siteMarginMobile;
+      z-index: 5;
+    }
+  }
+
   .tabs {
     @include listReset;
     @include safeFlex(row, wrap, null, null);
