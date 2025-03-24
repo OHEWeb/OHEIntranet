@@ -19,3 +19,22 @@
   }
 
 }
+
+.node-grant-scholarship.node-teaser {
+  @include sideRule("left", $spaceMd);
+
+  h3.node-field-title {
+    margin-bottom: 0;
+    text-align: left;
+    a {
+      @include arrowLink;
+      margin-left: 0;
+      text-transform: none;
+    }
+  }
+
+  .field-meta-description {
+    font-size: $captionSize;
+    text-align: left;
+  }
+}
