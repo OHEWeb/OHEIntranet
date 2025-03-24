@@ -6,9 +6,15 @@
 .paragraph--type--callout-box {
   @include textConstrain;
   background: $calloutBackground;
-  padding: 20px;
+  padding: 40px;
+  border-top-right-radius: 40px;
 
   .field-callout-text {
-    margin-bottom: $spaceXs;
+    margin-bottom: $spaceSm;
+    font-weight: $heavy;
+  }
+
+  a.button {
+    margin-bottom: 0;
   }
 }

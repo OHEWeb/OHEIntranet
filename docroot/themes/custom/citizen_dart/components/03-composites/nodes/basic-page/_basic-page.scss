@@ -5,9 +5,8 @@
 @use '../../../00-base' as *;
 
 .node-page {
-  .breadcrumb {
-    padding: 0;
-  }
+  @include auto;
+  max-width: $contentStop;
 
   .block-field-image {
     @include edgeToEdge;

@@ -201,6 +201,9 @@
           },
           "drupal/focal_point": {
             "Require jquery_ui_draggable": "https://www.drupal.org/files/issues/2023-04-03/3351521-2.patch"
+          },
+          "drupal/tb_megamenu": {
+              "3441346: Mega Menu causing crash/tab freeze after too many click events": "https://git.drupalcode.org/project/tb_megamenu/-/merge_requests/90.patch"
           }
         }
     },

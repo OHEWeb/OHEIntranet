@@ -5,6 +5,71 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--contact {
+  @include textConstrain;
+  padding: 24px;
+  border-top-right-radius: 40px;
+  background: $darkIce;
+  color: $river;
+
+  @include smallTab {
+    .widget-section > .layout.layout--onecol & {
+      padding: 40px;
+    }
+  }
+  
+  @include desk {
+    .widget-section > .layout:not(.layout--onecol) & {
+      padding: 24px;
+
+      .field {
+        .inline-label {
+          display: block;
+          margin-bottom: 4px;
+        }
+      }
+    }
+  }
+
+  .widget-title {
+    font-size: 2.75rem;
+    margin-bottom: 2rem;
+    @media screen and (min-width: 980px) and (max-width: 1085px) {
+      .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
+      .widget-section > .layout--twocol-section--25-75 > .layout__region--first & {
+        font-size: 2.5rem;
+      }
+    }
+  }
+
+  .field {
+    font-size: 2rem;
+
+    &:not(:last-child) {
+      margin-bottom: 10px;
+    }
+
+    .inline-label {
+      display: block;
+      margin-bottom: 4px;
+      font-family: $header;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+
+      @include smallTab {
+        .widget-section > .layout.layout--onecol & {
+          display: inline-block;
+          margin-bottom: 0;
+        }
+      }
+
+    }
+  }
+
+  .field-name {
+    font-weight: $heavy;
+  }
+
   a {
     word-break: break-word;
   }

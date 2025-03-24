@@ -26,9 +26,9 @@ $onlyMobile: max-width $desk - 1px;
 
 /* SPACING & LAYOUT VARIABLES
 ----------------------------- */
-$spaceXxs: 1rem;
+$spaceXxs : 1rem;
 $spaceXs : 2rem;
-$spaceSmMd: 2.5rem;
+$spaceSmMd : 2.5rem;
 $spaceSm : 3rem;
 $spaceMd : 4rem;
 $spaceMdlg : 5rem;
@@ -44,6 +44,9 @@ $headingMarginDesk: 5rem;
 $formElementSpace: $spaceMd;
 $inputBorderWidth: 1px;
 $elementSpace: $spaceMd;
+$elementSpaceMobile: $spaceMd;
+$elementSpaceTab: $spaceLg;
+$elementSpaceDesk: $spaceXxl;
 $siteBottomSpace: 12rem;
 
 $buttonPadding: 1.875rem 3rem;

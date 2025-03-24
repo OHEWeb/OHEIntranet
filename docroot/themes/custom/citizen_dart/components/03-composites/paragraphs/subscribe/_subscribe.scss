@@ -1,0 +1,33 @@
+/* ================
+  SUBSCRIBE WIDGET
+======================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--subscribe {
+  .widget-title {
+    @include auto;
+    margin-bottom: $spaceSm;
+    text-align: center;
+  }
+  .widget-wrapper {
+
+    .field-text-plain,
+    .field-custom-embed {
+      margin-bottom: $spaceSm;
+      text-align: center;
+      @include multicolumnNarrow("parent") {
+        text-align: left;
+      }
+    }
+
+    .field-custom-embed {
+      margin-bottom: 0;
+      a {
+        @include button;
+        @include buttonPseudos;
+        margin-bottom: 0;
+      }
+    }
+  }
+}

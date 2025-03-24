@@ -53,3 +53,23 @@
   max-width: 100%;
   width: auto;
 }
+
+/* RELATED ATTACHMENTS
+--------------------- */
+
+.block-field-related-attachments {
+  @include auto;
+  max-width: $textMax;
+
+  h2.block-title {
+    font-size: 2.75rem;
+    margin-bottom: $spaceXs;
+    max-width: none;
+  }
+}
+.field-related-attachments {
+  @include safeFlex(row, wrap, start, start);
+  border-top: 1px solid $borderRule;
+  gap: $spaceXs;
+  padding-top: $spaceXs;
+}

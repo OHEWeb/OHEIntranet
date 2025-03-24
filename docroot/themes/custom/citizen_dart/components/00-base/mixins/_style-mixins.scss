@@ -285,35 +285,43 @@
   @else if $direction == 'right' {
     border-top-right-radius: $radius;
   }
+  @else if $direction == 'bottom-left' {
+    border-bottom-left-radius: $radius;
+  }
+  @else if $direction == 'bottom-right' {
+    border-bottom-right-radius: $radius;
+  }
 }
 
-@mixin roundedBlue($direction: "right", $radius: $spaceMdlg) {
+@mixin roundedBlue($direction: "right", $radius: $spaceMdlg, $bleed: true) {
   @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
   @include roundedCorner($direction, $radius);
   position: relative;
   @include desk {
-    @if $direction == "right" {
-      &:before {
-        background-color: $layoutBackBlueStart;
-        content: '';
-        display: block;
-        height: 100%;
-        position: absolute;
-        right: 100%;
-        top: 0;
-        width: 50vw;
+    @if $bleed == true {
+      @if $direction == "right" {
+        &:before {
+          background-color: $layoutBackBlueStart;
+          content: '';
+          display: block;
+          height: 100%;
+          position: absolute;
+          right: 100%;
+          top: 0;
+          width: 50vw;
+        }
       }
-    }
-    @else if $direction == "left" {
-      &:after {
-        background-color: $layoutBackBlueEnd;
-        content: '';
-        display: block;
-        height: 100%;
-        left: 100%;
-        position: absolute;
-        width: 50vw;
-        top: 0;
+      @else if $direction == "left" {
+        &:after {
+          background-color: $layoutBackBlueEnd;
+          content: '';
+          display: block;
+          height: 100%;
+          left: 100%;
+          position: absolute;
+          width: 50vw;
+          top: 0;
+        }
       }
     }
   }

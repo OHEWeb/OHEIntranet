@@ -28,12 +28,13 @@ $baseTextInvert : $white;
 $link : $navy;
 $linkInvert : $white;
 $linkUnderline : $green;
-$linkDisabled: $midGrey;
+$linkDisabled : $midGrey;
 $activeLink : $midGrey;
 $hoverLink : $navy;
 $breadLink : $link;
 $breadLinkHover : $hoverLink;
 $breadCurrent : $link;
+$breadSeparator : $coolGrey;
 $headingText : $darkGrey;
 $headingTextAlt : $river;
 
@@ -47,6 +48,7 @@ $blockText : $white;
 $buttonBack : $grass;
 $buttonBackHover : $white;
 $buttonBackActive : $white;
+$buttonPseudoBack : $green;
 $buttonText : $navy;
 $buttonTextHover : $navy;
 $buttonTextActive : $navy;
@@ -257,9 +259,9 @@ $accordHeader : $navy;
 $accordHeaderHover : $navy;
 $accordHeaderBorder : $lightMidGrey;
 $accordHeaderBorderHover : $darkGrey;
-$accordHeaderBack : $siteBack;
-$accordHeaderBackHover : $siteBack;
-$accordContentBack : $siteBack;
+$accordHeaderBack : transparent;
+$accordHeaderBackHover : transparent;
+$accordContentBack : transparent;
 $accordContentBorder : transparent;
 $accordActive : $navy;
 $accordActiveHover : $navy;
@@ -270,7 +272,7 @@ $accordActiveBackHover : $darkGrey;
 
 /* CALLOUT BOX
 --------------------- */
-$calloutBackground : $lightGrey;
+$calloutBackground : $grass;
 
 /* LAYOUTS
 --------------------- */
@@ -280,8 +282,8 @@ $anchorsHover : $transWhite;
 $anchorsRules : $white;
 $layoutBackLightGrey : $offWhite;
 $layoutBackLightBlue : $iceBlue;
-$layoutBackBlueStart: $darkIce;
-$layoutBackBlueEnd: $water;
+$layoutBackBlueStart : $darkIce;
+$layoutBackBlueEnd : $water;
 
 /* LEADINS
 ------------------- */

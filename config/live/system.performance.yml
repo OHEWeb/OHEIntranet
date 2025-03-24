@@ -12,6 +12,5 @@ fast_404:
 js:
   preprocess: true
   gzip: true
-stale_file_threshold: 2592000
 _core:
   default_config_hash: u3ke1FkzpUpgU3IXRRgv2LZeTrleOMXiCFb7qrpnJgw

@@ -65,12 +65,22 @@
 ----------------- */
 #block-citizen-dart-local-tasks {
   max-width: $contentStop;
-  padding: $spaceMd 0 $spaceSm;
+  padding: $spaceMd 0 0;
   position: relative;
   @include auto;
 
   body:not(.logged-in) & {
     display: none;
+  }
+
+  @include onlyMobile {
+    @include bleed('padding', $siteMarginMobile * 2);
+    & {
+      background-color: $siteBack;
+      padding-left: $siteMarginMobile;
+      padding-right: $siteMarginMobile;
+      z-index: 5;
+    }
   }
 
   .tabs {
