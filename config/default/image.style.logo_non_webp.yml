@@ -1,0 +1,15 @@
+uuid: 54d4e881-8600-459a-a95d-73c64f56a91d
+langcode: en
+status: true
+dependencies: {  }
+name: logo_non_webp
+label: 'Logo Non-Webp'
+effects:
+  e7a6b725-1c8d-4586-8180-11e88b04d4b4:
+    uuid: e7a6b725-1c8d-4586-8180-11e88b04d4b4
+    id: image_scale
+    weight: 1
+    data:
+      width: 96
+      height: 96
+      upscale: true

@@ -1,0 +1,21 @@
+uuid: ac150178-646c-404d-a037-0b2c1c080847
+langcode: en
+status: true
+dependencies: {  }
+name: logo
+label: Logo
+effects:
+  6b650c77-e05f-4f2c-9e3a-9f64535e7f43:
+    uuid: 6b650c77-e05f-4f2c-9e3a-9f64535e7f43
+    id: image_scale
+    weight: 1
+    data:
+      width: 96
+      height: 96
+      upscale: true
+  01d6f6f5-e041-4825-9c07-0c6790a09efc:
+    uuid: 01d6f6f5-e041-4825-9c07-0c6790a09efc
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp
