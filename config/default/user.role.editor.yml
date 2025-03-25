@@ -27,7 +27,6 @@ dependencies:
     - filter
     - help
     - media
-    - menu_admin_per_menu
     - node
     - path
     - responsive_preview
@@ -50,11 +49,6 @@ permissions:
   - 'access responsive preview'
   - 'access toolbar'
   - 'access user profiles'
-  - 'administer gr-main menu items'
-  - 'administer main menu items'
-  - 'administer mgc-main menu items'
-  - 'administer p20-main menu items'
-  - 'administer self-main menu items'
   - 'cancel smart date recur instances'
   - 'change own username'
   - 'create bios content'

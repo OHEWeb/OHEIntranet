@@ -1,0 +1,29 @@
+uuid: d826e509-3433-44cb-9148-32eb9a75f9a1
+langcode: en
+status: true
+dependencies:
+  module:
+    - image_style_quality
+name: logo_2x
+label: 'Logo 2x'
+effects:
+  ad790b44-5df7-4996-b53c-5472c10bc755:
+    uuid: ad790b44-5df7-4996-b53c-5472c10bc755
+    id: image_scale
+    weight: 1
+    data:
+      width: 192
+      height: 192
+      upscale: true
+  ae490cfe-3bbd-4f41-918c-5d8f8c729506:
+    uuid: ae490cfe-3bbd-4f41-918c-5d8f8c729506
+    id: image_style_quality
+    weight: 2
+    data:
+      quality: 40
+  9ca11379-8681-4be4-a831-20a65a133ab1:
+    uuid: 9ca11379-8681-4be4-a831-20a65a133ab1
+    id: image_convert
+    weight: 3
+    data:
+      extension: webp

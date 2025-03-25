@@ -50,6 +50,7 @@ dependencies:
     - menu_admin_per_menu
     - node
     - path
+    - pathauto
     - redirect
     - responsive_preview
     - scheduler
@@ -96,6 +97,7 @@ permissions:
   - 'assign content_manager role'
   - 'assign editor role'
   - 'assign site_manager role'
+  - 'bulk update aliases'
   - 'cancel account'
   - 'cancel smart date recur instances'
   - 'change own username'
