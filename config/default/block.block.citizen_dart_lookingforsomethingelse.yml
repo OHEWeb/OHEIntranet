@@ -17,7 +17,7 @@ plugin: 'block_content:4c8d0d4c-7747-4c23-bdf2-22dbee87498d'
 settings:
   id: 'block_content:4c8d0d4c-7747-4c23-bdf2-22dbee87498d'
   label: 'Looking for something else?'
-  label_display: visible
+  label_display: '0'
   provider: block_content
   status: true
   info: ''

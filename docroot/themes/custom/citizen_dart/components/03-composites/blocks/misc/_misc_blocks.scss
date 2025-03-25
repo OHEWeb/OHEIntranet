@@ -4,6 +4,31 @@
 
 @use '../../../00-base' as *;
 
+/* PREFOOTER SUBSCRIBE
+--------------------- */
+.block-11 {
+  text-align: center;
+
+  @include tab {
+    @include safeFlex(row,nowrap,center,center);
+    gap: 40px;
+  }
+
+  h2.block-title {
+    text-align: center;
+    margin-bottom: $spaceSm;
+    max-width: 100%;
+
+    @include tab {
+      margin-bottom: 0;
+    }
+  }
+
+  .ec-button {
+    margin-bottom: 0;
+  }
+}
+
 /* MISC BLOCKS
 -------------- */
 .block-footer-menu {
