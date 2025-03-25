@@ -1,0 +1,11 @@
+uuid: d4a424b9-0d38-4f64-9479-de4acf603822
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.logo
+label: Logo
+description: ''
+targetEntityType: media
+cache: true

@@ -15,8 +15,10 @@
 
   @include onlyMobile {
     @include bleed('padding', $siteMarginMobile * 2);
-    padding-left: $siteMarginMobile;
-    padding-right: $siteMarginMobile;
+    & {
+      padding-left: $siteMarginMobile;
+      padding-right: $siteMarginMobile;
+    }
     :not(body.node-type-landing-page) & {
       box-shadow: 1rem 1rem 7rem 0 $shadowLight;
     }

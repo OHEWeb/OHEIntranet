@@ -1,0 +1,29 @@
+uuid: e5b3f074-b274-487a-bfff-8fde0023d7ec
+langcode: en
+status: true
+dependencies:
+  module:
+    - image_style_quality
+name: logo_1_5x
+label: 'Logo 1.5x'
+effects:
+  a44ddaac-54f8-4971-9685-7c3d640995f0:
+    uuid: a44ddaac-54f8-4971-9685-7c3d640995f0
+    id: image_scale
+    weight: 1
+    data:
+      width: 144
+      height: 144
+      upscale: true
+  8b4f1ff2-edd5-4d5d-b9d9-5d18b6d6f8b7:
+    uuid: 8b4f1ff2-edd5-4d5d-b9d9-5d18b6d6f8b7
+    id: image_style_quality
+    weight: 2
+    data:
+      quality: 45
+  471de7fa-d67f-4672-9237-0b0f37f7d4d3:
+    uuid: 471de7fa-d67f-4672-9237-0b0f37f7d4d3
+    id: image_convert
+    weight: 3
+    data:
+      extension: webp
