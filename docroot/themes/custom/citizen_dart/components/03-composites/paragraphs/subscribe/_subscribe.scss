@@ -21,11 +21,19 @@
       }
     }
 
-    .field-custom-embed {
+    .field-embed-content {
       margin-bottom: 0;
-      a {
+      form {
+        @include safeFlex(row, no-wrap, center, center);
+        @include textConstrain;
+        gap: $spaceXxs;
+      }
+      input[type=text],
+      input[type=email] {
+        @include textInput;
+      }
+      input[type=submit] {
         @include button;
-        @include buttonPseudos;
         margin-bottom: 0;
       }
     }
