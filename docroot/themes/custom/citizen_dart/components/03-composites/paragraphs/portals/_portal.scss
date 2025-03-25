@@ -21,7 +21,7 @@
     height: 100%;
   }
 
-  a.portal-link {
+  .portal-item {
     @include safeFlex(column, no-wrap, start, start);
     @include auto;
     max-width: 548px; // Same max width as images in field-image.
@@ -45,9 +45,10 @@
     }
 
     .portal-item-headline {
-      @include arrowLink;
-      &:hover:after {
-        transform: none;
+      a{
+        span {
+          @include arrowLink;
+        }
       }
     }
 
@@ -57,21 +58,6 @@
       font-size: $captionSize;
       font-weight: $regular;
       line-height: 1.5;
-    }
-
-    &:hover,
-    &:focus {
-      .field-image img {
-        border-color: $borderRule;
-        opacity: .7;
-      }
-
-      .portal-item-headline {
-        border-bottom: 2px solid $linkUnderline;
-        &:after {
-          transform: rotate(-45deg);
-        }
-      }
     }
   }
 }

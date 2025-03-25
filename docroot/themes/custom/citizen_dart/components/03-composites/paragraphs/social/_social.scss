@@ -9,6 +9,7 @@
 
   .widget-title {
     text-align: center;
+    @include auto;
   }
 
   .field-text-plain {

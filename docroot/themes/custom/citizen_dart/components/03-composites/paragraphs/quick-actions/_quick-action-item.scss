@@ -10,6 +10,10 @@
     @include sideRule("left", $spaceSm);
   }
 
+  .paragraph--type--quick-actions & {
+    height: 100%;
+  }
+
   .field-link {
     margin-bottom: $spaceXxs;
     a {
