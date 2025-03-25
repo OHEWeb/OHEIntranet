@@ -8,8 +8,6 @@
   background: $headerBack;
   border-bottom: 1px solid $tbmmBorderTop;
   padding: $spaceSmMd $siteMarginMobile;
-  position: relative;
-  z-index: 1;
 
   @include desk {
     max-height: none;
