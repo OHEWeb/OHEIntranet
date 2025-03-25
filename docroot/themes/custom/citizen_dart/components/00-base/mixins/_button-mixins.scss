@@ -38,39 +38,6 @@
   }
 }
 
-// To ensure new Sass rules about mixing declarations is followed, any button
-// that wants to have the arrow appearing after it should add this mixin after
-// button().
-@mixin buttonPseudos {
-  padding-right: 9rem;
-  &:before {
-    @include transition(rotate, .3s, ease);
-    content: '';
-    background: no-repeat center center / 13px 13px url('../images/elements/arrow-right-navy.svg');
-    display: block;
-    height: 100%;
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 47px;
-    z-index: 2;
-  }
-
-  &:after {
-    @include transition(background-color, .3s, ease);
-    content: '';
-    background-color: $buttonPseudoBack;
-    border-left: 1px solid $buttonPseudoBack;
-    border-radius: 0 4px 4px 0;
-    display: block;
-    height: 100%;
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 47px;
-  }
-}
-
 @mixin button {
   @include transition(background-color, .3s, ease);
   background-color: $buttonBack;
@@ -134,16 +101,48 @@
   }
 }
 
-@mixin outlineButtonPseudos($outlineColor: $buttonOutline) {
-  @include buttonPseudos;
-  &:after {
-    background-color: $buttonBackHover;
+// To ensure new Sass rules about mixing declarations is followed, any button
+// that wants to have the arrow appearing after it should add this mixin after
+// button().
+@mixin buttonPseudos {
+  padding-right: 9rem;
+  &:before {
+    @include transition(rotate, .3s, ease);
+    content: '';
+    background: no-repeat center center / 13px 13px url('../images/elements/arrow-right-navy.svg');
+    display: block;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 47px;
+    z-index: 2;
   }
-  &:hover,
-  &:focus {
-    &:after {
-      background-color: $outlineColor;
-    }
+
+  &:after {
+    @include transition(background-color, .3s, ease);
+    content: '';
+    background-color: $buttonPseudoBack;
+    border-left: 1px solid $buttonPseudoBack;
+    border-radius: 0 4px 4px 0;
+    display: block;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 47px;
+  }
+}
+
+// Input elements cannot have pseudoelements, forcing us to rely on more hard-
+// coded elements.
+@mixin buttonInput {
+  @include button;
+  background: url('../images/elements/arrow-right-back-green.png') right -1px top / auto 100% no-repeat scroll $buttonBack;
+  margin-bottom: 0;
+  padding-right: 9rem;
+  &:hover {
+    background: url('../images/elements/arrow-rightup-back-white.png') right -1px top / auto 100% no-repeat scroll $buttonBackHover;
   }
 }
 
@@ -166,6 +165,19 @@
   &:active {
     background: $buttonBackActive;
     color: $buttonTextActive;
+  }
+}
+
+@mixin outlineButtonPseudos($outlineColor: $buttonOutline) {
+  @include buttonPseudos;
+  &:after {
+    background-color: $buttonBackHover;
+  }
+  &:hover,
+  &:focus {
+    &:after {
+      background-color: $outlineColor;
+    }
   }
 }
 

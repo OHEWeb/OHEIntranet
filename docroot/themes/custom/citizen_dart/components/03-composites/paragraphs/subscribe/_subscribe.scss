@@ -28,13 +28,16 @@
         @include textConstrain;
         gap: $spaceXxs;
       }
+      a {
+        @include button;
+        @include buttonPseudos;
+      }
       input[type=text],
       input[type=email] {
         @include textInput;
       }
       input[type=submit] {
-        @include button;
-        margin-bottom: 0;
+        @include buttonInput;
       }
     }
   }
