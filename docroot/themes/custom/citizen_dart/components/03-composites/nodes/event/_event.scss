@@ -51,3 +51,9 @@
 
   }
 }
+
+.node-event.node-full {
+  .block-field-dates {
+    @include roundedBlue;
+  }
+}

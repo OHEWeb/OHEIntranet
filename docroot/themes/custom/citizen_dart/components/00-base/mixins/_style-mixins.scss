@@ -293,7 +293,7 @@
   }
 }
 
-@mixin roundedBlue($direction: "right", $radius: $spaceMdlg, $bleed: true) {
+@mixin roundedBlue($direction: "right", $radius: $spaceMdlg, $bleed: false) {
   @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
   @include roundedCorner($direction, $radius);
   position: relative;
