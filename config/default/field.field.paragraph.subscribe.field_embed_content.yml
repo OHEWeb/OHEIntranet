@@ -1,0 +1,19 @@
+uuid: 617deec0-57d1-42af-b531-3479d1168076
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_embed_content
+    - paragraphs.paragraphs_type.subscribe
+id: paragraph.subscribe.field_embed_content
+field_name: field_embed_content
+entity_type: paragraph
+bundle: subscribe
+label: 'Embed Content'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
