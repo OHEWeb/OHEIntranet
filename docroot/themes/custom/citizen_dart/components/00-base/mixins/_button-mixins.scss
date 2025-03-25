@@ -237,3 +237,45 @@
     color: $buttonTextActive;
   }
 }
+
+@mixin sliderPager {
+  @include buttonPseudos;
+  background: none;
+  bottom: auto;
+  cursor: pointer;
+  height: 100%;
+  overflow: hidden;
+  padding-right: 0;
+  top: 50%;
+  width: 50px;
+  z-index: 1;
+
+  &:before,
+  &:after {
+    content: '';
+    display: block;
+    height: 47px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 47px;
+  }
+
+  &:before {
+    @include transition(rotate, .3s, ease);
+    background: no-repeat center center / 13px 13px url('../images/elements/arrow-right-navy.svg');
+    z-index: 2;
+  }
+
+  &:after {
+    @include transition(opacity, .3s, ease);
+    border-radius: 4px;
+    background-color: $siteBack;
+    border: 1px solid $buttonOutline;
+    opacity: 1;
+  }
+  &:hover:after {
+    opacity: .7;
+  }
+}
