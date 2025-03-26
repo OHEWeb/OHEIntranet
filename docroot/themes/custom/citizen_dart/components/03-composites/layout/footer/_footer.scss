@@ -7,14 +7,14 @@
 .prefooter-wrapper {
   background: $prefooterBack;
   color: $prefooterText;
+  border-top-right-radius: 40px;
 
   .modal-content {
     color: $baseText;
   }
 
   .prefooter-inner {
-    min-height: 293px;
-    padding: 32px $siteMarginMobile;
+    padding: 40px $siteMarginMobile;
     max-width: $contentStop + 40px;
     @include auto;
     position: relative;
@@ -29,14 +29,6 @@
       & > * {
         &:not(:last-child) {
           margin-bottom: $spaceMd;
-        }
-
-        h2.block-title {
-          margin-bottom: 1.5rem;
-
-          @include tab {
-            text-align: left;
-          }
         }
       }
     }

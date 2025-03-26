@@ -12,6 +12,12 @@
     max-width: 480px;
     margin-top: $spaceMdlg;
     padding: $spaceMd;
+    width: 100%;
+
+    .node-type-landing-page:not(.has-main-image) & {
+      max-width: 680px;
+      @include auto;
+    }
   }
 
   @include desk {

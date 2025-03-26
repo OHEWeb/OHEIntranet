@@ -14,11 +14,13 @@ dependencies:
     - field.field.node.institution.field_college_navigator
     - field.field.node.institution.field_county
     - field.field.node.institution.field_evening_weekend
+    - field.field.node.institution.field_fice_code
     - field.field.node.institution.field_financial_aid
     - field.field.node.institution.field_geographic_setting
     - field.field.node.institution.field_has_online_courses
     - field.field.node.institution.field_housing
     - field.field.node.institution.field_image
+    - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
     - field.field.node.institution.field_licensor
@@ -64,7 +66,7 @@ content:
     type: entity_reference_entity_view
     label: hidden
     settings:
-      view_mode: thumbnail_cropped
+      view_mode: logo
       link: false
     third_party_settings: {  }
     weight: 2

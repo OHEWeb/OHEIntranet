@@ -98,7 +98,7 @@ third_party_settings:
                 type: entity_reference_entity_view
                 label: hidden
                 settings:
-                  view_mode: thumbnail_cropped
+                  view_mode: logo
                 third_party_settings: {  }
             weight: 0
             additional: {  }
@@ -622,10 +622,10 @@ third_party_settings:
               label: 'Apply for Financial Aid:'
               label_display: visible
               provider: block_content
+              context_mapping: {  }
               status: true
               info: ''
               view_mode: full
-              context_mapping: {  }
             weight: 2
             additional: {  }
           3d22677c-d0f6-4553-a9ed-928d818973c3:
