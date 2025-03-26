@@ -82,7 +82,7 @@
 }
 
 @mixin gradientLightBlue() {
-  @include gradient('left', $darkIce, 0, $water);
+  @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
 }
 
 @mixin triangle($triDirection, $triHeight, $triWidth, $triColor) {
@@ -293,10 +293,13 @@
   }
 }
 
-@mixin roundedBlue($direction: "right", $radius: $spaceMdlg, $bleed: true) {
-  @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
+@mixin roundedBlue($direction: "right", $radius: $spaceMdlg, $bleed: false) {
   @include roundedCorner($direction, $radius);
-  position: relative;
+
+  & {
+    background-color: $layoutBackBlueStart;
+    position: relative;
+  }
   @include desk {
     @if $bleed == true {
       @if $direction == "right" {
@@ -324,6 +327,13 @@
         }
       }
     }
+  }
+}
+
+@mixin roundedBlueFade($direction: "right", $radius: $spaceMdlg, $bleed: false) {
+  @include roundedBlue($direction, $radius, $bleed);
+  & {
+    @include gradientLightBlue();
   }
 }
 

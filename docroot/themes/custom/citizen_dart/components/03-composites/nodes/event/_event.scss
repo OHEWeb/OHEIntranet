@@ -17,7 +17,7 @@
   }
 
   .block-field-address {
-    &:nth-child(3){
+    &:nth-child(3) {
       .field-address{
         margin-top: -$spaceMd;
       }
@@ -34,20 +34,54 @@
     }
   }
 
-  .block-field-dates {
-    @include metaText;
-  }
-
-  &.node-teaser,
-  &.node-listing {
-    .field-dates {
-      @include metaText;
-      margin-bottom: $spaceSm;
-    }
-  }
   #node-section-1 {
     @include auto;
     max-width: $contentStop;
 
+  }
+}
+
+.node-event.node-full {
+
+  #node-section-1 {
+    @include textContent;
+  }
+
+  .block-field-dates,
+  .block-field-location,
+  .block-field-link {
+    text-align: center;
+  }
+
+  .block-title h1 {
+    @include articleTitle;
+  }
+
+  .block-field-dates {
+    margin-bottom: 0;
+    .date-heading {
+      font-weight: $heavy;
+      margin-right: $spaceXxs;
+      &:after {
+        content: ': ';
+        display: inline;
+      }
+    }
+  }
+}
+
+.node-event.node-teaser {
+  gap: $spaceSm;
+  .field-dates time.calendar-date {
+    @include calendarDate;
+  }
+
+  .event-details {
+    @include safeFlex(row, wrap, start, start);
+    gap: $spaceXxs;
+
+    .field-location {
+      @include metaText;
+    }
   }
 }

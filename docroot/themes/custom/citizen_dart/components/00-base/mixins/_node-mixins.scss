@@ -4,6 +4,7 @@
 
 @use '../variables' as *;
 @use 'layout-mixins' as *;
+@use 'style-mixins' as *;
 
 @mixin sectionLimit {
   max-width: $contentStop;
@@ -27,5 +28,40 @@
 
   #block-citizen-dart-content {
     padding-top: 0 !important;
+  }
+}
+
+@mixin articleTitle {
+  color: $headingTextAlt;
+  line-height: 1.2;
+  font-family: $bodyFont;
+  font-size: $h2Lg;
+  text-align: center;
+  text-transform: none;
+}
+
+@mixin calendarDate($date: '.date--date', $month: '.date--month') {
+  @include safeFlex(column, no-wrap, center, center);
+  @include roundedBlue('right', $spaceXs);
+
+  & {
+    box-sizing: content-box;
+    color: $link;
+    font-family: $bodyFont;
+    font-size: $baseSize;
+    font-weight: $heavy;
+    height: $spaceXl;
+    padding: $spaceXxs;
+    text-align: center;
+    text-transform: uppercase;
+    width: $spaceXl;
+  }
+
+  #{$month} {
+    @include safeFlexOrder(0);
+  }
+
+  #{$date} {
+    @include safeFlexOrder(1);
   }
 }

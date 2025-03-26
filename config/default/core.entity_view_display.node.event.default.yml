@@ -24,8 +24,6 @@ dependencies:
     - options
     - system
     - user
-  theme:
-    - citizen_dart
 third_party_settings:
   layout_builder:
     enabled: true
@@ -48,50 +46,9 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: two_column_quad_split
-        layout_settings:
-          label: ''
-          context_mapping: {  }
-        components:
-          62ca981d-bd3d-498f-ab2d-fc4a19a8329e:
-            uuid: 62ca981d-bd3d-498f-ab2d-fc4a19a8329e
-            region: first
-            configuration:
-              id: 'field_block:node:event:field_dates'
-              label: Dates
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: smartdate_default
-                label: hidden
-                settings:
-                  timezone_override: ''
-                  format: number_date_short
-                  force_chronological: false
-                  add_classes: false
-                  time_wrapper: false
-                third_party_settings: {  }
-            weight: 2
-            additional: {  }
-          52e7c725-489a-4be8-9107-97debf399c36:
-            uuid: 52e7c725-489a-4be8-9107-97debf399c36
-            region: second
-            configuration:
-              id: social_share
-              label: 'Social Share'
-              label_display: '0'
-              provider: citizen_custom
-              context_mapping: {  }
-            weight: 0
-            additional: {  }
           b9084589-c2dd-4b17-a6e2-167fbba79253:
             uuid: b9084589-c2dd-4b17-a6e2-167fbba79253
-            region: third
+            region: content
             configuration:
               id: 'field_block:node:event:title'
               label: Title
@@ -106,29 +63,62 @@ third_party_settings:
                 settings:
                   link_to_entity: false
                 third_party_settings: {  }
-            weight: 0
+            weight: 1
             additional: {  }
-          65d04fa8-eb97-4f3f-834e-041fb4aeb94d:
-            uuid: 65d04fa8-eb97-4f3f-834e-041fb4aeb94d
+          62ca981d-bd3d-498f-ab2d-fc4a19a8329e:
+            uuid: 62ca981d-bd3d-498f-ab2d-fc4a19a8329e
             region: content
             configuration:
-              id: 'field_block:node:event:body'
-              label: Body
+              id: 'field_block:node:event:field_dates'
+              label: Dates
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: text_default
+                type: smartdate_default
                 label: hidden
+                settings:
+                  timezone_override: ''
+                  format: date_and_time
+                  force_chronological: false
+                  add_classes: true
+                  time_wrapper: true
+                  localize: false
+                  parts:
+                    start: start
+                    end: end
+                    duration: '0'
+                  duration:
+                    separator: ' | '
+                    unit: ''
+                    decimals: 2
+                    suffix: h
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+          857d2ba9-a08a-4751-80ec-f50064247b5a:
+            uuid: 857d2ba9-a08a-4751-80ec-f50064247b5a
+            region: content
+            configuration:
+              id: 'field_block:node:event:field_location'
+              label: Location
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: list_default
+                label: inline
                 settings: {  }
                 third_party_settings: {  }
-            weight: 1
+            weight: 3
             additional: {  }
           3a1cfc98-bb5d-434e-b13d-c67ede9a4bcf:
             uuid: 3a1cfc98-bb5d-434e-b13d-c67ede9a4bcf
-            region: third
+            region: content
             configuration:
               id: 'field_block:node:event:field_link'
               label: Link
@@ -149,67 +139,34 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 4
             additional: {  }
-          857d2ba9-a08a-4751-80ec-f50064247b5a:
-            uuid: 857d2ba9-a08a-4751-80ec-f50064247b5a
-            region: third
-            configuration:
-              id: 'field_block:node:event:field_location'
-              label: Location
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: list_default
-                label: inline
-                settings: {  }
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          248e5961-aa37-47ad-ba34-43f2c221c896:
-            uuid: 248e5961-aa37-47ad-ba34-43f2c221c896
-            region: third
-            configuration:
-              id: 'field_block:node:event:field_address'
-              label: Address
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: address_default
-                label: hidden
-                settings: {  }
-                third_party_settings: {  }
-            weight: 3
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: ''
-          context_mapping: {  }
-        components:
-          e5fcded0-8f84-4e4f-9ce5-3f3b692a008a:
-            uuid: e5fcded0-8f84-4e4f-9ce5-3f3b692a008a
+          65d04fa8-eb97-4f3f-834e-041fb4aeb94d:
+            uuid: 65d04fa8-eb97-4f3f-834e-041fb4aeb94d
             region: content
             configuration:
-              id: 'field_block:node:event:field_paragraphs'
-              label: Sections
+              id: 'field_block:node:event:body'
+              label: Body
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: layout_paragraphs
+                type: text_default
                 label: hidden
-                settings:
-                  view_mode: default
+                settings: {  }
                 third_party_settings: {  }
-            weight: 0
+            weight: 5
+            additional: {  }
+          52e7c725-489a-4be8-9107-97debf399c36:
+            uuid: 52e7c725-489a-4be8-9107-97debf399c36
+            region: content
+            configuration:
+              id: social_share
+              label: 'Social Share'
+              label_display: '0'
+              provider: citizen_custom
+              context_mapping: {  }
+            weight: 6
             additional: {  }
         third_party_settings: {  }
 id: node.event.default
