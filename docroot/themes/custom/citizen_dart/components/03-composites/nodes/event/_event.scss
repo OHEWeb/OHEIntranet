@@ -34,14 +34,9 @@
     }
   }
 
-  .block-field-dates {
-    @include metaText;
-  }
-
   &.node-teaser,
   &.node-listing {
     .field-dates {
-      @include metaText;
       margin-bottom: $spaceSm;
     }
   }
@@ -53,7 +48,14 @@
 }
 
 .node-event.node-full {
-  .block-field-dates {
+  .block-field-dates .date {
     @include roundedBlue;
+  }
+}
+
+.node-event.node-teaser {
+  gap: $spaceSm;
+  .field-dates time.calendar-date {
+    @include calendarDate;
   }
 }

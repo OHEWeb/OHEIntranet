@@ -6,7 +6,7 @@
 
 .section-table-of-contents {
   @include auto;
-  @include roundedBlue('right', $spaceMd);
+  @include roundedBlueFade('right', $spaceMd);
 
   & {
     max-width: 480px;

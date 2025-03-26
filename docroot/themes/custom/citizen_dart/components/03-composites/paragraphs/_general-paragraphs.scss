@@ -59,11 +59,11 @@
       }
 
       &.blue---right .widget-section {
-        @include roundedBlue('left', $spaceMdlg, true);
+        @include roundedBlueFade('left', $spaceMdlg, true);
       }
 
       &.blue---left .widget-section {
-        @include roundedBlue('right', $spaceMdlg, true);
+        @include roundedBlueFade('right', $spaceMdlg, true);
       }
 
       & + .backless {

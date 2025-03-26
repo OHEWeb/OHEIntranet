@@ -45,18 +45,19 @@
     {% if loop.first %}
       <div{{ item.attributes.addClass('first-date') }}>
         {% set dateItem = item.content|render %}
-        {%- if not loop.last -%}Starts {% endif -%}{{- dateItem }}
+        {%- if not loop.last -%}Starts {% endif -%}
+        <div class="date date--first">{{- dateItem }}</div>
       </div>
     {% endif %}
   {%- endfor -%}
   {% if items.1 %}
-    <a href="#" class="drawer-toggle drawer-below" aria-controls="drawer-{{ rando }}" aria-expanded="false">See all dates</a>
+    <a href="#" class="drawer-toggle drawer-below" aria-controls="drawer-{{ rando }}" aria-expanded="false">{{ "See all dates"|t }}</a>
     <div id="drawer-{{ rando }}" class="drawer-content not-fade" aria-hidden="true">
       {%- for item in items -%}
         {% if not loop.first %}
-          <div{{ item.attributes }}>
-            {% set dateItem = item.content|render %}
-            {%- if loop.last -%}Ends {% endif -%}{{- dateItem -}}
+          <div{{ item.attributes.addClass('hidden-date') }}>
+            {%- if loop.last -%}Ends {% endif -%}
+            <div class="date">{{- item.content|render -}}</div>
           </div>
         {% endif %}
       {%- endfor -%}
