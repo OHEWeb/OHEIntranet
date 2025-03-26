@@ -7,18 +7,21 @@
 .paragraph--type--contact {
   @include textConstrain;
   @include roundedBlue('right', $spaceMdlg);
-  padding: 24px;
-  color: $river;
+
+  & {
+    padding: $spaceSm;
+    color: $river;
+  }
 
   @include smallTab {
     .widget-section > .layout.layout--onecol & {
-      padding: 40px;
+      padding: $spaceMdlg;
     }
   }
 
   @include desk {
     .widget-section > .layout:not(.layout--onecol) & {
-      padding: 24px;
+      padding: $spaceSm;
 
       .field {
         .inline-label {

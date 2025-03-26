@@ -73,15 +73,22 @@ body .layout-content {
   }
 
   .node-field-title {
-    @include heading4;
+    @include heading5;
     & {
       margin-bottom: $spaceXxs;
+      text-transform: none;
+    }
+    a {
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 
-  .metatext {
+  .field-date-time {
     @include metaText;
-    margin-bottom: $spaceSm;
+    margin-bottom: $spaceXxs;
   }
 
   @include smallTab {
