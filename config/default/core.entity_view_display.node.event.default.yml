@@ -46,6 +46,13 @@ third_party_settings:
               context_mapping: {  }
             weight: 0
             additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+        components:
           b9084589-c2dd-4b17-a6e2-167fbba79253:
             uuid: b9084589-c2dd-4b17-a6e2-167fbba79253
             region: content
