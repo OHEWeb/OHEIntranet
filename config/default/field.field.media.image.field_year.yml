@@ -1,0 +1,29 @@
+uuid: dd8e2c5a-cc80-4ecd-8bcc-872afc68af48
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_year
+    - media.type.image
+    - taxonomy.vocabulary.years
+id: media.image.field_year
+field_name: field_year
+entity_type: media
+bundle: image
+label: Year
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      years: years
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

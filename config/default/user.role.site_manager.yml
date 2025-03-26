@@ -84,6 +84,7 @@ permissions:
   - 'administer gr-main menu items'
   - 'administer main menu items'
   - 'administer mgc-main menu items'
+  - 'administer nodes'
   - 'administer p20-main menu items'
   - 'administer redirects'
   - 'administer secondary menu items'

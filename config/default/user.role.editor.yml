@@ -49,6 +49,7 @@ permissions:
   - 'access responsive preview'
   - 'access toolbar'
   - 'access user profiles'
+  - 'administer nodes'
   - 'cancel smart date recur instances'
   - 'change own username'
   - 'create bios content'
