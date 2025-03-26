@@ -31,6 +31,15 @@
   }
 }
 
+@mixin articleTitle {
+  color: $headingTextAlt;
+  line-height: 1.2;
+  font-family: $bodyFont;
+  font-size: $h2Lg;
+  text-align: center;
+  text-transform: none;
+}
+
 @mixin calendarDate($date: '.date--date', $month: '.date--month') {
   @include safeFlex(column, no-wrap, center, center);
   @include roundedBlue('right', $spaceXs);

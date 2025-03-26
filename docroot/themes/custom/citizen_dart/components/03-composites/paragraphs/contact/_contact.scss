@@ -6,9 +6,8 @@
 
 .paragraph--type--contact {
   @include textConstrain;
+  @include roundedBlue('right', $spaceMdlg);
   padding: 24px;
-  border-top-right-radius: 40px;
-  background: $darkIce;
   color: $river;
 
   @include smallTab {
@@ -16,7 +15,7 @@
       padding: 40px;
     }
   }
-  
+
   @include desk {
     .widget-section > .layout:not(.layout--onecol) & {
       padding: 24px;
@@ -31,18 +30,18 @@
   }
 
   .widget-title {
-    font-size: 2.75rem;
-    margin-bottom: 2rem;
+    font-size: $h5Lg;
+    margin-bottom: $spaceXs;
     @media screen and (min-width: 980px) and (max-width: 1085px) {
       .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
       .widget-section > .layout--twocol-section--25-75 > .layout__region--first & {
-        font-size: 2.5rem;
+        font-size: $h5Sm;
       }
     }
   }
 
   .field {
-    font-size: 2rem;
+    font-size: $spaceXs;
 
     &:not(:last-child) {
       margin-bottom: 10px;

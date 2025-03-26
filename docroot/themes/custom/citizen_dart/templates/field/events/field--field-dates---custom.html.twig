@@ -44,9 +44,8 @@
   {%- for item in items -%}
     {% if loop.first %}
       <div{{ item.attributes.addClass('first-date') }}>
-        {% set dateItem = item.content|render %}
-        {%- if not loop.last -%}Starts {% endif -%}
-        <div class="date date--first">{{- dateItem }}</div>
+        {%- if not loop.last -%}<span class="date-heading">Starts on</span>{% endif -%}
+        <span class="date date--first">{{- item.content|render }}</span>
       </div>
     {% endif %}
   {%- endfor -%}
@@ -56,8 +55,8 @@
       {%- for item in items -%}
         {% if not loop.first %}
           <div{{ item.attributes.addClass('hidden-date') }}>
-            {%- if loop.last -%}Ends {% endif -%}
-            <div class="date">{{- item.content|render -}}</div>
+            {%- if loop.last -%}<span class="date-heading">Ends on</span>{% endif -%}
+            <span class="date">{{- item.content|render -}}</span>
           </div>
         {% endif %}
       {%- endfor -%}

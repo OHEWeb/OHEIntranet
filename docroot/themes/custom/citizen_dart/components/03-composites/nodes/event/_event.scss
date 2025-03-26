@@ -48,8 +48,27 @@
 }
 
 .node-event.node-full {
-  .block-field-dates .date {
-    @include roundedBlue;
+
+  .block-field-dates,
+  .block-field-location,
+  .block-field-link {
+    text-align: center;
+  }
+
+  .block-title h1 {
+    @include articleTitle;
+  }
+
+  .block-field-dates {
+    margin-bottom: 0;
+    .date-heading {
+      font-weight: $heavy;
+      margin-right: $spaceXxs;
+      &:after {
+        content: ': ';
+        display: inline;
+      }
+    }
   }
 }
 
