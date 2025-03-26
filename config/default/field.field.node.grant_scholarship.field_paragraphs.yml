@@ -9,6 +9,7 @@ dependencies:
     - paragraphs.paragraphs_type.button
     - paragraphs.paragraphs_type.callout_box
     - paragraphs.paragraphs_type.contact
+    - paragraphs.paragraphs_type.content_placer
     - paragraphs.paragraphs_type.featured_content
     - paragraphs.paragraphs_type.horizontal_rule
     - paragraphs.paragraphs_type.image
@@ -39,6 +40,7 @@ settings:
       button: button
       callout_box: callout_box
       contact: contact
+      content_placer: content_placer
       featured_content: featured_content
       horizontal_rule: horizontal_rule
       image: image
@@ -69,7 +71,7 @@ settings:
         enabled: true
       content_placer:
         weight: -58
-        enabled: false
+        enabled: true
       custom_embed:
         weight: -57
         enabled: false
