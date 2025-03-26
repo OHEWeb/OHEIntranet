@@ -1,0 +1,15 @@
+uuid: 1d9391a0-7bb6-4f9a-a0d8-07ad4d6f1493
+langcode: en
+status: true
+dependencies: {  }
+id: date_and_time
+label: 'Date and Time'
+date_format: 'M j, Y'
+time_format: 'g:ia'
+time_hour_format: ga
+allday_label: 'All day'
+separator: ' to '
+join: ' from  '
+ampm_reduce: '1'
+date_first: '1'
+site_time_toggle: '1'
