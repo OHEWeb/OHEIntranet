@@ -5,27 +5,7 @@
 @use '../../../00-base' as *;
 
 .view.college-search {
-  @include desk {
-    display: grid;
-    gap: $spaceXl;
-    grid-template-areas: "a b" "a c";
-    .views-exposed-form {
-      grid-area: a;
-    }
-    .view-content {
-      grid-area: b;
-    }
-    .pager {
-      grid-area: c;
-    }
-  }
-}
-
-.view.college-search .views-exposed-form {
-  width: 100%;
-  @include desk{
-    width: $sideBar;
-  }
+  @include viewWithSidebar;
 }
 
 .view.college-search .views-exposed-form,
@@ -69,14 +49,6 @@
       padding-bottom: 1rem;
       width: 100%;
     }
-  }
-
-  .view-content,
-  .view-empty {
-    @include auto;
-    margin-bottom: $elementSpace;
-    max-width: $textMax;
-    width: 100%;
   }
 
   .views-row {
