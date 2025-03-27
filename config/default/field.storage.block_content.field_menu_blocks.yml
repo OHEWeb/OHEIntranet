@@ -1,0 +1,19 @@
+uuid: 796e3074-3424-4f1d-9d5b-6e4b8ce1f394
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.field_menu_blocks
+field_name: field_menu_blocks
+entity_type: block_content
+type: entity_reference
+settings:
+  target_type: block_content
+module: core
+locked: false
+cardinality: 2
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

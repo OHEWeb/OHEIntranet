@@ -5,6 +5,10 @@
 
 .block.block-menu-button {
   margin-bottom: $spaceSm;
+  a{
+    width: 100%;
+    max-width: 400px;
+  }
   &:last-child {
     margin-bottom: 0;
   }

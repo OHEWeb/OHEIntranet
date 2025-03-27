@@ -1,0 +1,28 @@
+uuid: 08362ae6-35d9-4bfb-a6f4-3cbc4a157525
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.menu_button_container
+    - field.field.block_content.menu_button_container.field_menu_blocks
+id: block_content.menu_button_container.default
+targetEntityType: block_content
+bundle: menu_button_container
+mode: default
+content:
+  field_menu_blocks:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  langcode: true
