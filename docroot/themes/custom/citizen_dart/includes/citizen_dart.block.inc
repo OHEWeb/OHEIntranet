@@ -27,6 +27,18 @@ function citizen_dart_theme_suggestions_block_alter(array &$suggestions, array $
  * Implements hook_preprocess_block().
  */
 function citizen_dart_preprocess_block(&$variables) {
+
+  if (isset($variables['base_plugin_id']) && $variables['base_plugin_id'] === 'block_content') {
+    // Store the name of the block into an accessible variable, since otherwise
+    // it can't be reached by templates.
+    if (isset($variables['content']['#block_content'])) {
+      $info = $variables['content']['#block_content']->get('info');
+      if ($info->count() > 0 && $value = $info->first()) {
+        $variables['title'] = $value->view();
+      }
+    }
+  }
+
   if (isset($variables['elements']['#id'])) {
     $block_id = $variables['elements']['#id'];
     $block = Block::load($block_id);

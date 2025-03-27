@@ -44,7 +44,8 @@
     color: $baseTextInvert;
     text-align: left;
     @include desk {
-      max-width: 48%;
+      width: 48%;
+      max-width: $textMax;
     }
   }
 
@@ -53,6 +54,9 @@
     margin: 0 0 $spaceXs;
     text-transform: uppercase;
     @include desk {
+      font-size: $homeIntroSizeSm;
+    }
+    @include contentStop {
       font-size: $homeIntroSize;
     }
   }
