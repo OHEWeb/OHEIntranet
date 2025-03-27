@@ -1,0 +1,8 @@
+uuid: 5716ce35-e5d5-4a15-ad29-387d7d3f2793
+langcode: en
+status: true
+dependencies: {  }
+id: disclaimer_block
+label: 'Disclaimer Block'
+revision: false
+description: 'Allows user to add links with required disclaimer modal '

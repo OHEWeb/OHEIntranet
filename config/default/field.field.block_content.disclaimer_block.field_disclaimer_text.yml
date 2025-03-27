@@ -1,0 +1,24 @@
+uuid: b3206354-2d07-4870-a8df-dc417a4d25a6
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.disclaimer_block
+    - field.storage.block_content.field_disclaimer_text
+    - filter.format.basic_html
+  module:
+    - text
+id: block_content.disclaimer_block.field_disclaimer_text
+field_name: field_disclaimer_text
+entity_type: block_content
+bundle: disclaimer_block
+label: 'Disclaimer Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long
