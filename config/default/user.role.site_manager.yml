@@ -6,6 +6,7 @@ dependencies:
     - block_content.type.basic
     - block_content.type.intro
     - block_content.type.menu_button
+    - block_content.type.menu_button_container
     - block_content.type.newsletter
     - block_content.type.scholarship
     - block_content.type.social_media_links
@@ -116,6 +117,7 @@ permissions:
   - 'create landing_page content'
   - 'create media'
   - 'create menu_button block content'
+  - 'create menu_button_container block content'
   - 'create news content'
   - 'create newsletter block content'
   - 'create page content'
@@ -150,6 +152,8 @@ permissions:
   - 'delete any landing_page content'
   - 'delete any menu_button block content'
   - 'delete any menu_button block content revisions'
+  - 'delete any menu_button_container block content'
+  - 'delete any menu_button_container block content revisions'
   - 'delete any news content'
   - 'delete any newsletter block content'
   - 'delete any newsletter block content revisions'
@@ -209,6 +213,7 @@ permissions:
   - 'edit any intro block content'
   - 'edit any landing_page content'
   - 'edit any menu_button block content'
+  - 'edit any menu_button_container block content'
   - 'edit any news content'
   - 'edit any newsletter block content'
   - 'edit any page content'
@@ -252,6 +257,7 @@ permissions:
   - 'revert any basic block content revisions'
   - 'revert any intro block content revisions'
   - 'revert any menu_button block content revisions'
+  - 'revert any menu_button_container block content revisions'
   - 'revert any newsletter block content revisions'
   - 'revert any scholarship block content revisions'
   - 'revert any social_media_links block content revisions'
@@ -284,6 +290,7 @@ permissions:
   - 'view any basic block content history'
   - 'view any intro block content history'
   - 'view any menu_button block content history'
+  - 'view any menu_button_container block content history'
   - 'view any newsletter block content history'
   - 'view any scholarship block content history'
   - 'view any social_media_links block content history'

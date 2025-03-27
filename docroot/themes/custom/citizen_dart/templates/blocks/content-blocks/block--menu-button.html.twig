@@ -28,24 +28,24 @@
 
 {% extends 'block.html.twig' %}
 
-  {% block blockSetup %}
-    {% if content.field_link.0['#url'] %}<a href="{{content.field_link.0['#url']}}">{% endif %}
+{% block blockSetup %}
+  {% if content.field_link.0 %}<a href="{{content.field_link.0['#url']}}">{% endif %}
 
-    {{ title_prefix }}
-    {% block blockLabel %}
-      {% if label %}
-        <span class="block-title">{% block labelText %}{{ label }}{% endblock %}</span>
-      {% endif %}
-    {% endblock %}
-    {{ title_suffix }}
-    {% block blockContent %}
-      <span class="button-content">
-        {% if elements['#configuration'].label %}
-          <span class="block-description">{{ elements['#configuration'].label }}</span>
-        {% endif %}
-        {{ content|without('field_link') }}
-      </span>
-    {% endblock %}
-
-    {% if content.field_link.0['#url'] %}<span class="button-arrow"></span></a>{% endif %}
+  {{ title_prefix }}
+  {% block blockLabel %}
+    {% if label %}
+      <span class="block-title">{% block labelText %}{{ label }}{% endblock %}</span>
+    {% endif %}
   {% endblock %}
+  {{ title_suffix }}
+  {% block blockContent %}
+    <span class="button-content">
+      {% if elements['#configuration'].label %}
+        <span class="block-description">{{ elements['#configuration'].label }}</span>
+      {% endif %}
+      {{ content|without('field_link') }}
+    </span>
+  {% endblock %}
+
+  {% if content.field_link.0['#url'] %}<span class="button-arrow"></span></a>{% endif %}
+{% endblock %}
