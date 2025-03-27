@@ -1,0 +1,29 @@
+uuid: 5751d314-d049-4281-85f0-bbcfc30e71d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.menu_button
+    - block_content.type.menu_button_container
+    - field.storage.block_content.field_menu_blocks
+id: block_content.menu_button_container.field_menu_blocks
+field_name: field_menu_blocks
+entity_type: block_content
+bundle: menu_button_container
+label: 'Menu Blocks'
+description: 'Choose the menu button blocks you want to to this container. '
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:block_content'
+  handler_settings:
+    target_bundles:
+      menu_button: menu_button
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
