@@ -5,9 +5,11 @@
 @use '../../../00-base' as *;
 
 .prefooter-wrapper {
-  background: $prefooterBack;
-  color: $prefooterText;
-  border-top-right-radius: 40px;
+  @include roundedBlueFade('right', $spaceMdlg);
+
+  & {
+    color: $prefooterText;
+  }
 
   .modal-content {
     color: $baseText;
