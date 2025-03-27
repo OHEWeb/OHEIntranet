@@ -39,8 +39,9 @@
 
 {%- for item in items -%}
   <div class="block block-menu-button">
+    
     {% set menuButton = item.content['#block_content'] %}
-    {% if menuButton.field_link.0 %}<a href="{{ menuButton.field_link.0['#url'] }}">{% endif %}
+    <a href="{{ menuButton.field_link.0.url }}">
       <span class="button-content">
         <span class="block-description">{{ menuButton.info.0.value }}</span>
         {% if menuButton.field_additional_text.0 %}
@@ -49,7 +50,8 @@
           </div>
         {% endif %}
       </span>
-    {% if menuButton.field_link.0 %}<span class="button-arrow"></span></a>{% endif %}
+      <span class="button-arrow"></span>
+    </a>
   </div>
 {%- endfor -%}
 
