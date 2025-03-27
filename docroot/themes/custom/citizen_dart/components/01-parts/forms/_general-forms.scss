@@ -31,6 +31,13 @@ input[type="search"] {
   label {
     @include formLabel;
   }
+
+  .form-item-field-dates-value-min,
+  .form-item-field-dates-value-max {
+    label {
+      font-size: $smallerSize;
+    }
+  }
 }
 
 .form-required,

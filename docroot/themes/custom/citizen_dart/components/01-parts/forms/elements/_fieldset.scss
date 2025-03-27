@@ -1,0 +1,11 @@
+/* ===========
+   FIELDSET
+================ */
+
+@use '../../../00-base/' as *;
+
+fieldset {
+  .form-item + .form-item {
+    margin-top: $spaceSm;
+  }
+}
