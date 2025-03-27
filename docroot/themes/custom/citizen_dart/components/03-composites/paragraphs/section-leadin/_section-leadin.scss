@@ -94,6 +94,11 @@
       .field-text-plain {
         max-width: 400px;
       }
+      .node-support-book & {
+        &:before {
+          display: none;
+        }
+      }
     }
   }
 }
