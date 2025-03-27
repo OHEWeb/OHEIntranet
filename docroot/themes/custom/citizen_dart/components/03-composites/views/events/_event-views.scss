@@ -6,7 +6,8 @@
 
 /* ALL UPCOMING EVENTS
 ------------- */
-.events.all-upcoming-events {
+.view.events.all-upcoming-events {
+  @include viewWithSidebar;
   .view {
     padding-bottom: $elementSpace;
   }
