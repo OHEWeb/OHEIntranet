@@ -205,9 +205,6 @@
           "drupal/tb_megamenu": {
               "3441346: Mega Menu causing crash/tab freeze after too many click events": "https://git.drupalcode.org/project/tb_megamenu/-/merge_requests/90.patch",
               "3471262: Can't add blocks to menu": "https://git.drupalcode.org/project/tb_megamenu/-/merge_requests/93.patch"
-          },
-          "drupal/entity_usage": {
-            "Undefined array key error": "https://www.drupal.org/files/issues/2023-11-29/3383042-3-re-rolling-undefined-array-key.patch"
           }
         }
     },
