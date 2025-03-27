@@ -16,6 +16,7 @@
   }
   > .field-image {
     @include roundedCorner('right', 10rem);
+    display: none;
     height: 100%;
     margin: 0;
     left: 0;
@@ -36,34 +37,40 @@
       object-fit: cover;
       width: 100%;
     }
+    body.is-front & {
+      display: block;
+    }
   }
   @include tab {
     margin: 0 (0 - $spaceXxl);
     max-width: calc(100vw + $spaceMdlg);
 
-    > .field-image .field-media-image {
-      position: absolute;
-      right: 0;
-      width: 75%;
-      img {
-        max-width: none;
+    > .field-image {
+      display: block;
+
+      .field-media-image {
+        position: absolute;
+        right: 0;
+        width: 75%;
+        img {
+          max-width: none;
+        }
       }
     }
   }
 
+  // On mobile, only homepage-based section-leadins should have images.
+  // Otherwise they should appear with white backgrounds and blue text.
+  // The homepage should show the image (with styled gradient) above the
+  // content.
   .widget-inner {
-    color: $leadinText;
-    margin-top: 10rem;
-    padding: 25rem $siteMarginMobile 10rem;
+    padding: 0 $siteMarginMobile;
     > * {
       position: relative;
       z-index: 2;
     }
     &:after {
-      @include roundedCorner('right', 10rem);
-      @include gradient('bottom', $leadinOverlay, 50%, $transparent);
       content: '';
-      display: block;
       height: 100%;
       left: 0;
       position: absolute;
@@ -71,7 +78,20 @@
       width: 100%;
       z-index: 1;
     }
+    body.is-front & {
+      color: $leadinText;
+      margin-top: 10rem;
+      padding: 25rem $siteMarginMobile 10rem;
+      &:after {
+        @include gradient('bottom', $leadinOverlay, 50%, $transparent);
+        @include roundedCorner('right', 10rem);
+        display: block;
+      }
+    }
+    // Only on tab do non-homepage leadins have images and gradients, and look
+    // just like the homepage.
     @include tab {
+      color: $leadinText;
       margin-top: 0;
       padding: 15.5rem 0 15rem 10rem;
       &:before {
@@ -86,6 +106,8 @@
       }
       &:after {
         @include gradient('left', $leadinOverlay, 35%, $transparent);
+        border-radius: 0;
+        display: block;
         width: 75%;
       }
       .widget-title {
@@ -94,25 +116,46 @@
       .field-text-plain {
         max-width: 400px;
       }
+
+      // Homepage-specific styles.
+      body.is-front & {
+        margin-top: 0;
+        padding: 15.5rem 0 15rem 10rem;
+        &:after {
+          @include gradient('left', $leadinOverlay, 35%, $transparent);
+        }
+      }
+
+      // Support Book-specific styles.
+      .node-support-book & {
+        &:before {
+          display: none;
+        }
+      }
     }
   }
 }
 
 .paragraph--type--section-leadin h2.widget-title {
-  color: $baseTextInvert;
   font-size: $h2Lg;
   margin: 0 0 $spaceXs;
   text-align: left;
   text-transform: uppercase;
+  @include tab {
+    color: $baseTextInvert;
+  }
+  body.is-front & {
+    color: $baseTextInvert;
+  }
 }
 
 .paragraph--type--section-leadin .leadin-subsection {
-  margin-top: 0 - $spaceMdlg;
   position: relative;
   z-index: 5;
   @include tab {
     @include safeFlex(row, no-wrap, start, stretch);
     gap: $spaceSm;
+    margin-top: 0 - $spaceMdlg;
     > .paragraph {
       @include safeFlexSize(1, 1, 33%);
     }
@@ -136,5 +179,9 @@
         margin-bottom: 0;
       }
     }
+  }
+
+  body.is-front & {
+    margin-top: 0 - $spaceMdlg;
   }
 }
