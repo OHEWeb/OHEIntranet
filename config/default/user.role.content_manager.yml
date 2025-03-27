@@ -38,7 +38,6 @@ dependencies:
     - block_content
     - citizen_custom
     - content_moderation
-    - entity_usage
     - filter
     - help
     - media
@@ -59,7 +58,6 @@ permissions:
   - 'access administration pages'
   - 'access block library'
   - 'access content overview'
-  - 'access entity usage statistics'
   - 'access help pages'
   - 'access media overview'
   - 'access responsive preview'

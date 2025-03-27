@@ -43,7 +43,6 @@ dependencies:
     - citizen_custom
     - content_moderation
     - contextual
-    - entity_usage
     - file
     - filter
     - help
@@ -72,7 +71,6 @@ permissions:
   - 'access block library'
   - 'access content overview'
   - 'access contextual links'
-  - 'access entity usage statistics'
   - 'access help pages'
   - 'access media overview'
   - 'access responsive preview'
