@@ -5,5 +5,32 @@
 @use '../../00-base' as *;
 
 .webform-submission-form {
+  @include safeFlex(row, wrap, start, justify);
+  gap: $spaceSm;
 
+  input,
+  .form-wrapper {
+    width: 100%;
+  }
+
+  .js-form-type-select,
+  .js-form-type-number,
+  .js-form-type-tel {
+    @include tab {
+      width: 48%;
+    }
+  }
+
+  .container-50 {
+    width: 48%;
+    @include onlyMobile {
+      width: 100%;
+    }
+
+    .js-form-type-select,
+    .js-form-type-number,
+    .js-form-type-tel {
+      width: 100%;
+    }
+  }
 }
