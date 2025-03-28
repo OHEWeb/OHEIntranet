@@ -53,6 +53,11 @@
 .view-content {
   @include safeFlex(column, wrap, start, start);
 
+  > h3 {
+    margin-bottom: $spaceSm;
+    width: 100%;
+  }
+
   > .views-row {
     width: 100%;
   }

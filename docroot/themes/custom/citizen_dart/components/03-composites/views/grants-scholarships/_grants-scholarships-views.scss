@@ -7,32 +7,5 @@
 /* ALL GRANTS / SCHOLARSHIPS
 ------------- */
 .grants-scholarships.all-grants-scholarships {
-  .view {
-    padding-bottom: $elementSpace;
-  }
-
-  .view-content {
-    margin-bottom: -$spaceLg;
-    @include bleed(padding, 40px);
-  }
-
-  .views-row {
-    text-align: center;
-
-    &:not(:last-child) {
-      margin-bottom: $spaceMd;
-    }
-
-    @include tab {
-      width: 50%;
-    }
-
-    @include desk {
-      width: 33.33%;
-    }
-  }
-
-  .node-teaser {
-    display: block;
-  }
+  @include viewColumnsStandard;
 }
