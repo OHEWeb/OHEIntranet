@@ -1,9 +1,9 @@
-uuid: f8302d39-f6fb-4264-b0cd-95fef36979a2
+uuid: 16f66c9d-dac3-40f7-b6fa-8283a76cbf23
 langcode: en
 status: true
 dependencies:
   content:
-    - 'block_content:menu_button_container:8c933e1c-51a6-48b6-88dd-7c9b0d2e817c'
+    - 'block_content:menu_button_container:9bcfb358-89d4-42e7-b357-e4afe84f11a4'
   module:
     - block_content
   theme:
@@ -11,11 +11,11 @@ dependencies:
 id: citizen_dart_payingforcollegebuttons
 theme: citizen_dart
 region: menublocks
-weight: 0
+weight: -11
 provider: null
-plugin: 'block_content:8c933e1c-51a6-48b6-88dd-7c9b0d2e817c'
+plugin: 'block_content:9bcfb358-89d4-42e7-b357-e4afe84f11a4'
 settings:
-  id: 'block_content:8c933e1c-51a6-48b6-88dd-7c9b0d2e817c'
+  id: 'block_content:9bcfb358-89d4-42e7-b357-e4afe84f11a4'
   label: 'Paying for College Buttons'
   label_display: '0'
   provider: block_content
