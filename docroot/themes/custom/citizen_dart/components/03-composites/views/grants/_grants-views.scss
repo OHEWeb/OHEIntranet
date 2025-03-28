@@ -14,7 +14,7 @@
   .view-content {
     @include bleed(padding, 40px);
     @include tab {
-      @include safeFlex(row, wrap, justify, stretch);
+      @include safeFlex(row, wrap, start, stretch);
     }
   }
 
