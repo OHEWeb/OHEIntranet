@@ -13,6 +13,9 @@
 
   .view-content {
     @include bleed(padding, 40px);
+    @include tab {
+      @include safeFlex(row, wrap, justify, stretch);
+    }
   }
 
   .views-row {
@@ -33,5 +36,6 @@
 
   .node-teaser {
     display: block;
+    height: 100%;
   }
 }
