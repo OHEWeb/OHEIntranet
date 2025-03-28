@@ -122,7 +122,7 @@
   @include visuallyHidden;
 }
 
-// multicolumnNarrow and multicolumnWide are used to select for when an element
+// multicolumnNarrow, Wide, and Any are used to select for when an element
 // may appear within a multicolumn layout, in order to adjust styles for that
 // instance.
 //
@@ -187,6 +187,29 @@
     .layout--twocol-section--33-67 .layout__region--second &,
     .layout--twocol-section--67-33 .layout__region--first &,
     .layout--twocol-section--75-25 .layout__region--first & {
+      @content;
+    }
+  }
+}
+
+@mixin multicolumnAny($qualifier: "child") {
+  @if $qualifier == "child" {
+    .layout--twocol-section,
+    .layout--threecol-section {
+      @content;
+    }
+  }
+  @else if $qualifier == "sibling" {
+    &.layout--twocol-section,
+    &.layout--threecol-section {
+      .layout__region {
+        @content;
+      }
+    }
+  }
+  @else if $qualifier == "parent" {
+    .layout--twocol-section &,
+    .layout--threecol-section & {
       @content;
     }
   }

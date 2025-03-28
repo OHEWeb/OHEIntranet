@@ -7,35 +7,5 @@
 /* ALL GRANTS
 ------------- */
 .grants.all-grants {
-  .view {
-    padding-bottom: $elementSpace;
-  }
-
-  .view-content {
-    @include bleed(padding, 40px);
-    @include tab {
-      @include safeFlex(row, wrap, start, stretch);
-    }
-  }
-
-  .views-row {
-    text-align: center;
-
-    &:not(:last-child) {
-      margin-bottom: $spaceMd;
-    }
-
-    @include tab {
-      width: 50%;
-    }
-
-    @include desk {
-      width: 33.33%;
-    }
-  }
-
-  .node-teaser {
-    display: block;
-    height: 100%;
-  }
+  @include viewColumnsStandard;
 }
