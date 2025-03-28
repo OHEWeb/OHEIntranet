@@ -69,10 +69,6 @@
       & + .backless {
         margin-top: $elementSpace;
       }
-
-      &:last-child {
-        margin-bottom: -$siteBottomSpace;
-      }
     }
     @include multicolumnNarrow {
       .widget-title {
