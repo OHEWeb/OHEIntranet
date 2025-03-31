@@ -16,8 +16,17 @@ input[type="search"] {
   @include browserWipe;
 }
 
-.webform-submission-form input[type="submit"].button {
-  @include submitButton;
+.webform-submission-form input[type="submit"] {
+  width: auto;
+
+  &.button--primary,
+  &.save-button {
+    @include buttonInput;
+  }
+
+  &.button--secondary {
+    @include outlineButton;
+  }
 }
 
 .has-error {
@@ -127,6 +136,12 @@ fieldset {
     &:focus {
       outline: none;
       background: $hoverLink;
+    }
+  }
+
+  .js-form-type-webform-markup {
+    h3 {
+      font-size: 4rem;
     }
   }
 
