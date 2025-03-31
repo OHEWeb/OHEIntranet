@@ -139,6 +139,12 @@ fieldset {
     }
   }
 
+  .js-form-type-webform-markup {
+    h3 {
+      font-size: 4rem;
+    }
+  }
+
   .form-actions {
     padding-top: $spaceMd;
     @include safeFlex(row, wrap, justify, start);

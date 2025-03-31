@@ -170,9 +170,11 @@ span.highlight {
 
 .hr,
 hr {
+  border-color: $lightMidGrey;
   border-style: solid;
   border-width: 1px 0 0;
   color: currentColor;
+  width: 100%;
 
   &+* {
     margin-top: $spaceMd;
