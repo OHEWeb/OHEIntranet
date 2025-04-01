@@ -71,10 +71,10 @@
   {% if context.content[name] %}
     {% set layout_content = context.content[name]|render|trim %}
     {% if layout_content is not empty %}
-      {% if title %}
-        <h4>{{ title|t }}</h4>
-      {% endif %}
       <div {{ context.region_attributes[name].addClass('layout__region', 'layout__region--' ~ name, 'layout--staggered-' ~ size) }}>
+        {% if title %}
+          <h4>{{ title|t }}</h4>
+        {% endif %}
         {{ context.content[name] }}
       </div>
     {% endif %}

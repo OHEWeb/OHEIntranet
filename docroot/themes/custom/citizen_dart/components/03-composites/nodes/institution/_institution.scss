@@ -43,6 +43,10 @@
     width: 100%;
   }
 
+  .block-field-scholarship {
+    font-size: $captionSize;
+  }
+
   .layout__region--third {
     .block-field-address,
     .block-field-website {
@@ -68,10 +72,14 @@
     gap: $spaceSm;
   }
 
-  .layout__region--fifth {
+  .layout__region--fifth,
+  .layout__region--sixth {
     border-bottom: 1px solid $borderRule;
-    color: $infoText;
     padding-bottom: $spaceSm;
+  }
+
+  .layout__region--fifth {
+    color: $infoText;
 
     .block-field {
       margin-bottom: $spaceXxs;
@@ -100,6 +108,12 @@
     }
   }
 
+  .layout__region--ninth {
+    .block-field {
+      margin-bottom: $spaceXxs;
+    }
+  }
+
   .layout--twocol-staggered .layout__region--second.layout--staggered-quarter-region {
     @include safeFlexSize(0, 0, 96px);
     align-self: center;
@@ -114,6 +128,43 @@
       .block-field-toll-free,
       .block-field-website {
         break-before: avoid;
+      }
+    }
+  }
+
+  .block-field-financial-aid,
+  .block-field-student-records {
+    @include roundedBlue;
+
+    & {
+      color: $infoText;
+      padding: $spaceSm;
+    }
+
+    .block-title {
+      font-size: $h5Lg;
+      margin-bottom: $spaceXs;
+    }
+
+    .widget-title {
+      display: none;
+    }
+
+    .field-contact {
+      font-size: $smallerSize;
+      font-weight: $heavy;
+      margin-bottom: $spaceXxs;
+    }
+
+    .field {
+      font-size: $smallerSize;
+      margin-bottom: $spaceXxs;
+      .label {
+        font-size: $formLabelSmall;
+        font-weight: $heavy;
+        margin-bottom: 4px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
       }
     }
   }
