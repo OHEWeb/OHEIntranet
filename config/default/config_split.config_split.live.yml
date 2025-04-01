@@ -12,6 +12,7 @@ storage: folder
 folder: ../config/live
 module: {  }
 theme: {  }
-complete_list: {  }
+complete_list:
+  - search_api.server.searchstax
 partial_list:
   - system.performance

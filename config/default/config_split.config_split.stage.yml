@@ -2,16 +2,17 @@ uuid: b43fdef2-b33d-46eb-b8df-15e4546bb63d
 langcode: en
 status: false
 dependencies: {  }
-id: test
-label: Test
-description: 'Config split for Test.'
+id: stage
+label: Stage
+description: 'Config split for Stage.'
 weight: 0
 stackable: false
 no_patching: false
 storage: folder
-folder: ../config/test
+folder: ../config/stage
 module: {  }
 theme: {  }
-complete_list: {  }
+complete_list:
+  - search_api.server.searchstax
 partial_list:
   - system.performance

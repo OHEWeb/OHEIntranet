@@ -19,7 +19,8 @@ module:
   stage_file_proxy: 0
   webform_devel: 0
 theme: {  }
-complete_list: {  }
+complete_list:
+  - search_api.server.searchstax
 partial_list:
-  - system.performance
   - system.logging
+  - system.performance

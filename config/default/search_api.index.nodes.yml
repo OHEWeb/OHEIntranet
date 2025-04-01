@@ -29,7 +29,6 @@ dependencies:
     - field.storage.paragraph.field_accordion_items
     - field.storage.paragraph.field_long_text
     - field.storage.paragraph.field_widget_title
-    - search_api.server.searchstax
   module:
     - media
     - node
@@ -649,4 +648,4 @@ options:
   delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
-server: searchstax
+server: null

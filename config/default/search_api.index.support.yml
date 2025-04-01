@@ -6,7 +6,6 @@ dependencies:
     - field.storage.node.body
     - field.storage.node.field_exclude_search
     - field.storage.node.field_support_type
-    - search_api.server.searchstax
   module:
     - node
     - search_api_solr
@@ -278,4 +277,4 @@ options:
   delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
-server: searchstax
+server: null
