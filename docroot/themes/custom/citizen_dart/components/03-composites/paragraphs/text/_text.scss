@@ -6,6 +6,7 @@
 
 .paragraph--type--text {
   @include textConstrain;
+  font-size: $smallerSize;
 
   .widget-wrapper figure[role=group] {
     margin: 0 0 $spaceMd 0;
