@@ -48,6 +48,9 @@
   .actions-text {
     margin-bottom: $spaceMd;
     max-width: $textMax;
+    .field-text-plain {
+      font-size: $smallerSize;
+    }
   }
 
   .field-quick-actions {

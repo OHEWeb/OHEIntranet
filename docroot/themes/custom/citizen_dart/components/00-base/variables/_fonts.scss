@@ -211,10 +211,6 @@ $h6Sm: 2rem;
   position: relative;
   text-transform: uppercase;
 
-  @include tab {
-    font-size: 4.5rem;
-  }
-
   p {
     display: inline;
   }
