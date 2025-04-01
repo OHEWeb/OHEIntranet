@@ -16,3 +16,13 @@ citizen_forms_student_refund:
   dependencies:
     - core/drupal
 
+disclaimer_popup:
+  version: 1.x
+  js:
+    js/disclaimer-popup.js: { type: module }
+  css:
+    theme:
+      css/disclaimer-popup.css: {}
+  dependencies:
+    - core/drupal
+    - core/once
