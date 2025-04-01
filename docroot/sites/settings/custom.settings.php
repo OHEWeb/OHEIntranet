@@ -10,4 +10,5 @@ $settings['config_sync_directory'] = '../config/default';
 /**
  * Set up config splits
  */
-$config['config_split.config_split.dev']['status'] = TRUE;
+// we may be able to delete this file completely
+//$config['config_split.config_split.dev']['status'] = TRUE;
