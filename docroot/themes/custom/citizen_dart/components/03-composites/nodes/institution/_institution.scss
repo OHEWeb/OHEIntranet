@@ -45,6 +45,7 @@
 
   .block-field-scholarship {
     font-size: $captionSize;
+    line-height: 1.5;
   }
 
   .layout__region--third {
@@ -165,6 +166,27 @@
         margin-bottom: 4px;
         letter-spacing: 2px;
         text-transform: uppercase;
+      }
+    }
+  }
+
+  .block-field + .block-apply-for-financial-aid {
+    border-top: 1px solid $horizontalRule;
+    padding-top: $spaceXs;
+  }
+
+  .block-apply-for-financial-aid {
+    h2.block-title {
+      font-size: $h5Lg;
+      margin-bottom: $spaceXs;
+    }
+
+    .field.body {
+      p {
+        margin-bottom: $spaceXxs;
+      }
+      a {
+        @include arrowLink;
       }
     }
   }
