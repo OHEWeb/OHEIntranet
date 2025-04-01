@@ -279,6 +279,7 @@
 }
 
 @mixin roundedCorner($direction: "right", $radius: $spaceMdlg) {
+  overflow: hidden;
   @if $direction == 'left' {
     border-top-left-radius: $radius;
   }

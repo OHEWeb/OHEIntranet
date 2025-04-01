@@ -27,10 +27,10 @@
       {{ _self.layout_region(_context, 'fourth', 'full-region') }}
       {{ _self.layout_region(_context, 'fifth', 'full-region') }}
       {% if content.sixth or content.seventh %}
-        <div class="layout__region layout--staggered--full-region">
+        <div class="layout__region layout--staggered-full-region">
           <h4>{{ "General Contact Information:"|t }}</h4>
-          {{ _self.layout_region(_context, 'sixth', 'staggered-container') }}
-          {{ _self.layout_region(_context, 'seventh', 'staggered-container') }}
+          {{ _self.layout_region(_context, 'sixth', 'container') }}
+          {{ _self.layout_region(_context, 'seventh', 'container') }}
         </div>
       {% endif %}
       {{ _self.layout_region(_context, 'eighth', 'half-region', 'Scholarships') }}
@@ -74,7 +74,7 @@
       {% if title %}
         <h4>{{ title|t }}</h4>
       {% endif %}
-      <div {{ context.region_attributes[name].attributes.addClass('layout__region', 'layout__region--' ~ name, 'layout--staggered-' ~ size) }}>
+      <div {{ context.region_attributes[name].addClass('layout__region', 'layout__region--' ~ name, 'layout--staggered-' ~ size) }}>
         {{ context.content[name] }}
       </div>
     {% endif %}

@@ -131,7 +131,7 @@
 .layout--twocol-staggered {
 	@include auto;
 	@include clearFix;
-  gap: 15px;
+  gap: $spaceMdlg;
 	max-width: $contentStop;
 	width: 100%;
 
@@ -145,7 +145,7 @@
 
   .layout--twocol-staggered-left-col {
     @include safeFlexSize(3, 1, 72%);
-    gap: 15px;
+    gap: $spaceSm;
 
     @include desk {
       @include safeFlex(row, wrap, start, start);
