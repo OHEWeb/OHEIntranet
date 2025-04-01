@@ -21,7 +21,8 @@
     h4 {
       color: $infoText;
       display: block;
-      font-size: $h5Sm;
+      font-family: $bodyFont;
+      font-size: $smallerSize;
       margin-bottom: $spaceXs;
       text-transform: none;
       width: 100%;
@@ -40,6 +41,26 @@
     border-bottom: 1px solid $borderRule;
     padding-bottom: $spaceSm;
     width: 100%;
+  }
+
+  .layout__region--third {
+    .block-field-address,
+    .block-field-website {
+      color: $infoText;
+      font-size: $baseSize;
+      font-weight: $heavy;
+      padding-left: 28px;
+    }
+
+    .block-field-address {
+      background: url('../images/elements/location-pin.svg') no-repeat left -2px / 24px 24px transparent;
+      margin-bottom: $spaceXxs;
+    }
+
+    .block-field-website {
+      background: url('../images/elements/external-link-institute.svg') no-repeat left -2px / 24px 24px transparent;
+      margin-bottom: 0;
+    }
   }
 
   .layout__region--fourth {
@@ -75,7 +96,7 @@
   .layout__region--sixth {
     .block-field {
       font-size: $captionSize;
-      margin-bottom: $spaceXs;
+      margin-bottom: $spaceXxs;
     }
   }
 
