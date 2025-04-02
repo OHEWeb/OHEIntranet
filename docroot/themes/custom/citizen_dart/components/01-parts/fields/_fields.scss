@@ -73,3 +73,11 @@
   gap: $spaceXs;
   padding-top: $spaceXs;
 }
+
+/* BOOLEAN CHECKMARKS
+--------------------- */
+.field--boolean-checkmark {
+  background: url('../images/elements/checkbox.svg') no-repeat left center / 14px 14px transparent;
+  font-size: $captionSize;
+  padding-left: 20px;
+}

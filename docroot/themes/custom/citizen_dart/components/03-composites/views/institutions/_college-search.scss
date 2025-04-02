@@ -11,11 +11,12 @@
 .view.college-search .views-exposed-form,
 .block-views-exposed-filter-blockcollege-search-institutes-block {
   position: relative;
-  padding: $spaceLg 0 $spaceXs;
+  padding: 0 0 $spaceXs;
   z-index: 2;
 
-  #views-form-wrapper {
+  .views-form-wrapper {
     @include auto;
+    margin-top: 0;
 
     .form-item {
       min-width: 100%;
