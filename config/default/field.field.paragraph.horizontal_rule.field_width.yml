@@ -1,0 +1,23 @@
+uuid: ad2338e1-eb9a-4bbc-b926-cf955d331cf7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_width
+    - paragraphs.paragraphs_type.horizontal_rule
+  module:
+    - options
+id: paragraph.horizontal_rule.field_width
+field_name: field_width
+entity_type: paragraph
+bundle: horizontal_rule
+label: Width
+description: 'Full width will go the full width of the parent column out to the width of the main content area.  Text width will not extend past the average length of a text paragraph.'
+required: true
+translatable: false
+default_value:
+  -
+    value: full
+default_value_callback: ''
+settings: {  }
+field_type: list_string

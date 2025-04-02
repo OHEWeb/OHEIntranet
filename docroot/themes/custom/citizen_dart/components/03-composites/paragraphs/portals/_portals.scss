@@ -5,6 +5,10 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--portals {
+  .field-text-plain {
+    font-size: $smallerSize;
+    max-width: $textMax;
+  }
   .field-portals {
     @include safeFlex(row, wrap, start, stretch);
     @include bleed(padding, $spaceSm);

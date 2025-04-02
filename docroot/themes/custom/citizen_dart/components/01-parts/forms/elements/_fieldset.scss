@@ -5,7 +5,7 @@
 @use '../../../00-base/' as *;
 
 fieldset {
-  .form-item + .form-item {
+  .form-item:not(.js-form-type-radio) + .form-item:not(.js-form-type-radio) {
     margin-top: $spaceSm;
   }
 }

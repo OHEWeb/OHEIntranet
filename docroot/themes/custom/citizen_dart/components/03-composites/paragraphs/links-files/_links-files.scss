@@ -7,6 +7,10 @@
 .paragraph--type--links-files {
   @include textConstrain;
 
+  .field-text-plain {
+    font-size: $smallerSize;
+  }
+
   .links-files {
     margin-top: 2.5rem;
 

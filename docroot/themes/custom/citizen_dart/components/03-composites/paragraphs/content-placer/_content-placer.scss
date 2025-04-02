@@ -5,14 +5,18 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--content-placer {
-
+  &.width-text {
+    @include textConstrain;
+  }
+  
   .field-widget-title {
     text-align: left;
     margin-bottom: $spaceXxs;
   }
 
   .field-text-plain {
-    margin-bottom: $spaceXxs;
+    margin-bottom: $spaceSm;
+    font-size: $smallerSize;
   }
 
   .field-link {

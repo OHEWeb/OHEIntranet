@@ -4,7 +4,12 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--block-placer {
+  .widget-title {
+    text-align: center;
+    @include auto;
+  }
   .block-basic {
     @include textConstrain;
+    font-size: $smallerSize;
   }
 }
