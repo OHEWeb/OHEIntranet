@@ -4,6 +4,17 @@
 
 @use '../../../00-base' as *;
 
+.node-institution {
+  .media-item.logo .image {
+    @include safeFlex(row, no-wrap, center, center);
+    border: 2px solid $logoBorder;
+    border-radius: 50%;
+    height: 96px;
+    overflow: hidden;
+    width: 96px;
+  }
+}
+
 .node-institution.node-full {
 
   #node-section-1 {
@@ -33,7 +44,7 @@
     margin-right: 15px;
   }
 
-  .field-media-image img {
+  .field-image img {
     @include roundedCorner;
   }
 
@@ -197,19 +208,29 @@
 .node-institution.node-listing {
   @include auto;
   border-top: 1px solid $horizontalRule;
-  max-width: $textMax;
   padding: 3rem 0;
+
+  @include desk {
+    max-width: $textMax;
+  }
 
   .main-node-content {
     @include safeFlex(row, wrap, justify, center);
     width: 100%;
 
+    h2.node-field-title {
+      font-family: $bodyFont;
+    }
+
     .field-address {
       margin-bottom: $spaceSm;
     }
+    .field--boolean-checkmark {
+      background: none;
+      display: inline-block;
+      padding: 0;
 
-    .field--boolean-checkmark span.inline-label{
-      font-weight: $regular;
+      @include tagText;
     }
   }
 }

@@ -278,6 +278,14 @@
   }
 }
 
+@mixin tagText {
+  background: $tagBack;
+  color: $tagText;
+  display: inline-block;
+  font-weight: $heavy;
+  padding: $spaceXxs;
+}
+
 @mixin roundedCorner($direction: "right", $radius: $spaceMdlg) {
   overflow: hidden;
   @if $direction == 'left' {
