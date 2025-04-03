@@ -4,7 +4,8 @@
 
 @use '../../00-base' as *;
 
-#views-form-wrapper {
+#views-form-wrapper,
+.views-form-wrapper {
   @include safeFlex(row, wrap, start, justify);
   gap: 1rem;
 
@@ -36,8 +37,12 @@
     input.form-submit.button {
       @include submitButton;
 
+      &.views-submit {
+        @include buttonInput;
+      }
       &.views-reset {
         @include outlineButton;
+        margin-left: $spaceXs;
         & {
           padding: $submitPadding;
         }
