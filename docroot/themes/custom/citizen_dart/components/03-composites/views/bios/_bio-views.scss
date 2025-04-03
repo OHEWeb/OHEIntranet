@@ -14,6 +14,9 @@
 
   .views-form-wrapper {
     margin-bottom: $spaceMdlg;
+    .form-text {
+      @include searchInput;
+    }
     .form-actions {
       &,
       .paragraph--type--content-placer & {
