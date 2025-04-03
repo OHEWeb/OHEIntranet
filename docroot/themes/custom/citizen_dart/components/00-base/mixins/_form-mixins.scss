@@ -53,9 +53,14 @@
   }
 }
 
+@mixin searchInput {
+  background: url('../images/elements/search-gray.svg') no-repeat $spaceXs center / $spaceXs $spaceXs transparent;
+  padding-left: $spaceMdlg;
+}
+
 @mixin textInput {
   border: $inputBorderWidth solid $inputBorderColor;
-  font-size: 2rem;
+  font-size: $formInputSize;
   font-family: $bodyFont;
   padding: 1rem 1.75rem 1.1rem;
   width: 100%;
@@ -99,7 +104,7 @@
 
 @mixin inputSelect {
   width: 100%;
-  font-size: 2rem;
+  font-size: $formInputSize;
   border: $inputBorderWidth solid $inputBorderColor;
   border-radius: 0;
   height: auto;
