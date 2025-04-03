@@ -8,7 +8,7 @@
   &.width-text {
     @include textConstrain;
   }
-  
+
   .field-widget-title {
     text-align: left;
     margin-bottom: $spaceXxs;
@@ -30,7 +30,18 @@
   }
 
   .views-form-wrapper {
+    @include safeFlex(row, wrap, start, start);
+    gap: $spaceXs;
     margin-top: $spaceMdlg;
+    .form-item,
+    .form-actions {
+      width: 100%;
+    }
+    @include tab {
+      .form-item {
+        width: 48%;
+      }
+    }
     @include desk {
       @include safeFlex(row, wrap, start, end);
       gap: $spaceSm;
@@ -38,6 +49,9 @@
       .form-item {
         margin-bottom: 0;
         width: auto;
+        &.js-form-type-select {
+          min-width: 150px;
+        }
       }
       .form-actions {
         width: 100%;
