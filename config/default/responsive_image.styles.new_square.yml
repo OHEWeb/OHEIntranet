@@ -1,0 +1,31 @@
+uuid: b5bd48cf-42f4-4f13-abe2-06aa1687929b
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.360x360
+    - image.style.360x360_1_5x
+    - image.style.360x360_2x
+    - image.style.360x360_non_webp
+  theme:
+    - citizen_dart
+id: new_square
+label: 'New Square'
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: 360x360
+    breakpoint_id: citizen_dart.tab
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: 360x360_1_5x
+    breakpoint_id: citizen_dart.tab
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: 360x360_2x
+    breakpoint_id: citizen_dart.tab
+    multiplier: 2x
+breakpoint_group: citizen_dart
+fallback_image_style: 360x360_non_webp
