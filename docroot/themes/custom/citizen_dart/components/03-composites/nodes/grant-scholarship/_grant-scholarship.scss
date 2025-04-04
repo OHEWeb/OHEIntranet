@@ -13,9 +13,8 @@
   }
 
   #node-section-2 {
-    @include auto;
     @include clearFix;
-    max-width: $contentStop;
+    max-width: $textMax;
     text-align: left;
 
     .block-title,
