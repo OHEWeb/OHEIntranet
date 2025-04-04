@@ -204,11 +204,15 @@
 /* TWO COLUMNS */
 .layout.layout--twocol-section{
 	@include bleed(padding,40px);
+  gap: $spaceXs;
 	//50/50 layout
-	&.layout--twocol-section--50-50{
+  @include tab {
+    gap: 0;
+  }
+	&.layout--twocol-section--50-50 {
 		& > .layout__region{
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include tab {
 				@include safeFlexSize(0,0,50%);
 				width: 50%;
 			}

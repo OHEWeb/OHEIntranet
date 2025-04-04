@@ -8,4 +8,38 @@
 ------------- */
 .grants-scholarships.all-grants-scholarships {
   @include viewColumnsStandard;
+
+  .views-form-wrapper {
+    margin-bottom: $spaceSm;
+    .form-item-combine {
+      label {
+        display: inline-block;
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        text-indent: -99999999px;
+        width: 1px;
+      }
+      input {
+        @include searchInput;
+        min-width: 513px;
+
+        @include multicolumnAny('parent') {
+          min-width: 0;
+        }
+      }
+    }
+    .form-actions {
+      width: auto;
+    }
+  }
+
+  .view-content {
+    > h3 {
+      text-transform: uppercase;
+      @include tab {
+        margin: $spaceMdlg 0;
+      }
+    }
+  }
 }

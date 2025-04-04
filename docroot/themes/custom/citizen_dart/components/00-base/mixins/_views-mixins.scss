@@ -95,7 +95,6 @@
   }
 
   .view-content {
-    margin-bottom: -$spaceLg;
     @include bleed(padding, 40px);
     @include tab {
       @include safeFlex(row, wrap, start, stretch);
