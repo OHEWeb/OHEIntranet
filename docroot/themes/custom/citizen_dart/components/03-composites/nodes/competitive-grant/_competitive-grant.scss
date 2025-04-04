@@ -21,10 +21,10 @@
 }
 
 .node-grant.node-teaser {
-  @include sideRule("left", $spaceMd);
 
   h3.node-field-title {
-    margin-bottom: 0;
+    font-family: $bodyFont;
+    margin-bottom: $spaceXxs;
     text-align: left;
     a {
       @include arrowLink;
@@ -36,5 +36,10 @@
   .field-meta-description {
     font-size: $captionSize;
     text-align: left;
+  }
+
+  @include tab {
+    @include sideRule("left", $spaceSm);
+
   }
 }

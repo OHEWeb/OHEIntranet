@@ -136,5 +136,7 @@ article+figcaption {
 span.file {
   a {
     @include docIcon;
+    @include hoverLine;
+    margin-right: 2.5rem;
   }
 }

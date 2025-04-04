@@ -10,7 +10,6 @@
   max-width: $contentStop;
   padding: $spaceXs 0;
   position: relative;
-  scrollbar-width: none;
   white-space: nowrap;
 
   @include onlyMobile {
@@ -26,6 +25,7 @@
 
   ol {
     @include listReset;
+    @include safeScrollbar(none);
     overflow-x: auto;
   }
 

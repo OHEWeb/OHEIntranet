@@ -114,13 +114,13 @@
       text-transform: uppercase;
     }
     a.tbm-link.level-2 {
-      @include hoverline(1px);
+      @include hoverLine(1px);
     }
 
     //level 3 links
     .tbm-link.level-3,
     .tbm-link.level-3.tbm-group-title {
-      @include hoverline;
+      @include hoverLine;
       & {
         color: $tbmmSubLink;
         display: inline;
@@ -203,7 +203,7 @@
         .tbm-link-container {
           line-height: 1;
           a {
-            @include hoverline;
+            @include hoverLine;
             border-bottom: 2px solid transparent;
             font-size: $h6Sm;
             padding: $spaceXxs 0 calc($spaceXxs - 2px);
@@ -220,7 +220,7 @@
           padding: $spaceSm 0 0 0;
           width: auto !important;
           a.tbm-link {
-            @include hoverline;
+            @include hoverLine;
             display: inline-block;
           }
           a.tbm-link,
@@ -285,7 +285,7 @@
             font-size: 12px;
             margin: $spaceXs 0;
           }
-          // Account for @hoverline.
+          // Account for @hoverLine.
           > a.tbm-link {
             margin-bottom: calc($spaceXs - 4px);
           }
