@@ -70,7 +70,7 @@
 .field-related-attachments {
   @include safeFlex(row, wrap, start, start);
   border-top: 1px solid $borderRule;
-  gap: $spaceXs;
+  gap: 1.5rem;
   padding-top: $spaceXs;
 }
 
