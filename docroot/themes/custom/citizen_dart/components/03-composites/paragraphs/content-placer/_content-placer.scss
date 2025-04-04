@@ -10,8 +10,12 @@
   }
 
   .field-widget-title {
+    font-size: $h2Sm;
     text-align: left;
     margin-bottom: $spaceXxs;
+    @include tab {
+      margin-bottom: $spaceSm;
+    }
   }
 
   .field-text-plain {

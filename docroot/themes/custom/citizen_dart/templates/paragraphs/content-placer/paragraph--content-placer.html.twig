@@ -37,7 +37,6 @@
  */
 #}
 
-
 {% set contentType = content.field_content_type.0['#title']|clean_class|replace({'-' : '_'}) %}
 {% set listType = attribute(content, "field_" ~ contentType ~ "_list_type").0["#markup"]|default("all_" ~ contentType) %}
 
