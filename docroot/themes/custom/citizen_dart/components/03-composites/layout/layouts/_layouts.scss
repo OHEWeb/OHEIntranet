@@ -23,6 +23,17 @@
 	}
 }
 
+.widget-section.column-separator > {
+  .layout--twocol-section,
+  .layout--threecol-section {
+    .layout__region:not(:first-child) {
+      @include tab {
+        @include sideRule;
+      }
+    }
+  }
+}
+
 /* TWO COLUMN SIDEBAR LEFT */
 .layout--twocol-sideleft{
 	width: 100%;

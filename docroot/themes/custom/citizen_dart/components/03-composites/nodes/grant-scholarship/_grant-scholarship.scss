@@ -15,9 +15,20 @@
   #node-section-2 {
     @include auto;
     @include clearFix;
-    max-width: $textMax;
-  }
+    max-width: $contentStop;
+    text-align: left;
 
+    .block-title,
+    .block-body {
+      @include edgeToEdge;
+      max-width: none;
+      padding: 0 $siteMarginMobile;
+
+      @include desk {
+        padding: 0 $spaceXl;
+      }
+    }
+  }
 }
 
 .node-grant-scholarship.node-teaser {
