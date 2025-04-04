@@ -113,8 +113,8 @@
 			&:first-child{
 				width: 100%;
 				max-width: $textMax;
-				@include auto;
 				padding-left: 0;
+        @include auto;
 			}
 		}
 	}//end layout region third
@@ -214,8 +214,8 @@
 
 /* TWO COLUMNS */
 .layout.layout--twocol-section{
-	@include bleed(padding,40px);
   gap: $spaceXs;
+	@include bleed(padding,40px);
 	//50/50 layout
   @include tab {
     gap: 0;
