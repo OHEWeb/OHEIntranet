@@ -60,14 +60,14 @@ body,
       }
 
       .select2-selection__rendered {
-        padding: .9rem 4rem .9rem 1.5rem;
+        padding: 1.2rem 4rem 1.2rem 1.5rem;
         color: $placeColor;
         text-align: left;
       }
 
       .select2-selection__arrow {
         background-image: none;
-        top: 9px;
+        top: 13px;
         right: 10px;
         @include transFormAnimate;
 
