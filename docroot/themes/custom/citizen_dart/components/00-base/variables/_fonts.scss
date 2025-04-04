@@ -40,6 +40,7 @@ $x-heavy: 900;
 $baseSize: 2rem;
 $biggerSize: 2.25rem;
 $smallerSize: 1.75rem;
+$descriptiveSize: 1.75rem;
 $formLabelSize: 1.75rem;
 $formLabelSmall: 1.5rem;
 $formLabelWeight: 700;
@@ -200,7 +201,7 @@ $h6Sm: 2rem;
 }
 
 @mixin metaText {
-  font-size: 2rem;
+  font-size: $smallerSize;
   font-style: italic;
   font-family: $serif;
 }
