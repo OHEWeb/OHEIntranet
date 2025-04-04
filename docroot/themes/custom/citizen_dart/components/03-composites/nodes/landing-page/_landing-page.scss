@@ -21,7 +21,7 @@
 
   &.has-image {
     #node-section-1 .layout__region--content {
-      body:not(.is-front) &{
+      body:not(.is-front) & {
         @include auto;
 
         @include desk {

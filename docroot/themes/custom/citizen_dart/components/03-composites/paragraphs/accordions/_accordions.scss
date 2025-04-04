@@ -49,7 +49,7 @@
       background: $accordHeaderBack;
       color: $accordHeader;
       flex: 1 1 100%;
-      font-size: $baseSize;
+      font-size: $biggerSize;
       font-weight: $heavy;
       position: relative;
       text-decoration: none;
@@ -76,7 +76,6 @@
     .inner-text {
       padding: 6px 0 $spaceSm;
       background: $accordContentBack;
-      font-size: $smallerSize;
     }
   }
 

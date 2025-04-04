@@ -9,7 +9,7 @@
 
   &.featured-content--with-image .widget-wrapper{
     .widget-section > .layout--onecol &,
-    .node-support-book & { 
+    .node-support-book & {
       @include tab {
         @include safeFlex(row, no-wrap, center, start);
         gap: 5rem;
@@ -25,7 +25,7 @@
       @include safeFlexOrder(2);
 
       .widget-section > .layout--onecol &,
-      .node-support-book &{ 
+      .node-support-book & {
         @include tab {
           border-top-left-radius: 0;
           border-top-right-radius: 40px;
@@ -40,7 +40,7 @@
     overflow: hidden;
 
     .widget-section > .layout--onecol &,
-    .node-support-book &{ 
+    .node-support-book & {
       @include tab {
         flex: 0 0 50%;
         max-width: 480px;
@@ -55,13 +55,12 @@
   .featured-content-content {
     .field-text-plain {
       margin-bottom: $spaceSm;
-      font-size: $smallerSize;
     }
 
     .field-links {
       margin-bottom: $spaceSm;
       .widget-section > .layout--onecol &,
-      .node-support-book &{ 
+      .node-support-book & {
         @include desk {
           border-left: 1px solid $green;
           padding-left: $spaceSm;

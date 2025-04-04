@@ -14,13 +14,12 @@
 
   .field-text-plain {
     margin-bottom: $spaceSm;
-    font-size: $smallerSize;
   }
 
   .field-platforms {
     .platform-links {
       justify-content: center;
-      
+
       a {
         &:hover {
           svg .cls-1 {

@@ -10,6 +10,5 @@
   }
   .block-basic {
     @include textConstrain;
-    font-size: $smallerSize;
   }
 }

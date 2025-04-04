@@ -84,13 +84,13 @@
   .block-field-email,
   .block-field-phone {
     @extend %imageBio;
-    font-size: $smallerSize;
+    font-size: $baseSize;
     margin-top: $spaceXs;
 
     h2.block-title {
       @include inlineBlockTitle;
       & {
-        font-size: $smallerSize;
+        font-size: $baseSize;
       }
     }
   }

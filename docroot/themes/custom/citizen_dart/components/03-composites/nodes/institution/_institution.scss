@@ -33,7 +33,7 @@
       color: $infoText;
       display: block;
       font-family: $bodyFont;
-      font-size: $smallerSize;
+      font-size: $baseSize;
       margin-bottom: $spaceXs;
       text-transform: none;
       width: 100%;
@@ -50,7 +50,6 @@
 
   .block-field-meta-description {
     border-bottom: 1px solid $borderRule;
-    font-size: $smallerSize;
     padding-bottom: $spaceSm;
     width: 100%;
   }
@@ -64,7 +63,7 @@
     .block-field-address,
     .block-field-website {
       color: $infoText;
-      font-size: $baseSize;
+      font-size: $biggerSize;
       font-weight: $heavy;
       padding-left: 28px;
     }
@@ -170,7 +169,6 @@
     }
 
     .field {
-      font-size: $smallerSize;
       margin-bottom: $spaceXxs;
       .label {
         font-size: $formLabelSmall;

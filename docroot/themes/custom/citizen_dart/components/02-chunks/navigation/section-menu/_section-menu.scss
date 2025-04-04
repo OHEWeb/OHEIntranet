@@ -103,7 +103,7 @@
       padding: .5rem 3.5rem;
       position: relative;
       //hide support menu items from roles that do not need them
-      .node-type-support-book:not(.role-site_manager):not(.role-administrator):not(.role-super-user) &{
+      .node-type-support-book:not(.role-site_manager):not(.role-administrator):not(.role-super-user) & {
         &.item-type-site-management{
           display: none;
         }
@@ -111,7 +111,7 @@
       .node-support-book & {
         font-size: $smallerSize;
       }
-      
+
       a {
         color: $menuTop;
         text-decoration: none;

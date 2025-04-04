@@ -22,7 +22,6 @@
     }
 
     .field-text-plain {
-      font-size: $smallerSize;
       max-width: $textMax;
       @include auto;
     }

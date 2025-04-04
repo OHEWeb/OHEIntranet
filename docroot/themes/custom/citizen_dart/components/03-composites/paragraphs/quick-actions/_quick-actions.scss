@@ -15,7 +15,7 @@
         .actions-text {
           width: calc(50% - 1.5rem);
         }
-    
+
         .field-quick-actions {
           &:not(:only-child) {
             width: calc(50% - 1.5rem);
@@ -48,9 +48,6 @@
   .actions-text {
     margin-bottom: $spaceMd;
     max-width: $textMax;
-    .field-text-plain {
-      font-size: $smallerSize;
-    }
   }
 
   .field-quick-actions {
