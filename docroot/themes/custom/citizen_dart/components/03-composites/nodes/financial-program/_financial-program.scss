@@ -38,10 +38,11 @@
 }
 
 .node-financial-program.node-teaser {
-  @include sideRule("left", $spaceMd);
+  @include sideRule("left", $spaceSm);
 
   h3.node-field-title {
-    margin-bottom: 0;
+    font-family: $bodyFont;
+    margin-bottom: $spaceXxs;
     text-align: left;
     a {
       @include arrowLink;
