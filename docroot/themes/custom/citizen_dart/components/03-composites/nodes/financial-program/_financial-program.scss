@@ -35,6 +35,10 @@
     @include auto;
     max-width: $textMax;
   }
+
+  .field-related-attachments a {
+    word-break: break-all;
+  }
 }
 
 .node-financial-program.node-teaser {
