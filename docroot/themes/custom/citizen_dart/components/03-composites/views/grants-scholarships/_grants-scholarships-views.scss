@@ -22,7 +22,8 @@
       }
       input {
         @include searchInput;
-        min-width: 513px;
+        width: 513px;
+        max-width: 100%;
 
         @include multicolumnAny('parent') {
           min-width: 0;
