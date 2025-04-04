@@ -54,7 +54,7 @@
 }
 
 @mixin searchInput {
-  background: url('../images/elements/search-gray.svg') no-repeat $spaceXs center / $spaceXs $spaceXs transparent;
+  background: url('../images/elements/search-gray.svg') no-repeat $spaceXs center / 12px 12px transparent;
   padding-left: $spaceMdlg;
 }
 
@@ -62,10 +62,10 @@
   border: $inputBorderWidth solid $inputBorderColor;
   font-size: $formInputSize;
   font-family: $bodyFont;
-  padding: 1rem 1.75rem 1.1rem;
+  padding: 1.2rem 1.75rem 1.3rem;
   width: 100%;
   line-height: 1.4;
-  min-height: 44px;
+  min-height: 48px;
   @include placeholder;
 
   &:hover {

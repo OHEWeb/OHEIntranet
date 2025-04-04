@@ -114,6 +114,11 @@
 
   &.node-teaser .main-node-content {
     width: 100%;
+    margin-bottom: $spaceMd;
+
+    .node-field-image {
+      flex: unset;
+    }
 
     .field-position {
       font-weight: $heavy;
