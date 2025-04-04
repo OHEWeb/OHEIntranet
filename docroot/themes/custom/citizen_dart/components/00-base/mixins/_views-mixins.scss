@@ -61,19 +61,16 @@
     gap: $spaceXl;
     grid-template:
       "a b"
-      "a c"
-      "a d" / $sideBar auto;
+      "a c" / $sideBar auto;
     .views-exposed-form {
       grid-area: a;
     }
-    .view-content {
+    .view-content,
+    .view-empty {
       grid-area: b;
     }
-    .view-empty {
-      grid-area: c;
-    }
     .pager {
-      grid-area: d;
+      grid-area: c;
     }
   }
 
