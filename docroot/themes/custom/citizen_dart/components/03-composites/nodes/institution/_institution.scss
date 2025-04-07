@@ -28,6 +28,12 @@
   }
 
   #node-section-2 {
+    > .layout {
+
+      @include desk {
+        padding: 0 $siteMarginMobile;
+      }
+    }
 
     h4 {
       color: $infoText;
