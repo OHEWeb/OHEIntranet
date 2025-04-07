@@ -49,7 +49,9 @@
 
   .block-field-dates,
   .block-field-location,
-  .block-field-link {
+  .block-field-link,
+  .block-social-share {
+    font-size: $biggerSize;
     text-align: center;
   }
 
@@ -68,10 +70,21 @@
       }
     }
   }
+
+  .block-social-share {
+    .social-share {
+      @include safeFlexJustify(center);
+    }
+  }
 }
 
-.node-event.node-teaser {
+.node-event.node-teaser,
+.node-event .node-listing {
   gap: $spaceSm;
+  h2.node-field-title {
+    font-family: $bodyFont;
+    font-size: $biggerSize;
+  }
   .field-dates time.calendar-date {
     @include calendarDate;
   }
@@ -83,5 +96,8 @@
     .field-location {
       @include metaText;
     }
+  }
+  .field-meta-description {
+    font-size: $smallerSize;
   }
 }

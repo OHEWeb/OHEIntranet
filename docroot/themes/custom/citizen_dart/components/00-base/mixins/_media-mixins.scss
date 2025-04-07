@@ -23,8 +23,7 @@
 
 @mixin caption {
   text-align: center;
-  font-size: 2rem;
-  font-style: italic;
+  font-size: 1.75rem;
   color: $captionText;
 }
 
@@ -73,7 +72,7 @@
 
 @mixin docIcon {
   position: relative;
-  padding-left: 22px;
+  margin-left: 22px;
 
   &:hover:before,
   &:focus:before {
@@ -87,7 +86,7 @@
     display: block;
     position: absolute;
     top: 3px;
-    left: -2px;
+    left: -22px;
     width: 18px;
     height: 18px;
   }

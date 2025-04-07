@@ -189,7 +189,7 @@
 }
 
 @mixin arrowLink($direction: 'right') {
-  @include hoverline;
+  @include hoverLine;
   color: $link;
   display: inline-block;
   font-size: 2.25rem;
@@ -268,7 +268,7 @@
   }
 }
 
-@mixin hoverline($width: $hoverlineWidth) {
+@mixin hoverLine($width: $hoverLineWidth) {
   border-bottom: $width solid transparent;
   text-decoration: none;
   &:hover,
@@ -278,7 +278,16 @@
   }
 }
 
+@mixin tagText {
+  background: $tagBack;
+  color: $tagText;
+  display: inline-block;
+  font-weight: $heavy;
+  padding: $spaceXxs;
+}
+
 @mixin roundedCorner($direction: "right", $radius: $spaceMdlg) {
+  overflow: hidden;
   @if $direction == 'left' {
     border-top-left-radius: $radius;
   }

@@ -13,28 +13,32 @@
   }
 
   #node-section-2 {
-    @include auto;
     @include clearFix;
     max-width: $textMax;
-  }
-
-}
-
-.node-grant-scholarship.node-teaser {
-  @include sideRule("left", $spaceMd);
-
-  h3.node-field-title {
-    margin-bottom: 0;
     text-align: left;
-    a {
-      @include arrowLink;
-      margin-left: 0;
-      text-transform: none;
+
+    .block-title,
+    .block-body {
+      @include edgeToEdge;
+      max-width: none;
+      padding: 0 $siteMarginMobile;
+
+      @include desk {
+        padding: 0 $spaceXl;
+      }
     }
   }
 
-  .field-meta-description {
-    font-size: $captionSize;
-    text-align: left;
+  .block-field-related-attachments {
+    @include edgeToEdge;
+    max-width: $contentStop;
+    padding: 0 $siteMarginMobile;
+    @include desk {
+      padding: 0 $spaceXl;
+    }
   }
+}
+
+.node-grant-scholarship.node-teaser {
+  @include teaserSidebar;
 }

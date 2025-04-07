@@ -51,7 +51,7 @@
 --------------------- */
 .field-media-image img {
   max-width: 100%;
-  width: auto;
+  width: 100%;
 }
 
 /* RELATED ATTACHMENTS
@@ -70,6 +70,14 @@
 .field-related-attachments {
   @include safeFlex(row, wrap, start, start);
   border-top: 1px solid $borderRule;
-  gap: $spaceXs;
+  gap: 1.5rem;
   padding-top: $spaceXs;
+}
+
+/* BOOLEAN CHECKMARKS
+--------------------- */
+.field--boolean-checkmark {
+  background: url('../images/elements/checkbox.svg') no-repeat left center / 14px 14px transparent;
+  font-size: $captionSize;
+  padding-left: 20px;
 }

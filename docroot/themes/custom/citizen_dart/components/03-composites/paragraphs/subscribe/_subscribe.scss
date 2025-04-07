@@ -21,6 +21,11 @@
       }
     }
 
+    .field-text-plain {
+      max-width: $textMax;
+      @include auto;
+    }
+
     .field-embed-content {
       margin-bottom: 0;
       form {

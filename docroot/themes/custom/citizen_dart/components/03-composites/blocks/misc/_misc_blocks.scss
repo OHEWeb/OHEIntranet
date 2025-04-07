@@ -48,7 +48,7 @@
 
       a {
         @include menuTopLink(true, true);
-        @include hoverline;
+        @include hoverLine;
         display: block;
         line-height: 2.75;
       }

@@ -23,6 +23,17 @@
 	}
 }
 
+.widget-section.column-separator > {
+  .layout--twocol-section,
+  .layout--threecol-section {
+    .layout__region:not(:first-child) {
+      @include tab {
+        @include sideRule;
+      }
+    }
+  }
+}
+
 /* TWO COLUMN SIDEBAR LEFT */
 .layout--twocol-sideleft{
 	width: 100%;
@@ -102,8 +113,8 @@
 			&:first-child{
 				width: 100%;
 				max-width: $textMax;
-				@include auto;
 				padding-left: 0;
+        @include auto;
 			}
 		}
 	}//end layout region third
@@ -131,7 +142,7 @@
 .layout--twocol-staggered {
 	@include auto;
 	@include clearFix;
-  gap: 15px;
+  gap: $spaceMdlg;
 	max-width: $contentStop;
 	width: 100%;
 
@@ -144,15 +155,19 @@
   }
 
   .layout--twocol-staggered-left-col {
-    @include safeFlexSize(3, 1, 72%);
-    gap: 15px;
+    @include safeFlexSize(2, 1, 66%);
+    @include safeFlex(row, wrap, start, start);
+    gap: $spaceSm;
+    margin-bottom: $spaceMd;
 
     @include desk {
-      @include safeFlex(row, wrap, start, start);
+      border-right: 1px solid $borderRuleAlt;
+      margin-bottom: 0;
+      padding-right: $spaceMdlg;
     }
   }
   .layout--twocol-staggered-right-col {
-    @include safeFlexSize(1, 1, 22%);
+    @include safeFlexSize(1, 1, 30%);
   }
 
   .layout--staggered-full-region {
@@ -199,12 +214,16 @@
 
 /* TWO COLUMNS */
 .layout.layout--twocol-section{
+  gap: $spaceXs;
 	@include bleed(padding,40px);
 	//50/50 layout
-	&.layout--twocol-section--50-50{
+  @include tab {
+    gap: 0;
+  }
+	&.layout--twocol-section--50-50 {
 		& > .layout__region{
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include tab {
 				@include safeFlexSize(0,0,50%);
 				width: 50%;
 			}

@@ -24,7 +24,7 @@
 }
 
 @mixin menuSubLink() {
-  @include hoverline;
+  @include hoverLine;
   color: $tbmmSubLink;
   display: inline;
   font-size: $menuSublink;

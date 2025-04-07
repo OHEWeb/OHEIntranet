@@ -64,13 +64,17 @@
   // The homepage should show the image (with styled gradient) above the
   // content.
   .widget-inner {
-    padding: 0 $siteMarginMobile;
+    color: $leadinText;
+    padding: 10rem $siteMarginMobile 10rem;
     > * {
       position: relative;
       z-index: 2;
     }
     &:after {
+      @include roundedCorner('right', 10rem);
+      background: $leadinOverlay;
       content: '';
+      display: block;
       height: 100%;
       left: 0;
       position: absolute;
@@ -78,13 +82,14 @@
       width: 100%;
       z-index: 1;
     }
-    body.is-front & {
+    .widget-title {
       color: $leadinText;
+    }
+    body.is-front & {
       margin-top: 10rem;
       padding: 25rem $siteMarginMobile 10rem;
       &:after {
         @include gradient('bottom', $leadinOverlay, 50%, $transparent);
-        @include roundedCorner('right', 10rem);
         display: block;
       }
     }

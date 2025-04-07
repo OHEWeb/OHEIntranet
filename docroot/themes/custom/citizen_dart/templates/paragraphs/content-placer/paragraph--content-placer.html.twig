@@ -37,7 +37,6 @@
  */
 #}
 
-
 {% set contentType = content.field_content_type.0['#title']|clean_class|replace({'-' : '_'}) %}
 {% set listType = attribute(content, "field_" ~ contentType ~ "_list_type").0["#markup"]|default("all_" ~ contentType) %}
 
@@ -51,7 +50,7 @@
   {% if listType == 'custom'%}
   	{# render the custom list view only if there are results form the views pre_render_hook #}
 		{% if drupal_view(contentType,contentType~'_list', paragraph.id.value)|render|striptags|trim|length > 0 %}
-			<div class="paragraph paragraph--type--content-placer content-{{ contentType ~ '-list'}} custom-views-list" data-quickedit-entity-id="paragraph/{{ paragraph.id.value }}">
+			<div class="paragraph paragraph--type--content-placer content-{{ contentType ~ '-list'}} custom-views-list{% if content.field_width.0 %} width-{{ content.field_width.0['#markup'] }}{% endif %}" data-quickedit-entity-id="paragraph/{{ paragraph.id.value }}">
 				{{ content.field_widget_title }}
         {{ content.field_text_plain }}
 				{{ drupal_view(contentType,contentType~'_list', paragraph.id.value) }}

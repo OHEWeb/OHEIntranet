@@ -15,7 +15,7 @@
 .paragraph--type--stats .field-stats {
   margin: $spaceMd 0;
   @include tab {
-    margin: $spaceXl auto;
+    margin: 8rem auto;
     .layout--onecol > .layout__region > & {
       @include safeFlex(row, nowrap, center, stretch);
     }
@@ -32,8 +32,9 @@
 }
 
 .paragraph--type--stats .field-text-plain {
-  font-size: $smallerSize;
   text-align: center;
+  max-width: $textMax;
+  @include auto;
 }
 
 .paragraph--type--stats .field-button {

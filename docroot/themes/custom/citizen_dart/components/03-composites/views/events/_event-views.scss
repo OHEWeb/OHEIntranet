@@ -4,6 +4,47 @@
 
 @use '../../../00-base' as *;
 
+/* GENERAL EVENTS VIEWS
+-------------*/
+.view.events {
+  .views-form-wrapper {
+    margin-top: 0;
+  }
+  .views-exposed-form {
+    .form-item {
+      width: 100%;
+    }
+
+    .form-text {
+      @include searchInput;
+    }
+
+    .form-wrapper {
+      legend {
+        margin-bottom: 1rem;
+        .fieldset-legend {
+          font-size: $smallerSize;
+        }
+      }
+      .fieldset-wrapper {
+        @include safeFlex(row, wrap, justify, start);
+        .form-item {
+          width: 100%;
+        }
+        .form-item-field-dates-value-min,
+        .form-item-field-dates-value-max {
+          flex: 0 1 48%;
+          width: 48%;
+          input {
+            padding-left: 1rem;
+            padding-right: 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+
 /* ALL UPCOMING EVENTS
 ------------- */
 .view.events.all-upcoming-events {

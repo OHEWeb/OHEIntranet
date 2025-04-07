@@ -549,9 +549,10 @@ display:
               authenticated: authenticated
               anonymous: '0'
               administrator: '0'
-              senior_editor: '0'
+              site_manager: '0'
+              content_manager: '0'
               editor: '0'
-            placeholder: ''
+            placeholder: 'Enter name'
           is_grouped: false
           group_info:
             label: ''

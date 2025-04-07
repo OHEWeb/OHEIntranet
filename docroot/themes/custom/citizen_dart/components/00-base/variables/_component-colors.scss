@@ -25,6 +25,7 @@ $adminTabsText : $black;
 ---------------------- */
 $baseText : $darkGrey;
 $baseTextInvert : $white;
+$infoText : $river;
 $link : $navy;
 $linkInvert : $white;
 $linkUnderline : $green;
@@ -37,6 +38,8 @@ $breadCurrent : $link;
 $breadSeparator : $coolGrey;
 $headingText : $darkGrey;
 $headingTextAlt : $river;
+$tagText: $navy;
+$tagBack: $darkIce;
 
 /* BLOCKS
 ---------------------- */
@@ -126,7 +129,7 @@ $searchCloseBackHover : $black;
 
 /* FORMS
 --------------------- */
-$labelText : $black;
+$labelText : $darkGrey;
 $validation : $brightRed;
 $passwordShow : $midGrey;
 
@@ -202,6 +205,7 @@ $verticalRule : $borderRule;
 $imageBorder : $lightGrey;
 $imageBorderHover : $borderRule;
 $captionText : $darkGrey;
+$logoBorder: $darkIce;
 
 /* WYSIWYG
 ---------------- */

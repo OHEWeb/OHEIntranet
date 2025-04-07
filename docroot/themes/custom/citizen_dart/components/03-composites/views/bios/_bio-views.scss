@@ -14,6 +14,9 @@
 
   .views-form-wrapper {
     margin-bottom: $spaceMdlg;
+    .form-text {
+      @include searchInput;
+    }
     .form-actions {
       &,
       .paragraph--type--content-placer & {
@@ -29,16 +32,12 @@
   .view-content {
     @include bleed(padding, 40px);
     & {
-      @include safeFlex(row, wrap, start, center);
+      @include safeFlex(row, wrap, start, stretch);
       margin-bottom: $spaceLg;
     }
   }
 
   .views-row {
-
-    &:not(:last-child) {
-      margin-bottom: $spaceMd;
-    }
 
     @include smallTab {
       width: 50%;
@@ -54,11 +53,14 @@
   }
 
   .node-teaser {
-    display: block;
+    @include safeFlex(column, no-wrap, start, start);
+    height: 100%;
   }
 
   .node-field-image {
     @include roundedCorner('right', $spaceSm);
+    display: block;
+    flex: auto;
     margin-bottom: $spaceXs;
     overflow: hidden;
     padding-right: 0;
@@ -69,6 +71,7 @@
 
   .main-node-content {
     @include sideRule('left', $spaceSm);
+    flex: 1 1 auto;
   }
 
   .node-field-title {

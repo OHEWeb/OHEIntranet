@@ -103,7 +103,7 @@ third_party_settings:
                     decimals: 2
                     suffix: h
                 third_party_settings: {  }
-            weight: 2
+            weight: 3
             additional: {  }
           857d2ba9-a08a-4751-80ec-f50064247b5a:
             uuid: 857d2ba9-a08a-4751-80ec-f50064247b5a
@@ -121,7 +121,7 @@ third_party_settings:
                 label: inline
                 settings: {  }
                 third_party_settings: {  }
-            weight: 3
+            weight: 4
             additional: {  }
           3a1cfc98-bb5d-434e-b13d-c67ede9a4bcf:
             uuid: 3a1cfc98-bb5d-434e-b13d-c67ede9a4bcf
@@ -144,7 +144,7 @@ third_party_settings:
                   rel: '0'
                   target: '0'
                 third_party_settings: {  }
-            weight: 4
+            weight: 6
             additional: {  }
           65d04fa8-eb97-4f3f-834e-041fb4aeb94d:
             uuid: 65d04fa8-eb97-4f3f-834e-041fb4aeb94d
@@ -162,7 +162,7 @@ third_party_settings:
                 label: hidden
                 settings: {  }
                 third_party_settings: {  }
-            weight: 5
+            weight: 8
             additional: {  }
           52e7c725-489a-4be8-9107-97debf399c36:
             uuid: 52e7c725-489a-4be8-9107-97debf399c36
@@ -173,7 +173,7 @@ third_party_settings:
               label_display: '0'
               provider: citizen_custom
               context_mapping: {  }
-            weight: 6
+            weight: 7
             additional: {  }
         third_party_settings: {  }
 id: node.event.default
