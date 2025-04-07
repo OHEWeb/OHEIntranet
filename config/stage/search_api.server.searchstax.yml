@@ -42,10 +42,10 @@ backend_config:
   connector: searchstax
   connector_config:
     scheme: https
-    host: searchcloud-6-us-east-1.searchstax.com
+    host: searchcloud-2-us-west-2.searchstax.com
     port: 443
     path: /
-    core: oheweb-3209
+    core: ohedev-3383
     timeout: 5
     index_timeout: 5
     optimize_timeout: 10
@@ -57,8 +57,8 @@ backend_config:
     jmx: false
     jts: false
     solr_install_dir: ''
-    update_endpoint: 'https://searchcloud-6-us-east-1.searchstax.com/29847/minnesotaofficeofhighere-2700/update'
-    update_token: 0dc27b1e187637e6d10e70881047b0a992af1e9d
+    update_endpoint: 'https://searchcloud-2-us-west-2.searchstax.com/29847/ohedev-3383/update'
+    update_token: f224b6cc0657ba3800492aae1a76d2172b669e25
     context: '29847'
   optimize: false
   fallback_multiple: false
