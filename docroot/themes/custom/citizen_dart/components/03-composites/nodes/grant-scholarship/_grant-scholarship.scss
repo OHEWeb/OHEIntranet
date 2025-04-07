@@ -9,23 +9,26 @@
   #node-section-1,
   #node-section-3 {
     @include auto;
-    max-width: $contentStop;
   }
 
   #node-section-2 {
     @include clearFix;
-    max-width: $textMax;
     text-align: left;
 
-    .layout.layout--narrow {
+    .layout {
       @include auto;
       max-width: $textMax;
+
+    }
+
+    .layout.layout--wide {
+      max-width: $contentStop;
 
       @include desk {
         .block-title,
         .block-body {
-          padding: 0 $siteMarginMobile;
-          text-align: center;
+          padding: 0 $spaceXl;
+          text-align: left;
         }
       }
     }
@@ -37,7 +40,8 @@
       padding: 0 $siteMarginMobile;
 
       @include desk {
-        padding: 0 $spaceXl;
+        padding: 0 $siteMarginMobile;
+        text-align: center;
       }
     }
   }
