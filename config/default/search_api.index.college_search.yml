@@ -14,7 +14,6 @@ dependencies:
     - field.storage.node.field_online_only
     - field.storage.node.field_size
     - field.storage.node.field_type
-    - search_api.server.searchstax
   module:
     - node
     - search_api_solr
@@ -402,4 +401,4 @@ options:
   delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
-server: searchstax
+server: null

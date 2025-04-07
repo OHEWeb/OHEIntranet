@@ -908,11 +908,6 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 
 $repoRoot = EnvironmentDetector::getRepoRoot();
 
-
-// Default case for CDEs
-
-$config['config_split.config_split.dev']['status'] = TRUE;
-
 if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
   $settings['file_temp_path'] = '/tmp';
 
@@ -921,11 +916,13 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
       $config['config_split.config_split.prod']['status'] = TRUE;
       break;
 
-    case 'test':
+    case 'stage':
       $config['config_split.config_split.stage']['status'] = TRUE;
       break;
 
     default:
+      // CDEs should have $_ENV['AH_SITE_ENVIRONMENT'] set
+      // So they will get the Dev split as the default
       $config['config_split.config_split.dev']['status'] = TRUE;
       break;
 
@@ -933,9 +930,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 } else {
   // LOCAL
   $config['config_split.config_split.local']['status'] = TRUE;
-
 }
-
 
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
 /**
