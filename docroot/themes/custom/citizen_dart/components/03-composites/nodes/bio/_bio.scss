@@ -26,6 +26,12 @@
     @include clearFix;
   }
 
+  #node-section-2 {
+    @include desk {
+      padding: 0 $siteMarginMobile;
+    }
+  }
+
   .block-field-image {
     max-width: 320px;
     width: 100%;

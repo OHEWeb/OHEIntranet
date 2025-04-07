@@ -9,13 +9,29 @@
   #node-section-1,
   #node-section-3 {
     @include auto;
-    max-width: $contentStop;
   }
 
   #node-section-2 {
     @include clearFix;
-    max-width: $textMax;
     text-align: left;
+
+    .layout {
+      @include auto;
+      max-width: $textMax;
+
+    }
+
+    .layout.layout--wide {
+      max-width: $contentStop;
+
+      @include desk {
+        .block-title,
+        .block-body {
+          padding: 0 $siteMarginDesk;
+          text-align: left;
+        }
+      }
+    }
 
     .block-title,
     .block-body {
@@ -24,17 +40,33 @@
       padding: 0 $siteMarginMobile;
 
       @include desk {
-        padding: 0 $spaceXl;
+        padding: 0 $siteMarginMobile;
+        text-align: center;
+      }
+    }
+  }
+
+  #node-section-3 .layout.layout--wide {
+    .widget.layout-section .widget-section {
+      padding: 0;
+    }
+    .block-field-paragraphs {
+      @include auto;
+      max-width: $contentStop;
+    }
+    @include desk {
+      .widget.layout-section .widget-section {
+        padding: 0 $siteMarginMobile;
       }
     }
   }
 
   .block-field-related-attachments {
-    @include edgeToEdge;
+    @include auto;
     max-width: $contentStop;
-    padding: 0 $siteMarginMobile;
+    padding: 0;
     @include desk {
-      padding: 0 $spaceXl;
+      padding: 0 $siteMarginMobile;
     }
   }
 }
