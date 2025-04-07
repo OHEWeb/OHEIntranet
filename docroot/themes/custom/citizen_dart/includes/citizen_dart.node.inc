@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\paragraphs\Entity\Paragraph;
+
 /**
  * @file
  * Includes all preprocess and alter hooks related to nodes.
@@ -20,10 +22,38 @@ function citizen_dart_preprocess_node(&$variables) {
   switch ($variables['view_mode']) {
 
     case 'full':
-      if ($node_type === 'landing_page') {
-        if ($node->get('field_image')->first()) {
-          $variables['attributes']['class'][] = 'has-image';
-        }
+      switch ($node_type) {
+        case 'landing_page':
+          if ($node->get('field_image')->first()) {
+            $variables['attributes']['class'][] = 'has-image';
+          }
+
+          break;
+
+        case 'grant_scholarship':
+          // If the first paragraph in the Grant's paragraphs field is a one-
+          // column layout paragraph, add a class to the layout builder's first
+          // section that tells it to be narrow, matching the narrowness of a
+          // single-column layout.
+          if ($paragraph_target = $node->get('field_paragraphs')->first()) {
+            $paragraph = $paragraph_target->entity;
+            if ($paragraph->type->first()->target_id === 'layout_section_simple' && $behaviors = $paragraph->getAllBehaviorSettings()) {
+              if (isset($behaviors['layout_paragraphs']['layout']) && $behaviors['layout_paragraphs']['layout'] === 'layout_onecol') {
+                if (isset($variables['content']['_layout_builder'][1])) {
+                  if (!isset($variables['content']['_layout_builder'][1]['#attributes'])) {
+                    $variables['content']['_layout_builder'][1]['#attributes'] = [];
+                  }
+                  if (!isset($variables['content']['_layout_builder'][1]['#attributes']['class'])) {
+                    $variables['content']['_layout_builder'][1]['#attributes']['class'] = [];
+                  }
+                  $variables['content']['_layout_builder'][1]['#attributes']['class'][] = 'layout--narrow';
+                }
+              }
+            }
+          }
+
+          break;
+
       }
 
       break;

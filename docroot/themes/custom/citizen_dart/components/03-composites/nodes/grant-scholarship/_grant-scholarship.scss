@@ -17,6 +17,19 @@
     max-width: $textMax;
     text-align: left;
 
+    .layout.layout--narrow {
+      @include auto;
+      max-width: $textMax;
+
+      @include desk {
+        .block-title,
+        .block-body {
+          padding: 0 $siteMarginMobile;
+          text-align: center;
+        }
+      }
+    }
+
     .block-title,
     .block-body {
       @include edgeToEdge;
