@@ -2,14 +2,14 @@ uuid: b43fdef2-b38d-46eb-b8df-15e4556bb63d
 langcode: en
 status: false
 dependencies: {  }
-id: live
-label: Live
-description: 'Config split for Live.'
+id: prod
+label: Prod
+description: 'Config split for Prod.'
 weight: 0
 stackable: false
 no_patching: false
 storage: folder
-folder: ../config/live
+folder: ../config/prod
 module: {  }
 theme: {  }
 complete_list:
