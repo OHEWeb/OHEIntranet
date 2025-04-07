@@ -47,9 +47,9 @@
   }
 
   .block-field-related-attachments {
-    @include edgeToEdge;
+    @include auto;
     max-width: $contentStop;
-    padding: 0 $siteMarginMobile;
+    padding: 0;
     @include desk {
       padding: 0 $spaceXl;
     }
