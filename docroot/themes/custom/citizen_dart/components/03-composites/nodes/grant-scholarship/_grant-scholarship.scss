@@ -27,7 +27,7 @@
       @include desk {
         .block-title,
         .block-body {
-          padding: 0 $spaceXl;
+          padding: 0 $siteMarginDesk;
           text-align: left;
         }
       }
@@ -46,12 +46,27 @@
     }
   }
 
+  #node-section-3 .layout.layout--wide {
+    .widget.layout-section .widget-section {
+      padding: 0;
+    }
+    .block-field-paragraphs {
+      @include auto;
+      max-width: $contentStop;
+    }
+    @include desk {
+      .widget.layout-section .widget-section {
+        padding: 0 $siteMarginMobile;
+      }
+    }
+  }
+
   .block-field-related-attachments {
     @include auto;
     max-width: $contentStop;
     padding: 0;
     @include desk {
-      padding: 0 $spaceXl;
+      padding: 0 $siteMarginDesk;
     }
   }
 }

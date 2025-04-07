@@ -44,16 +44,20 @@ function citizen_dart_preprocess_node(&$variables) {
             }
           }
 
-          // We've determined that we are to add the class, so find the second
-          // Layout Builder section, then add the class to it.
+          // We've determined that we are to add the class, so, if there is more
+          // than one layout region, add our class to it.
           if ($add_class && isset($variables['content']['_layout_builder'][1])) {
-            if (!isset($variables['content']['_layout_builder'][1]['#attributes'])) {
-              $variables['content']['_layout_builder'][1]['#attributes'] = [];
+            foreach ($variables['content']['_layout_builder'] as $key => &$layout_section) {
+              if ($key > 0) {
+                if (!isset($layout_section['#attributes'])) {
+                  $layout_section['#attributes'] = [];
+                }
+                if (!isset($layout_section['#attributes']['class'])) {
+                  $layout_section['#attributes']['class'] = [];
+                }
+                $layout_section['#attributes']['class'][] = 'layout--wide';
+              }
             }
-            if (!isset($variables['content']['_layout_builder'][1]['#attributes']['class'])) {
-              $variables['content']['_layout_builder'][1]['#attributes']['class'] = [];
-            }
-            $variables['content']['_layout_builder'][1]['#attributes']['class'][] = 'layout--wide';
           }
 
           break;
