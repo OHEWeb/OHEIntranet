@@ -66,7 +66,7 @@
     max-width: $contentStop;
     padding: 0;
     @include desk {
-      padding: 0 $siteMarginDesk;
+      padding: 0 $siteMarginMobile;
     }
   }
 }

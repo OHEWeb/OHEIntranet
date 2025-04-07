@@ -35,5 +35,9 @@
         display: block;
       }
     }
+
+    @include desk {
+      padding: 0 $siteMarginMobile;
+    }
   }
 }

@@ -6,6 +6,10 @@
 
 .block-field-paragraphs {
   @include edgeToEdge;
+  @include desk {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 /* WIDGETS
@@ -20,9 +24,6 @@
     .widget-section {
       padding: 0 $siteMarginMobile;
       position: relative;
-      @include desk {
-        padding: 0 $spaceXl;
-      }
     }
     .layout__region > .paragraph {
       margin-bottom: $elementSpaceMobile;
@@ -60,10 +61,16 @@
 
       &.blue---right .widget-section {
         @include roundedBlueFade('left', $spaceMdlg, true);
+        & {
+          overflow: visible;
+        }
       }
 
       &.blue---left .widget-section {
         @include roundedBlueFade('right', $spaceMdlg, true);
+        & {
+          overflow: visible;
+        }
       }
 
       & + .backless {
