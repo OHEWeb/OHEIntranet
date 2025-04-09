@@ -68,10 +68,11 @@
   }
 }
 .field-related-attachments {
-  @include safeFlex(row, wrap, start, start);
   border-top: 1px solid $borderRule;
-  gap: 1.5rem;
   padding-top: $spaceXs;
+  & > div:not(:last-child){
+    margin-bottom: $spaceXxs;
+  }
 }
 
 /* BOOLEAN CHECKMARKS
