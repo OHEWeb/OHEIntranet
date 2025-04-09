@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
     - field.field.paragraph.contact.field_address
+    - field.field.paragraph.contact.field_description
     - field.field.paragraph.contact.field_email
     - field.field.paragraph.contact.field_name
     - field.field.paragraph.contact.field_phone
@@ -44,6 +45,7 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_address: true
+  field_description: true
   field_email: true
   field_phone: true
   field_toll_free: true

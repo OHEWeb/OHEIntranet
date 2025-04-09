@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.contact.field_address
+    - field.field.paragraph.contact.field_description
     - field.field.paragraph.contact.field_email
     - field.field.paragraph.contact.field_name
     - field.field.paragraph.contact.field_phone
@@ -25,7 +26,15 @@ content:
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 3
+    region: content
+  field_description:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
     region: content
   field_email:
     type: email_mailto
@@ -40,7 +49,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   field_phone:
     type: telephone_link
@@ -48,7 +57,7 @@ content:
     settings:
       title: ''
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   field_toll_free:
     type: telephone_link
@@ -56,7 +65,7 @@ content:
     settings:
       title: ''
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_website:
     type: link
