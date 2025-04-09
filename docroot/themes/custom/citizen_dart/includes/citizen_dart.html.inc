@@ -29,6 +29,9 @@ function citizen_dart_preprocess_html(&$variables) {
     if (!empty($node->field_image[0])) {
       $variables['attributes']['class'][] = 'has-main-image';
     }
+    if ((!empty($node->field_hide_section_menu[0])) && ($node->field_hide_section_menu[0]->value == '1')) {
+      $variables['attributes']['class'][] = 'hide-section-menu';
+    }
   }
   // Get the mtime of the critical.css file for cache-busting.
   $variables['critical_css_mtime'] = filemtime(DRUPAL_ROOT . '/themes/custom/citizen_dart/dist/critical.css');

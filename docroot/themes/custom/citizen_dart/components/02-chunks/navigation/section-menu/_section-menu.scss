@@ -4,9 +4,12 @@
 @use '../../../00-base' as *;
 
 .section-menu {
-
   @include onlyMobile {
     margin-bottom: $spaceLg;
+  }
+
+  .hide-section-menu & {
+    display: none;
   }
 
   h2.block-title {

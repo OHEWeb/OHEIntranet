@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.page.body
     - field.field.node.page.field_audience
+    - field.field.node.page.field_hide_section_menu
     - field.field.node.page.field_meta_description
     - field.field.node.page.field_microsite
     - field.field.node.page.field_paragraphs
@@ -241,6 +242,16 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_hide_section_menu:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 104
     region: content
   field_meta_description:
     type: basic_string

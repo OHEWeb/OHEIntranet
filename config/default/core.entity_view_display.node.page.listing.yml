@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.listing
     - field.field.node.page.body
     - field.field.node.page.field_audience
+    - field.field.node.page.field_hide_section_menu
     - field.field.node.page.field_meta_description
     - field.field.node.page.field_microsite
     - field.field.node.page.field_paragraphs
@@ -35,6 +36,7 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_audience: true
+  field_hide_section_menu: true
   field_meta_description: true
   field_microsite: true
   field_paragraphs: true
