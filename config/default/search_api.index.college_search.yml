@@ -7,6 +7,7 @@ dependencies:
     - field.storage.node.field_area_study
     - field.storage.node.field_award_levels
     - field.storage.node.field_campus
+    - field.storage.node.field_closed_date
     - field.storage.node.field_evening_weekend
     - field.storage.node.field_geographic_setting
     - field.storage.node.field_has_online_courses
@@ -125,6 +126,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_address
+  closed_date:
+    label: 'Closed Date'
+    datasource_id: 'entity:node'
+    property_path: field_closed_date
+    type: date
+    dependencies:
+      config:
+        - field.storage.node.field_closed_date
   evening_weekend:
     label: 'Offers evening & weekend courses'
     datasource_id: 'entity:node'
@@ -174,6 +183,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_size
+  state:
+    label: State
+    datasource_id: 'entity:node'
+    property_path: 'field_address:administrative_area'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_address
   title:
     label: Title
     datasource_id: 'entity:node'
@@ -229,6 +246,7 @@ processor_settings:
       - geographic_setting
       - meta_description
       - size
+      - state
       - title
       - type
       - zip
@@ -256,6 +274,7 @@ processor_settings:
       - geographic_setting
       - meta_description
       - size
+      - state
       - title
       - type
       - zip
@@ -282,6 +301,7 @@ processor_settings:
       - geographic_setting
       - meta_description
       - size
+      - state
       - title
       - type
       - zip
@@ -390,6 +410,7 @@ processor_settings:
       - geographic_setting
       - meta_description
       - size
+      - state
       - title
       - type
       - zip
