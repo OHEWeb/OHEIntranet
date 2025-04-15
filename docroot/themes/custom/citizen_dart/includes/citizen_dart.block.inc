@@ -36,6 +36,23 @@ function citizen_dart_preprocess_block(&$variables) {
       if ($info->count() > 0 && $value = $info->first()) {
         $variables['title'] = $value->view();
       }
+
+      if ($id = $variables['content']['#block_content']->id()) {
+        $node = \Drupal::routeMatch()->getParameter('node');
+
+        switch ($id) {
+
+          case "46": // "Apply for Financial Aid" block.
+            // Remove this block if the institution it is on is closed.
+            if ($node && $node->hasField('field_closed_date') && strtotime($node->get('field_closed_date')->first()->value) < time()) {
+              $variables['content'] = [];
+              $variables['title'] = [];
+              $variables['label'] = '';
+            }
+
+            break;
+        }
+      }
     }
   }
 
