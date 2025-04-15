@@ -44,7 +44,7 @@ function citizen_dart_preprocess_block(&$variables) {
 
           case "46": // "Apply for Financial Aid" block.
             // Remove this block if the institution it is on is closed.
-            if ($node && $node->hasField('field_closed_date') && strtotime($node->get('field_closed_date')->first()->value) < time()) {
+            if ($node && $node->hasField('field_closed_date') && $node->get('field_closed_date')->first() && strtotime($node->get('field_closed_date')->first()->value) < time()) {
               $variables['content'] = [];
               $variables['title'] = [];
               $variables['label'] = '';

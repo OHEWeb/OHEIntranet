@@ -55,20 +55,20 @@
     {{ attachment_before }}
   {% endblock %}
 
-  {% block viewRows %}
-    <div class="view-content">
-      {% block viewHeader %}
-        {% if header %}
-          <div class="view-header">
-            {{ header }}
-          </div>
-        {% endif %}
-      {% endblock %}
+  {% block viewHeader %}
+    {% if header %}
+      <div class="view-header">
+        {{ header }}
+      </div>
+    {% endif %}
+  {% endblock %}
 
-      {% if rows %}
+  {% block viewRows %}
+    {% if rows %}
+      <div class="view-content">
           {{ rows }}
-      {% endif %}
-    </div>
+      </div>
+    {% endif %}
   {% endblock %}
 
   {% block viewEmpty %}
