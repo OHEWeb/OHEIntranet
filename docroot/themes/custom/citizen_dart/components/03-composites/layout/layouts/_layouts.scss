@@ -32,6 +32,11 @@
       }
     }
   }
+  .layout--twocol-section .layout__region--first {
+    @include tab {
+      padding-right: $spaceMdlg;
+    }
+  }
 }
 
 /* TWO COLUMN SIDEBAR LEFT */
