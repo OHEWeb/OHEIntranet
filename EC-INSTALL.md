@@ -53,16 +53,18 @@ Open the generated login URL and you should be set to go.
 Whenever you start a new task, you'll want to refresh your local environment to pull in the latest changes from other developers.
 
 ```
-cd ~/Projects/ohe
 git checkout main
 git pull origin main
-ddev composer install
+ddev composer install      <-- this ensures you pick up any patches or new modules
+ddev drush updb            <-- this ensures any required DB updates
 ```
+You may also want to refresh your database to get the latest content:
+
 ```
-DB Pull (Optional)
-ddev drush @ohewebsite.stage sql-dump > stage.sql
+ddev drush @ohewebsite.stage sql-dump > stage.sql       <!-- You can use dev/stage/prod aliases
 ddev import-db --file=stage.sql`
 ```
+
 `ddev drush cr`
 
 `ddev drush cim`
@@ -129,6 +131,8 @@ Do the same for the `prod` environment.
 
 # Deploying to Acquia
 
+** Some of this is out-of-date and needs review as does the currently Pipelines process
+
 This section contains more details about the Acquia Pipelines process.
 
 * You can push a branch to GitHub and it will NOT trigger a pipelines job or create a new CDE -- Pipelines and CDE creation is only triggered when you create a Pull Request
@@ -149,7 +153,9 @@ This section contains more details about the Acquia Pipelines process.
 
 ## Deploying directly to main branch/DEV
 
-f you push directly to the `main` branch in GitHub this will trigger a new Pipelines build that deploys your code directly to the `pipelines-build-main` branch and deploy the Acquia Dev server with no CDE creation.
+If you push directly to the `main` branch in GitHub this will trigger a new Pipelines build that deploys your code directly to the `pipelines-build-main` branch and deploy the Acquia Dev server with no CDE creation.
+
+This effectively subverts the PR process so be sure that you are not introducing breaking changes.
 
 # Theming
 The active theme for this project is **citizen_dart**:
