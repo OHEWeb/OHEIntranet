@@ -32,7 +32,7 @@ ddev composer install
 
 ## Download and import the database
 
-`ddev drush @ohewebsite.stage sql-dump > stage.sql`
+`ddev drush @ohewebsite.stage sql-dump > stage.sql      <!-- You can use dev/stage/prod aliases`
 
 `ddev import-db --file=stage.sql`
 
@@ -61,7 +61,7 @@ ddev drush updb            <-- this ensures any required DB updates
 You may also want to refresh your database to get the latest content:
 
 ```
-ddev drush @ohewebsite.stage sql-dump > stage.sql       <!-- You can use dev/stage/prod aliases
+ddev drush @ohewebsite.stage sql-dump > stage.sql
 ddev import-db --file=stage.sql`
 ```
 
