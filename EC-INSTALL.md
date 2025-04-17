@@ -97,7 +97,7 @@ Add any new files to git, and commit e.g.:
 
 Using the GitHub UI, submit a new PR against your branch. This will trigger an Acquia Pipelines build and will spin up an on-demand server in your Acquia Dashboard.
 
-**Merge PR Request**
+**Merge PR Request** (when tested and ready)
 
 Merge the PR in to the `main` branch via the GitHub UI. This will trigger another Pipelines build that will deploy your code to the `dev` server and the `pipelines-build-main` branch.
 
