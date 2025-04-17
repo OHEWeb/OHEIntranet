@@ -15,7 +15,7 @@ Created by Broeker, 2024-11-26
 
 ## Drush
 
-Drush is a CLI utility that plays a key role in the overall development process. Our documentation typically uses shortcut aliases (e.g. `drush cim` instead of `drush config:import`.) To learn more, you should review the [official Drush documentation](https://www.drush.org) for a list of all commands/aliases and an overview of what Drush can provide.
+Drush is a CLI utility that plays a key role in the overall development process. Our documentation uses shortcut aliases (e.g. `drush cim` instead of `drush config:import`.) To learn more, you should review the [official Drush documentation](https://www.drush.org) for a list of all commands/aliases and an overview of what Drush can provide.
 
 # Initial Local Development Setup
 
