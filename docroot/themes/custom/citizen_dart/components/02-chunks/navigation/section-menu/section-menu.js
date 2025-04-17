@@ -5,8 +5,9 @@
       once('section-menu', '.section-menu', context).forEach(sectionMenu => {
         const sectionMenuWrapper = sectionMenu.querySelector('.section-menu-wrapper');
         const menuNavigation = sectionMenu.querySelector("ul");
+        const bodyClasses = context.querySelector("body").classList;
 
-        if (sectionMenuWrapper && context.querySelector("body").classList.contains("size-desk")) {
+        if (sectionMenuWrapper && bodyClasses.contains("node-type-support-book") && bodyClasses.contains("size-desk")) {
           slideDown(sectionMenuWrapper, 0);
         }
 

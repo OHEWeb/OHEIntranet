@@ -28,19 +28,29 @@
     max-width: 100%;
   }
 
+  nav.section-menu {
+    @include roundedCorner("right", $spaceXxs);
+    padding: $spaceSm;
+
+    h2.section-menu-title {
+      font-size: $smallerSize;
+      text-transform: uppercase;
+    }
+  }
+
   #node-section-2 {
     @include roundedBlue("bottom-left", $spaceXl, true);
     .layout__region {
       display: grid;
       grid-auto-columns: 1fr 280px;
     }
-    .block-title,
-    .block-body {
+    .block-field.block-title,
+    .block-field.block-body {
       grid-column: 1;
       padding-right: $sectionGutter;
     }
 
-    nav {
+    nav.section-menu {
       grid-column: 2;
     }
 
