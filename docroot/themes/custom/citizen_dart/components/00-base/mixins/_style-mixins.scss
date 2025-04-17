@@ -311,10 +311,11 @@
   }
   @include desk {
     @if $bleed == true {
-      @if $direction == "right" {
+      overflow: visible;
+      @if $direction == "right" or $direction == "bottom-right" {
         &:before {
           background-color: $layoutBackBlueStart;
-          content: '';
+          content: $direction;
           display: block;
           height: 100%;
           position: absolute;
@@ -323,9 +324,9 @@
           width: 50vw;
         }
       }
-      @else if $direction == "left" {
+      @else if $direction == "left" or $direction == "bottom-left" {
         &:after {
-          background-color: $layoutBackBlueEnd;
+          background-color: $layoutBackBlueStart;
           content: '';
           display: block;
           height: 100%;

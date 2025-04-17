@@ -4,29 +4,117 @@
 
 @use '../../../00-base' as *;
 
-.node-page {
+.node-page.node-full {
   @include auto;
   max-width: $contentStop;
 
-  .block-field-image {
-    @include edgeToEdge;
+  .breadcrumb {
+    margin-bottom: 0;
+  }
+
+  .block-field.block-title {
+    margin-bottom: $spaceXs;
+  }
+
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: $h2Lg;
+    text-transform: none;
   }
 
   .block-field.block-body {
+    font-size: $biggerSize;
+    line-height: 1.5;
     max-width: 100%;
   }
 
-  #node-section-2 {
-    .layout__region {
-      display: grid;
-      grid-auto-columns: 1fr 300px;
-    }
-    .block-title,
-    .block-body {
-      grid-column: 1;
+  nav.section-menu {
+    overflow: visible;
+    position: relative;
+    z-index: 10;
+
+    h2.section-menu-title {
+      background: transparent;
+      padding: 0;
+
+      a {
+        @include roundedCorner("right", $spaceXxs);
+        background-color: $siteBack;
+        border: 0 solid $buttonOutline;
+        border-left-width: 1px;
+        cursor: pointer;
+        display: block;
+        font-size: $smallerSize;
+        padding: calc($spaceSm + 1px) calc($spaceSm + 1px) $spaceSm $spaceSm;
+        text-align: left;
+        text-decoration: none;
+        text-transform: uppercase;
+        &:hover {
+          text-decoration: underline;
+        }
+        &.active-nav {
+          border-right-width: 1px;
+          border-top-width: 1px;
+          padding-right: $spaceSm;
+          padding-top: $spaceSm;
+        }
+      }
     }
 
-    nav {
+    .section-menu-wrapper {
+      border: 1px solid $buttonOutline;
+      border-top: 0;
+      padding-bottom: $spaceSm;
+      padding-top: 0;
+      position: absolute;
+      width: 100%;
+
+      > ul:not(.contextual-links) li {
+        padding: $spaceXxs $spaceSm;
+
+        &:first-child {
+          padding-top: 0;
+        }
+        &:last-child {
+          padding-bottom: 0;
+        }
+
+        a {
+          color: $link;
+          font-size: $smallerSize;
+          &.is-active {
+            color: $baseText;
+          }
+          &:hover,
+          &:focus {
+            background: none;
+          }
+        }
+
+        &.parent > .expander {
+          top: 10px;
+        }
+
+        ul {
+          margin: $spaceXxs 0 0;
+        }
+      }
+    }
+  }
+
+  #node-section-2 {
+    @include roundedBlue("bottom-left", $spaceXl, true);
+    .layout__region {
+      display: grid;
+      grid-auto-columns: 1fr 280px;
+    }
+    .block-field.block-title,
+    .block-field.block-body {
+      grid-column: 1;
+      padding-right: $sectionGutter;
+    }
+
+    nav.section-menu {
       grid-column: 2;
     }
 
@@ -37,7 +125,11 @@
     }
 
     @include desk {
-      padding: 0 $siteMarginMobile;
+      padding: $spaceXxl;
+    }
+
+    @include contentStop {
+      margin: 0 (0 - $sectionGutter);
     }
   }
 }
