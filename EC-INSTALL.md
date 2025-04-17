@@ -65,6 +65,8 @@ ddev drush @ohewebsite.stage sql-dump > stage.sql
 ddev import-db --file=stage.sql`
 ```
 
+Now, clear the cache and import the latest configuration:
+
 `ddev drush cr`
 
 `ddev drush cim`
@@ -79,17 +81,17 @@ When you have a new ticket or feature to work on, this is the typical process. O
 
 `git checkout -b OHE-123`
 
-**Export your configuration**
+**Make your changes and export config**
 
-Make your code changes or configuration changes, and export your configuration when ready:
+Make your necessary code or configuration changes, and export your configuration when ready:
 
 `ddev drush cex`
 
-**Commit your changes**
+**Commit and push your changes**
 
 Add any new files to git, and commit e.g.:
 
-`git add newfiles.txt` (if any new files)
+`git add` (if any new file files)
 
 `git commit -am "OHE-123: A short description of my changes."`
 
@@ -127,11 +129,11 @@ Repeat the steps above to import your configuration:
 
 `ddev drush @ohewebsite.stage cr`
 
-Do the same for the `prod` environment.
+Do the same for the `prod` environment (once it exists.)
 
 # Deploying to Acquia
 
-** Some of this is out-of-date and needs review as does the currently Pipelines process
+** Some of this is out-of-date and needs review (as does the currently Pipelines process)
 
 This section contains more details about the Acquia Pipelines process.
 
