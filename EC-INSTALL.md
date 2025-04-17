@@ -19,7 +19,7 @@ Follow these steps to set up a local development environment with DDEV.
 
 `cd ~/Projects`
 
-`git clone git@github.com:electriccitizen/ohe.git bme`
+`git clone git@github.com:electriccitizen/ohe.git `
 
 ```
 cd ohe
@@ -58,8 +58,8 @@ ddev composer install
 ```
 ```
 DB Pull (Optional)
-ddev drush @ohewebsite.dev sql-dump > dev.sql
-ddev import-db --file=dev.sql`
+ddev drush @ohewebsite.stage sql-dump > stage.sql
+ddev import-db --file=stage.sql`
 ```
 `ddev drush cr`
 
@@ -69,9 +69,67 @@ Open the generated login URL and you should be set to go.
 
 `ddev drush uli`
 
+# Typical workflow
 
+When you have a new ticket or feature to work on, this is the typical process. Once your local development environment is up-to-date:
+
+**Checkout a new feature branch e.g.**
+
+`git checkout -b OHE-123`
+
+**Export your configuration**
+
+Make your code changes or configuration changes, and export your configuration when ready:
+
+`ddev drush cex`
+
+**Commit your changes**
+
+Add any new files to git, and commit e.g.:
+
+`git add newfiles.txt` (if any new files)
+
+`git commit -am "OHE-123: A short description of my changes."`
+
+`git push origin OHE-123`
+
+**Submit a GitHub Pull Request**
+
+Using the GitHub UI, submit a new PR against your branch. This will trigger an Acquia Pipelines build and will spin up an on-demand server in your Acquia Dashboard.
+
+**Merge PR Request**
+
+Merge the PR in to the `main` branch via the GitHub UI. This will trigger another Pipelines build that will deploy your code to the `dev` server and the `pipelines-build-main` branch.
+
+**Test your deploy**
+
+Verify that your config has imported correctly, and that any necessary database updates are run.
+
+`ddev drush @ohewebsite.dev cim`
+
+`ddev drush @ohewebsite.dev updb`
+
+`ddev drush @ohewebsite.dev cr`
+
+**Deploy to Stage and Prod**
+
+To move code from `dev` to `stage` and `prod` drag the "Code" from the `dev` server to the Stage server.
+
+This will create a new tagged release from the `pipelines-build-main` branch to the new environment.
+
+Repeat the steps above to import your configuration:
+
+`ddev drush @ohewebsite.stage cim`
+
+`ddev drush @ohewebsite.stage updb`
+
+`ddev drush @ohewebsite.stage cr`
+
+Do the same for the `prod` environment.
 
 # Deploying to Acquia
+
+This section contains more details about the Acquia Pipelines process.
 
 * You can push a branch to GitHub and it will NOT trigger a pipelines job or create a new CDE -- Pipelines and CDE creation is only triggered when you create a Pull Request
 * When you create a PR for the your branch, an Acquia pipelines job runs which creates a new CDE named `pipelines-build-pr-[PR#]`, and copies the Dev/Stg or Prod db depending on the pipelines config in the Acquia UI.
@@ -146,6 +204,6 @@ For other platforms and documentation see:
 
 [DDEV DOCS](https://ddev.readthedocs.io/en/stable/users/debugging-profiling/step-debugging/)
 
-# Backstop Testing
+# Backstop Testing (Optional)
 
 Refer to [EC-BACKSTOP.md](/tests/backstop/EC-BACKSTOP.md) for complete instructions for Visual Regression Testing using Backstop JS.
