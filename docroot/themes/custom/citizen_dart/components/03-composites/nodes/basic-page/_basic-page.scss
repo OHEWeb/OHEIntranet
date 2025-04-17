@@ -29,12 +29,76 @@
   }
 
   nav.section-menu {
-    @include roundedCorner("right", $spaceXxs);
-    padding: $spaceSm;
+    overflow: visible;
+    position: relative;
+    z-index: 10;
 
     h2.section-menu-title {
-      font-size: $smallerSize;
-      text-transform: uppercase;
+      background: transparent;
+      padding: 0;
+
+      a {
+        @include roundedCorner("right", $spaceXxs);
+        background-color: $siteBack;
+        border: 0 solid $buttonOutline;
+        border-left-width: 1px;
+        cursor: pointer;
+        display: block;
+        font-size: $smallerSize;
+        padding: calc($spaceSm + 1px) calc($spaceSm + 1px) $spaceSm $spaceSm;
+        text-align: left;
+        text-decoration: none;
+        text-transform: uppercase;
+        &:hover {
+          text-decoration: underline;
+        }
+        &.active-nav {
+          border-right-width: 1px;
+          border-top-width: 1px;
+          padding-right: $spaceSm;
+          padding-top: $spaceSm;
+        }
+      }
+    }
+
+    .section-menu-wrapper {
+      border: 1px solid $buttonOutline;
+      border-top: 0;
+      padding-bottom: $spaceSm;
+      padding-top: 0;
+      position: absolute;
+      width: 100%;
+
+      > ul:not(.contextual-links) li {
+        padding: $spaceXxs $spaceSm;
+
+        &:first-child {
+          padding-top: 0;
+        }
+        &:last-child {
+          padding-bottom: 0;
+        }
+
+        a {
+          color: $link;
+          font-size: $smallerSize;
+          &.is-active {
+            color: $baseText;
+          }
+          &:hover,
+          &:focus {
+            background: none;
+          }
+        }
+
+        &.parent > .expander {
+          top: 10px;
+        }
+
+        ul {
+          margin: $spaceXxs 0 0;
+        }
+      }
     }
   }
 
