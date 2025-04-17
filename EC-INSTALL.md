@@ -5,13 +5,19 @@ Created by Broeker, 2024-11-26
 # Project Details
 - **NAME:** ohe
 - **URL:** http://ohewebsitedev.prod.acquia-sites.com/
-- **LOCAL URL:** http://ohe.docksal.site
+- **LOCAL URL:** http://ohe.ddev.site
 - **BRANCH:** main
 - **HOSTING:** [Aqcuia Cloud Next](http://ohewebsitedev.prod.acquia-sites.com/)
 - **Acquia Pipelines:** [Jobs](https://cloud.acquia.com/a/applications/727c66a7-c787-421b-9f08-dc518e37079c/pipelines)
 
 ## Requirements and platform docs
 - This project relies on [DDEV](https://ddev.readthedocs.io/en/stable/) for local development
+
+## Drush
+
+Drush is a CLI utility that plays a key role in the overall development process.
+
+Our documentation typically uses shortcut aliases (e.g. `drush cim` instead of `drush config:import`.) To learn more, you should review the [official Drush documentation](https://www.drush.org) for a list of all commands/aliases and an overview of what Drush can provide.
 
 # Initial Local Development Setup
 
@@ -53,7 +59,7 @@ Whenever you start a new task, you'll want to refresh your local environment to 
 ```
 cd ~/Projects/ohe
 git checkout main
-git pull
+git pull origin main
 ddev composer install
 ```
 ```
@@ -64,8 +70,6 @@ ddev import-db --file=stage.sql`
 `ddev drush cr`
 
 `ddev drush cim`
-
-Open the generated login URL and you should be set to go.
 
 `ddev drush uli`
 
