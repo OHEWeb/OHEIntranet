@@ -30,9 +30,9 @@ ddev composer install
 
 ## Download and import the database
 
-`ddev drush @ohewebsite.dev sql-dump > dev.sql`
+`ddev drush @ohewebsite.stage sql-dump > stage.sql`
 
-`ddev import-db --file=dev.sql`
+`ddev import-db --file=stage.sql`
 
 `ddev drush cr`
 
