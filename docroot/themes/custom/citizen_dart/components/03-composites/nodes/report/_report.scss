@@ -17,4 +17,10 @@
     @include auto;
     max-width: $contentStop;
   }
+
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: $h2Lg;
+    text-transform: none;
+  }
 }
