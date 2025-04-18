@@ -44,6 +44,11 @@
         text-align: center;
       }
     }
+    h1.page-title {
+      font-family: $bodyFont;
+      font-size: $h2Lg;
+      text-transform: none;
+    }
   }
 
   #node-section-3 .layout.layout--wide {

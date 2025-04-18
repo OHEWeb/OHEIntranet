@@ -25,6 +25,7 @@
   .tbm-nav.level-0 {
     gap: $spaceXs;
     justify-content: flex-end;
+    
     .tbm-item.level-1 {
       border-right: 0;
       .tbm-link.level-1 {
@@ -36,6 +37,12 @@
         &:focus {
           background-color: $siteBack;
           border-bottom-color: $tbmmTopHoverBorder;
+        }
+        @include contentStop {
+          max-width: 196px;
+          margin: 0 .75rem 0 1rem;
+          letter-spacing: .05rem;
+          padding: 2.75rem 0 2.25rem 0;
         }
       }
       button {

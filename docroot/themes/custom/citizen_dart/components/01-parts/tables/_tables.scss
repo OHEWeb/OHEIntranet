@@ -14,3 +14,26 @@
     @include table;
   }
 }
+
+.widget-section > .layout--onecol .paragraph--type--text .text-long > table {
+  @media screen and (min-width: 780px) {
+    margin-left: -5vw;
+    margin-right: -5vw;
+    width: calc(100% + 10vw);
+  }
+  @media screen and (min-width: 850px) {
+    margin-left: -8vw;
+    margin-right: -8vw;
+    width: calc(100% + 16vw);
+  }
+  @include desk {
+    margin-left: -12vw;
+    margin-right: -12vw;
+    width: calc(100% + 24vw);
+  }
+  @include contentStop {
+    margin-left: calc(50% - 576px);
+    margin-right: calc(50% - 576px);
+    width: 1152px;
+  }
+}
