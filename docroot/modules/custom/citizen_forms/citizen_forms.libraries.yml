@@ -19,7 +19,7 @@ citizen_forms_student_refund:
 disclaimer_popup:
   version: 1.x
   js:
-    js/disclaimer-popup.js: { type: module }
+    js/disclaimer-popup.js: {}
   css:
     theme:
       css/disclaimer-popup.css: {}

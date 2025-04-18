@@ -1,27 +1,30 @@
-import once from 'once';
-
-(function (Drupal) {
+(function (Drupal, once) {
   Drupal.behaviors.citizenFormsDisclaimer = {
     attach: function (context) {
-      once('disclaimerModal', '.disclaimer-link', context).forEach((link) => {
+      once('disclaimerModal', '.disclaimer-link', context).forEach(function (link) {
+        console.log('Modal behavior attached to link:', link);
+
         link.addEventListener('click', function (e) {
           e.preventDefault();
-          const targetUrl = link.getAttribute('href');
+          var targetUrl = link.getAttribute('href');
 
-          const block = link.closest('.block');
-          const disclaimerField = block?.querySelector('.field--name-field-disclaimer-text');
-          const disclaimerText = disclaimerField ? disclaimerField.innerHTML : 'Disclaimer goes here.';
+          var block = link.closest('.block');
+          var disclaimerField = block ? block.querySelector('.field--name-field-disclaimer-text') : null;
+          var disclaimerText = disclaimerField ? disclaimerField.innerHTML : 'Disclaimer goes here.';
 
-          const modal = document.createElement('div');
-          modal.classList.add('disclaimer-modal-overlay');
-          modal.innerHTML = `
-            <div class="disclaimer-modal">
-              <div class="disclaimer-text">${disclaimerText}</div>
-              <label><input type="checkbox" id="agree-box"> I agree</label><br>
-              <button id="disclaimer-ok" disabled>OK</button>
-              <button id="disclaimer-cancel">Cancel</button>
-            </div>
-          `;
+          var titleField = block ? block.querySelector('.disclaimer-modal-title') : null;
+          var blockTitle = titleField ? titleField.innerHTML : '';
+
+          var modal = document.createElement('div');
+          modal.className = 'disclaimer-modal-overlay';
+          modal.innerHTML =
+            '<div class="disclaimer-modal">' +
+            '<div class="disclaimer-modal-title">' + blockTitle + '</div>' +
+            '<div class="disclaimer-text">' + disclaimerText + '</div>' +
+            '<label><input type="checkbox" id="agree-box"> Accept</label><br>' +
+            '<button id="disclaimer-ok" disabled>OK</button> ' +
+            '<button id="disclaimer-cancel">Cancel</button>' +
+            '</div>';
 
           document.body.appendChild(modal);
 
@@ -41,4 +44,4 @@ import once from 'once';
       });
     }
   };
-})(Drupal);
+})(Drupal, once);
