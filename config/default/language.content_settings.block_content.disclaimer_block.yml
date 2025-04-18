@@ -1,0 +1,11 @@
+uuid: be987a5b-e07c-42d3-9301-09e37e131928
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.disclaimer_block
+id: block_content.disclaimer_block
+target_entity_type_id: block_content
+target_bundle: disclaimer_block
+default_langcode: site_default
+language_alterable: false
