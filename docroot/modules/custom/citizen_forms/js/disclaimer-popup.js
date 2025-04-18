@@ -2,15 +2,19 @@
   Drupal.behaviors.citizenFormsDisclaimer = {
     attach: function (context) {
       once('disclaimerModal', '.disclaimer-link', context).forEach(function (link) {
-        console.log('Modal behavior attached to link:', link);
-
         link.addEventListener('click', function (e) {
-          e.preventDefault();
           var targetUrl = link.getAttribute('href');
+
+          if (localStorage.getItem('disclaimerAccepted') === 'true') {
+            // Already accepted, just go.
+            return;
+          }
+
+          e.preventDefault(); // Only block if not accepted.
 
           var block = link.closest('.block');
           var disclaimerField = block ? block.querySelector('.field--name-field-disclaimer-text') : null;
-          var disclaimerText = disclaimerField ? disclaimerField.innerHTML : 'Disclaimer goes here.';
+          var disclaimerText = disclaimerField ? disclaimerField.innerHTML : '';
 
           var titleField = block ? block.querySelector('.disclaimer-modal-title') : null;
           var blockTitle = titleField ? titleField.innerHTML : '';
@@ -33,6 +37,7 @@
           });
 
           modal.querySelector('#disclaimer-ok').addEventListener('click', function () {
+            localStorage.setItem('disclaimerAccepted', 'true');
             modal.remove();
             window.location.href = targetUrl;
           });
