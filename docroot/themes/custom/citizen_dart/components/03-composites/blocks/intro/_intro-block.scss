@@ -5,7 +5,7 @@
 
 .block.block-intro {
   @include roundedCorner("bottom-left", $spaceSm);
-  margin: 0 (0 - $siteMarginMobile);
+  margin: calc(0rem - $spaceMdlg) (0 - $siteMarginMobile) 0;
   overflow: hidden;
   padding: 5rem $spaceSm 220px;
   position: relative;
@@ -22,7 +22,7 @@
   }
   @include desk {
     @include roundedCorner("bottom-left", $spaceXl);
-    margin: 0 -5rem;
+    margin: calc(0rem - $spaceXxl) -5rem;
     padding: 10rem 10rem 15rem;
     &:before {
       @include gradient('left', $blockBack, 25%, transparent);
@@ -32,7 +32,8 @@
   @include contentStop {
     width: 100vw;
     max-width: $largeScreen;
-    margin: 0 -50vw;
+    margin-left: -50vw;
+    margin-right: -50vw;
   }
   > * {
     position: relative;

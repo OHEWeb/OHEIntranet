@@ -76,6 +76,7 @@
   padding-top: $spaceSm;
   padding-bottom: $spaceMd;
   border-bottom: 2px solid $menuBlockTitleBack;
+  overflow: hidden;
 
   @include onlyMobile {
     padding-left: $siteMarginMobile;
@@ -135,6 +136,16 @@
         // Hide expander that menu--main.html.twig adds for use in the top menu.
         &.menu-item-expand {
           display: none;
+        }
+
+        &.nolink {
+          color: $tbmmTopLink;
+          text-decoration: none;
+          font-family: $header;
+          font-size: $menuSubhead;
+          font-weight: $heavy;
+          letter-spacing: 1px;
+          text-transform: uppercase;
         }
       }
 

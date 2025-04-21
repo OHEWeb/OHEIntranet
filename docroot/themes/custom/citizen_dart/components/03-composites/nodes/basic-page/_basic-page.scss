@@ -35,6 +35,7 @@
 
     h2.section-menu-title {
       background: transparent;
+      margin: 0;
       padding: 0;
 
       a {
@@ -45,18 +46,41 @@
         cursor: pointer;
         display: block;
         font-size: $smallerSize;
-        padding: calc($spaceSm + 1px) calc($spaceSm + 1px) $spaceSm $spaceSm;
+        padding: calc($spaceSm + 1px) calc($spaceSm + 1px) calc($spaceSm + 1px) $spaceSm;
         text-align: left;
         text-decoration: none;
         text-transform: uppercase;
-        &:hover {
-          text-decoration: underline;
+        &:before {
+          display: none;
         }
+        &:after {
+          @include transAll(.3s);
+          background: url(../images/elements/caret-down-green-dark.svg) no-repeat center 8px transparent;
+          content: '';
+          display: inline-block;
+          height: 16px;
+          width: 16px;
+        }
+        &:hover,
         &.active-nav {
           border-right-width: 1px;
           border-top-width: 1px;
           padding-right: $spaceSm;
           padding-top: $spaceSm;
+        }
+        &:hover {
+          border-bottom-width: 1px;
+          padding-bottom: $spaceSm;
+        }
+        &.active-nav {
+          &:after {
+            background-position: center 3px;
+            transform: rotate(180deg);
+          }
+          &:hover {
+            border-bottom-width: 0;
+            padding-bottom: calc($spaceSm + 1px);
+          }
         }
       }
     }
@@ -64,6 +88,7 @@
     .section-menu-wrapper {
       border: 1px solid $buttonOutline;
       border-top: 0;
+      margin: 0;
       padding-bottom: $spaceSm;
       padding-top: 0;
       position: absolute;
@@ -80,14 +105,26 @@
         }
 
         a {
+          @include hoverLine();
           color: $link;
           font-size: $smallerSize;
           &.is-active {
             color: $baseText;
           }
+          &.nolink {
+            color: $tbmmTopLink;
+            cursor: default;
+            &:hover {
+              border-color: transparent;
+            }
+          }
           &:hover,
           &:focus {
             background: none;
+          }
+          &.expander:hover {
+            border-color: transparent;
+            text-decoration: underline;
           }
         }
 
@@ -103,7 +140,9 @@
   }
 
   #node-section-2 {
-    @include roundedBlue("bottom-left", $spaceXl, true);
+    @include roundedBlue("bottom-left", $spaceMd, true);
+    overflow: visible;
+    padding: $spaceMdlg;
     .layout__region {
       display: grid;
       grid-auto-columns: 1fr 280px;
@@ -116,15 +155,21 @@
 
     nav.section-menu {
       grid-column: 2;
+      grid-row: 1;
     }
 
     @include onlyMobile {
+      margin: 0 calc(0rem - $siteMarginMobile);
       .layout__region {
         display: block;
+      }
+      .block-field.block-title {
+        margin-bottom: $spaceSm;
       }
     }
 
     @include desk {
+      border-bottom-left-radius: $spaceXl;
       padding: $spaceXxl;
     }
 

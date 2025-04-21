@@ -91,7 +91,6 @@
    * @param {number} duration
    */
   function slideUp(element, duration) {
-    element.style.overflow = 'hidden';
     element.setAttribute('aria-hidden', true);
     window.requestAnimationFrame(timestamp => animateSlide(element, element.scrollHeight, -element.scrollHeight, duration, timestamp));
   }
@@ -132,7 +131,6 @@
       if (endHeight < 0) {
         element.style.display = 'none';
       }
-      element.style.overflow = 'visible';
       element.style.height = 'auto';
     }
   }
