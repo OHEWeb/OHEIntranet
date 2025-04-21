@@ -73,5 +73,8 @@
         content: "/";
       }
     }
+    &:last-of-type {
+      color: $breadCurrent;
+    }
   }
 }
