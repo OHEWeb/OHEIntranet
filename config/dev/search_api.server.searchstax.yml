@@ -42,10 +42,10 @@ backend_config:
   connector: searchstax
   connector_config:
     scheme: https
-    host: searchcloud-7-us-east-1.searchstax.com
+    host: searchcloud-9-us-east-1.searchstax.com
     port: 443
     path: /
-    core: ohedev1-3394
+    core: ohedev-4340
     timeout: 5
     index_timeout: 5
     optimize_timeout: 10
@@ -57,8 +57,8 @@ backend_config:
     jmx: false
     jts: false
     solr_install_dir: ''
-    update_endpoint: 'https://searchcloud-7-us-east-1.searchstax.com/29847/ohedev1-3394/update'
-    update_token: 4a3acb96260daedbefcc41a527851b6c088c81a6
+    update_endpoint: 'https://searchcloud-9-us-east-1.searchstax.com/29847/ohedev-4340/update'
+    update_token: d5e30749db9938ee07731f08e7fc72505bc873db
     context: '29847'
   optimize: false
   fallback_multiple: false
