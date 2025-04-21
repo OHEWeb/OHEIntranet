@@ -76,6 +76,7 @@
   padding-top: $spaceSm;
   padding-bottom: $spaceMd;
   border-bottom: 2px solid $menuBlockTitleBack;
+  overflow: hidden;
 
   @include onlyMobile {
     padding-left: $siteMarginMobile;
