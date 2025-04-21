@@ -11,6 +11,7 @@
   padding: $spaceXs 0;
   position: relative;
   white-space: nowrap;
+  z-index: 1;
 
   @include onlyMobile {
     @include bleed('padding', $siteMarginMobile * 2);

@@ -136,6 +136,16 @@
         &.menu-item-expand {
           display: none;
         }
+
+        &.nolink {
+          color: $tbmmTopLink;
+          text-decoration: none;
+          font-family: $header;
+          font-size: $menuSubhead;
+          font-weight: $heavy;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+        }
       }
 
       &.parent {

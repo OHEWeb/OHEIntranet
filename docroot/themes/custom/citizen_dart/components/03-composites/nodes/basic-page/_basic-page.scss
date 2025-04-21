@@ -46,13 +46,10 @@
         cursor: pointer;
         display: block;
         font-size: $smallerSize;
-        padding: calc($spaceSm + 1px) calc($spaceSm + 1px) $spaceSm $spaceSm;
+        padding: calc($spaceSm + 1px) calc($spaceSm + 1px) calc($spaceSm + 1px) $spaceSm;
         text-align: left;
         text-decoration: none;
         text-transform: uppercase;
-        &:hover {
-          text-decoration: underline;
-        }
         &:before {
           display: none;
         }
@@ -64,14 +61,25 @@
           height: 16px;
           width: 16px;
         }
+        &:hover,
         &.active-nav {
           border-right-width: 1px;
           border-top-width: 1px;
           padding-right: $spaceSm;
           padding-top: $spaceSm;
+        }
+        &:hover {
+          border-bottom-width: 1px;
+          padding-bottom: $spaceSm;
+        }
+        &.active-nav {
           &:after {
             background-position: center 3px;
             transform: rotate(180deg);
+          }
+          &:hover {
+            border-bottom-width: 0;
+            padding-bottom: calc($spaceSm + 1px);
           }
         }
       }
@@ -97,14 +105,26 @@
         }
 
         a {
+          @include hoverLine();
           color: $link;
           font-size: $smallerSize;
           &.is-active {
             color: $baseText;
           }
+          &.nolink {
+            color: $tbmmTopLink;
+            cursor: default;
+            &:hover {
+              border-color: transparent;
+            }
+          }
           &:hover,
           &:focus {
             background: none;
+          }
+          &.expander:hover {
+            border-color: transparent;
+            text-decoration: underline;
           }
         }
 
@@ -135,6 +155,7 @@
 
     nav.section-menu {
       grid-column: 2;
+      grid-row: 1;
     }
 
     @include onlyMobile {
