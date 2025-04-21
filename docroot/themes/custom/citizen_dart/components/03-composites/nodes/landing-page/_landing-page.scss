@@ -6,12 +6,15 @@
 
 .node-landing-page.node-full {
 
-  #node-section-1 .layout__region--content {
-    @include auto;
-    // The wrapper uses flex at low resolutions to use flex-order on the TOC and
-    // place it last using CSS.
-    @include safeFlex(column, nowrap, justify, center);
-    max-width: $contentStop;
+  #node-section-1 {
+    margin-top: $spaceMdlg;
+    .layout__region--content {
+      @include auto;
+      // The wrapper uses flex at low resolutions to use flex-order on the TOC and
+      // place it last using CSS.
+      @include safeFlex(column, nowrap, justify, center);
+      max-width: $contentStop;
+    }
   }
 
   .block-field.block-nid {
@@ -57,5 +60,11 @@
   .block-field.block-body {
     @include auto;
     max-width: $textMax;
+  }
+
+  @include desk {
+    #node-section-1 {
+      margin-top: $spaceXxl;
+    }
   }
 }
