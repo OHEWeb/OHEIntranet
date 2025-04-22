@@ -78,7 +78,7 @@
       width: 100%;
       @include desk {
         break-after: column;
-        margin-left: $siteMarginMobile;
+        margin-left: $siteMarginDesk;
         width: auto;
       }
     }
@@ -91,10 +91,6 @@
     .block-field.block-body {
       text-align: left;
       max-width: none;
-
-      @include desk {
-        margin-left: $siteMarginMobile;
-      }
     }
 
     .block.block-intro h1.block-title {

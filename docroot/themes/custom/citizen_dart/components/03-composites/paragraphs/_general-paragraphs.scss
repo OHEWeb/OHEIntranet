@@ -24,6 +24,9 @@
     .widget-section {
       padding: 0 $siteMarginMobile;
       position: relative;
+      @include desk {
+        padding: 0 $siteMarginDesk;
+      }
     }
     .layout__region > .paragraph {
       margin-bottom: $elementSpaceMobile;
