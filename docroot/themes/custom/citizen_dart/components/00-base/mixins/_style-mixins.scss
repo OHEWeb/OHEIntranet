@@ -326,7 +326,7 @@
       }
       @else if $direction == "left" or $direction == "bottom-left" {
         &:after {
-          background-color: $layoutBackBlueStart;
+          background-color: $layoutBackBlueEnd;
           content: '';
           display: block;
           height: 100%;
