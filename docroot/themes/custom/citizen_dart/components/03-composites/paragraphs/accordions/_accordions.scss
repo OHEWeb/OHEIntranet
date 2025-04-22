@@ -6,7 +6,25 @@
 
 
 .paragraph--type--accordions {
+  @include safeFlex(row, wrap, justify, start);
   @include textConstrain;
+
+  .accordion-expand-all {
+    @include button;
+    font-size: $formLabelSmall;
+    line-height: 1;
+    padding: 1.5rem $spaceXs;
+
+    &.open {
+      @include outlineButton;
+      font-size: $formLabelSmall;
+      line-height: 1;
+      padding: 1.5rem $spaceXs;
+    }
+  }
+  .widget-wrapper {
+    width: 100%;
+  }
 }
 
 .accordion-item {
