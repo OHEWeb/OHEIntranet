@@ -23,14 +23,27 @@
           modal.className = 'disclaimer-modal-overlay';
           modal.innerHTML =
             '<div class="disclaimer-modal">' +
-            '<div class="disclaimer-modal-title">' + blockTitle + '</div>' +
+            '<h2 class="disclaimer-modal-title block-title">' + blockTitle + '</h2>' +
             '<div class="disclaimer-text">' + disclaimerText + '</div>' +
-            '<label><input type="checkbox" id="agree-box"> Accept</label><br>' +
-            '<button id="disclaimer-ok" disabled>OK</button> ' +
-            '<button id="disclaimer-cancel">Cancel</button>' +
+            '<div class="js-form-type-checkbox" id="agree-check"><input type="checkbox" id="agree-box"><label for="agree-box" class="checkbox-label">Accept</label></div>' +
+            '<div class="form-submit"><button id="disclaimer-ok" disabled>OK</button> ' +
+            '<button id="disclaimer-cancel">Cancel</button></div>' +
             '</div>';
 
+          // Add modal overlay to DOM
           document.body.appendChild(modal);
+          // Make the modal container focusable and move focus inside the dialog
+          var dialog = modal.querySelector('.disclaimer-modal');
+          if (dialog) {
+            dialog.setAttribute('tabindex', '-1');
+            dialog.focus();
+          }
+          // Allow closing the modal by clicking on the backdrop (outside the dialog)
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+              modal.remove();
+            }
+          });
 
           modal.querySelector('#agree-box').addEventListener('change', function () {
             modal.querySelector('#disclaimer-ok').disabled = !this.checked;
