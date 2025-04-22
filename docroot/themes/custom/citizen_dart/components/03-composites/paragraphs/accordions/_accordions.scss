@@ -6,7 +6,15 @@
 
 
 .paragraph--type--accordions {
+  @include safeFlex(row, wrap, justify, start);
   @include textConstrain;
+
+  .accordion-expand-all {
+    @include button;
+  }
+  .widget-wrapper {
+    width: 100%;
+  }
 }
 
 .accordion-item {
