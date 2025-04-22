@@ -862,7 +862,7 @@ function citizen_forms_preprocess_paragraph(array &$variables) {
           if (!empty($link['uri'])) {
             $url = \Drupal\Core\Url::fromUri($link['uri'])->toString();
             $title = $link['title'] ?? $url;
-            $rendered_links[] = '<a href="' . $url . '" class="disclaimer-link">' . htmlspecialchars($title) . '</a>';
+            $rendered_links[] = '<div><a href="' . $url . '" class="disclaimer-link">' . htmlspecialchars($title) . '</a></div>';
           }
         }
 
@@ -872,9 +872,9 @@ function citizen_forms_preprocess_paragraph(array &$variables) {
 
         $markup = '
           <div class="block-disclaimer-block">
-            <div class="disclaimer-modal-title visually-hidden">' . htmlspecialchars($widget_title) . '</div>
+            <h2 class="disclaimer-modal-title visually-hidden">' . htmlspecialchars($widget_title) . '</h2>
             <div class="field--name-field-disclaimer-text visually-hidden">' . $disclaimer_text . '</div>
-            <div class="field--name-field-links">' . implode('<br>', $rendered_links) . '</div>
+            <div class="field--name-field-links">' . implode('', $rendered_links) . '</div>
           </div>';
 
         $variables['content']['disclaimer_modal'] = [

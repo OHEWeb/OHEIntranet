@@ -89,51 +89,54 @@
       border: 1px solid $buttonOutline;
       border-top: 0;
       margin: 0;
-      padding-bottom: $spaceSm;
+      padding-bottom: 0;
       padding-top: 0;
       position: absolute;
       width: 100%;
 
-      > ul:not(.contextual-links) li {
-        padding: $spaceXxs $spaceSm;
+      > ul:not(.contextual-links){
+        //padding-bottom: 3rem;
+        li {
+          padding: $spaceXxs $spaceSm;
 
-        &:first-child {
-          padding-top: 0;
-        }
-        &:last-child {
-          padding-bottom: 0;
-        }
-
-        a {
-          @include hoverLine();
-          color: $link;
-          font-size: $smallerSize;
-          &.is-active {
-            color: $baseText;
+          &:first-child {
+            padding-top: 0;
           }
-          &.nolink {
-            color: $tbmmTopLink;
-            cursor: default;
-            &:hover {
+          &:last-child {
+            padding-bottom: 0;
+          }
+
+          a {
+            @include hoverLine();
+            color: $link;
+            font-size: $smallerSize;
+            &.is-active {
+              border-bottom: 2px solid $green;
+            }
+            &.nolink {
+              color: $tbmmTopLink;
+              cursor: default;
+              &:hover {
+                border-color: transparent;
+              }
+            }
+            &:hover,
+            &:focus {
+              background: none;
+            }
+            &.expander:hover {
               border-color: transparent;
+              text-decoration: underline;
             }
           }
-          &:hover,
-          &:focus {
-            background: none;
-          }
-          &.expander:hover {
-            border-color: transparent;
-            text-decoration: underline;
-          }
-        }
 
-        &.parent > .expander {
-          top: 10px;
-        }
+          &.parent > .expander {
+            top: 10px;
+          }
 
-        ul {
-          margin: $spaceXxs 0 0;
+          ul {
+            margin: $spaceXxs 0 0;
+          }
         }
       }
     }
@@ -141,8 +144,10 @@
 
   #node-section-2 {
     @include roundedBlue("bottom-left", $spaceMd, true);
-    overflow: visible;
-    padding: $spaceMdlg;
+    & {
+      overflow: visible;
+      padding: $spaceMdlg;
+    }
     .layout__region {
       display: grid;
       grid-auto-columns: 1fr 280px;
@@ -151,6 +156,9 @@
     .block-field.block-body {
       grid-column: 1;
       padding-right: $sectionGutter;
+      & > .field {
+        max-width: $textMax;
+      }
     }
 
     nav.section-menu {

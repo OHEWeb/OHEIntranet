@@ -114,6 +114,9 @@
       }
       .node-support-book & {
         font-size: $smallerSize;
+        &.menu-item--active-trail > a:not(.expander){
+          border-bottom: 1px solid $green;
+        }
       }
 
       a {
@@ -131,6 +134,7 @@
         &.is-active {
           color: $menuTopActive;
           pointer-events: none;
+          border-bottom: 2px solid $green;
         }
 
         // Hide expander that menu--main.html.twig adds for use in the top menu.
@@ -186,6 +190,7 @@
 
           &.is-active {
             color: $menuChildActive;
+            border-bottom: 2px solid $green;
           }
         }
       }
