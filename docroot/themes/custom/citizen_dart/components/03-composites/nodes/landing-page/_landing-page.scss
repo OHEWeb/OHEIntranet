@@ -34,6 +34,10 @@
     }
   }
 
+  .block-field.block-body {
+    font-size: $biggerSize;
+  }
+
   .block-field-image {
     width: 100%;
     @include tab {
@@ -51,20 +55,36 @@
         @include auto;
 
         @include desk {
-          columns: 2;
-          display: block;
-          gap: 8rem;
+          grid-template-areas: "title image"
+                               "body  image"
+                               "toc   image";
+          grid-template-columns: auto 480px;
+          display: grid;
+          gap: 0 80px;
         }
       }
     }
 
+    .block-title {
+      grid-area: title;
+    }
+
+    .block-field.block-body {
+      grid-area: body;
+    }
+
     .block-field.block-nid {
+      grid-area: toc;
       width: 100%;
       @include desk {
         break-after: column;
         margin-left: $siteMarginMobile;
         width: auto;
       }
+    }
+
+    .block-field-image {
+      grid-area: image;
     }
 
     .block-title,
