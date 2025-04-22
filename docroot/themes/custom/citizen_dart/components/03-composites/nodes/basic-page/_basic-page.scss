@@ -109,7 +109,7 @@
           color: $link;
           font-size: $smallerSize;
           &.is-active {
-            color: $baseText;
+            border-bottom: 2px solid $green;
           }
           &.nolink {
             color: $tbmmTopLink;
@@ -141,8 +141,10 @@
 
   #node-section-2 {
     @include roundedBlue("bottom-left", $spaceMd, true);
-    overflow: visible;
-    padding: $spaceMdlg;
+    & {
+      overflow: visible;
+      padding: $spaceMdlg;
+    }
     .layout__region {
       display: grid;
       grid-auto-columns: 1fr 280px;
@@ -151,6 +153,9 @@
     .block-field.block-body {
       grid-column: 1;
       padding-right: $sectionGutter;
+      & > .field {
+        max-width: $textMax;
+      }
     }
 
     nav.section-menu {
