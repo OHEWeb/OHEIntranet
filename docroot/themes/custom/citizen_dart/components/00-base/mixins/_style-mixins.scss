@@ -326,7 +326,7 @@
       }
       @else if $direction == "left" or $direction == "bottom-left" {
         &:after {
-          background-color: $layoutBackBlueEnd;
+          background-color: $layoutBackBlueStart;
           content: '';
           display: block;
           height: 100%;
@@ -344,6 +344,12 @@
   @include roundedBlue($direction, $radius, $bleed);
   & {
     @include gradientLightBlue();
+  }
+
+  @if $direction == "left" or $direction == "bottom-left" {
+    &:after {
+      background-color: $layoutBackBlueEnd;
+    }
   }
 }
 

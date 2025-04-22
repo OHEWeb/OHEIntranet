@@ -223,9 +223,10 @@
 /* TWO COLUMNS */
 .layout.layout--twocol-section{
   gap: $spaceXs;
-	@include bleed(padding,40px);
+	@include bleed(padding, $siteMarginMobile * 2);
 	//50/50 layout
   @include tab {
+    @include bleed(padding, $siteMarginDesk * 2);
     gap: 0;
   }
 	&.layout--twocol-section--50-50 {
