@@ -13,8 +13,9 @@
   background: white;
   padding: 2.5rem;
   border-radius: 12px;
-  max-width: 1000px;
-  max-height: 95vh;
+  width: 80%;
+  max-width: 680px;
+  max-height: 80vh;
   overflow-y: auto;
   font-size: 1.8rem;
   line-height: 1.8;
@@ -25,24 +26,115 @@
   margin-bottom: 2rem;
 }
 
-.disclaimer-modal label {
-  display: block;
+.disclaimer-text > h2,.disclaimer-text > h3,.disclaimer-text > h4,.disclaimer-text > h5,.disclaimer-text > h6,.disclaimer-text > ol,.disclaimer-text > ul {
+  margin-bottom: 4rem;
+}
+
+.disclaimer-modal .js-form-type-checkbox {
+  position: relative;
   margin-bottom: 2rem;
-  font-size: 1.5rem;
+}
+
+.disclaimer-modal input#agree-box {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline: none;
+  border: 1px solid #BFCBD0;
+  width: 18px;
+  height: 18px;
+  background-color: #fff;
+  cursor: pointer;
+  position: absolute;
+  top: 2px;
+  left: -3px;
+}
+
+.disclaimer-modal input#agree-box:hover,.disclaimer-modal input#agree-box:focus {
+  border-color: #003865;
+  background-color: #BFCBD0;
+  box-shadow: 0 0 0 1px #003865;
+}
+
+.disclaimer-modal input#agree-box:checked + label.checkbox-label:after{
+  opacity: 1;
+}
+
+.disclaimer-modal label.checkbox-label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  cursor: pointer;
+  position: relative;
+  padding-left: 28px;
+}
+
+.disclaimer-modal label.checkbox-label:after {
+  content: '\e5ca';
+  opacity: 0;
+  font-family: "Material Icons Outlined";
+  height: 20px;
+  width: 20px;
+  position: absolute;
+  left: 1px;
+  top: -1px;
+  font-size: 17px;
+  transition: opacity .2s ease-in-out;
 }
 
 .disclaimer-modal button {
   margin-right: 1.5rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 1.4rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
   cursor: pointer;
+  border: 1px solid #78be21;
+  border-radius: 4px;
+  color: #003865;
+  display: inline-block;
+  font-family: brandon-grotesque, Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 1.5px;
+  line-height: 1.15;
+  padding: 1.875rem 3rem;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.disclaimer-modal button#disclaimer-ok {
+  background: url("../img/arrow-right-back-green.png") right -1px top/auto 100% no-repeat scroll #d8eac5; 
+  padding-right: 9rem;
+}
+.disclaimer-modal button#disclaimer-ok:disabled{
+  background: no-repeat scroll #BFCBD0; 
+  padding-right: 3rem;
+}
+
+.disclaimer-modal button#disclaimer-ok:not(:disabled):hover,.disclaimer-modal button#disclaimer-ok:not(:disabled):focus {
+  background: url("../img/arrow-rightup-back-white.png") right -1px top / auto 100% no-repeat scroll #fff;
+}
+
+.disclaimer-modal button#disclaimer-cancel{
+  background: #fff;
+}
+
+.disclaimer-modal button#disclaimer-cancel:hover,.disclaimer-modal button#disclaimer-cancel:focus {
+  background: #d8eac5;
 }
 
 .disclaimer-modal-title {
-  font-size: 2rem;
-  font-weight: bold;
-  text-align: center;
   margin-bottom: 1.5rem;
+  color: #0B2147;
+  font-size: 3rem;
+  letter-spacing: .005rem;
 }
 
 .paragraph--type--block-placer .block-disclaimer-block ~ .widget-title,
