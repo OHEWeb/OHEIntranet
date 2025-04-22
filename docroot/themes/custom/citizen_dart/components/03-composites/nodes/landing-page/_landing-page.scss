@@ -14,6 +14,9 @@
       // place it last using CSS.
       @include safeFlex(column, nowrap, start, start);
       max-width: $contentStop;
+      .is-front & {
+        align-items: center;
+      }
     }
 
     @include desk {
