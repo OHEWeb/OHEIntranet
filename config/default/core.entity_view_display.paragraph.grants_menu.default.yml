@@ -1,0 +1,36 @@
+uuid: ad780c23-68da-4493-b125-b86c5df74fdb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.grants_menu.field_menu
+    - field.field.paragraph.grants_menu.field_widget_title
+    - paragraphs.paragraphs_type.grants_menu
+  module:
+    - options
+id: paragraph.grants_menu.default
+targetEntityType: paragraph
+bundle: grants_menu
+mode: default
+content:
+  field_menu:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_widget_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_attachments: true
+  search_api_excerpt: true
