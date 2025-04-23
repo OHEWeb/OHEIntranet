@@ -62,8 +62,12 @@
   }
 
   .views-row {
+
+    .node-institution.node-teaser {
+      padding-bottom: 0;
+    }
     &:not(:last-child) {
-      margin-bottom: $elementSpace;
+      margin-bottom: $spaceMdlg;
     }
 
     .views-field-title {
