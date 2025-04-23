@@ -16,17 +16,22 @@
       max-width: $contentStop;
       .is-front & {
         align-items: center;
+        // Make sure to override the grid layout all other landing pages get.
+        @include desk {
+          @include safeFlex(column, nowrap, start, center);
+          margin-top: 0;
+        }
+      }
+
+      @include desk {
+        grid-template-areas: "title toc"
+                            "body  toc";
+        grid-template-columns: $textMax auto;
+        display: grid;
+        gap: 0 80px;
+        margin-top: $spaceXxl;
       }
     }
-
-    @include desk {
-      margin-top: $spaceXxl;
-    }
-  }
-
-  .block-field.block-nid {
-    order: 999;
-    width: 100%;
   }
 
   .block-field.block-body,
@@ -34,14 +39,29 @@
     max-width: $textMax;
     @include desk {
       margin-left: $siteMarginDesk;
+      .is-front & {
+        margin-left: 0;
+      }
     }
+  }
+
+  .block-title {
+    grid-area: title;
   }
 
   .block-field.block-body {
     font-size: $biggerSize;
+    grid-area: body;
+  }
+
+  .block-field.block-nid {
+    grid-area: toc;
+    order: 999;
+    width: 100%;
   }
 
   .block-field-image {
+    grid-area: image;
     width: 100%;
     @include tab {
       @include auto;
@@ -68,26 +88,12 @@
       }
     }
 
-    .block-title {
-      grid-area: title;
-    }
-
-    .block-field.block-body {
-      grid-area: body;
-    }
-
     .block-field.block-nid {
-      grid-area: toc;
-      width: 100%;
       @include desk {
         break-after: column;
         margin-left: $siteMarginDesk;
         width: auto;
       }
-    }
-
-    .block-field-image {
-      grid-area: image;
     }
 
     .block-title,
