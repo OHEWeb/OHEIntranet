@@ -228,7 +228,9 @@
     }
 
     .field-address {
+      background: url('../images/elements/location-pin.svg') no-repeat left -2px / 24px 24px transparent;
       margin-bottom: $spaceSm;
+      padding-left: 28px;
     }
     .field--boolean-checkmark {
       display: inline-block;
