@@ -80,7 +80,7 @@ function citizen_dart_preprocess_field(&$variables) {
           $menu_tree = \Drupal::menuTree();
           $menu = $menu_tree->build($menu_tree->load($menu_name, $menu_tree->getCurrentRouteMenuTreeParameters($menu_name)));
           if (isset($variables['items'][0]['content'])) {
-            $variables['items'][0]['content']['#markup'] = $menu['#markup'];
+            $variables['items'][0]['content']['#markup'] = \Drupal::service('renderer')->render($menu);
           }
         }
       };
