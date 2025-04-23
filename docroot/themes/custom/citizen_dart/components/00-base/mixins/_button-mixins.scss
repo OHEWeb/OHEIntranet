@@ -138,11 +138,11 @@
 // coded elements.
 @mixin buttonInput {
   @include button;
-  background: url('../images/elements/arrow-right-back-green.png') right -1px top / auto 100% no-repeat scroll $buttonBack;
+  background: url('../images/elements/arrow-right-back-green.png') right -1px top / auto 100% repeat-y scroll $buttonBack;
   margin-bottom: 0;
   padding-right: 9rem;
   &:hover {
-    background: url('../images/elements/arrow-rightup-back-white.png') right -1px top / auto 100% no-repeat scroll $buttonBackHover;
+    background: url('../images/elements/arrow-rightup-back-white.png') right -1px top / auto 100% repeat-y scroll $buttonBackHover;
   }
 }
 

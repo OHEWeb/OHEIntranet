@@ -8,7 +8,7 @@
   @include viewWithSidebar;
 }
 
-.view.college-search .views-exposed-form,
+.view.college-search form.views-exposed-form,
 .block-views-exposed-filter-blockcollege-search-institutes-block {
   position: relative;
   padding: 0 0 $spaceXs;
@@ -24,7 +24,7 @@
 
       &.form-item-city,
       &.form-item-zip {
-        width: 48%;
+        width: 46%;
       }
 
       @include desk {
@@ -34,8 +34,17 @@
     }
 
     .form-actions {
-      display: block;
+      @include safeFlex(row, wrap, start, start);
+      gap: $spaceXs;
       margin: 0;
+      input.form-submit.button.views-reset {
+        margin: 0;
+      }
+    }
+
+    .js-form-type-checkbox {
+      margin-bottom: 0;
+      margin-top: 0;
     }
   }
 }
