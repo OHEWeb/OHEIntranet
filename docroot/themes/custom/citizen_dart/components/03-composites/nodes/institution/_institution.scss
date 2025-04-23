@@ -231,12 +231,7 @@
       margin-bottom: $spaceSm;
     }
     .field--boolean-checkmark {
-      background: none;
       display: inline-block;
-      margin-bottom: 4px;
-      padding: 0;
-
-      @include tagText;
     }
   }
 }
