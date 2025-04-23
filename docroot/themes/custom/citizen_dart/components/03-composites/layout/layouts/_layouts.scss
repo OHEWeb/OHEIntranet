@@ -221,16 +221,20 @@
 ------------------------------------ */
 
 /* TWO COLUMNS */
-.layout.layout--twocol-section{
-  gap: $spaceXs;
+.layout.layout--twocol-section {
 	@include bleed(padding, $siteMarginMobile * 2);
+  & {
+    gap: $spaceXs;
+  }
 	//50/50 layout
   @include tab {
     @include bleed(padding, $siteMarginDesk * 2);
-    gap: 0;
+    & {
+      gap: 0;
+    }
   }
 	&.layout--twocol-section--50-50 {
-		& > .layout__region{
+		& > .layout__region {
 			@include safeFlexSize(0,0,100%);
 			@include tab {
 				@include safeFlexSize(0,0,50%);
@@ -239,42 +243,42 @@
 		}
 	}
 	//33/67 layout
-	&.layout--twocol-section--33-67{
-		& > .layout__region--first{
+	&.layout--twocol-section--33-67 {
+		& > .layout__region--first {
 			@include safeFlexSize(0,0,100%);
 			@include tab{
 				@include safeFlexSize(0,0,33.3%);
 				width: 33.3%;
 			}
 		}
-		& > .layout__region--second{
+		& > .layout__region--second {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include tab {
 				@include safeFlexSize(0,0,66.7%);
 				width: 66.7%;
 			}
 		}
 	}
 	//67/33 layout
-	&.layout--twocol-section--67-33{
-		& > .layout__region--first{
+	&.layout--twocol-section--67-33 {
+		& > .layout__region--first {
 			@include safeFlexSize(0,0,100%);
 			@include tab{
 				@include safeFlexSize(0,0,66.7%);
 				width: 66.7%;
 			}
 		}
-		& > .layout__region--second{
+		& > .layout__region--second {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include tab {
 				@include safeFlexSize(0,0,33.3%);
 				width: 33.3%;
 			}
 		}
 	}
 	//75/25 layout
-	&.layout--twocol-section--75-25{
-		& > .layout__region--first{
+	&.layout--twocol-section--75-25 {
+		& > .layout__region--firs {
 			@include safeFlexSize(0,0,100%);
 			@include desk{
 				@include safeFlexSize(0,0,75%);
@@ -283,24 +287,24 @@
 		}
 		& > .layout__region--second{
 			@include safeFlexSize(0,0,100%);
-			@include desk{
+			@include desk {
 				@include safeFlexSize(0,0,25%);
 				width: 25%;
 			}
 		}
 	}
 	//25/75 layout
-	&.layout--twocol-section--25-75{
-		& > .layout__region--first{
+	&.layout--twocol-section--25-75 {
+		& > .layout__region--first {
 			@include safeFlexSize(0,0,100%);
-			@include desk{
+			@include desk {
 				@include safeFlexSize(0,0,25%);
 				width: 25%;
 			}
 		}
-		& > .layout__region--second{
+		& > .layout__region--second {
 			@include safeFlexSize(0,0,100%);
-			@include desk{
+			@include desk {
 				@include safeFlexSize(0,0,75%);
 				width: 75%;
 			}
