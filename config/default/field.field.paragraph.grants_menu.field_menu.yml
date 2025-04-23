@@ -1,0 +1,23 @@
+uuid: 4e07ce80-be41-43f5-9d69-301853a6e006
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_menu
+    - paragraphs.paragraphs_type.grants_menu
+  module:
+    - options
+id: paragraph.grants_menu.field_menu
+field_name: field_menu
+entity_type: paragraph
+bundle: grants_menu
+label: Menu
+description: 'Select the title of the menu that you wish to display.'
+required: true
+translatable: false
+default_value:
+  -
+    value: competitive_grants
+default_value_callback: ''
+settings: {  }
+field_type: list_string
