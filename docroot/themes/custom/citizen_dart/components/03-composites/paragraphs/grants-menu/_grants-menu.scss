@@ -1,0 +1,17 @@
+/* ===============
+   GRANTS MENU WIDGET
+==================== */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--grants-menu {
+
+  .field-menu {
+    ul,
+    li {
+      list-style: none;
+      margin-left: 0;
+      padding-left: 0;
+    }
+  }
+}
