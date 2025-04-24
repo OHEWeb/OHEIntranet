@@ -65,10 +65,16 @@ ddev composer require drupal/gin:^4.0
 If the above fails due to dependency issues (e.g., `gin_toolbar`), try:
 
 ```bash
-ddev composer require drupal/gin:^4.0.2 drupal/gin_toolbar:^2.0.0
+ddev composer require drupal/gin:^4.0 drupal/gin_toolbar:^2.0
 ```
 
 > Tip: Use **only the first two version numbers** unless you hit version constraints.
+
+In some cases, you may need to get more specific, e.g.:
+
+```bash
+ddev composer require drupal/gin:^4.0.2 drupal/gin_toolbar:^2.0.0
+```
 
 Repeat this for all remaining major updates until:
 
