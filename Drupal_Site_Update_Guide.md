@@ -1,7 +1,17 @@
----
-# Drupal Site Update Workflow (Composer/DDEV)
+# Drupal Update Workflow (Composer/DDEV)
 
 This guide outlines the standard process for checking, updating, and validating Drupal core and contributed modules using Composer and DDEV.
+
+It includes detailed instructions on:
+
+  - Checking for and applying updates (minor and major)
+  - Exporting configuration and database updates
+  - Deploying changes through your normal workflow
+  - Applying patches using composer-patches
+  - Managing GitLab merge requests as `.diff` files
+  - Monitoring Drupal security releases
+  - Troubleshooting common update blockers
+  - Using dev releases temporarily for unmerged fixes
 
 ---
 
@@ -155,7 +165,7 @@ Once you've completed all updates and thoroughly tested your site locally, the f
 
 **Recommended approach:**
 
-- Push changes to your Git repository
+- Push changes to your Git repository and submit a pull request
 - Merge to your main branch
 - Use your existing deployment process (e.g., GitHub Actions, Acquia Pipelines, Pantheon Deploy, etc.) to move updates to staging and eventually to production
 - Be sure to run any necessary config imports and database updates on all environments
@@ -205,6 +215,7 @@ You can find downloadable patch files both in the issue queues on [drupal.org](h
 If you are reviewing or testing a **GitLab Merge Request (MR)**, you can append `.diff` to the end of the merge request URL to get a raw patch file that works just like a `.patch` file from drupal.org. This allows you to test it using the same `composer.json` patching method.
 
 ### Example:
+
 To test a patch from a GitLab MR:
 
 ```
@@ -222,6 +233,7 @@ You can add this directly in your `composer.json`:
 ```
 
 ### Important: Avoid auto-updating from live MRs
+
 If the patch works and you plan to use it in production, always download the `.patch` or `.diff` file locally and commit it to your repo in a `/patches` directory. Then update your patch reference in `composer.json` to use the local path instead of a live link.
 
 ---
