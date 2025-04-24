@@ -1,3 +1,4 @@
+---
 # Drupal Site Update Workflow (Composer/DDEV)
 
 This guide outlines the standard process for checking, updating, and validating Drupal core and contributed modules using Composer and DDEV.
@@ -35,6 +36,8 @@ ddev composer outdated drupal/*
 
 Note: You can also check for updates using the Drupal Update Status module by checking for "available updates" in the Drupal UI.
 
+---
+
 ## Step 2: Update Minor Versions
 
 ```bash
@@ -49,6 +52,8 @@ ddev composer update drupal/* --with-all-dependencies
 ```bash
 ddev composer require drupal/module_name:^x.y
 ```
+
+---
 
 ## Step 3: Update Major Versions
 
@@ -65,16 +70,10 @@ ddev composer require drupal/gin:^4.0
 If the above fails due to dependency issues (e.g., `gin_toolbar`), try:
 
 ```bash
-ddev composer require drupal/gin:^4.0 drupal/gin_toolbar:^2.0
+ddev composer require drupal/gin:^4.0.2 drupal/gin_toolbar:^2.0.0
 ```
 
 > Tip: Use **only the first two version numbers** unless you hit version constraints.
-
-In some cases, you may need to get more specific, e.g.:
-
-```bash
-ddev composer require drupal/gin:^4.0.2 drupal/gin_toolbar:^2.0.0
-```
 
 Repeat this for all remaining major updates until:
 
@@ -84,6 +83,8 @@ ddev composer outdated drupal/*
 
 ...only lists core.
 
+---
+
 ## Step 4: Update Drupal Core Only
 
 Useful for security updates without touching contrib modules:
@@ -91,6 +92,8 @@ Useful for security updates without touching contrib modules:
 ```bash
 ddev composer update "drupal/core-*" --with-all-dependencies
 ```
+
+---
 
 ## Step 5: Update Individual Modules Only
 
@@ -120,6 +123,8 @@ ddev drush updb
 
 - Applies any pending database schema changes.
 
+---
+
 ## Step 7: Export Configuration
 
 ```bash
@@ -133,12 +138,16 @@ ddev drush cex
 ddev drush cr
 ```
 
+---
+
 ## Step 8: Verify and Test
 
 - Visit `/admin/reports/status` to confirm:
   - Drupal core version is correct
   - No outstanding update warnings
 - Perform QA and test your site thoroughly
+
+---
 
 ## Step 9: Deploy to Production
 
@@ -153,3 +162,123 @@ Once you've completed all updates and thoroughly tested your site locally, the f
 - Do a final round of QA on production
 
 > Tip: Always test updates on a staging environment before deploying to production to ensure compatibility and avoid service interruptions.
+
+---
+
+## Working with Patches
+
+Drupal projects often rely on applying patches to contributed modules or even core, especially when an official release does not yet include a needed bug fix or feature. The standard way to apply patches in modern Drupal workflows is by using the [cweagans/composer-patches](https://www.drupal.org/project/composer_patches) Composer plugin, which is included by default in most Drupal installations.
+
+### How to Apply a Patch
+
+1. Go to the issue on drupal.org.
+2. Copy the URL to the `.patch` file provided in the issue queue.
+3. Add the patch to the `"extra > patches"` section of your `composer.json` file.
+
+### Example
+
+```json
+"extra": {
+  "patches": {
+    "drupal/core": {
+      "Media library fix": "https://www.drupal.org/files/issues/2023-02-28/3345064.patch"
+    },
+    "drupal/focal_point": {
+      "Require jquery_ui_draggable": "https://www.drupal.org/files/issues/2023-04-03/3351521-2.patch"
+    }
+  }
+}
+```
+
+Apply patches by running:
+
+```bash
+ddev composer install
+```
+
+---
+
+## Drupal.org patches vs GitLab patches
+
+You can find downloadable patch files both in the issue queues on [drupal.org](https://www.drupal.org/project/issues) and on [git.drupalcode.org](https://git.drupalcode.org/), which is Drupal's GitLab instance.
+
+If you are reviewing or testing a **GitLab Merge Request (MR)**, you can append `.diff` to the end of the merge request URL to get a raw patch file that works just like a `.patch` file from drupal.org. This allows you to test it using the same `composer.json` patching method.
+
+### Example:
+To test a patch from a GitLab MR:
+
+```
+https://git.drupalcode.org/project/modulename/-/merge_requests/123.diff
+```
+
+You can add this directly in your `composer.json`:
+
+```json
+"patches": {
+  "drupal/modulename": {
+    "Fix issue in GitLab MR": "https://git.drupalcode.org/project/modulename/-/merge_requests/123.diff"
+  }
+}
+```
+
+### Important: Avoid auto-updating from live MRs
+If the patch works and you plan to use it in production, always download the `.patch` or `.diff` file locally and commit it to your repo in a `/patches` directory. Then update your patch reference in `composer.json` to use the local path instead of a live link.
+
+---
+
+## When a Patch No Longer Applies
+
+Sometimes during a `composer install` or `composer update`, you may receive an error indicating that a patch no longer applies. This usually means the upstream module or core package has changed in a way that breaks compatibility with the patch.
+
+### What to do:
+
+1. **Review the issue queue** for the patch you're using.
+2. **If the issue is fixed**, remove the patch and update the module.
+3. **If there’s a new patch**, update the URL in `composer.json`.
+4. **If merged into dev branch only**, consider using the `dev` version of the module temporarily.
+
+---
+
+## Other Tips and Tricks
+
+**How to require a dev version:**
+
+```bash
+ddev composer require drupal/modulename:dev-1.x
+```
+
+**When to switch back to a stable release:**
+
+Once the fix has been included in a stable release, remove the dev constraint and require the stable version again.
+
+**Why modules (or core) don’t update correctly:**
+
+They might be pinned in your `composer.json`. Look for version constraints and loosen them or use `composer require` with the intended version.
+
+**How to pin a module to a specific version:**
+
+```bash
+ddev composer require drupal/modulename:1.4.0
+```
+
+---
+
+## Security Release Monitoring
+
+Keeping up with Drupal security releases is crucial for minimizing risk and ensuring your site remains secure.
+
+### Best practices:
+
+- **Subscribe to the Drupal Security Newsletter:** [https://www.drupal.org/security](https://www.drupal.org/security)
+- **Monitor security advisories** for critical updates.
+- **Use `drupal/core-recommended`** to lock core to safe versions.
+- **Schedule regular updates** and audits of your `composer.lock` file.
+- **Audit dev releases** regularly to avoid unexpected changes.
+
+---
+
+## Troubleshooting & References
+
+- [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
+- [Composer documentation](https://getcomposer.org/doc/)
+- [Drupal Composer Best Practices](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
