@@ -1,17 +1,22 @@
-# Drupal Update Workflow (Composer/DDEV)
+# Drupal Updates (with Composer/DDEV)
 
 This guide outlines the standard process for checking, updating, and validating Drupal core and contributed modules using Composer and DDEV.
 
 It includes detailed instructions on:
 
-  - Checking for and applying updates (minor and major)
-  - Exporting configuration and database updates
-  - Deploying changes through your normal workflow
-  - Applying patches using composer-patches
-  - Managing GitLab merge requests as `.diff` files
-  - Monitoring Drupal security releases
-  - Troubleshooting common update blockers
-  - Using dev releases temporarily for unmerged fixes
+* Check for available updates
+
+* Update minor versions, then major versions (including core-only & individual module updates)
+*Run database updates and export configuration
+* Verify and test your site post-update
+*Deploy changes through your normal workflow
+* Apply and manage patches with composer-patches
+* Test GitLab MRs as .diff, and handle patches that no longer apply
+* Understand version constraints & pin modules when needed
+* Use dev releases temporarily for unmerged fixes
+* Monitor Drupal security releases
+* Troubleshooting tips & further references
+
 
 ---
 
