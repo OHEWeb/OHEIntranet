@@ -32,7 +32,6 @@ Keeping your Drupal site up to date is critical for maintaining security, perfor
 
 Delaying updates increases the risk of compatibility issues and larger patching efforts. Sticking to a regular update schedule helps reduce technical debt and keeps deployments predictable.
 
----
 ## Basic update steps
 
 ### Step 1: Check for Available Updates
@@ -105,8 +104,6 @@ ddev drush updb
 
 - Applies any pending database schema changes.
 
----
-
 ## Step 5: Export Configuration
 
 ```bash
@@ -119,17 +116,12 @@ ddev drush cex
 ```bash
 ddev drush cr
 ```
-
----
-
 ## Step 6: Verify and Test
 
 - Visit `/admin/reports/status` to confirm:
   - Drupal core version is correct
   - No outstanding update warnings
 - Perform QA and test your site thoroughly
-
----
 
 ## Step 7: Deploy to Production
 
@@ -144,8 +136,6 @@ Once you've completed all updates and thoroughly tested your site locally, the f
 - Do a final round of QA on production
 
 > Tip: Always test updates on a dev or staging environment before deploying to production to ensure compatibility and avoid service interruptions.
-
----
 
 ## Working with Patches
 
@@ -178,8 +168,6 @@ Apply patches by running:
 ddev composer install
 ```
 
----
-
 ### Drupal.org patches vs GitLab patches
 
 Many projects have started using Gitlab merge requests instead of patch files.
@@ -208,8 +196,6 @@ You can add this directly in your `composer.json`:
 
 If the patch works and you plan to use it in production, always download the `.patch` or `.diff` file locally and commit it to your repo in a `/patches` directory. Then update your patch reference in `composer.json` to use the local path instead of a live link.
 
----
-
 ### When a Patch No Longer Applies
 
 Sometimes during a `composer install` or `composer update`, you may receive an error indicating that a patch no longer applies. This usually means the upstream module or core package has changed in a way that breaks compatibility with the patch.
@@ -220,8 +206,6 @@ Sometimes during a `composer install` or `composer update`, you may receive an e
 2. **If the issue is fixed**, remove the patch and update the module.
 3. **If there’s a new patch**, update the URL in `composer.json`.
 4. **If merged into dev branch only**, consider using the `dev` version of the module temporarily.
-
----
 
 ## Other Tips and Tricks
 
@@ -360,8 +344,6 @@ Keeping up with Drupal security releases is crucial for minimizing risk and ensu
 - **Use `drupal/core-recommended`** to lock core to safe versions.
 - **Schedule regular updates** and audits of your `composer.lock` file.
 - **Audit dev releases** regularly to avoid unexpected changes.
-
----
 
 ## Troubleshooting & References
 
