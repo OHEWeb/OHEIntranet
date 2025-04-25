@@ -22,7 +22,7 @@
         }
       }
 
-      .field-text-plain {
+      .field-context {
         @include onlyPhone {
           margin-bottom: $spaceSm;
         }

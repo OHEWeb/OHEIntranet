@@ -4,11 +4,12 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.accordions.field_accordion_items
-    - field.field.paragraph.accordions.field_text_plain
+    - field.field.paragraph.accordions.field_context
     - field.field.paragraph.accordions.field_widget_title
     - paragraphs.paragraphs_type.accordions
   module:
     - paragraphs
+    - text
 _core:
   default_config_hash: w3f4BeA1M1EZKzvFZguCZzxGveCNAh5R0ArnyvK4LCE
 id: paragraph.accordions.default
@@ -35,8 +36,8 @@ content:
         collapse_edit_all: collapse_edit_all
         duplicate: '0'
     third_party_settings: {  }
-  field_text_plain:
-    type: string_textarea
+  field_context:
+    type: text_textarea
     weight: 1
     region: content
     settings:

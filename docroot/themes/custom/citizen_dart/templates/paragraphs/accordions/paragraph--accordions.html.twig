@@ -43,12 +43,12 @@
 
 {% block widgetContent %}
   {{ attach_library('citizen_dart/accordion') }}
-  {% if content.field_widget_title.0 or content.field_text_plain.0 %}
+  {% if content.field_widget_title.0 or content.field_context.0 %}
     <div class="accordion-group-text">
       {% if content.field_widget_title.0 %}
         <div class="widget-title">{{- content.field_widget_title.0['#context'].value -}}</div>
       {% endif %}
-      {{ content.field_text_plain }}
+      {{ content.field_context }}
     </div>
   {% endif %}
   <div class="field field-accordion-items">

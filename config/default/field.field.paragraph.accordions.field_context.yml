@@ -1,0 +1,24 @@
+uuid: 3740273b-3c59-4f76-a586-30d4e1801331
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_context
+    - filter.format.limited_html
+    - paragraphs.paragraphs_type.accordions
+  module:
+    - text
+id: paragraph.accordions.field_context
+field_name: field_context
+entity_type: paragraph
+bundle: accordions
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - limited_html
+field_type: text_long
