@@ -314,6 +314,14 @@ field_settings:
         - field.storage.node.field_report_type
       module:
         - taxonomy
+  saa_field_primary_attachment:
+    label: 'Search api attachments: Primary Attachment'
+    property_path: saa_field_primary_attachment
+    type: string
+  saa_field_related_attachments:
+    label: 'Search api attachments: Related Attachments'
+    property_path: saa_field_related_attachments
+    type: string
   size:
     label: 'Student Body Size'
     datasource_id: 'entity:node'
@@ -429,6 +437,8 @@ processor_settings:
       - program
       - related_attachments_name
       - report_type_name
+      - saa_field_primary_attachment
+      - saa_field_related_attachments
       - size
       - title
       - topic
@@ -466,6 +476,8 @@ processor_settings:
       - program
       - related_attachments_name
       - report_type_name
+      - saa_field_primary_attachment
+      - saa_field_related_attachments
       - size
       - title
       - topic
@@ -620,6 +632,8 @@ processor_settings:
       - program
       - related_attachments_name
       - report_type_name
+      - saa_field_primary_attachment
+      - saa_field_related_attachments
       - size
       - title
       - topic
