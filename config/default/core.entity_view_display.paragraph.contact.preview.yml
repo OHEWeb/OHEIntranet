@@ -50,4 +50,5 @@ hidden:
   field_phone: true
   field_toll_free: true
   field_website: true
+  search_api_attachments: true
   search_api_excerpt: true

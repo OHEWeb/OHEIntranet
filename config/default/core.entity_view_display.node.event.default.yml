@@ -256,4 +256,5 @@ hidden:
   field_dates: true
   field_meta_description: true
   langcode: true
+  search_api_attachments: true
   search_api_excerpt: true
