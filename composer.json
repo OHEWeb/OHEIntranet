@@ -49,7 +49,7 @@
         "drupal/entity_reference_revisions": "^1.8",
         "drupal/entity_usage": "^2.0@beta",
         "drupal/extlink": "^2.0",
-        "drupal/field_group": "^3.1",
+        "drupal/field_group": "^4",
         "drupal/focal_point": "^2.0",
         "drupal/geolocation": "^3.2.0",
         "drupal/gin": "^4.0.2",
