@@ -39,8 +39,18 @@
 
 {% extends 'paragraph.html.twig' %}
 
+{% block widgetTitle %}{% endblock %}
+
 {% block widgetContent %}
   {{ attach_library('citizen_dart/accordion') }}
+  {% if content.field_widget_title.0 or content.field_text_plain.0 %}
+    <div class="accordion-group-text">
+      {% if content.field_widget_title.0 %}
+        <div class="widget-title">{{- content.field_widget_title.0['#context'].value -}}</div>
+      {% endif %}
+      {{ content.field_text_plain }}
+    </div>
+  {% endif %}
   <div class="field field-accordion-items">
     {%- for key, accordion in content.field_accordion_items -%}
       {% if key|first != '#' %}

@@ -1,0 +1,19 @@
+uuid: 6f47d52b-058d-4147-b846-4b3f0d3df3f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_plain
+    - paragraphs.paragraphs_type.accordions
+id: paragraph.accordions.field_text_plain
+field_name: field_text_plain
+entity_type: paragraph
+bundle: accordions
+label: Intro
+description: 'Add some additional context for the accordions. One to two short sentences work best. '
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

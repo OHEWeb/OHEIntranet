@@ -6,4 +6,18 @@
 
 .paragraph--type--text {
   @include textConstrain;
+  
+  .widget-section > .layout--twocol-section--67-33 > .layout__region--second &,
+  .widget-section > .layout--twocol-section--33-67 > .layout__region--first & { 
+    @include tab {
+      margin-bottom: $spaceLg;
+    }
+  }
+
+  .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
+  .widget-section > .layout--twocol-section--25-75 > .layout__region--first & {
+    @include desk {
+      margin-bottom: $spaceLg;
+    }
+  }
 }
