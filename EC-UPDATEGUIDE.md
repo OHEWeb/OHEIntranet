@@ -123,6 +123,12 @@ ddev drush cr
   - No outstanding update warnings
 - Perform QA and test your site thoroughly
 
+## Step 7: Reconcile your composer.json
+
+This is not strictly necessary in most cases but it is considered a good practice to reconcile your `composer.json` file to reflect your updates. For example:
+
+
+
 ## Step 7: Deploy to Production
 
 Once you've completed all updates and thoroughly tested your site locally, the final step is to deploy your changes to your production environment using your team's normal development workflow.
@@ -130,7 +136,6 @@ Once you've completed all updates and thoroughly tested your site locally, the f
 **Recommended approach:**
 
 - Push changes to your Git repository and submit a pull request
-- Merge to your main branch
 - Use your existing deployment process (e.g., GitHub Actions, Acquia Pipelines, Pantheon Deploy, etc.) to move updates to staging and eventually to production
 - Be sure to run any necessary config imports and database updates on all environments
 - Do a final round of QA on production
@@ -213,9 +218,9 @@ Sometimes during a `composer install` or `composer update`, you may receive an e
 
 When using Composer, version constraints determine what updates you're allowing:
 
-- `^x.y.z`: Allows updates to the same major version, including patch updates only (e.g., `^1.10.1` allows `1.10.2`, `1.11.0`, but not `2.0.0`)
-
 - `^x.y`: Allows both minor and patch updates within the same major version (e.g., `^1.10` allows `1.11`, `1.12`, etc., but not `2.0`)
+- This should be the default strategy in most cases
+- But sometimes you may need to specify a more specific version (^x.y.z)
 
 For contrib modules:
 
