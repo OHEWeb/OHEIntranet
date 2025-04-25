@@ -66,4 +66,5 @@ hidden:
   field_news_category: true
   field_news_list_type: true
   field_width: true
+  search_api_attachments: true
   search_api_excerpt: true
