@@ -42,6 +42,11 @@
   }
 }
 
+@mixin xSmallEmbed {
+  width: 180px;
+  max-width: 100%;
+}
+
 @mixin smallEmbed {
   width: 280px;
   max-width: 100%;

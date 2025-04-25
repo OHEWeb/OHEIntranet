@@ -28,16 +28,18 @@
         padding: 0 $siteMarginDesk;
       }
     }
-    .layout__region > .paragraph {
-      margin-bottom: $elementSpaceMobile;
-      @include tab {
-        margin-bottom: $elementSpaceTab;
-      }
-      @include desk {
-        margin-bottom: $elementSpaceDesk;
-      }
-      &:last-child {
+    .layout__region{ 
+      &:last-child > .paragraph:last-child {
         margin-bottom: 0;
+      }
+      & > .paragraph {
+        margin-bottom: $elementSpaceMobile;
+        @include tab {
+          margin-bottom: $elementSpaceTab;
+        }
+        @include desk {
+          margin-bottom: $elementSpaceDesk;
+        }
       }
     }
     &.background {

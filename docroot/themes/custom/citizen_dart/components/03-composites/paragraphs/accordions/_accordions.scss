@@ -6,23 +6,53 @@
 
 
 .paragraph--type--accordions {
-  @include safeFlex(row, wrap, justify, start);
   @include textConstrain;
 
-  .accordion-expand-all {
-    @include button;
-    font-size: $formLabelSmall;
-    line-height: 1;
-    padding: 1.5rem $spaceXs;
+  .widget-wrapper {
+    @include safeFlex(row,wrap,justify,end);
+    column-gap: 24px;
+    .accordion-group-text {
+      @include smallTab{
+        width: calc(100% - 160px);
+      }
 
-    &.open {
-      @include outlineButton;
+      .widget-title:only-child {
+        @include smallTab {
+          margin-bottom: 0;
+        }
+      }
+
+      .field-text-plain {
+        @include onlyPhone {
+          margin-bottom: $spaceSm;
+        }
+      }
+    }
+  
+    .accordion-expand-all {
+      @include button;
       font-size: $formLabelSmall;
       line-height: 1;
       padding: 1.5rem $spaceXs;
+      margin-bottom: .5rem;
+
+      &.open {
+        @include outlineButton;
+        font-size: $formLabelSmall;
+        line-height: 1;
+        padding: 1.5rem $spaceXs;
+      }
+
+      &:first-child {
+        margin-left: auto;
+      }
+      @include onlyPhone {
+        margin-left: auto;
+      }
     }
   }
-  .widget-wrapper {
+  
+  .field-accordion-items {
     width: 100%;
   }
 }

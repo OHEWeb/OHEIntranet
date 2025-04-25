@@ -139,6 +139,10 @@ a {
   &.ec-link-arrow {
     @include arrowLink;
   }
+
+  &[href*="@"] {
+    word-break: break-all;
+  }
 }
 
 em {

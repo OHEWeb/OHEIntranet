@@ -39,7 +39,8 @@ article+figcaption {
 
 .text-with-summary article.media-item,
 .text-with-summary figure,
-.text-long article {
+.text-long article,
+.text-long > figure {
   margin-bottom: $spaceMd;
 
   &.align-left {
@@ -105,6 +106,10 @@ article+figcaption {
   // Control sizes for images and video.
   @include desk {
 
+    &.x-small {
+      @include xSmallEmbed;
+    }
+
     &.small {
       @include smallEmbed;
     }
@@ -129,7 +134,8 @@ article+figcaption {
 
 .text-with-summary ul article.media-item,
 .text-with-summary ul figure,
-.text-long ul article {
+.text-long ul article,
+.text-long ul > figure {
   margin-bottom: 0;
 }
 

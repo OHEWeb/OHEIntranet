@@ -51,16 +51,18 @@
   }
 
   #node-section-3 .layout.layout--wide {
-    .widget.layout-section .widget-section {
-      padding: 0;
+    .widget.layout-section .widget-section:not(.blue---left):not(.blue---right) {
+      padding-left: 0;
+      padding-right: 0;
     }
     .block-field-paragraphs {
       @include auto;
       max-width: $contentStop;
     }
     @include desk {
-      .widget.layout-section .widget-section {
-        padding: 0 $siteMarginMobile;
+      .widget.layout-section .widget-section:not(.blue---left):not(.blue---right) {
+        padding-left: $siteMarginMobile;
+        padding-right: $siteMarginMobile;
       }
     }
   }

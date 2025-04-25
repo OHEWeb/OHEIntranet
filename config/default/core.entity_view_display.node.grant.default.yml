@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.grant.body
+    - field.field.node.grant.field_bio_order
     - field.field.node.grant.field_meta_description
     - field.field.node.grant.field_paragraphs
     - field.field.node.grant.field_related_attachments
@@ -144,6 +145,15 @@ content:
     third_party_settings: {  }
     weight: -20
     region: content
+  field_bio_order:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 108
+    region: content
   field_meta_description:
     type: basic_string
     label: above
@@ -191,4 +201,5 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   langcode: true
+  search_api_attachments: true
   search_api_excerpt: true

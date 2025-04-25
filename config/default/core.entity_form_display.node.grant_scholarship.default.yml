@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.grant_scholarship.body
+    - field.field.node.grant_scholarship.field_bio_order
     - field.field.node.grant_scholarship.field_gs_type
     - field.field.node.grant_scholarship.field_meta_description
     - field.field.node.grant_scholarship.field_paragraphs
@@ -25,7 +26,7 @@ mode: default
 content:
   body:
     type: text_textarea_with_summary
-    weight: 4
+    weight: 5
     region: content
     settings:
       rows: 4
@@ -36,9 +37,16 @@ content:
       allowed_formats:
         hide_help: '0'
         hide_guidelines: '0'
+  field_bio_order:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
   field_gs_type:
     type: options_select
-    weight: 2
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -52,7 +60,7 @@ content:
     third_party_settings: {  }
   field_paragraphs:
     type: layout_paragraphs
-    weight: 5
+    weight: 6
     region: content
     settings:
       view_mode: default
@@ -64,14 +72,14 @@ content:
     third_party_settings: {  }
   field_related_attachments:
     type: media_library_widget
-    weight: 6
+    weight: 7
     region: content
     settings:
       media_types: {  }
     third_party_settings: {  }
   field_topic:
     type: entity_reference_autocomplete
-    weight: 3
+    weight: 4
     region: content
     settings:
       match_operator: CONTAINS
@@ -98,13 +106,6 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
-  sticky:
-    type: boolean_checkbox
-    weight: 7
-    region: content
-    settings:
-      display_label: true
-    third_party_settings: {  }
   title:
     type: string_textfield
     weight: 0
@@ -119,6 +120,7 @@ hidden:
   promote: true
   publish_on: true
   publish_state: true
+  sticky: true
   uid: true
   unpublish_on: true
   unpublish_state: true

@@ -20,8 +20,8 @@
         });
       });
       // [ COLLAPSE ]
-      once("expand-all-accordions", ".paragraph--type--accordions", context).forEach(accordion_container => {
-        const widget_wrapper = accordion_container.querySelector(".widget-wrapper");
+      once("expand-all-accordions", ".paragraph--type--accordions .widget-wrapper", context).forEach(accordion_container => {
+        const widget_wrapper = accordion_container.querySelector(".field-accordion-items");
         const expand_text = document.createTextNode(Drupal.t("Expand All"));
         const collapse_text = document.createTextNode( Drupal.t("Collapse All"));
         const children = accordion_container.querySelectorAll('.accordion-item');
