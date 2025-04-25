@@ -1,0 +1,23 @@
+uuid: f1fa52ca-6052-45ad-b578-ccab720004bc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_bio_order
+    - node.type.financial_program
+id: node.financial_program.field_bio_order
+field_name: field_bio_order
+entity_type: node
+bundle: financial_program
+label: Order
+description: 'Programs are sorted by this number in descending order. Higher numbers will be further up in the list.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

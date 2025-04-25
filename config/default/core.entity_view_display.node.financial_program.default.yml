@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.financial_program.body
+    - field.field.node.financial_program.field_bio_order
     - field.field.node.financial_program.field_include_in_fa_forms
     - field.field.node.financial_program.field_meta_description
     - field.field.node.financial_program.field_paragraphs
@@ -145,6 +146,15 @@ content:
     third_party_settings: {  }
     weight: -20
     region: content
+  field_bio_order:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 108
+    region: content
   field_include_in_fa_forms:
     type: boolean
     label: above
@@ -202,4 +212,5 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   langcode: true
+  search_api_attachments: true
   search_api_excerpt: true
