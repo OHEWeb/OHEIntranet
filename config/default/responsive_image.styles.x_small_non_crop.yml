@@ -1,0 +1,31 @@
+uuid: 2276d8a1-7410-47a7-9e2e-7f6d84723e3e
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.x_small_non_crop
+    - image.style.x_small_non_crop_1_5x
+    - image.style.x_small_non_crop_2x
+    - image.style.x_small_non_crop_non_webp
+  theme:
+    - citizen_dart
+id: x_small_non_crop
+label: 'X-Small Non-Crop'
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: x_small_non_crop
+    breakpoint_id: citizen_dart.mobile
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: x_small_non_crop_1_5x
+    breakpoint_id: citizen_dart.mobile
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: x_small_non_crop_2x
+    breakpoint_id: citizen_dart.mobile
+    multiplier: 2x
+breakpoint_group: citizen_dart
+fallback_image_style: x_small_non_crop_non_webp

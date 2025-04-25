@@ -1,0 +1,11 @@
+uuid: c3d34e43-42d4-4911-a351-30569cfd80c6
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.x_small
+label: X-Small
+description: ''
+targetEntityType: media
+cache: true

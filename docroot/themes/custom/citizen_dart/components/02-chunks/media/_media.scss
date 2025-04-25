@@ -105,6 +105,10 @@ article+figcaption {
   // Control sizes for images and video.
   @include desk {
 
+    &.x-small {
+      @include xSmallEmbed;
+    }
+
     &.small {
       @include smallEmbed;
     }
