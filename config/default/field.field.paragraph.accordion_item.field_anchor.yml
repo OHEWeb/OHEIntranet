@@ -1,0 +1,19 @@
+uuid: 6143a639-3163-4a84-9caa-d8de813a7300
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_anchor
+    - paragraphs.paragraphs_type.accordion_item
+id: paragraph.accordion_item.field_anchor
+field_name: field_anchor
+entity_type: paragraph
+bundle: accordion_item
+label: Anchor
+description: 'Enter unique text that allows a direct link to this accordion. Text will be URL sanitized. For example, the value of "First Accordion" in this field would create an anchor to this accordion at #first-accordion, so links might point to https://www.ohe.state.mn.us/this-page#first-accordion.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
