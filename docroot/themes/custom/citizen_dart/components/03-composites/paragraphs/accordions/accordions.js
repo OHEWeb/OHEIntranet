@@ -3,8 +3,21 @@
   Drupal.behaviors.accordion = {
     attach: function (context, settings) {
       once('accordion', '.field-accordion-items', context).forEach(accordions => {
+        let anchor = null;
+        if (window.location.hash) {
+          // If the URL of a page has a "hash", we might be linking directly to
+          // an accordion.
+          anchor = window.location.hash.slice(1);
+        }
         accordions.querySelectorAll('.accordion-item').forEach(function (accordion) {
           const header = accordion.querySelector('.accordion-header');
+          if (accordion.getAttribute('id') === anchor) {
+            // If we were linked to this accordion, make sure it is open and
+            // that the browser scrolls to it (in case things shifted around
+            // after loading).
+            toggleAccordion(accordion, true);
+            accordion.scrollTo();
+          }
           header.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
