@@ -39,6 +39,8 @@
 
 {% extends 'paragraph.html.twig' %}
 
+{# {% set id = } #}
+
 {% block widgetTitle %}{% endblock %}
 
 {% block widgetContent %}
@@ -54,13 +56,18 @@
   <div class="field field-accordion-items">
     {%- for key, accordion in content.field_accordion_items -%}
       {% if key|first != '#' %}
+        {% set id = null %}
+        {% if accordion['#paragraph'].field_long_text.0 %}
+          {% set id = accordion['#paragraph'].field_anchor.0.value|clean_class %}
+        {% endif %}
+
         {% set controlParent = 'accordion-content-' ~ paragraph.id() ~ '-' ~ (key + 1) %}
         {% set text = {
           '#type': 'processed_text',
           '#text': accordion['#paragraph'].field_long_text.0.value ?? "",
           '#format': accordion['#paragraph'].field_long_text.0.format
          } %}
-        <div class="accordion-item collapsed" data-accordion-id="{{ key + 1 }}">
+        <div class="accordion-item collapsed" data-accordion-id="{{ key + 1 }}" {% if id %}id="{{ id }}"{% endif %}>
           <div class="accordion-header" role="button" aria-controls="{{ controlParent }}" aria-expanded="false">
             <a href="#">{{ accordion['#paragraph'].field_accordion_header.0.value }}</a>
           </div>
