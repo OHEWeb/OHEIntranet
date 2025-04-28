@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.node.listing
+    - core.entity_view_mode.node.teaser
     - node.type.institution
   module:
     - address
@@ -296,7 +296,7 @@ display:
         type: 'entity:node'
         options:
           relationship: none
-          view_mode: listing
+          view_mode: teaser
       display_extenders: {  }
     cache_metadata:
       max-age: -1
