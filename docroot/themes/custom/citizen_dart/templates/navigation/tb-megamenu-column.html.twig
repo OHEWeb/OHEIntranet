@@ -1,0 +1,26 @@
+{% set has_menu = false %}
+{% set has_block = false %}
+{% for item in tb_items %}
+  {% if item['#menu_name'] %}
+    {% set has_menu = true %}
+  {% endif %}
+  {% if item['#block_id'] %}
+    {% set has_block = true %}
+  {% endif %}
+{% endfor %}
+
+{% set classes = [
+  has_menu ? 'has-menu' : '',
+  has_block ? 'has-block' : '',
+] %}
+
+<div {{ attributes.addClass(classes) }}>
+  <div class="tbm-column-inner">
+     {% if close_button %}
+      {{ close_button }}
+    {% endif %}
+    {% for item in tb_items %}
+      {{ item }}
+    {% endfor %}
+  </div>
+</div>
