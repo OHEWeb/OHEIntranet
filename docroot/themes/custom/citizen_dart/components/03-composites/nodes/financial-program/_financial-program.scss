@@ -5,6 +5,7 @@
 @use '../../../00-base' as *;
 
 .node-financial-program {
+  @include variableWidthNode;
 
   .block-field.block-title {
     max-width: 100%;
@@ -28,15 +29,6 @@
       @include metaText;
       margin-bottom: $spaceSm;
     }
-  }
-  #node-section-1,
-  #node-section-3 {
-    @include auto;
-    max-width: $contentStop;
-  }
-  #node-section-2 {
-    @include auto;
-    max-width: $textMax;
   }
 
   .field-related-attachments a {
