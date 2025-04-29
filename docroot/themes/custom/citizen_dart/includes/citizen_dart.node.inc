@@ -31,6 +31,8 @@ function citizen_dart_preprocess_node(&$variables) {
           break;
 
         case 'grant_scholarship':
+        case 'grant':
+        case 'financial_program':
           // If the first paragraph in the Grant's paragraphs field is a two-
           // column layout paragraph, add a class to the layout builder's first
           // section that makes it wide to fit the second column naturally.

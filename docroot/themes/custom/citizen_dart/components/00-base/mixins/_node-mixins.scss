@@ -88,3 +88,67 @@
     @include sideRule("left", $spaceSm);
   }
 }
+
+/**
+ * Apply to a full-view node to set the general width of the "body" fields at
+ * $contentStop when multicolumn layout paragraphs are used and $textMax when
+ * only single columns are used.
+ */
+@mixin variableWidthNode {
+
+  #node-section-1,
+  #node-section-3 {
+    @include auto;
+  }
+
+  #node-section-2 {
+    @include clearFix;
+    text-align: left;
+
+    .layout {
+      @include auto;
+      max-width: $textMax;
+
+    }
+
+    .layout.layout--wide {
+      max-width: $contentStop;
+
+      @include desk {
+        .block-title,
+        .block-body {
+          padding: 0 $siteMarginDesk;
+          text-align: left;
+        }
+      }
+    }
+
+    .block-title,
+    .block-body {
+      @include edgeToEdge;
+      max-width: none;
+      padding: 0 $siteMarginMobile;
+
+      @include desk {
+        padding: 0 $siteMarginMobile;
+      }
+    }
+  }
+
+  #node-section-3 .layout.layout--wide {
+    .widget.layout-section .widget-section:not(.blue---left):not(.blue---right) {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .block-field-paragraphs {
+      @include auto;
+      max-width: $contentStop;
+    }
+    @include desk {
+      .widget.layout-section .widget-section:not(.blue---left):not(.blue---right) {
+        padding-left: $siteMarginMobile;
+        padding-right: $siteMarginMobile;
+      }
+    }
+  }
+}

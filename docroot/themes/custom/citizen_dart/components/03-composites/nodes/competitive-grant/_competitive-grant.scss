@@ -5,18 +5,7 @@
 @use '../../../00-base' as *;
 
 .node-grant {
-
-  #node-section-1,
-  #node-section-3 {
-    @include auto;
-    max-width: $contentStop;
-  }
-
-  #node-section-2 {
-    @include auto;
-    @include clearFix;
-    max-width: $textMax;
-  }
+  @include variableWidthNode;
 
   .field-related-attachments a {
     word-break: break-all;
