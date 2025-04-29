@@ -117,6 +117,7 @@
       @include desk {
         .block-title,
         .block-body {
+          max-width: $tab;
           padding: 0 $siteMarginDesk;
           text-align: left;
         }
