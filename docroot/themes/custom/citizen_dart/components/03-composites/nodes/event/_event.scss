@@ -50,6 +50,7 @@
   .block-field-dates,
   .block-field-location,
   .block-field-link,
+  .block-field-address,
   .block-social-share {
     font-size: $biggerSize;
     text-align: center;
@@ -69,6 +70,10 @@
         display: inline;
       }
     }
+  }
+
+  .field-address > *:first-child {
+    margin-top: -4rem;
   }
 
   .block-social-share {
