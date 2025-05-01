@@ -193,7 +193,7 @@ display:
         options:
           submit_button: Search
           reset_button: true
-          reset_button_label: 'Clear Filters'
+          reset_button_label: Reset
           exposed_sorts_label: 'Sort by'
           expose_sort_order: false
           sort_asc_label: Asc
@@ -550,7 +550,7 @@ display:
         filters: true
         filter_groups: true
       display_description: ''
-      exposed_block: true
+      exposed_block: false
       display_extenders: {  }
       block_description: 'Search Block'
       block_category: 'Site Search'
