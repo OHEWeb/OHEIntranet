@@ -300,3 +300,30 @@ function _citizen_custom_set_or_empty_filter(&$filters, $paragraph, $fieldname, 
     unset($filters[$targetname]);
   }
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function citizen_custom_form_scheduler_cron_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Pre-submit: stash the original value for comparison.
+  $original_key = \Drupal::state()->get(\Drupal\scheduler\Form\SchedulerCronForm::CRON_ACCESS_KEY);
+  $form_state->set('citizen_custom_original_cron_key', $original_key);
+
+  // Add a custom submit handler after the original.
+  $form['#submit'][] = 'citizen_custom_scheduler_cron_form_submit';
+}
+
+/**
+ * Submit handler to flag config dirty if the key is changed via the UI.
+ */
+function citizen_custom_scheduler_cron_form_submit(array &$form, FormStateInterface $form_state) {
+  $original_key = $form_state->get('citizen_custom_original_cron_key');
+  $input = $form_state->getUserInput();
+  $new_key = $input['lightweight_access_key'] ?? null;
+
+  if ($new_key !== null && $new_key !== $original_key) {
+    \Drupal::configFactory()->getEditable('scheduler.settings')
+      ->set('key_changed', true)
+      ->save();
+  }
+}
