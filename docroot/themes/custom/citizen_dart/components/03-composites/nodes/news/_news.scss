@@ -47,8 +47,36 @@
 
   .block-related-news {
     .block-title {
+      margin-top: $spaceMdlg;
       max-width: 100%;
       text-align: left;
+    }
+    .view {
+      .view-content {
+        @include tab {
+          @include safeFlex(row, no-wrap, start, stretch);
+        }
+
+        .views-row {
+          margin-bottom: $spaceSm;
+          @include tab {
+            margin-bottom: 0;
+            max-width: 50%;
+          }
+          @include desk {
+            max-width: 33%;
+          }
+        }
+      }
+      .views-row {
+        @include sideRule("left", $spaceSm);
+
+        .node-field-title a {
+          @include arrowLink;
+          text-transform: none;
+          line-height: 1.5;
+        }
+      }
     }
   }
 }
