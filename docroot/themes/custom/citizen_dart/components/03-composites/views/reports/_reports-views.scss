@@ -7,22 +7,25 @@
 /* ALL REPORTS
 ------------- */
 .reports.all-reports {
-  .views-exposed-form {
-    margin-bottom: $spaceMd;
-  }
-  .view-header {
-    margin-bottom: $spaceSm;
-  }
-  @include desk {
-    @include safeFlex(row, no-wrap, start, start);
-    gap: 10rem;
-    .views-exposed-form {
-      max-width: 360px;
-    }
+  @include viewWithSidebar;
+
+  td.views-field-attachment-title a {
+    @include docIcon;
   }
 }
 
-.reports.all-reports #views-form-wrapper {
+.reports.all-reports form.views-exposed-form {
+
+  .views-form-wrapper {
+    @include auto;
+    margin-top: 0;
+
+    .form-item {
+      min-width: 100%;
+      width: 100%;
+    }
+  }
+
   @include desk {
     display: block;
     > * {
