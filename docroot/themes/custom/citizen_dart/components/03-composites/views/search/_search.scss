@@ -4,47 +4,8 @@
 
 @use '../../../00-base' as *;
 
-.block-views-exposed-filter-blocksite-search-site-search-block {
-  position: relative;
-  z-index: 2;
-  padding: $spaceLg 0 $spaceXs;
-
-  #views-form-wrapper {
-    @include safeFlex(column, no-wrap, center, start);
-    @include auto;
-
-
-    .form-item {
-      width: 100%;
-
-      @include smallTab {
-        width: 100%;
-      }
-    }
-
-    .form-actions {
-      display: block;
-      margin: 0;
-    }
-    input.form-submit.button.views-reset {
-      background: transparent;
-      border: none;
-      color: $link;
-      display: block;
-      font-weight: $regular;
-      height: auto;
-      margin: $spaceXs 0;
-      padding: 0;
-      text-transform: none;
-      &:hover {
-        background: transparent;
-        color: $hoverLink;
-      }
-    }
-  }
-}
-
-.site-search {
+.view.site-search {
+  @include viewWithSidebar;
   .results-header {
     h2 {
       @include auto;
