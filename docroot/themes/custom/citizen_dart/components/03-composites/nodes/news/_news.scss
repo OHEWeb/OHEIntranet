@@ -88,6 +88,7 @@
       }
       .views-row {
         @include sideRule("left", $spaceSm);
+        padding-right: $spaceSm;
 
         .node-field-title a {
           @include arrowLink;
