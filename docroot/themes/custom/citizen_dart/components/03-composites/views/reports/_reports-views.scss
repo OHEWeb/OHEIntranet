@@ -8,6 +8,10 @@
 ------------- */
 .reports.all-reports {
   @include viewWithSidebar;
+
+  td.views-field-attachment-title a {
+    @include docIcon;
+  }
 }
 
 .reports.all-reports form.views-exposed-form {
