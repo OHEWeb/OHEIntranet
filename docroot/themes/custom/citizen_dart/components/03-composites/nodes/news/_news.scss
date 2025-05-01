@@ -8,6 +8,24 @@
   @include auto;
   max-width: $contentStop;
 
+  .calendar-date {
+    @include safeFlex(column, no-wrap, center, center);
+    @include roundedBlue("right", $spaceXs);
+    color: $tagText;
+    font-weight: $heavy;
+    height: 80px;
+    min-width: 80px;
+    padding: $spaceXxs;
+    text-transform: uppercase;
+
+    .date--date {
+      @include safeFlexOrder(1);
+    }
+    .date--month {
+      @include safeFlexOrder(0);
+    }
+  }
+
   .block-field.block-title {
     max-width: 100%;
 
@@ -83,19 +101,11 @@
 
 
 .node-news.node-teaser {
-  .date {
-    @include metaText;
-    & {
-      margin-bottom: $spaceXxs;
-    }
-  }
+  @include safeFlex(row, no-wrap, start, start);
+  gap: $spaceSm;
 }
 
 .node-news.node-listing {
-  .date {
-    @include metaText;
-    & {
-      margin-bottom: $spaceXxs;
-    }
-  }
+  @include safeFlex(row, no-wrap, start, start);
+  gap: $spaceSm;
 }
