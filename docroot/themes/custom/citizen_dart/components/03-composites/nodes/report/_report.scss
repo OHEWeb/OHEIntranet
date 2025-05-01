@@ -11,6 +11,40 @@
   #node-section-2 {
     @include auto;
     max-width: $textMax;
+
+    .block-field-report-type,
+    .block-field-program {
+      margin-bottom: 0;
+    }
+
+    .block-body {
+      margin-top: $spaceMd;
+    }
+
+    .block-title+.block-body {
+      margin-top: 0;
+    }
+
+    // In order to make the file link look like a button that also contains the
+    // file icon, we apply the button styles to the span surrounding the link,
+    // while making sure the link itself fills the entire span.
+    .field-media-file span.file {
+      @include outlineButton;
+      margin-bottom: 0;
+      padding: 0;
+
+      a {
+        border-bottom: 0;
+        display: block;
+        margin: 0;
+        padding: $buttonPadding;
+        padding-left: calc($spaceSm + 22px);
+        &:before {
+          top: auto;
+          left: 22px;
+        }
+      }
+    }
   }
 
   #node-section-3 {
