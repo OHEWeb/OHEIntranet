@@ -5,6 +5,8 @@ services:
       - { name: twig.extension }
   citizen_custom.config_import_subscriber:
     class: Drupal\citizen_custom\EventSubscriber\ConfigImportSubscriber
-    arguments: [ '@state' ]
+    arguments:
+      - '@state'
+      - '@config.factory'
     tags:
       - { name: event_subscriber }
