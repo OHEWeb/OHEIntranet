@@ -4,26 +4,24 @@
 
 @use '../../../00-base' as *;
 
+.views-element-container.block-site-search {
+  // Site search can only be added via the Layouts interface, meaning it will
+  // never be contained by the Widgets container, unlike most other views on
+  // the site. As such, we need to manually constrain it.
+  @include auto;
+  margin-top: $spaceMdlg;
+  max-width: $contentStop;
+  padding: 0 $siteMarginMobile;
+  position: relative;
+  z-index: 4;
+  @include desk {
+    margin-top: $spaceLg;
+    padding: 0 $siteMarginDesk;
+  }
+}
+
 .view.site-search {
   @include viewWithSidebar;
-  .results-header {
-    h2 {
-      @include auto;
-      border-bottom: 1px solid $borderRule;
-      margin-bottom: $elementSpace;
-      max-width: $textMax;
-      padding-bottom: 1rem;
-      width: 100%;
-    }
-  }
-
-  .view-content,
-  .view-empty {
-    @include auto;
-    margin-bottom: $elementSpace;
-    max-width: $textMax;
-    width: 100%;
-  }
 
   .views-row {
     &:not(:last-child) {
@@ -40,10 +38,5 @@
         font-weight: $heavy;
       }
     }
-  }
-
-  .pager {
-    @include auto;
-    max-width: $textMax;
   }
 }
