@@ -11,7 +11,7 @@
         }
         accordions.querySelectorAll('.accordion-item').forEach(function (accordion) {
           const header = accordion.querySelector('.accordion-header');
-          if (accordion.getAttribute('id') === anchor) {
+          if (anchor !== null && accordion.getAttribute('id') === anchor) {
             // If we were linked to this accordion, make sure it is open and
             // that the browser scrolls to it (in case things shifted around
             // after loading).
