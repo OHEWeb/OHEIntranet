@@ -28,32 +28,49 @@ function citizen_dart_theme_suggestions_block_alter(array &$suggestions, array $
  */
 function citizen_dart_preprocess_block(&$variables) {
 
-  if (isset($variables['base_plugin_id']) && $variables['base_plugin_id'] === 'block_content') {
-    // Store the name of the block into an accessible variable, since otherwise
-    // it can't be reached by templates.
-    if (isset($variables['content']['#block_content'])) {
-      $info = $variables['content']['#block_content']->get('info');
-      if ($info->count() > 0 && $value = $info->first()) {
-        $variables['title'] = $value->view();
-      }
+  if (isset($variables['base_plugin_id'])) {
+    switch ($variables['base_plugin_id']) {
+      case 'block_content':
+        // Store the name of the block into an accessible variable, since otherwise
+        // it can't be reached by templates.
+        if (isset($variables['content']['#block_content'])) {
+          $info = $variables['content']['#block_content']->get('info');
+          if ($info->count() > 0 && $value = $info->first()) {
+            $variables['title'] = $value->view();
+          }
 
-      if ($id = $variables['content']['#block_content']->id()) {
-        $node = \Drupal::routeMatch()->getParameter('node');
+          if ($id = $variables['content']['#block_content']->id()) {
+            $node = \Drupal::routeMatch()->getParameter('node');
 
-        switch ($id) {
+            switch ($id) {
 
-          case "46": // "Apply for Financial Aid" block.
-            // Remove this block if the institution it is on is closed.
-            if ($node && $node->hasField('field_closed_date') && $node->get('field_closed_date')->first() && strtotime($node->get('field_closed_date')->first()->value) < time()) {
-              $variables['content'] = [];
-              $variables['title'] = [];
-              $variables['label'] = '';
+              case "46": // "Apply for Financial Aid" block.
+                // Remove this block if the institution it is on is closed.
+                if ($node && $node->hasField('field_closed_date') && $node->get('field_closed_date')->first() && strtotime($node->get('field_closed_date')->first()->value) < time()) {
+                  $variables['content'] = [];
+                  $variables['title'] = [];
+                  $variables['label'] = '';
+                }
+
+                break;
             }
-
-            break;
+          }
         }
-      }
+
+        break;
+
+      case 'views_block':
+        // If a views block has no results (and no "no results" text), hide the
+        // title.
+        if (isset($variables['content']['#view'])) {
+          $view = $variables['content']['#view'];
+          if (empty($view->result) && empty($view->empty)) {
+            unset($variables['label']);
+          }
+        }
+
     }
+
   }
 
   if (isset($variables['elements']['#id'])) {
