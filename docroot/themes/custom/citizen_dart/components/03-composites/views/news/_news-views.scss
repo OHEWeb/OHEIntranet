@@ -7,12 +7,28 @@
 /* ALL NEWS
 ------------- */
 .news.all-news {
-  .view {
+  .view-content {
     padding-bottom: $elementSpace;
   }
 
   .views-row:not(:last-child) {
     margin-bottom: $spaceLg;
+  }
+
+  .fieldset {
+    legend {
+      @include formLabel;
+    }
+    .fieldset-wrapper {
+      @include safeFlex(row, wrap, start, start);
+      gap: $spaceSm;
+    }
+    .form-item:not(.js-form-type-radio)+.form-item:not(.js-form-type-radio) {
+      margin-top: 0;
+    }
+    .form-item label {
+      margin-top: calc(0rem - $spaceSm - 4px);
+    }
   }
 }
 
