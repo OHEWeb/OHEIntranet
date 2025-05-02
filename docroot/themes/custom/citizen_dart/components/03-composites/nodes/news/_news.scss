@@ -11,12 +11,15 @@
   .calendar-date {
     @include safeFlex(column, no-wrap, center, center);
     @include roundedBlue("right", $spaceXs);
-    color: $tagText;
-    font-weight: $heavy;
-    height: 80px;
-    min-width: 80px;
-    padding: $spaceXxs;
-    text-transform: uppercase;
+
+    & {
+      color: $tagText;
+      font-weight: $heavy;
+      height: 80px;
+      min-width: 80px;
+      padding: $spaceXxs;
+      text-transform: uppercase;
+    }
 
     .date--date {
       @include safeFlexOrder(1);
