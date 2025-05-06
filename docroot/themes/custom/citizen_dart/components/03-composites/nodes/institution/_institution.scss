@@ -62,10 +62,6 @@
     }
   }
 
-  // .field-multi-item div {
-  //   margin-right: 15px;
-  // }
-
   .field-image img {
     @include roundedCorner;
   }
@@ -77,6 +73,7 @@
   .block-field-scholarship {
     font-size: $captionSize;
     line-height: 1.5;
+    margin-bottom: $spaceXxs;
   }
 
   .layout__region--third {
@@ -85,7 +82,6 @@
     .block-field-address,
     .block-field-website {
       color: $infoText;
-      font-size: $biggerSize;
       font-weight: $heavy;
       padding-left: 28px;
     }
@@ -98,6 +94,9 @@
     .block-field-website {
       background: url('../images/elements/external-link-institute.svg') no-repeat left -2px / 24px 24px transparent;
       margin-bottom: 0;
+      a.ext:after {
+        display: none;
+      }
     }
   }
 
@@ -217,6 +216,7 @@
 
   .block-apply-for-financial-aid {
     h2.block-title {
+      color: $headingTextAlt;
       font-size: $h5Lg;
       margin-bottom: $spaceXs;
     }

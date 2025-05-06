@@ -168,7 +168,7 @@
     gap: $spaceSm;
     margin-bottom: $spaceMd;
 
-    @include desk {
+    @include contentStop {
       border-right: 1px solid $borderRuleAlt;
       margin-bottom: 0;
       padding-right: $spaceMdlg;

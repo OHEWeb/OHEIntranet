@@ -31,6 +31,23 @@ input.button {
   @include button;
 }
 
+a.ext {
+  &:after {
+    background: url('../images/elements/external-link-institute.svg') no-repeat scroll center center / 16px 16px transparent;
+    content: '';
+    display: inline-block;
+    height: 16px;
+    margin-left: 2px;
+    position: relative;
+    top: 2px;
+    width: 16px;
+  }
+}
+
+svg.ext {
+  display: none;
+}
+
 /* SECONDARY TASK BUTTONS
 ------------------ */
 #block-citizen-dart-local-tasks .tabs.secondary a {
