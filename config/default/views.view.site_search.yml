@@ -8,6 +8,7 @@ dependencies:
     - taxonomy.vocabulary.audiences
     - taxonomy.vocabulary.topics
   module:
+    - better_exposed_filters
     - search_api
 _core:
   default_config_hash: ND6HV5UrSahpiDK_bxNu7tzOfwvDHi2ChgR92Uud5wM
@@ -189,7 +190,7 @@ display:
             offset_label: Offset
           quantity: 5
       exposed_form:
-        type: input_required
+        type: bef
         options:
           submit_button: Search
           reset_button: true
@@ -200,6 +201,63 @@ display:
           sort_desc_label: Desc
           text_input_required: 'Enter your keywords to perform a site search. More keywords will provide a narrower search.'
           text_input_required_format: basic_html
+          bef:
+            general:
+              autosubmit: false
+              autosubmit_exclude_textfield: false
+              autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
+              autosubmit_hide: false
+              input_required: true
+              allow_secondary: false
+              secondary_label: 'Advanced options'
+              secondary_open: false
+              reset_button_always_show: false
+            filter:
+              search_api_fulltext:
+                plugin_id: default
+                advanced:
+                  placeholder_text: 'Enter keywords'
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              field_audience:
+                plugin_id: default
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              topic:
+                plugin_id: default
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              type:
+                plugin_id: default
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
       access:
         type: none
         options: {  }
@@ -281,7 +339,7 @@ display:
               content_manager: '0'
               editor: '0'
             expose_fields: false
-            placeholder: 'Enter keyword(s)'
+            placeholder: 'Enter keywords'
             searched_fields_id: ''
             value_maxlength: 128
           is_grouped: false
