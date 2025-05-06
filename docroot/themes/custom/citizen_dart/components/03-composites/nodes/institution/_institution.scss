@@ -111,6 +111,19 @@
     }
   }
 
+  // The first three regions have no borders, but if they skip straight to the
+  // fifth or sixth, we need to make sure there's a rule and spacing (normally
+  // handled by the fourth region).
+  .layout__region--content,
+  .layout__region--second,
+  .layout__region--third {
+    +.layout__region--fifth,
+    +.layout__region--sixth {
+      border-top: 1px solid $borderRule;
+      padding-top: $spaceSm;
+    }
+  }
+
   .layout__region--fifth,
   .layout__region--sixth {
     border-bottom: 1px solid $borderRule;
