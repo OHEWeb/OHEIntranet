@@ -185,4 +185,22 @@
       margin: 0 (0 - $sectionGutter);
     }
   }
+
+  &.node-641,
+  &.node-651,
+  &.node-656,
+  &.node-661 {
+    #node-section-2,
+    #node-section-3 {
+      @include auto;
+    }
+
+    #node-section-2 {
+      max-width: calc($textMax + 60px);
+    }
+
+    #node-section-3 {
+      max-width: $textMax;
+    }
+  }
 }
