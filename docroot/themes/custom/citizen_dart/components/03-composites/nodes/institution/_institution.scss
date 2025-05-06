@@ -223,6 +223,20 @@
     @include safeFlex(row, wrap, justify, center);
     width: 100%;
 
+    .teaser-left {
+      @include safeFlexOrder(1);
+    }
+    .teaser-right {
+      @include safeFlexOrder(0);
+      margin-bottom: $spaceSm;
+      width: 100%;
+      @include desk {
+        @include safeFlexOrder(2);
+        margin-bottom: 0;
+        width: auto;
+      }
+    }
+
     h2.node-field-title {
       font-family: $bodyFont;
     }
