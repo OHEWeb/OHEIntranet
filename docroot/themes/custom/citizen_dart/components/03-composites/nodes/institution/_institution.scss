@@ -22,6 +22,12 @@
     color: $infoText;
     font-weight: $regular;
   }
+
+  .field-apply a {
+    @include button;
+    @include buttonPseudos;
+    margin-bottom: 0;
+  }
 }
 
 .node-institution.node-full {
@@ -37,6 +43,7 @@
   }
 
   #node-section-2 {
+    margin-bottom: $spaceXxl;
     > .layout {
 
       @include desk {
@@ -55,17 +62,15 @@
     }
   }
 
-  .field-multi-item div {
-    margin-right: 15px;
-  }
+  // .field-multi-item div {
+  //   margin-right: 15px;
+  // }
 
   .field-image img {
     @include roundedCorner;
   }
 
   .block-field-meta-description {
-    border-bottom: 1px solid $borderRule;
-    padding-bottom: $spaceSm;
     width: 100%;
   }
 
@@ -75,6 +80,8 @@
   }
 
   .layout__region--third {
+    align-self: center;
+
     .block-field-address,
     .block-field-website {
       color: $infoText;
@@ -96,7 +103,13 @@
 
   .layout__region--fourth {
     @include safeFlex(row, wrap, stretch, start);
+    border-bottom: 1px solid $borderRule;
     gap: $spaceSm;
+    padding-bottom: $spaceSm;
+    .block-field-image,
+    .block-field-meta-description {
+      margin-bottom: 0;
+    }
   }
 
   .layout__region--fifth,
@@ -113,7 +126,9 @@
     }
 
     .field {
-      @include safeFlex(row, no-wrap, start, stretch);
+      @include smallTab {
+        @include safeFlex(row, no-wrap, start, stretch);
+      }
       font-size: $captionSize;
       width: 100%;
 

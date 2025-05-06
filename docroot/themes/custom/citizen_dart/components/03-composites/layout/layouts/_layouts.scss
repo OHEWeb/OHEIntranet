@@ -163,7 +163,7 @@
   }
 
   .layout--twocol-staggered-left-col {
-    @include safeFlexSize(2, 1, 66%);
+    @include safeFlexSize(2, 1, $textMax);
     @include safeFlex(row, wrap, start, start);
     gap: $spaceSm;
     margin-bottom: $spaceMd;
