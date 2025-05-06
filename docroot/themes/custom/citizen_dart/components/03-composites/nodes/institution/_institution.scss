@@ -141,8 +141,11 @@
       @include smallTab {
         @include safeFlex(row, no-wrap, start, stretch);
       }
-      font-size: $captionSize;
-      width: 100%;
+
+      & {
+        font-size: $captionSize;
+        width: 100%;
+      }
 
       span.inline-label {
         min-width: 20rem;

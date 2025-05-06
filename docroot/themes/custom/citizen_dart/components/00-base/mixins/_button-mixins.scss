@@ -122,7 +122,7 @@
   &:after {
     @include transition(background-color, .3s, ease);
     content: '';
-    background-color: $buttonPseudoBack;
+    background: $buttonPseudoBack;
     border-left: 1px solid $buttonPseudoBack;
     border-radius: 0 4px 4px 0;
     display: block;
