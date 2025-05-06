@@ -98,6 +98,9 @@ $pagerLine: 4rem;
   }
 
   .pager__item:not(.pager__item--previous):not(.pager__item--next) {
+    @include onlyMobile {
+      display: none;
+    }
     a {
       @extend %pagerItemStyle;
     }
