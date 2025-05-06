@@ -87,8 +87,12 @@
           {{ content.field_address.0.locality['#value'] }}, {{ content.field_address.0.administrative_area['#value'] }}
         </div>
       </div>
+    {% elseif content.field_online_only and content.field_online_only.0['#markup'] == 'On' %}
+      <div class="field field-address address">
+        <div class="address-wrapper">{{ content.field_online_only['#title'] }}</div>
+      </div>
     {% endif %}
-    {{- content|without("field_logo", "field_address") -}}
+    {{- content|without("field_logo", "field_address", "field_online_only") -}}
   </div>
   <div class="teaser-right">
     {{- content.field_logo -}}
