@@ -5,13 +5,17 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--grants-menu {
+  @include textConstrain;
+
+  .widget-title {
+    margin-bottom: $spaceXs;
+  }
 
   .field-menu {
     ul,
     li {
-      list-style: none;
-      margin-left: 0;
-      padding-left: 0;
+      @include listReset;
+      margin-bottom: $spaceXxs;
     }
   }
 }
