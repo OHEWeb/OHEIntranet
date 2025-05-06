@@ -167,11 +167,17 @@
     @include safeFlex(row, wrap, start, start);
     gap: $spaceSm;
     margin-bottom: $spaceMd;
+    max-width: $textMax;
 
     @include contentStop {
       border-right: 1px solid $borderRuleAlt;
       margin-bottom: 0;
       padding-right: $spaceMdlg;
+    }
+    &:last-child {
+      @include auto;
+      border-right: 0;
+      padding-right: 0;
     }
   }
   .layout--twocol-staggered-right-col {

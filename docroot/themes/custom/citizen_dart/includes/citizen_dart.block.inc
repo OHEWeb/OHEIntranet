@@ -27,6 +27,7 @@ function citizen_dart_theme_suggestions_block_alter(array &$suggestions, array $
  * Implements hook_preprocess_block().
  */
 function citizen_dart_preprocess_block(&$variables) {
+  $node = \Drupal::routeMatch()->getParameter('node');
 
   if (isset($variables['base_plugin_id'])) {
     switch ($variables['base_plugin_id']) {
@@ -40,14 +41,16 @@ function citizen_dart_preprocess_block(&$variables) {
           }
 
           if ($id = $variables['content']['#block_content']->id()) {
-            $node = \Drupal::routeMatch()->getParameter('node');
 
             switch ($id) {
 
               case "46": // "Apply for Financial Aid" block.
                 // Remove this block if the institution it is on is closed.
                 if ($node && $node->hasField('field_closed_date') && $node->get('field_closed_date')->first() && strtotime($node->get('field_closed_date')->first()->value) < time()) {
-                  $variables['content'] = [];
+
+                  $variables['content'] = $variables['elements']['content'] = [];
+                  $variables['elements']['#contextual_links'] = [];
+                  $variables['elements']['#configuration'] = [];
                   $variables['title'] = [];
                   $variables['label'] = '';
                 }
@@ -68,6 +71,21 @@ function citizen_dart_preprocess_block(&$variables) {
             unset($variables['label']);
           }
         }
+
+      case 'field_block':
+        switch ($variables['elements']['#plugin_id']) {
+          case 'field_block:node:institution:field_financial_aid':
+            // Remove this field block if the institution it is on is closed.
+            if ($node && $node->hasField('field_closed_date') && $node->get('field_closed_date')->first() && strtotime($node->get('field_closed_date')->first()->value) < time()) {
+              $variables['content'] = $variables['elements']['content'] = [];
+              $variables['title'] = [];
+              $variables['label'] = '';
+            }
+
+            break;
+        }
+
+        break;
 
     }
 
