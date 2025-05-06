@@ -54,7 +54,7 @@
 }
 
 @mixin searchInput {
-  background: url('../images/elements/search-gray.svg') no-repeat $spaceXs center / 12px 12px transparent;
+  background: url('../images/elements/search-gray.svg') no-repeat $spaceXs calc(50% - 1px) / 12px 12px transparent;
   padding-left: $spaceMdlg;
 }
 

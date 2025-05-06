@@ -30,6 +30,11 @@
     }
   }
 
+  .form-item-keywords .form-text,
+  .form-item-combine .form-text {
+    @include searchInput;
+  }
+
   .form-actions {
     @include auto;
     @include safeFlex(row, wrap, start, start);
