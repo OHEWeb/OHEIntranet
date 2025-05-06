@@ -61,17 +61,12 @@
     display: grid;
     gap: $spaceXl;
     grid-template:
-      "a b"
-      "a c" / $sideBar auto;
+      "a b" / $sideBar auto;
     .views-exposed-form {
       grid-area: a;
     }
-    .view-content,
-    .view-empty {
+    .view-content {
       grid-area: b;
-    }
-    .pager {
-      grid-area: c;
     }
   }
 
@@ -91,9 +86,10 @@
 
   .view-header {
     margin-bottom: $spaceSm;
-    @include desk {
-      margin-bottom: 0;
-    }
+  }
+
+  .pager {
+    width: 100%;
   }
 }
 

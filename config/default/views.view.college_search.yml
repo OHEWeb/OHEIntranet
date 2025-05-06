@@ -147,7 +147,7 @@ display:
               search_api_fulltext:
                 plugin_id: default
                 advanced:
-                  placeholder_text: ''
+                  placeholder_text: 'Enter keywords'
                   rewrite:
                     filter_rewrite_values: ''
                     filter_rewrite_values_key: false
@@ -158,7 +158,7 @@ display:
               city:
                 plugin_id: default
                 advanced:
-                  placeholder_text: ''
+                  placeholder_text: 'Enter city'
                   collapsible: false
                   collapsible_disable_automatic_open: false
                   is_secondary: false
@@ -166,7 +166,7 @@ display:
               zip:
                 plugin_id: default
                 advanced:
-                  placeholder_text: ''
+                  placeholder_text: 'Enter zip code'
                   collapsible: false
                   collapsible_disable_automatic_open: false
                   is_secondary: false
@@ -209,7 +209,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: ''
+                    filter_rewrite_values: '- Any - |Select option(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -220,7 +220,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: ''
+                    filter_rewrite_values: '- Any - |Select option(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -231,7 +231,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: ''
+                    filter_rewrite_values: '- Any - |Select option(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -242,7 +242,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: ''
+                    filter_rewrite_values: '- Any - |Select option(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -253,7 +253,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: ''
+                    filter_rewrite_values: '- Any - |Select option(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -353,7 +353,7 @@ display:
               content_manager: '0'
               editor: '0'
             expose_fields: false
-            placeholder: 'Enter Keywords'
+            placeholder: 'Enter keywords'
             searched_fields_id: search_api_fulltext_searched_fields
             value_maxlength: 128
           is_grouped: false
