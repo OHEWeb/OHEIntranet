@@ -476,7 +476,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: "<span class=\"results-count\">Results: @start - @end of @total</span>\r\n<span class=\"count-shim\">@page_count</span>"
+          content: 'Showing <strong>@current_record_count</strong> of <strong>@total</strong> results'
       display_extenders: {  }
     cache_metadata:
       max-age: -1
