@@ -13,6 +13,10 @@
     overflow: hidden;
     width: 96px;
   }
+  .field--boolean-checkmark span.inline-label {
+    color: $infoText;
+    font-weight: $regular;
+  }
 }
 
 .node-institution.node-full {
@@ -223,14 +227,31 @@
     @include safeFlex(row, wrap, justify, center);
     width: 100%;
 
+    .teaser-left {
+      @include safeFlexOrder(1);
+    }
+    .teaser-right {
+      @include safeFlexOrder(0);
+      margin-bottom: $spaceSm;
+      width: 100%;
+      @include desk {
+        @include safeFlexOrder(2);
+        margin-bottom: 0;
+        width: auto;
+      }
+    }
+
     h2.node-field-title {
       font-family: $bodyFont;
     }
 
     .field-address {
-      background: url('../images/elements/location-pin.svg') no-repeat left -2px / 24px 24px transparent;
-      margin-bottom: $spaceSm;
-      padding-left: 28px;
+      background: url('../images/elements/location-pin.svg') no-repeat -5px -2px / 24px 24px transparent;
+      margin-bottom: $spaceXxs;
+      padding-left: $spaceSm;
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
     .field--boolean-checkmark {
       display: inline-block;

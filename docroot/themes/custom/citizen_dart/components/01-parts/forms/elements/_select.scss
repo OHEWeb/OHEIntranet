@@ -67,9 +67,9 @@ body,
 
       .select2-selection__arrow {
         background-image: none;
-        top: 13px;
-        right: 10px;
-        @include transFormAnimate;
+        top: 17px;
+        right: 16px;
+        @include transAll(.15s);
 
         // Hide default select2 arrow.
         b {
@@ -84,6 +84,7 @@ body,
           right: 0;
           z-index: 2;
           pointer-events: none;
+          font-size: 16px;
         }
       }
     }
@@ -173,6 +174,8 @@ body,
       .select2-selection--single {
         .select2-selection__arrow {
           @include rotate(180);
+          top: 7px;
+          right: 12px;
         }
       }
 

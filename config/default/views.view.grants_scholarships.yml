@@ -326,7 +326,7 @@ display:
               site_manager: '0'
               content_manager: '0'
               editor: '0'
-            placeholder: 'Enter Keywords'
+            placeholder: 'Enter keywords'
           is_grouped: false
           group_info:
             label: ''
