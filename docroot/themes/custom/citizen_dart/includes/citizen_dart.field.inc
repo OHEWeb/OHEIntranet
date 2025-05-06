@@ -78,7 +78,14 @@ function citizen_dart_preprocess_field(&$variables) {
           // By default, this version doesn't render more than top-level, which
           // is what we want.
           $menu_tree = \Drupal::menuTree();
-          $menu = $menu_tree->build($menu_tree->load($menu_name, $menu_tree->getCurrentRouteMenuTreeParameters($menu_name)));
+          $tree = $menu_tree->load($menu_name, $menu_tree->getCurrentRouteMenuTreeParameters($menu_name));
+          // Make sure the tree is sorted by weight and blocks user access.
+          $tree = $menu_tree->transform($tree, [
+            ['callable' => 'menu.default_tree_manipulators:checkNodeAccess'],
+            ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+            ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+          ]);
+          $menu = $menu_tree->build($tree);
           if (isset($variables['items'][0]['content'])) {
             $variables['items'][0]['content']['#markup'] = \Drupal::service('renderer')->render($menu);
           }
