@@ -65,6 +65,45 @@
   }
 }
 
+.exposed-form-container.accordion {
+  .accordion-header {
+    border-bottom: 1px solid $borderRule;
+    margin-bottom: $spaceSm;
+    @include desk {
+      display: none;
+    }
+    a.accordion-button {
+      @include safeFlex(row, no-wrap, justify, center);
+      @include hoverLine;
+      height: $spaceLg;
+      text-decoration: none;
+      &:after {
+        @include transAll(.3s);
+        @include materialIconOutline(\e5cf);
+        font-size: 16px;
+      }
+    }
+  }
+  .accordion-content {
+    @include transAll(.3s);
+    max-height: 0;
+    overflow: hidden;
+    @include desk {
+      max-height: none;
+      overflow: visible;
+    }
+  }
+
+  &.open {
+    .accordion-header a.accordion-button:after {
+      @include rotate(180);
+    }
+    .accordion-content {
+      max-height: 2000px;
+    }
+  }
+}
+
 .view-content {
   @include safeFlex(column, wrap, start, start);
 
