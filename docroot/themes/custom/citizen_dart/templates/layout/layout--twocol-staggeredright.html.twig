@@ -57,8 +57,8 @@
     </div>
 
     {% if content.sidebar %}
-      {% set content_content = content.content|render|trim %}
-      {% if content_content is not empty %}
+      {% set content_sidebar = content.sidebar|render|striptags('<!-- -->')|trim %}
+      {% if content_sidebar is not empty %}
         <div {{ region_attributes.sidebar.addClass('layout__region', 'layout__region--sidebar', 'layout--twocol-staggered-right-col') }}>
           {{ content.sidebar }}
         </div>

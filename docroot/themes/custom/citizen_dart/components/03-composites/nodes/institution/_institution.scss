@@ -22,6 +22,12 @@
     color: $infoText;
     font-weight: $regular;
   }
+
+  .field-apply a {
+    @include button;
+    @include buttonPseudos;
+    margin-bottom: 0;
+  }
 }
 
 .node-institution.node-full {
@@ -37,6 +43,7 @@
   }
 
   #node-section-2 {
+    margin-bottom: $spaceXxl;
     > .layout {
 
       @include desk {
@@ -55,30 +62,26 @@
     }
   }
 
-  .field-multi-item div {
-    margin-right: 15px;
-  }
-
   .field-image img {
     @include roundedCorner;
   }
 
   .block-field-meta-description {
-    border-bottom: 1px solid $borderRule;
-    padding-bottom: $spaceSm;
     width: 100%;
   }
 
   .block-field-scholarship {
     font-size: $captionSize;
     line-height: 1.5;
+    margin-bottom: $spaceXxs;
   }
 
   .layout__region--third {
+    align-self: center;
+
     .block-field-address,
     .block-field-website {
       color: $infoText;
-      font-size: $biggerSize;
       font-weight: $heavy;
       padding-left: 28px;
     }
@@ -91,12 +94,34 @@
     .block-field-website {
       background: url('../images/elements/external-link-institute.svg') no-repeat left -2px / 24px 24px transparent;
       margin-bottom: 0;
+      a.ext:after {
+        display: none;
+      }
     }
   }
 
   .layout__region--fourth {
     @include safeFlex(row, wrap, stretch, start);
+    border-bottom: 1px solid $borderRule;
     gap: $spaceSm;
+    padding-bottom: $spaceSm;
+    .block-field-image,
+    .block-field-meta-description {
+      margin-bottom: 0;
+    }
+  }
+
+  // The first three regions have no borders, but if they skip straight to the
+  // fifth or sixth, we need to make sure there's a rule and spacing (normally
+  // handled by the fourth region).
+  .layout__region--content,
+  .layout__region--second,
+  .layout__region--third {
+    +.layout__region--fifth,
+    +.layout__region--sixth {
+      border-top: 1px solid $borderRule;
+      padding-top: $spaceSm;
+    }
   }
 
   .layout__region--fifth,
@@ -113,7 +138,9 @@
     }
 
     .field {
-      @include safeFlex(row, no-wrap, start, stretch);
+      @include smallTab {
+        @include safeFlex(row, no-wrap, start, stretch);
+      }
       font-size: $captionSize;
       width: 100%;
 
@@ -202,6 +229,7 @@
 
   .block-apply-for-financial-aid {
     h2.block-title {
+      color: $headingTextAlt;
       font-size: $h5Lg;
       margin-bottom: $spaceXs;
     }
