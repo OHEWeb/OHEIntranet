@@ -63,6 +63,7 @@ $pagerLine: 4rem;
   @include safeFlex(row, wrap, center, center);
   border-top: 1px solid $borderRule;
   padding-top: $spaceMd;
+  width: 100%;
 
   .pager__item--previous,
   .pager__item--next {
