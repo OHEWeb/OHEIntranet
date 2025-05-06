@@ -1,0 +1,10 @@
+/* ===============
+   INSTITUTIONS
+================= */
+
+@use '../../../00-base' as *;
+
+.view.institutes {
+  @include auto;
+  max-width: $textMax;
+}
