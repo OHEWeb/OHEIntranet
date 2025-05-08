@@ -59,6 +59,10 @@ input[type="search"] {
   font-size: 2rem;
 }
 
+label+.description {
+  margin-top: $formElementSpace;
+}
+
 .webform-element-description {
   font-size: 2rem;
   padding-bottom: $spaceXs;
@@ -78,9 +82,7 @@ fieldset {
   margin: 0;
 
   legend {
-    font-weight: $heavy;
-    font-size: 2.5rem;
-    margin-bottom: $spaceXs;
+    @include formLabel;
   }
 
   &.webform-composite-hidden-title {
@@ -113,12 +115,12 @@ fieldset {
 /* WEBFORMS
 ----------- */
 .webform-wrapper {
-  max-width: $textMax;
+  max-width: 960px;
   @include auto;
 }
 
 .webform-submission-form {
-  max-width: $textMax;
+  max-width: 960px;
   @include auto;
   padding-top: $spaceMd;
 
@@ -145,13 +147,30 @@ fieldset {
     }
   }
 
+  .form-text,
+  .form-textarea,
+  .form-email,
+  .form-phone {
+    &::placeholder {
+      color: $webformPlaceholderText;
+      font-style: italic;
+    }
+  }
+
+  .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: $webformPlaceholderText;
+  }
+
   .form-actions {
-    padding-top: $spaceMd;
     @include safeFlex(row, wrap, justify, start);
 
     input[type=submit].button {
       margin-bottom: 0;
     }
+  }
+
+  p:not(:last-child) {
+    margin-bottom: $spaceXxs;
   }
 }
 
@@ -497,6 +516,10 @@ details.form-wrapper {
   #sleds-password-form {
     max-width: 400px;
     margin-bottom: $elementSpace;
+
+    .form-item label {
+      color: $webformLabelText;
+    }
 
     input.form-submit {
       @include submitButton;
