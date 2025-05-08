@@ -8,9 +8,20 @@
 ------------- */
 .reports.all-reports {
   @include viewWithSidebar;
+  @include desk {
+    .view-content {
+      max-width: 100%;
+    }
+  }
 
-  td.views-field-attachment-title a {
-    @include docIcon;
+  td.views-field-attachment-title { 
+    //max-width: 200px;
+    
+    a {
+      @include docIcon;
+      word-break: break-word;
+      font-size: 1.75rem;
+    }
   }
 }
 
