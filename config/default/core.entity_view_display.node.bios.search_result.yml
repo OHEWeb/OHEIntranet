@@ -1,0 +1,73 @@
+uuid: 4ffd47ac-d2da-4f52-937f-106f20c2630e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_result
+    - field.field.node.bios.body
+    - field.field.node.bios.field_affiliations_label
+    - field.field.node.bios.field_bio_order
+    - field.field.node.bios.field_email
+    - field.field.node.bios.field_first_name
+    - field.field.node.bios.field_image
+    - field.field.node.bios.field_last_name
+    - field.field.node.bios.field_list_widget
+    - field.field.node.bios.field_meta_description
+    - field.field.node.bios.field_microsite
+    - field.field.node.bios.field_phone
+    - field.field.node.bios.field_position
+    - node.type.bios
+  module:
+    - layout_builder
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+_core:
+  default_config_hash: 5B6kXAAmFMzavs5iFwC15pBNWviSgJjF6pIjT8MSlKI
+id: node.bios.search_result
+targetEntityType: node
+bundle: bios
+mode: search_result
+content:
+  field_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: thumbnail_cropped
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_meta_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 110
+    region: content
+hidden:
+  body: true
+  content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_affiliations_label: true
+  field_bio_order: true
+  field_email: true
+  field_first_name: true
+  field_last_name: true
+  field_list_widget: true
+  field_microsite: true
+  field_phone: true
+  field_position: true
+  langcode: true
+  links: true
+  search_api_attachments: true
+  search_api_excerpt: true

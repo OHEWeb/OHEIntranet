@@ -4,9 +4,6 @@
 
 @use '../../../00-base' as *;
 
-.paragraph--type--section-leadin {
-}
-
 .paragraph--type--section-leadin > .widget-wrapper {
   margin: 0 (-$siteMarginMobile);
   position: relative;

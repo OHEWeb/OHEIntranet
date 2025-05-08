@@ -555,13 +555,13 @@ display:
         options:
           view_modes:
             'entity:node':
-              ':default': teaser
-              alert: ':default'
+              ':default': search_result
               financial_program: ':default'
               grant: ':default'
               grant_scholarship: ':default'
               institution: ':default'
               landing_page: ':default'
+              news: ':default'
               page: ':default'
               report: ':default'
       query:

@@ -104,12 +104,9 @@
 }
 
 
-.node-news.node-teaser {
-  @include safeFlex(row, no-wrap, start, start);
-  gap: $spaceSm;
-}
-
-.node-news.node-listing {
+.node-news.node-teaser,
+.node-news.node-listing,
+.node-news.node-search-result {
   @include safeFlex(row, no-wrap, start, start);
   gap: $spaceSm;
 }
