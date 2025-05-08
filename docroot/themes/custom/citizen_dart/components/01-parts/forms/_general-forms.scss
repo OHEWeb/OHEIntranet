@@ -517,6 +517,10 @@ details.form-wrapper {
     max-width: 400px;
     margin-bottom: $elementSpace;
 
+    .form-item label {
+      color: $webformLabelText;
+    }
+
     input.form-submit {
       @include submitButton;
     }
