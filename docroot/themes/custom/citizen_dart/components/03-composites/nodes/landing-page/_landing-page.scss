@@ -14,7 +14,7 @@
       // place it last using CSS.
       @include safeFlex(column, nowrap, start, start);
       max-width: $contentStop;
-      .is-front & {
+      &.has-intro {
         align-items: center;
         // Make sure to override the grid layout all other landing pages get.
         @include desk {
@@ -73,18 +73,16 @@
   }
 
   &.has-image {
-    #node-section-1 .layout__region--content {
-      body:not(.is-front) & {
-        @include auto;
+    #node-section-1 .layout__region--content:not(.has-intro) {
+      @include auto;
 
-        @include desk {
-          grid-template-areas: "title image"
-                               "body  image"
-                               "toc   image";
-          grid-template-columns: auto 480px;
-          display: grid;
-          gap: 0 80px;
-        }
+      @include desk {
+        grid-template-areas: "title image"
+                              "body  image"
+                              "toc   image";
+        grid-template-columns: auto 480px;
+        display: grid;
+        gap: 0 80px;
       }
     }
 

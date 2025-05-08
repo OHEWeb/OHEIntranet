@@ -89,3 +89,27 @@ function citizen_dart_preprocess_node(&$variables) {
       }
   }
 }
+
+/**
+ * Implements hook_preprocess_layout().
+ */
+function citizen_dart_preprocess_layout(&$variables) {
+  // Add an extra class to a single-column layout if its first block is an Intro
+  // Block custom block, so the styles get adjusted to fit the Intro Block.
+  if ($variables['content']['#theme'] === "layout__onecol" && !empty($variables['content']['content'])) {
+    foreach ($variables['content']['content'] as $key => $block) {
+      if (isset($block['content']['#block_content']) && $block['content']['#block_content']->bundle() === "intro") {
+        if (!isset($variables['region_attributes'])) {
+          $variables['attributes'] = [];
+        }
+        if (!isset($variables['region_attributes']['content'])) {
+          $variables['attributes']['content'] = [];
+        }
+        if (!isset($variables['region_attributes']['content']['class'])) {
+          $variables['region_attributes']['content']['class'] = [];
+        }
+        $variables['region_attributes']['content']['class'][] = "has-intro";
+      }
+    }
+  }
+}
