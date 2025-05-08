@@ -37,6 +37,10 @@ input[type="search"] {
   width: 100%;
   margin-bottom: $formElementSpace;
 
+  &:last-child {
+    margin-bottom: 0;
+  }
+
   label {
     @include formLabel;
   }
@@ -160,7 +164,6 @@ fieldset {
   }
 
   .form-actions {
-    padding-top: $spaceMd;
     @include safeFlex(row, wrap, justify, start);
 
     input[type=submit].button {

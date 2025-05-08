@@ -6,7 +6,7 @@
 
 .webform-submission-form {
   @include safeFlex(row, wrap, start, justify);
-  gap: $spaceSm;
+  gap: $formElementSpace;
 
   input,
   .form-wrapper {
@@ -31,6 +31,18 @@
     .js-form-type-number,
     .js-form-type-tel {
       width: 100%;
+    }
+  }
+
+  > .form-item {
+    margin-bottom: 0;
+  }
+
+  .container .form-item {
+    margin-bottom: $formElementSpace;
+
+    &:last-child {
+      margin-bottom: 0;
     }
   }
 }
