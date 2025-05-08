@@ -250,7 +250,8 @@
 }
 
 .node-institution.node-teaser,
-.node-institution.node-listing {
+.node-institution.node-listing,
+.node-institution.node-search-result {
   @include auto;
   border-top: 1px solid $horizontalRule;
   padding: 3rem 0;

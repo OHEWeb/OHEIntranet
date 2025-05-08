@@ -24,9 +24,6 @@
   @include viewWithSidebar;
 
   .views-row {
-    &:not(:last-child) {
-      margin-bottom: $elementSpace;
-    }
 
     .views-field-title {
       margin-bottom: $spaceXxs;
