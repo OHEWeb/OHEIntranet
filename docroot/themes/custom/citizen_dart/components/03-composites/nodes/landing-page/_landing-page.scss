@@ -20,12 +20,16 @@
         @include desk {
           @include safeFlex(column, nowrap, start, center);
           margin-top: 0;
+
+          .block-title {
+            margin-left: 0;
+          }
         }
       }
 
       @include desk {
         grid-template-areas: "title toc"
-                            "body  toc";
+                             "body  toc";
         grid-template-columns: $textMax auto;
         display: grid;
         gap: 0 80px;
@@ -39,9 +43,6 @@
     max-width: $textMax;
     @include desk {
       margin-left: $siteMarginDesk;
-      .is-front & {
-        margin-left: 0;
-      }
     }
   }
 
