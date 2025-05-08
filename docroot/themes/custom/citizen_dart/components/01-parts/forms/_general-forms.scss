@@ -174,14 +174,6 @@ fieldset {
   }
 }
 
-/* WEBFORM HEADINGS
--------------------------- */
-h1.webform-title {
-  max-width: $textMax;
-  text-align: center;
-  @include auto;
-}
-
 /* CONFIRMATION
 ------------------ */
 .webform-confirmation {
@@ -511,6 +503,7 @@ details.form-wrapper {
 
   h1 {
     margin-bottom: $elementSpace;
+    margin-top: $spaceMd;
   }
 
   #sleds-password-form {

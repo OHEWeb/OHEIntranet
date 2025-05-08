@@ -4,6 +4,11 @@
 
 @use '../../00-base' as *;
 
+h1.webform-title {
+  color: $headingTextAlt;
+  text-align: left;
+}
+
 .webform-submission-form {
   @include safeFlex(row, wrap, start, justify);
   gap: $formElementSpace;
