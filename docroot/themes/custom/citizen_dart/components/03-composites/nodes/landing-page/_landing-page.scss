@@ -7,7 +7,7 @@
 .node-landing-page.node-full {
 
   #node-section-1 {
-    margin-top: $spaceMdlg;
+    margin-top: $headingMarginDesk;
     .layout__region--content {
       @include auto;
       // The wrapper uses flex at low resolutions to use flex-order on the TOC and

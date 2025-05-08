@@ -26,7 +26,7 @@
   }
   @include desk {
     @include roundedCorner("bottom-left", $spaceXl);
-    margin: calc(0rem - $spaceXxl) -5rem;
+    margin: calc(0rem - $headingMarginDesk) -5rem;
     padding: 10rem 10rem 15rem;
     &:before {
       @include gradient('left', $blockBack, 40%, transparent);
