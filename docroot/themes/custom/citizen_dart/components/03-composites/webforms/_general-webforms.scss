@@ -36,6 +36,18 @@
 
   > .form-item {
     margin-bottom: 0;
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .form-item label,
+  fieldset legend {
+    color: $webformLabelText;
+  }
+
+  .form-actions {
+    margin-bottom: 0;
   }
 
   .container .form-item {

@@ -37,10 +37,6 @@ input[type="search"] {
   width: 100%;
   margin-bottom: $formElementSpace;
 
-  &:last-child {
-    margin-bottom: 0;
-  }
-
   label {
     @include formLabel;
   }
@@ -63,6 +59,10 @@ input[type="search"] {
   font-size: 2rem;
 }
 
+label+.description {
+  margin-top: $formElementSpace;
+}
+
 .webform-element-description {
   font-size: 2rem;
   padding-bottom: $spaceXs;
@@ -82,9 +82,7 @@ fieldset {
   margin: 0;
 
   legend {
-    font-weight: $heavy;
-    font-size: 2.5rem;
-    margin-bottom: $spaceXs;
+    @include formLabel;
   }
 
   &.webform-composite-hidden-title {
