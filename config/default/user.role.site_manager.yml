@@ -90,6 +90,7 @@ permissions:
   - 'administer p20-main menu items'
   - 'administer redirects'
   - 'administer secondary menu items'
+  - 'administer section-menu menu items'
   - 'administer self-main menu items'
   - 'administer support-book menu items'
   - 'administer tb_megamenu'

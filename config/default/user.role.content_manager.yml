@@ -68,6 +68,7 @@ permissions:
   - 'administer mgc-main menu items'
   - 'administer nodes'
   - 'administer p20-main menu items'
+  - 'administer section-menu menu items'
   - 'administer self-main menu items'
   - 'cancel smart date recur instances'
   - 'change own username'
