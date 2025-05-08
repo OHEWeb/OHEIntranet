@@ -1009,12 +1009,14 @@ display:
           relationship: none
           view_mode: teaser
       defaults:
+        use_ajax: false
         style: false
         row: false
         fields: false
         sorts: false
         filters: false
         filter_groups: false
+      use_ajax: false
       display_description: ''
       display_extenders: {  }
     cache_metadata:
