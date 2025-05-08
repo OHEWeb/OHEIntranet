@@ -32,6 +32,7 @@ dependencies:
     - taxonomy.vocabulary.audiences
     - taxonomy.vocabulary.award_levels
     - taxonomy.vocabulary.event_categories
+    - taxonomy.vocabulary.microsites
     - taxonomy.vocabulary.news_categories
     - taxonomy.vocabulary.report_types
     - taxonomy.vocabulary.topics
@@ -246,6 +247,7 @@ permissions:
   - 'edit terms in audiences'
   - 'edit terms in award_levels'
   - 'edit terms in event_categories'
+  - 'edit terms in microsites'
   - 'edit terms in news_categories'
   - 'edit terms in report_types'
   - 'edit terms in topics'
