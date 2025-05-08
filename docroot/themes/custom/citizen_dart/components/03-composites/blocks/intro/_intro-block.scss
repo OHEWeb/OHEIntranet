@@ -6,6 +6,7 @@
 .block.block-intro {
   @include roundedCorner("bottom-left", $spaceSm);
   margin: calc(0rem - $spaceMdlg) (0 - $siteMarginMobile) 0;
+  min-width: 100%;
   overflow: hidden;
   padding: 5rem $spaceSm 220px;
   position: relative;
