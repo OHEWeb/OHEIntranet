@@ -20,6 +20,9 @@
     width: 100%;
     z-index: 2;
   }
+  .logged-in & {
+    margin-top: 0;
+  }
   @include desk {
     @include roundedCorner("bottom-left", $spaceXl);
     margin: calc(0rem - $spaceXxl) -5rem;
