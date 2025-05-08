@@ -113,26 +113,27 @@
 
     .layout.layout--wide {
       max-width: $contentStop;
-
+      .block-title,
+      .block-body {
+        text-align: left;
+      }
+      .block-field.block-title {
+        max-width: 880px;
+      }
+      .block-field.block-body {
+        max-width: $textMax;
+      }
       @include desk {
-        .block-title,
-        .block-body {
-          max-width: $tab;
-          padding: 0 $siteMarginDesk;
-          text-align: left;
+        .block-field {
+          padding-left: $siteMarginMobile;
+          padding-right: $siteMarginMobile;
         }
       }
     }
 
     .block-title,
     .block-body {
-      @include edgeToEdge;
       max-width: none;
-      padding: 0 $siteMarginMobile;
-
-      @include desk {
-        padding: 0 $siteMarginMobile;
-      }
     }
   }
 
