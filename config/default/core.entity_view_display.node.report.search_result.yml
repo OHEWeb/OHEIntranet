@@ -1,0 +1,55 @@
+uuid: ffe8452e-10f3-47dd-9d53-d9a91bde3609
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_result
+    - field.field.node.report.body
+    - field.field.node.report.field_meta_description
+    - field.field.node.report.field_paragraphs
+    - field.field.node.report.field_primary_attachment
+    - field.field.node.report.field_program
+    - field.field.node.report.field_related_attachments
+    - field.field.node.report.field_report_type
+    - field.field.node.report.field_topic
+    - node.type.report
+  module:
+    - layout_builder
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.report.search_result
+targetEntityType: node
+bundle: report
+mode: search_result
+content:
+  field_meta_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  layout_builder__layout:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+hidden:
+  body: true
+  content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_paragraphs: true
+  field_primary_attachment: true
+  field_program: true
+  field_related_attachments: true
+  field_report_type: true
+  field_topic: true
+  langcode: true
+  links: true
+  search_api_attachments: true
+  search_api_excerpt: true
