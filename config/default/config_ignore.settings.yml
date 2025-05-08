@@ -5,7 +5,6 @@ ignored_config_entities:
   - geolocation_google_maps.settings
   - 'tb_megamenu.menu_config.*'
   - 'webform.webform.*'
-  - ~webform.webform.contact
   - ~webform.webform.end_of_year_return
   - ~webform.webform.financial_education_reimagined
   - ~webform.webform.get_ready_contact
