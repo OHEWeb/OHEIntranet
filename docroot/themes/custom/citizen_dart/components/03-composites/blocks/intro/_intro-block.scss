@@ -25,7 +25,7 @@
     margin: calc(0rem - $spaceXxl) -5rem;
     padding: 10rem 10rem 15rem;
     &:before {
-      @include gradient('left', $blockBack, 25%, transparent);
+      @include gradient('left', $blockBack, 40%, transparent);
       width: 90%;
     }
   }
@@ -68,7 +68,7 @@
   }
 
   .field.field-image {
-    bottom: 0;
+    bottom: -20%;
     height: 100%;
     position: absolute;
     right: 0;
@@ -89,7 +89,7 @@
     }
     @include desk {
       bottom: auto;
-      max-width: 80%;
+      max-width: 65%;
       top: 0;
     }
   }
