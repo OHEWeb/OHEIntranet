@@ -109,6 +109,7 @@
 
         .node-field-title a {
           @include arrowLink;
+          font-family: $bodyFont;
           text-transform: none;
           line-height: 1.5;
         }
