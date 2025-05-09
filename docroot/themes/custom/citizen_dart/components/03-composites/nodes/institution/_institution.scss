@@ -7,8 +7,6 @@
 .node-institution {
   .media-item.logo .image {
     @include safeFlex(row, no-wrap, center, center);
-    border: 2px solid $logoBorder;
-    border-radius: 50%;
     height: 56px;
     overflow: hidden;
     width: 56px;
