@@ -33,12 +33,12 @@
     max-width: 100%;
 
     h1 {
+      font-family: $bodyFont;
+      font-size: $h2Lg;
+      line-height: 1.2;
       text-align: center;
+      text-transform: none;
     }
-  }
-
-  .block-created {
-    @include metaText;
   }
 
   #node-section-2 {
@@ -56,8 +56,20 @@
       justify-content: center;
     }
 
+    .block-field-image {
+      margin-bottom: $spaceXs;
+      .field-media-image {
+        @include roundedCorner;
+      }
+    }
+
     .block-field-caption {
+      font-size: $captionSize;
       text-align: left;
+
+      &:not(:last-child) {
+        margin-bottom: $spaceMd;
+      }
     }
   }
 
@@ -68,6 +80,8 @@
 
   .block-related-news {
     .block-title {
+      color: $headingTextAlt;
+      font-size: $h2Lg;
       margin-top: $spaceMdlg;
       max-width: 100%;
       text-align: left;
@@ -95,8 +109,12 @@
 
         .node-field-title a {
           @include arrowLink;
+          font-family: $bodyFont;
           text-transform: none;
           line-height: 1.5;
+        }
+        .field-meta-description {
+          font-size: $smallerSize;
         }
       }
     }

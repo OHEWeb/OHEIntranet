@@ -108,4 +108,12 @@
     }
 
   }
+
+  .widget.layout-section .widget-section {
+    @include desk {
+      padding-left: $siteMarginDesk;
+      padding-right: $siteMarginDesk;
+    }
+  }
+
 }
