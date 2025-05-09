@@ -168,6 +168,17 @@
       font-size: 16px;
       min-width: 40px;
       padding: 8px 16px 4px;
+
+      &.ck-editor__nested-editable_focused {
+        color: $black;
+        h2,h3,h4,h5,h6 {
+          color: $black;
+        }
+        a {
+          color: $navy;
+        }
+      }
+      
       &:first-child {
         padding-left: 30px;
       }

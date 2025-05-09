@@ -95,29 +95,44 @@
     }
   }
 
-  thead th {
-    background: $tableHeaderBack;
-    color: $tableHeaderText;
-    padding: 2.5rem 2rem;
-    text-align: left;
-    border-bottom: 3px solid $tableHeaderBack;
-    font-weight: $heavy;
-    vertical-align: top;
-
-    a {
-      @extend %tableSort;
+  thead { 
+    tr {
+      &:not(:last-child) {
+        th {
+          padding-bottom: 0;
+        }
+      }
     }
+    th {
+      background: $tableHeaderBack;
+      color: $tableHeaderText;
+      padding: 2.5rem 2rem;
+      text-align: left;
+      border-bottom: 3px solid $tableHeaderBack;
+      font-weight: $heavy;
+      vertical-align: top;
+      border-right: 1px solid $denim;
+      h2,h3,h4,h5,h6 {
+        color: $tableHeaderText;
+        margin-bottom: 0;
+      }
 
-    &.is-active {
-      @extend %tableSortActive;
-    }
+      a {
+        @extend %tableSort;
+      }
 
-    &:first-child {
-      padding-left: 3.5rem;
-    }
+      &.is-active {
+        @extend %tableSortActive;
+      }
 
-    &:last-child {
-      padding-right: 3.5rem;
+      &:first-child {
+        padding-left: 3.5rem;
+      }
+
+      &:last-child {
+        padding-right: 3.5rem;
+        border-right: 0;
+      }
     }
   }
 
@@ -140,6 +155,12 @@
 
       td {
         color: $evenRowText;
+      }
+    }
+    td {
+      border-right: 1px solid $grey;
+      &:last-child {
+        border-right: none;
       }
     }
 
