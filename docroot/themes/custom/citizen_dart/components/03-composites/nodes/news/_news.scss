@@ -56,8 +56,20 @@
       justify-content: center;
     }
 
+    .block-field-image {
+      margin-bottom: $spaceXs;
+      .field-media-image {
+        @include roundedCorner;
+      }
+    }
+
     .block-field-caption {
+      font-size: $captionSize;
       text-align: left;
+
+      &:not(:last-child) {
+        margin-bottom: $spaceMd;
+      }
     }
   }
 
