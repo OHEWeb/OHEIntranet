@@ -57,6 +57,18 @@
         margin-top: $spaceSmMd;
         max-width: 100%;
       }
+
+      //adjust for mn goes to college logo
+      .microsite-91 & {
+        max-height: 100px;
+        margin-top: -10px;
+        margin-bottom: -10px;
+        @include desk {
+          max-height: 110px;
+          margin-top: 5px;
+          margin-bottom: 5px;
+        }
+      }
     }
   }
 }
