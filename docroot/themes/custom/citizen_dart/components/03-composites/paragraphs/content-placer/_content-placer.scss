@@ -23,12 +23,16 @@
   }
 
   .field-link {
-    margin-top: $spaceLg;
 
     a {
-      @include outlineButton;
-      @include outlineButtonPseudos;
+      @include arrowLink;
       margin-bottom: 0;
+      @include onlyMobile {
+        font-family: $header;
+        font-size: $smallerSize;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
     }
   }
 
