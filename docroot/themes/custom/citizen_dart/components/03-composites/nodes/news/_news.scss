@@ -9,23 +9,38 @@
   max-width: $contentStop;
 
   .calendar-date {
-    @include safeFlex(column, no-wrap, center, center);
-    @include roundedBlue("right", $spaceXs);
+    color: $linkDisabled;
+    display: block;
+    font-family: $header;
+    font-size: $tinySize;
+    font-weight: $heavy;
+    letter-spacing: 1px;
+    margin-bottom: $spaceXxs;
+    text-transform: uppercase;
 
-    & {
-      color: $tagText;
-      font-weight: $heavy;
-      height: 80px;
-      min-width: 80px;
-      padding: $spaceXxs;
-      text-transform: uppercase;
-    }
+    @include desk {
+      @include safeFlex(column, no-wrap, center, center);
+      @include roundedBlue("right", $spaceXs);
 
-    .date--date {
-      @include safeFlexOrder(1);
-    }
-    .date--month {
-      @include safeFlexOrder(0);
+      & {
+        color: $tagText;
+        font-family: $bodyFont;
+        font-size: $biggerSize;
+        font-weight: $heavy;
+        height: 88px;
+        letter-spacing: 0;
+        margin-bottom: 0;
+        min-width: 88px;
+        padding: $spaceXxs;
+        text-transform: uppercase;
+      }
+
+      .date--date {
+        @include safeFlexOrder(1);
+      }
+      .date--month {
+        @include safeFlexOrder(0);
+      }
     }
   }
 
@@ -126,10 +141,25 @@
   }
 }
 
-
 .node-news.node-teaser,
 .node-news.node-listing,
 .node-news.node-search-result {
-  @include safeFlex(row, no-wrap, start, start);
-  gap: $spaceSm;
+  @include desk {
+    @include safeFlex(row, no-wrap, start, start);
+    gap: $spaceSm;
+  }
+}
+
+.node-news.node-teaser,
+.node-news.node-listing {
+  h3.node-field-title {
+    font-family: $bodyFont;
+    font-size: $biggerSize;
+    line-height: 1.5;
+  }
+
+  .field-meta-description {
+    font-size: $smallerSize;
+    line-height: 1.5;
+  }
 }

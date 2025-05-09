@@ -8,7 +8,7 @@
 #}
 {% if date %}
   <time class="calendar-date" datetime="{{- date|date("c") -}}">
-    <span class="date--date">{{- date|date("d") -}}</span>
     <span class="date--month">{{- date|date("M") -}}</span>
+    <span class="date--date">{{- date|date("d") -}}</span>
   </time>
 {% endif %}

@@ -95,7 +95,9 @@
         </div>
         {% if footer.result %}
           {% block count %}
-            {{ footer.result }}
+            <div class="view-result">
+              {{ footer.result }}
+            </div>
           {% endblock %}
         {% endif %}
       {% endif %}
