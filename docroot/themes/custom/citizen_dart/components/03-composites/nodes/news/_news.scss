@@ -33,7 +33,11 @@
     max-width: 100%;
 
     h1 {
+      font-family: $bodyFont;
+      font-size: $h2Lg;
+      line-height: 1.2;
       text-align: center;
+      text-transform: none;
     }
   }
 
