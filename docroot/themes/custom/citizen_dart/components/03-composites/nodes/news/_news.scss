@@ -80,6 +80,8 @@
 
   .block-related-news {
     .block-title {
+      color: $headingTextAlt;
+      font-size: $h2Lg;
       margin-top: $spaceMdlg;
       max-width: 100%;
       text-align: left;
@@ -109,6 +111,9 @@
           @include arrowLink;
           text-transform: none;
           line-height: 1.5;
+        }
+        .field-meta-description {
+          font-size: $smallerSize;
         }
       }
     }
