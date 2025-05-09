@@ -6,7 +6,8 @@
 .block-system-branding-block {
   a {
     display: block;
-
+    text-decoration: none;
+    
     img {
       border: 1px solid transparent;
       display: block;
@@ -15,6 +16,7 @@
 
     .site-name {
       font-size: 3rem;
+      text-decoration: none;
     }
 
     &:hover,
@@ -27,6 +29,7 @@
 
       .site-name {
         color: $logoLink;
+        text-decoration: underline;
       }
     }
 

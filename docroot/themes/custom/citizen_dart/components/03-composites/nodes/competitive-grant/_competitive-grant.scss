@@ -7,6 +7,14 @@
 .node-grant {
   @include variableWidthNode;
 
+  .block-field.block-title{
+    h1.page-title {
+      font-family: $bodyFont;
+      font-size: 4.5rem;
+      text-transform: none;
+    }
+  }
+
   .field-related-attachments a {
     word-break: break-all;
   }

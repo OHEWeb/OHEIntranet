@@ -5,29 +5,24 @@
 @use '../../../00-base' as *;
 
 .node-report {
-  @include auto;
-  max-width: $contentStop;
+  @include variableWidthNode;
 
-  #node-section-2 {
-    @include auto;
-    max-width: $textMax;
-
-    .block-field-report-type,
-    .block-field-program {
-      margin-bottom: 0;
+  .layout--side {
+    .field-primary-attachment {
+      
     }
+  }
 
-    .block-body {
-      margin-top: $spaceMd;
-    }
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: 4.5rem;
+    text-transform: none;
+  }
 
-    .block-title+.block-body {
-      margin-top: 0;
-    }
-
-    // In order to make the file link look like a button that also contains the
-    // file icon, we apply the button styles to the span surrounding the link,
-    // while making sure the link itself fills the entire span.
+  // In order to make the file link look like a button that also contains the
+  // file icon, we apply the button styles to the span surrounding the link,
+  // while making sure the link itself fills the entire span.
+  .field-primary-attachment {
     .field-media-file span.file {
       @include outlineButton;
       margin-bottom: 0;
@@ -45,11 +40,6 @@
         }
       }
     }
-  }
-
-  #node-section-3 {
-    @include auto;
-    max-width: $contentStop;
   }
 
   h1.page-title {
