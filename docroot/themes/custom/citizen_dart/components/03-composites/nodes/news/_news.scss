@@ -56,6 +56,12 @@
       justify-content: center;
     }
 
+    .block-field-image,
+    .block-field-caption {
+      @include auto;
+      max-width: $tab;
+    }
+
     .block-field-image {
       margin-bottom: $spaceXs;
       .field-media-image {
@@ -74,7 +80,6 @@
   }
 
   #node-section-3 {
-    max-width: $textMax;
     @include auto;
   }
 
