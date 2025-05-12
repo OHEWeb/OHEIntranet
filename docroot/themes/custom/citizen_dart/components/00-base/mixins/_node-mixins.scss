@@ -125,8 +125,8 @@
       }
       @include desk {
         .block-field {
-          padding-left: $siteMarginMobile;
-          padding-right: $siteMarginMobile;
+          margin-left: $siteMarginMobile;
+          margin-right: $siteMarginMobile;
         }
       }
     }
