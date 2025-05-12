@@ -14,27 +14,54 @@
 
   .gtranslate-toggle {
     @include menuTopLink(true);
-    height: $spaceMdlg;
+
+    &:before {
+      background: url(../images/elements/globe.svg) no-repeat scroll center center transparent;
+      content: '';
+      display: inline-block;
+      height: 18px;
+      margin-right: 2px;
+      position: relative;
+      top: 4px;
+      width: 24px;
+    }
+
+    &:after {
+      background: url(../images/elements/caret-down-green-light.svg) no-repeat scroll center center transparent;
+      content: '';
+      display: inline-block;
+      height: 7px;
+      position: relative;
+      top: -2px;
+      width: 20px;
+    }
   }
 
   .gtranslate-content {
     display: none;
   }
-  .gtranslate-container:hover .gtranslate-content {
-    display: block;
-    position: absolute;
-    top: $spaceXs;
+  .gtranslate-container:hover,
+  .gtranslate-container.open {
+    .gtranslate-toggle:after {
+      top: -1px;
+      transform: rotate(180deg);
+    }
+    .gtranslate-content {
+      display: block;
+      position: absolute;
+      top: $spaceMd;
+    }
   }
   .gtranslate_wrapper {
     @include listReset;
-    @include safeFlex(column, nowrap, start, center);
+    @include safeFlex(column, nowrap, start, start);
     background: $siteBack;
     border-radius: 0 0 $spaceSm 0;
     border-top: 2px solid $tbmmTopHoverBorder;
     box-shadow: 0 30px 30px 0 $shadow;
-    gap: 8px;
+    gap: .75rem;
     overflow: visible;
-    padding: $spaceXxs $siteMarginMobile;
+    padding: $spaceMd $spaceMdlg;
     z-index: 1000;
     > a {
       border: 2px solid transparent;

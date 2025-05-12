@@ -19,6 +19,14 @@
           let translatePicked = translateContainer.querySelector('.gt-current-lang');
           translateToggle.textContent = translatePicked.textContent;
         });
+
+        // Make sure keyboard users (or particularly voracious clickers) can
+        // open/close the menu.
+        translateToggle.addEventListener("click", event => {
+          event.stopPropagation();
+          event.preventDefault();
+          translateContainer.classList.toggle("open");
+        });
       })
     },
   }
