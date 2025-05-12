@@ -9,9 +9,26 @@
 
 {{ attach_library('citizen_dart/gtranslate') }}
 
-<div class="gtranslate-container">
-  <a href="#" class="gtranslate-toggle"></a>
-  <div class="gtranslate-content">
-    {{ gtranslate_html|raw }}
-  </div>
-</div>
+<ul class="gtranslate-container">
+  <li class="gtranslate-subnav menu-item menu-item--expanded level-1 item-level-1 secondary-addon">
+    <div class="tbm-link-container">
+      <a href="#" class="gtranslate-toggle tbm-link level-1 tbm-toggle" tabindex=-1>
+        <span class="label--mobile">{{ "Translate This Page"|t }}</span>
+        <span class="label--desk">{{ "English"|t }}</span>
+      </a>
+      <button class="tbm-secondary-toggle always-show" aria-expanded="false"><span class="visually-hidden">{{ "Expand Menu Item"|t }}</span></button>
+    </div>
+    <div class="tbm-item-child gtranslate-content" role="list">
+      <div class="tbm-row">
+        <div class="tbm-column span12">
+          <div class="tbm-column-inner">
+            {{ gtranslate_html|raw }}
+          </div>
+        </div>
+      </div>
+    </div>
+    {# <ul class="gtranslate-content tbm-subnav level-2"> #}
+    {# gtranslate_html gets converted to a ul element with those classes in ec-gtranslate.js #}
+    {# </ul> #}
+  </li>
+</ul>

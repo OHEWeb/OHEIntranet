@@ -12,8 +12,29 @@
     display: none;
   }
 
+  ul.gtranslate-container {
+    margin: 0 0 0 $spaceXs;
+    padding: 0;
+    @include contentStop {
+      margin-left: 0;
+    }
+  }
+
   .gtranslate-toggle {
-    @include menuTopLink(true);
+    // The menu will only be in the gtranslate block if we're on desktop, so hide
+    // the mobile title.
+    .label--mobile {
+      display: none;
+    }
+
+    &.tbm-link.level-1 {
+      @include menuTopLink(true);
+
+      &:hover,
+      &:focus {
+        background-color: transparent;
+      }
+    }
 
     &:before {
       background: url(../images/elements/globe.svg) no-repeat scroll center center transparent;
@@ -22,7 +43,6 @@
       height: 18px;
       margin-right: 2px;
       position: relative;
-      top: 4px;
       width: 24px;
     }
 
@@ -37,21 +57,26 @@
     }
   }
 
-  .gtranslate-content {
+  .gtranslate-content,
+  .tbm-secondary-toggle {
     display: none;
   }
-  .gtranslate-container:hover,
-  .gtranslate-container.open {
+  .gtranslate-content {
+    top: $spaceMd;
+    position: absolute;
+    width: 256px;
+  }
+  .gtranslate-subnav:hover,
+  .gtranslate-subnav.open {
     .gtranslate-toggle:after {
       top: -1px;
       transform: rotate(180deg);
     }
     .gtranslate-content {
       display: block;
-      position: absolute;
-      top: $spaceMd;
     }
   }
+
   .gtranslate_wrapper {
     @include listReset;
     @include safeFlex(column, nowrap, start, start);
@@ -73,11 +98,6 @@
         border-bottom: 2px solid $linkUnderline;
       }
       &.gt-current-lang {
-        display: none;
-      }
-    }
-    .tbm-secondary-toggle {
-      @include desk {
         display: none;
       }
     }
@@ -117,6 +137,24 @@
       > .secondary-subnav {
         display: block;
       }
+    }
+  }
+}
+
+.block-main-nav {
+  // This menu will only be in the main nav if we're on mobile.
+  .gtranslate-toggle .label--desk {
+    display: none;
+  }
+  .gtranslate_wrapper {
+    @include safeFlex(column, nowrap, start, start);
+    gap: 4px;
+  }
+  a.glink {
+    @include hoverLine;
+
+    &.gt-current-lang {
+      border-bottom: 2px solid $linkUnderline;
     }
   }
 }
