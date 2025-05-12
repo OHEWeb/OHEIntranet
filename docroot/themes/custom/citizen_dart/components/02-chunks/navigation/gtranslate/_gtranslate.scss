@@ -1,0 +1,95 @@
+/* ==================
+	GTRANSLATE
+=================== */
+@use '../../../00-base' as *;
+
+.block-gtranslate-block {
+  @include safeFlex(row, nowrap, start, center);
+  height: $spaceMdlg;
+  position: relative;
+  z-index: 1000;
+  .contextual {
+    display: none;
+  }
+
+  .gtranslate-toggle {
+    @include menuTopLink(true);
+    height: $spaceMdlg;
+  }
+
+  .gtranslate-content {
+    display: none;
+  }
+  .gtranslate-container:hover .gtranslate-content {
+    display: block;
+    position: absolute;
+    top: $spaceXs;
+  }
+  .gtranslate_wrapper {
+    @include listReset;
+    @include safeFlex(column, nowrap, start, center);
+    background: $siteBack;
+    border-radius: 0 0 $spaceSm 0;
+    border-top: 2px solid $tbmmTopHoverBorder;
+    box-shadow: 0 30px 30px 0 $shadow;
+    gap: 8px;
+    overflow: visible;
+    padding: $spaceXxs $siteMarginMobile;
+    z-index: 1000;
+    > a {
+      border: 2px solid transparent;
+      color: $link;
+      padding: 0;
+      &:hover,
+      &:focus {
+        background-color: transparent;
+        border-bottom: 2px solid $linkUnderline;
+      }
+      &.gt-current-lang {
+        display: none;
+      }
+    }
+    .tbm-secondary-toggle {
+      @include desk {
+        display: none;
+      }
+    }
+    > .secondary-subnav {
+      background: $siteBack;
+      border-radius: 0 0 $spaceSm 0;
+      border-top: 2px solid $tbmmTopHoverBorder;
+      box-shadow: 0 30px 30px 0 $shadow;
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: $spaceMd $spaceMdlg;
+      position: absolute;
+      right: $spaceXl;
+      top: calc(100% - 2px);
+      width: 265px;
+      z-index: 999;
+      li {
+        margin: 0 0 .75rem;
+        padding: 0;
+        .tbm-link-container {
+          display: block;
+        }
+      }
+
+      .tbm-subnav > .tbm-item > .tbm-link-container > .tbm-link {
+        @include menuSubLink;
+      }
+    }
+    &:hover,
+    &.open {
+      overflow: visible;
+      &:after {
+        top: -1px;
+        transform: rotate(180deg);
+      }
+      > .secondary-subnav {
+        display: block;
+      }
+    }
+  }
+}
