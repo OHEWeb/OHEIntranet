@@ -1,0 +1,20 @@
+uuid: b0f11e39-dd5e-4a33-87e5-ecb6963c845c
+langcode: en
+status: true
+dependencies:
+  module:
+    - gtranslate
+  theme:
+    - citizen_dart
+id: citizen_dart_gtranslate
+theme: citizen_dart
+region: utility
+weight: -12
+provider: null
+plugin: gtranslate_block
+settings:
+  id: gtranslate_block
+  label: GTranslate
+  label_display: '0'
+  provider: gtranslate
+visibility: {  }
