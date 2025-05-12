@@ -23,19 +23,22 @@
   }
 
   .field-link {
-    margin-top: $spaceLg;
 
     a {
-      @include outlineButton;
-      @include outlineButtonPseudos;
+      @include arrowLink;
       margin-bottom: 0;
+      @include onlyMobile {
+        font-family: $header;
+        font-size: $smallerSize;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
     }
   }
 
   .views-form-wrapper {
     @include safeFlex(row, wrap, start, start);
     gap: $spaceXs;
-    margin-top: $spaceMdlg;
     .form-item,
     .form-actions {
       width: 100%;
@@ -48,6 +51,7 @@
     @include desk {
       @include safeFlex(row, wrap, start, end);
       gap: $spaceSm;
+      margin-top: $spaceMdlg;
 
       .form-item {
         margin-bottom: 0;

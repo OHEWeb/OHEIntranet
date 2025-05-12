@@ -12,7 +12,22 @@
   }
 
   .views-row:not(:last-child) {
-    margin-bottom: $spaceLg;
+    margin-bottom: $spaceMd;
+
+    @include desk {
+      margin-bottom: $spaceLg;
+    }
+  }
+
+  .views-exposed-form {
+    input.form-text {
+      @include desk {
+        // Setting a hard width on this because Firefox and Chrome have
+        // different opinions on what a "good" default width of a text element
+        // is.
+        width: 288px;
+      }
+    }
   }
 
   .fieldset {
@@ -29,6 +44,15 @@
     .form-item label {
       margin-top: calc(0rem - $spaceSm - 4px);
     }
+  }
+}
+
+/* HOME LIST
+------------- */
+.news.home-news {
+  .view-content {
+    gap: $spaceSm;
+    margin-bottom: $spaceMd;
   }
 }
 

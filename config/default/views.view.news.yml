@@ -1016,8 +1016,10 @@ display:
         sorts: false
         filters: false
         filter_groups: false
+        footer: false
       use_ajax: false
       display_description: ''
+      footer: {  }
       display_extenders: {  }
     cache_metadata:
       max-age: -1

@@ -32,6 +32,16 @@
         @include safeFlex(row, no-wrap, center, center);
         @include textConstrain;
         gap: $spaceXxs;
+
+        @include multicolumnNarrow("parent") {
+          @include tab {
+            @include safeFlex(row, wrap, start, start);
+          }
+          @include contentStop {
+            @include safeFlex(row, no-wrap, center, center);
+          }
+        }
+
       }
       a {
         @include button;

@@ -48,7 +48,6 @@ $pagerLine: 4rem;
   @include listReset;
   @include safeFlex(row, wrap, start, start);
   gap: $spaceXs;
-  margin-bottom: $spaceSm;
   text-align: center;
   width: 100%;
 
