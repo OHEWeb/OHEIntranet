@@ -14,7 +14,7 @@
 #}
 
 {% if content %}
-  <div{{ attributes }}>
+  <div{{ attributes.addClass('region--' ~ region) }}>
     {{ content }}
   </div>
 {% endif %}

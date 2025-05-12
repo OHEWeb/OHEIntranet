@@ -41,6 +41,9 @@ form-placer:
 galleries:
   js:
     components/03-composites/paragraphs/gallery/gallery.js: {}
+gtranslate:
+  js:
+    components/02-chunks/navigation/gtranslate/ec-gtranslate.js: {}
 modal:
   js:
     components/02-chunks/modals/modals.js: {}

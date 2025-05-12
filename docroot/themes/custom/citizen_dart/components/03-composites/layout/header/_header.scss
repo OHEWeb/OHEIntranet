@@ -34,6 +34,27 @@
   }
 }
 
+.region--utility {
+  background-color: $secondaryBack;
+  display: none;
+  position: relative;
+
+  @include desk {
+    display: block;
+  }
+
+  .region-wrapper {
+    @include safeFlex(row, nowrap, justify, center);
+    height: $spaceMdlg;
+    position: relative;
+    @include contentStop {
+      box-sizing: border-box;
+      max-width: $contentStop;
+      margin: 0 auto;
+    }
+  }
+}
+
 /* BRANDING BLOCK PLACEMENT
 ------------------- */
 .block-system-branding-block {
