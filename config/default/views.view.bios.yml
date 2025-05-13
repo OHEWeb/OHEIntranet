@@ -456,17 +456,7 @@ display:
           plugin_id: entity_reverse
           required: false
       header: {  }
-      footer:
-        result:
-          id: result
-          table: views
-          field: result
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: result
-          empty: false
-          content: 'Showing <strong>@current_record_count</strong> of <strong>@total</strong> results'
+      footer: {  }
       display_extenders: {  }
     cache_metadata:
       max-age: -1
