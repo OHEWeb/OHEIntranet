@@ -30,10 +30,12 @@
       @include desk {
         grid-template-areas: "title toc"
                              "body  toc";
-        grid-template-columns: $textMax auto;
         display: grid;
         gap: 0 80px;
         margin-top: $spaceXxl;
+      }
+      @include contentStop {
+        grid-template-columns: $textMax auto;
       }
     }
   }
@@ -81,7 +83,7 @@
         grid-template-areas: "title image"
                               "body  image"
                               "toc   image";
-        grid-template-columns: auto 480px;
+        grid-template-columns: 1fr 480px;
         display: grid;
         gap: 0 80px;
       }
