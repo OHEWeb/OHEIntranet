@@ -17,6 +17,7 @@
     letter-spacing: 1px;
     margin-bottom: $spaceXxs;
     text-transform: uppercase;
+    width: 100%;
 
     @include desk {
       @include safeFlex(column, no-wrap, center, center);
@@ -33,6 +34,7 @@
         min-width: 88px;
         padding: $spaceXxs;
         text-transform: uppercase;
+        width: auto;
       }
 
       .date--date {
@@ -152,10 +154,20 @@
 
 .node-news.node-teaser,
 .node-news.node-listing {
+  h3.node-field-title,
+  .field-meta-description {
+    width: 100%;
+    @include desk {
+      width: auto;
+    }
+  }
   h3.node-field-title {
     font-family: $bodyFont;
     font-size: $biggerSize;
     line-height: 1.5;
+    @include desk {
+      width: auto;
+    }
   }
 
   .field-meta-description {
