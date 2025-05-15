@@ -43,17 +43,6 @@
         }
 
       }
-      a {
-        @include button;
-        @include buttonPseudos;
-      }
-      input[type=text],
-      input[type=email] {
-        @include textInput;
-      }
-      input[type=submit] {
-        @include buttonInput;
-      }
     }
   }
 }

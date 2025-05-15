@@ -1,0 +1,48 @@
+/* ================
+	NEWSLETTER SIGN-UP MODALS
+================== */
+@use '../../00-base' as *;
+
+#GD-snippet-form {
+  legend {
+    @include heading3;
+    & {
+      margin-bottom: $spaceSm;
+    }
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  label {
+    display: block;
+    font-weight: $heavy;
+    margin-top: $spaceXs;
+  }
+
+  select {
+    @include inputSelect;
+    font-size: $formInputSize;
+    font-family: $bodyFont;
+    min-height: 48px;
+    padding: 1.2rem 1.75rem 1.3rem;
+    width: 300px;
+  }
+
+  input[type=text],
+  input[type=email],
+  input[type=tel] {
+    @include textInput;
+    max-width: 300px;
+  }
+
+  .button_panel {
+    margin-top: $spaceSm;
+  }
+  input[type=submit] {
+    @include button;
+  }
+}

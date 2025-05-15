@@ -7,12 +7,13 @@
   @include safeFlex(row, nowrap, start, center);
   height: $spaceMdlg;
   position: relative;
-  z-index: 1000;
+  z-index: 500;
   .contextual {
     display: none;
   }
 
   ul.gtranslate-container {
+    list-style: none;
     margin: 0 0 0 $spaceXs;
     padding: 0;
     @include contentStop {
