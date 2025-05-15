@@ -29,14 +29,17 @@
     .tbm-item.level-1 {
       border-right: 0;
       //adjust for microsites with different header heights
-      //mn goes to college,SELF
-      .microsite-91 &,.microsite-81 & { 
-        .tbm-link.level-1{
-          padding-top: 5.75rem;
-          padding-bottom: 5.25rem;
-        }
-        & > .tbm-submenu {
-          margin-top: 4px;
+      //SELF
+      .microsite-81 & { 
+        @include contentStop {
+          .tbm-link.level-1 {
+              padding-top: 5.75rem;
+              padding-bottom: 5.25rem;
+          }
+
+          & > .tbm-submenu {
+            margin-top: 4px;
+          }
         }
       }
       .tbm-link.level-1 {
