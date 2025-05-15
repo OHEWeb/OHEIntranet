@@ -1266,14 +1266,14 @@ display:
             title: title
             report_type_name: report_type_name
             topic_name: topic_name
+            field_media_file: field_media_file
+            attachment_title: attachment_title
             body: body
             field_meta_description: field_meta_description
             field_report_type: field_report_type
             field_topic: field_topic
             field_program: field_program
             program_name: program_name
-            field_primary_attachment: field_primary_attachment
-            attachment_title: attachment_title
           default: '-1'
           info:
             title:
@@ -1292,6 +1292,18 @@ display:
               responsive: ''
             topic_name:
               sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_media_file:
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            attachment_title:
+              sortable: false
               default_sort_order: asc
               align: ''
               separator: ''
@@ -1334,18 +1346,6 @@ display:
               responsive: ''
             program_name:
               sortable: false
-              default_sort_order: asc
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
-            field_primary_attachment:
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
-            attachment_title:
-              sortable: true
               default_sort_order: asc
               align: ''
               separator: ''
