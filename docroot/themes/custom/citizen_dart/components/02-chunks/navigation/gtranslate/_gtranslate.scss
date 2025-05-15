@@ -90,14 +90,7 @@
     padding: $spaceMd $spaceMdlg;
     z-index: 1000;
     > a {
-      border: 2px solid transparent;
-      color: $link;
-      padding: 0;
-      &:hover,
-      &:focus {
-        background-color: transparent;
-        border-bottom: 2px solid $linkUnderline;
-      }
+      @include menuSubLink;
       &.gt-current-lang {
         display: none;
       }
@@ -153,6 +146,8 @@
   }
   a.glink {
     @include hoverLine;
+    font-size: 14px;
+    margin: calc($spaceXxs / 2) 0;
 
     &.gt-current-lang {
       border-bottom: 2px solid $linkUnderline;
