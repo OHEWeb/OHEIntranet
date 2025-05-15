@@ -26,13 +26,11 @@
 
     a {
       @include arrowLink;
+      font-family: $header;
+      font-size: $smallerSize;
+      letter-spacing: 1.5px;
       margin-bottom: 0;
-      @include onlyMobile {
-        font-family: $header;
-        font-size: $smallerSize;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-      }
+      text-transform: uppercase;
     }
   }
 
@@ -58,6 +56,7 @@
         width: auto;
         &.js-form-type-select {
           min-width: 150px;
+          width: 48%;
         }
       }
       .form-actions {
