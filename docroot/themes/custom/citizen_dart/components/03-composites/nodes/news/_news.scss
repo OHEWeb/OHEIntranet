@@ -150,6 +150,9 @@
     @include safeFlex(row, no-wrap, start, start);
     gap: $spaceSm;
   }
+  .field-meta-description {
+    max-width: $textMax;
+  }
 }
 
 .node-news.node-teaser,
