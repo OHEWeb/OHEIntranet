@@ -7,13 +7,9 @@
 /* ALL REPORTS
 ------------- */
 .reports.all-reports {
-  @include viewWithSidebar;
-  @include desk {
-    .view-content {
-      max-width: 100%;
-    }
+  .view-header {
+    margin-bottom: $spaceXs;
   }
-
   td.views-field-attachment-title {
     min-width: 150px;
 
@@ -30,11 +26,6 @@
   .views-form-wrapper {
     @include auto;
     margin-top: 0;
-
-    .form-item {
-      min-width: 100%;
-      width: 100%;
-    }
   }
 
   @include desk {
@@ -42,10 +33,6 @@
     > * {
       padding-left: 0;
       padding-right: 0;
-    }
-    .form-item {
-      width: 100%;
-      max-width: none;
     }
     .form-actions input.form-submit.button:first-child {
       margin-left: 0;
