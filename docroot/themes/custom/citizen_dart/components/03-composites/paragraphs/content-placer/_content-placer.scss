@@ -56,11 +56,19 @@
         width: auto;
         &.js-form-type-select {
           min-width: 150px;
-          width: 48%;
+          width: calc(48% - 1rem);
+          max-width: 220px;
         }
       }
       .form-actions {
         width: 100%;
+      }
+    }
+    @include contentStop {
+      .form-item {
+        &.js-form-type-select {
+          width: 26.1%;
+        }
       }
     }
   }
