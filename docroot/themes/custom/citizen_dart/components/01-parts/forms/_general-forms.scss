@@ -169,6 +169,12 @@ fieldset {
     }
   }
 
+  .container-50 ~ .form-actions {
+    @include desk {
+      margin-left: 50%;
+    }
+  }
+
   p:not(:last-child) {
     margin-bottom: $spaceXxs;
   }
@@ -520,3 +526,4 @@ details.form-wrapper {
   }
 
 }
+
