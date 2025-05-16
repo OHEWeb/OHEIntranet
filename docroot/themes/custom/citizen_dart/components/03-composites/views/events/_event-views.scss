@@ -13,6 +13,9 @@
   .views-exposed-form {
     .form-item {
       width: 100%;
+      &.js-form-type-select {
+        max-width: 100%;
+      }
     }
 
     .form-text {

@@ -21,6 +21,10 @@
     .form-item {
       min-width: 100%;
       width: 100%;
+      
+      &.js-form-type-select {
+        max-width: 100%;
+      }
 
       &.form-item-city,
       &.form-item-zip {
