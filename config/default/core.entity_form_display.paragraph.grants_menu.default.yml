@@ -1,0 +1,30 @@
+uuid: 892c7eed-2465-4ca3-aaa3-db949dc33a99
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.grants_menu.field_menu
+    - field.field.paragraph.grants_menu.field_widget_title
+    - paragraphs.paragraphs_type.grants_menu
+id: paragraph.grants_menu.default
+targetEntityType: paragraph
+bundle: grants_menu
+mode: default
+content:
+  field_menu:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_widget_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,11 @@
+/* ===========
+   FIELDSET
+================ */
+
+@use '../../../00-base/' as *;
+
+fieldset {
+  .form-item:not(.js-form-type-radio) + .form-item:not(.js-form-type-radio) {
+    margin-top: $spaceSm;
+  }
+}

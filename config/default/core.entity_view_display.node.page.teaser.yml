@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.page.body
     - field.field.node.page.field_audience
+    - field.field.node.page.field_hide_section_menu
     - field.field.node.page.field_meta_description
     - field.field.node.page.field_microsite
     - field.field.node.page.field_paragraphs
@@ -45,6 +46,7 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_audience: true
+  field_hide_section_menu: true
   field_microsite: true
   field_oc_widgets: true
   field_paragraphs: true
@@ -52,4 +54,5 @@ hidden:
   field_topic: true
   langcode: true
   links: true
+  search_api_attachments: true
   search_api_excerpt: true

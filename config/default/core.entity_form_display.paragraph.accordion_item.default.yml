@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.accordion_item.field_accordion_header
+    - field.field.paragraph.accordion_item.field_anchor
     - field.field.paragraph.accordion_item.field_long_text
     - paragraphs.paragraphs_type.accordion_item
   module:
@@ -16,6 +17,14 @@ bundle: accordion_item
 mode: default
 content:
   field_accordion_header:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_anchor:
     type: string_textfield
     weight: 0
     region: content

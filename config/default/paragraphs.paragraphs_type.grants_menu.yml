@@ -1,0 +1,10 @@
+uuid: 663132a0-7e2e-4194-bf71-0bc88c7924f5
+langcode: en
+status: true
+dependencies: {  }
+id: grants_menu
+label: 'Grants Menu'
+icon_uuid: null
+icon_default: null
+description: 'Displays links placed in one of the Grants menus.'
+behavior_plugins: {  }

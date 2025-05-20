@@ -10,6 +10,11 @@
  * @see template_preprocess_form()
  */
 #}
-<form{{ attributes.addClass('views-exposed-form') }}>
-  {{ children }}
-</form>
+<div class="exposed-form-container accordion">
+  <div class="accordion-header"><a href="#" class="accordion-button">{{ "Filter results"|t }}</a></div>
+  <div class="accordion-content">
+    <form{{ attributes.addClass('views-exposed-form') }}>
+      {{ children }}
+    </form>
+  </div>
+</div>

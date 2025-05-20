@@ -4,14 +4,93 @@
 @use '../../../00-base' as *;
 
 .block-secondary-menu {
-  width: 100%;
-  padding-bottom: 40px;
+  .contextual {
+    display: none;
+  }
   & > ul:not(.contextual-links) {
     @include listReset;
-    @include safeFlex(row,nowrap,end,start);
+    @include safeFlex(row, nowrap, end, center);
     gap: 2rem;
-  }
-  @include onlyMobile() {
-    display: none;
+    position: relative;
+    padding: 0 $siteMarginMobile;
+
+    > li {
+      @include safeFlex(row, no-wrap, center, center);
+      height: 100%;
+      &.menu-item--expanded:after {
+        background: url(../images/elements/caret-down-green-light.svg) no-repeat scroll center center transparent;
+        content: '';
+        display: inline-block;
+        height: 7px;
+        position: relative;
+        top: -2px;
+        width: 20px;
+      }
+      > .tbm-link-container {
+        > a {
+          @include menuTopLink(true);
+          border: 2px solid transparent;
+          padding: 0;
+          &:hover,
+          &:focus {
+            background-color: transparent;
+            border-bottom: 2px solid $linkUnderline;
+          }
+        }
+        .tbm-secondary-toggle {
+          @include desk {
+            display: none;
+          }
+        }
+      }
+      > .secondary-subnav {
+        background: $siteBack;
+        border-radius: 0 0 $spaceSm 0;
+        border-top: 2px solid $tbmmTopHoverBorder;
+        box-shadow: 0 30px 30px 0 $shadow;
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: $spaceMd $spaceMdlg;
+        position: absolute;
+        right: $spaceXl;
+        top: calc(100% - 2px);
+        width: 265px;
+        z-index: 999;
+        li {
+          margin: 0 0 .75rem;
+          padding: 0;
+          .tbm-link-container {
+            display: block;
+          }
+        }
+
+        .tbm-subnav > .tbm-item > .tbm-link-container > .tbm-link {
+          @include menuSubLink;
+        }
+      }
+      &:hover,
+      &.open {
+        overflow: visible;
+        &:after {
+          top: -1px;
+          transform: rotate(180deg);
+        }
+        > .secondary-subnav {
+          display: block;
+        }
+      }
+      a[href="/site-search"] {
+        &:before {
+          background: url('../images/elements/search-green.svg') no-repeat scroll left center transparent;
+          content: '';
+          display: inline-block;
+          height: 13px;
+          position: relative;
+          top: -1px;
+          width: 17px;
+        }
+      }
+    }
   }
 }

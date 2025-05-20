@@ -12,6 +12,6 @@ admin-global:
     - core/drupalSettings
 ajax-alerts:
   dependencies:
-    - core/js-cookie
+    - js_cookie/js-cookie
   js:
     js/alerts-ajax.js: {}

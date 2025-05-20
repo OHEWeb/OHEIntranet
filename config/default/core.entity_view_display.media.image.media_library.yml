@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.media.media_library
     - field.field.media.image.field_media_image
+    - field.field.media.image.field_topic
+    - field.field.media.image.field_year
     - image.style.medium
     - media.type.image
   module:
@@ -29,7 +31,12 @@ content:
     region: content
 hidden:
   created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_media_image: true
+  field_topic: true
+  field_year: true
   langcode: true
   name: true
   search_api_excerpt: true

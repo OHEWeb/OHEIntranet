@@ -4,70 +4,26 @@
 
 @use '../../../00-base' as *;
 
-.block-views-exposed-filter-blocksite-search-site-search-block {
+.views-element-container.block-site-search {
+  // Site search can only be added via the Layouts interface, meaning it will
+  // never be contained by the Widgets container, unlike most other views on
+  // the site. As such, we need to manually constrain it.
+  @include auto;
+  margin-top: $spaceMdlg;
+  max-width: $contentStop;
+  padding: 0 $siteMarginMobile;
   position: relative;
-  z-index: 2;
-  padding: $spaceLg 0 $spaceXs;
-
-  #views-form-wrapper {
-    @include safeFlex(column, no-wrap, center, start);
-    @include auto;
-
-
-    .form-item {
-      width: 100%;
-
-      @include smallTab {
-        width: 100%;
-      }
-    }
-
-    .form-actions {
-      display: block;
-      margin: 0;
-    }
-    input.form-submit.button.views-reset {
-      background: transparent;
-      border: none;
-      color: $link;
-      display: block;
-      font-weight: $regular;
-      height: auto;
-      margin: $spaceXs 0;
-      padding: 0;
-      text-transform: none;
-      &:hover {
-        background: transparent;
-        color: $hoverLink;
-      }
-    }
+  z-index: 4;
+  @include desk {
+    margin-top: $spaceLg;
+    padding: 0 $siteMarginDesk;
   }
 }
 
-.site-search {
-  .results-header {
-    h2 {
-      @include auto;
-      border-bottom: 1px solid $borderRule;
-      margin-bottom: $elementSpace;
-      max-width: $textMax;
-      padding-bottom: 1rem;
-      width: 100%;
-    }
-  }
-
-  .view-content,
-  .view-empty {
-    @include auto;
-    margin-bottom: $elementSpace;
-    max-width: $textMax;
-    width: 100%;
-  }
+.view.site-search {
+  @include viewWithSidebar;
 
   .views-row {
-    &:not(:last-child) {
-      margin-bottom: $elementSpace;
-    }
 
     .views-field-title {
       margin-bottom: $spaceXxs;
@@ -79,10 +35,5 @@
         font-weight: $heavy;
       }
     }
-  }
-
-  .pager {
-    @include auto;
-    max-width: $textMax;
   }
 }

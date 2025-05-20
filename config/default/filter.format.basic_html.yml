@@ -7,6 +7,7 @@ dependencies:
     - core.entity_view_mode.media.large
     - core.entity_view_mode.media.medium
     - core.entity_view_mode.media.small
+    - core.entity_view_mode.media.x_small
   module:
     - editor
     - lazy
@@ -49,7 +50,7 @@ filters:
     status: true
     weight: -47
     settings:
-      allowed_html: '<br> <p class> <h2 id class> <h3 id class> <h4 id class> <h5 id class> <h6 id class> <span class> <a class="ec-button ec-button-alt" hreflang target id title href data-entity-type data-entity-uuid data-entity-substitution> <cite> <dl> <dt> <dd> <figcaption> <picture> <small> <mark> <blockquote cite> <img srcset typeof src alt height width data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <source srcset media type> <div id data-* class> <iframe src title frameborder aria-describedby tabindex allowtransparency width height class> <drupal-entity data-* alt title> <article data-* class> <ul type> <ol type start> <drupal-media title data-entity-type data-entity-uuid alt data-view-mode data-caption data-align> <strong> <em> <li> <hr> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption>'
+      allowed_html: '<br> <p class> <h2 id class> <h3 id class> <h4 id class> <h5 id class> <h6 id class> <span class> <a class="ec-button ec-button-alt ec-link-arrow" hreflang target id title href data-entity-type data-entity-uuid data-entity-substitution> <cite> <dl> <dt> <dd> <figcaption> <picture> <small> <mark> <blockquote cite> <img srcset typeof src alt height width data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <source srcset media type> <div id data-* class> <iframe src title frameborder aria-describedby tabindex allowtransparency width height class> <drupal-entity data-* alt title> <article data-* class> <ul type> <ol type start> <drupal-media title data-entity-type data-entity-uuid alt data-view-mode data-caption data-align> <strong> <em> <li> <hr> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption>'
       filter_html_help: false
       filter_html_nofollow: false
   filter_html_escape:
@@ -122,6 +123,7 @@ filters:
         large: large
         medium: medium
         small: small
+        x_small: x_small
       allowed_media_types:
         document: document
         image: image

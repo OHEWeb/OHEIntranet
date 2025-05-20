@@ -11,6 +11,9 @@
 .layout__region{
 	& > *{
 		margin-bottom: $elementSpace;
+    &:last-child {
+      margin-bottom: 0;
+    }
 	}
 }
 
@@ -18,6 +21,25 @@
 	& > .layout > .layout__region:last-child{
 		margin-bottom: $siteBottomSpace;
 	}
+}
+
+.widget-section.column-separator > {
+  .layout--twocol-section,
+  .layout--threecol-section {
+    .layout__region:not(:first-child) {
+      @include tab {
+        @include sideRule;
+        & {
+          border-left-color: $lightMidGrey;
+        }
+      }
+    }
+  }
+  .layout--twocol-section .layout__region--first {
+    @include tab {
+      padding-right: $spaceMdlg;
+    }
+  }
 }
 
 /* TWO COLUMN SIDEBAR LEFT */
@@ -99,8 +121,8 @@
 			&:first-child{
 				width: 100%;
 				max-width: $textMax;
-				@include auto;
 				padding-left: 0;
+        @include auto;
 			}
 		}
 	}//end layout region third
@@ -128,7 +150,7 @@
 .layout--twocol-staggered {
 	@include auto;
 	@include clearFix;
-  gap: 15px;
+  gap: $spaceMdlg;
 	max-width: $contentStop;
 	width: 100%;
 
@@ -141,15 +163,25 @@
   }
 
   .layout--twocol-staggered-left-col {
-    @include safeFlexSize(3, 1, 72%);
-    gap: 15px;
+    @include safeFlexSize(2, 1, $textMax);
+    @include safeFlex(row, wrap, start, start);
+    gap: $spaceSm;
+    margin-bottom: $spaceMd;
+    max-width: $textMax;
 
-    @include desk {
-      @include safeFlex(row, wrap, start, start);
+    @include contentStop {
+      border-right: 1px solid $borderRuleAlt;
+      margin-bottom: 0;
+      padding-right: $spaceMdlg;
+    }
+    &:last-child {
+      @include auto;
+      border-right: 0;
+      padding-right: 0;
     }
   }
   .layout--twocol-staggered-right-col {
-    @include safeFlexSize(1, 1, 22%);
+    @include safeFlexSize(1, 1, 30%);
   }
 
   .layout--staggered-full-region {
@@ -195,81 +227,90 @@
 ------------------------------------ */
 
 /* TWO COLUMNS */
-.layout.layout--twocol-section{
-	@include bleed(padding,40px);
+.layout.layout--twocol-section {
+	@include bleed(padding, $siteMarginMobile * 2);
+  & {
+    gap: $spaceXs;
+  }
 	//50/50 layout
-	&.layout--twocol-section--50-50{
-		& > .layout__region{
+  @include tab {
+    @include bleed(padding, $siteMarginDesk * 2);
+    & {
+      gap: 0;
+    }
+  }
+	&.layout--twocol-section--50-50 {
+		& > .layout__region {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include tab {
 				@include safeFlexSize(0,0,50%);
 				width: 50%;
 			}
 		}
 	}
 	//33/67 layout
-	&.layout--twocol-section--33-67{
-		& > .layout__region--first{
+	&.layout--twocol-section--33-67 {
+		& > .layout__region--first {
 			@include safeFlexSize(0,0,100%);
 			@include tab{
 				@include safeFlexSize(0,0,33.3%);
 				width: 33.3%;
 			}
 		}
-		& > .layout__region--second{
+		& > .layout__region--second {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include tab {
 				@include safeFlexSize(0,0,66.7%);
 				width: 66.7%;
 			}
 		}
 	}
 	//67/33 layout
-	&.layout--twocol-section--67-33{
-		& > .layout__region--first{
+	&.layout--twocol-section--67-33 {
+		& > .layout__region--first {
 			@include safeFlexSize(0,0,100%);
 			@include tab{
 				@include safeFlexSize(0,0,66.7%);
 				width: 66.7%;
 			}
 		}
-		& > .layout__region--second{
+		& > .layout__region--second {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include tab {
 				@include safeFlexSize(0,0,33.3%);
 				width: 33.3%;
 			}
 		}
 	}
 	//75/25 layout
-	&.layout--twocol-section--75-25{
-		& > .layout__region--first{
+	&.layout--twocol-section--75-25 {
+		& > .layout__region--firs {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk{
 				@include safeFlexSize(0,0,75%);
 				width: 75%;
 			}
 		}
 		& > .layout__region--second{
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk {
 				@include safeFlexSize(0,0,25%);
 				width: 25%;
 			}
 		}
 	}
 	//25/75 layout
-	&.layout--twocol-section--25-75{
-		& > .layout__region--first{
+	&.layout--twocol-section--25-75 {
+		& > .layout__region--first {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk {
 				@include safeFlexSize(0,0,25%);
 				width: 25%;
 			}
 		}
-		& > .layout__region--second{
+		& > .layout__region--second {
 			@include safeFlexSize(0,0,100%);
-			@include tab{
+			@include desk {
 				@include safeFlexSize(0,0,75%);
 				width: 75%;
 			}
@@ -281,7 +322,7 @@
 .layout.layout--threecol-section{
 	@include bleed(padding,40px);
 	//33/33/33 layout
-	&.layout--three-section--33-33-33{
+	&.layout--threecol-section--33-34-33{
 		& > .layout__region{
 			@include safeFlexSize(0,0,100%);
 			@include tab{

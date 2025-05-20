@@ -1,0 +1,42 @@
+/* ================
+  SOCIAL MEDIA WIDGET
+======================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--social-media {
+  @include textConstrain;
+
+  .widget-title {
+    text-align: center;
+    @include auto;
+  }
+
+  .field-text-plain {
+    margin-bottom: $spaceSm;
+  }
+
+  .field-platforms {
+    .platform-links {
+      justify-content: center;
+
+      a {
+        &:hover {
+          svg .cls-1 {
+            fill: transparent;
+          }
+        }
+      }
+      svg {
+        width: 48px;
+        height: 48px;
+        border: 1px solid $green;
+        border-radius: 50%;
+
+        .cls-1 {
+          fill: $grass;
+        }
+      }
+    }
+  }
+}

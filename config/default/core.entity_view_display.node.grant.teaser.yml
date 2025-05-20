@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.grant.body
+    - field.field.node.grant.field_bio_order
     - field.field.node.grant.field_meta_description
     - field.field.node.grant.field_paragraphs
     - field.field.node.grant.field_related_attachments
@@ -40,9 +41,11 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_bio_order: true
   field_paragraphs: true
   field_related_attachments: true
   field_topic: true
   langcode: true
   links: true
+  search_api_attachments: true
   search_api_excerpt: true

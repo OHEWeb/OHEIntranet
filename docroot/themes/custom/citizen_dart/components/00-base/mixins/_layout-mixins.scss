@@ -46,7 +46,21 @@
     flex-wrap: nowrap;
     -ms-flex-wrap: none;
   }
+  @include safeFlexJustify($justify);
+  @include safeFlexAlign($align);
+}
 
+@mixin safeFlexSize($grow, $shrink, $size) {
+  flex: $grow $shrink $size;
+  -ms-flex: $grow $shrink $size;
+}
+
+@mixin safeFlexOrder($order) {
+  order: $order;
+  -ms-flex-order: $order;
+}
+
+@mixin safeFlexJustify($justify) {
   @if $justify =='start' {
     justify-content: flex-start;
     -ms-flex-pack: start;
@@ -66,7 +80,9 @@
     justify-content: space-between;
     -ms-flex-pack: justify;
   }
+}
 
+@mixin safeFlexAlign($align) {
   @if $align =='start' {
     align-items: flex-start;
     -ms-flex-align: start;
@@ -93,16 +109,6 @@
   }
 }
 
-@mixin safeFlexSize($grow, $shrink, $size) {
-  flex: $grow $shrink $size;
-  -ms-flex: $grow $shrink $size;
-}
-
-@mixin safeFlexOrder($order) {
-  order: $order;
-  -ms-flex-order: $order;
-}
-
 @mixin bleed($bleedType, $bleedWidth) {
   margin-left: $bleedWidth * -0.5;
   margin-right: $bleedWidth * -0.5;
@@ -118,5 +124,13 @@
       padding-left: $bleedWidth * 0.5;
       padding-right: $bleedWidth * 0.5;
     }
+  }
+}
+
+@mixin safeScrollbar($style) {
+  -ms-overflow-style: $style;  /* Internet Explorer 10+ */
+  scrollbar-width: $style;  /* Firefox */
+  &::-webkit-scrollbar {
+    display: $style;  /* Safari and Chrome */
   }
 }

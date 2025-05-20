@@ -3,12 +3,9 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.custom_embed.field_custom_embed
     - field.field.paragraph.custom_embed.field_embed_content
     - field.field.paragraph.custom_embed.field_widget_title
     - paragraphs.paragraphs_type.custom_embed
-  module:
-    - link
 _core:
   default_config_hash: kbao1bVyp8E2g9K5CCtxXgHLHKZhoPyk68IUQgC9I5c
 id: paragraph.custom_embed.default
@@ -16,14 +13,6 @@ targetEntityType: paragraph
 bundle: custom_embed
 mode: default
 content:
-  field_custom_embed:
-    type: link_default
-    weight: 1
-    region: content
-    settings:
-      placeholder_url: ''
-      placeholder_title: ''
-    third_party_settings: {  }
   field_embed_content:
     type: string_textarea
     weight: 2

@@ -1,0 +1,11 @@
+/* =================
+   DISCLAIMER BLOCK
+=================== */
+@use '../../../00-base' as *;
+
+.block-disclaimer-block {
+  @include textConstrain;
+  .field--name-field-links > div{
+    margin-bottom: $spaceXxs;
+  }
+}

@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.page.body
     - field.field.node.page.field_audience
+    - field.field.node.page.field_hide_section_menu
     - field.field.node.page.field_meta_description
     - field.field.node.page.field_microsite
     - field.field.node.page.field_paragraphs
@@ -12,9 +13,9 @@ dependencies:
     - field.field.node.page.field_topic
     - node.type.page
     - system.menu.gr-main
-    - system.menu.main
     - system.menu.mgc-main
     - system.menu.p20-main
+    - system.menu.section-menu
     - system.menu.self-main
   module:
     - entity_reference_revisions
@@ -89,26 +90,6 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 1
             additional: {  }
-          658bbdf5-c0cd-44dd-b4ad-93218db95b1b:
-            uuid: 658bbdf5-c0cd-44dd-b4ad-93218db95b1b
-            region: content
-            configuration:
-              id: 'menu_block:main'
-              label: 'In This Section'
-              label_display: visible
-              provider: menu_block
-              context_mapping: {  }
-              follow: true
-              follow_parent: active
-              label_link: true
-              label_type: parent
-              level: 2
-              depth: 0
-              expand_all_items: true
-              parent: 'main:'
-              suggestion: section_menu
-            weight: 2
-            additional: {  }
           61f2b3fc-bcc5-443e-8514-069229cb5ed7:
             uuid: 61f2b3fc-bcc5-443e-8514-069229cb5ed7
             region: content
@@ -129,7 +110,7 @@ third_party_settings:
               render_parent: false
               suggestion: section_menu_mgc
               hide_on_nonactive: true
-            weight: 3
+            weight: 4
             additional: {  }
           77868d54-7fca-4500-a4d4-1c8f70ebb64c:
             uuid: 77868d54-7fca-4500-a4d4-1c8f70ebb64c
@@ -151,7 +132,7 @@ third_party_settings:
               render_parent: false
               suggestion: section_menu_p20
               hide_on_nonactive: true
-            weight: 4
+            weight: 5
             additional: {  }
           58b99ad5-575f-4a74-b7d5-caa28cbd454c:
             uuid: 58b99ad5-575f-4a74-b7d5-caa28cbd454c
@@ -173,7 +154,7 @@ third_party_settings:
               render_parent: false
               suggestion: section_menu_self
               hide_on_nonactive: true
-            weight: 5
+            weight: 6
             additional: {  }
           89a811a6-a720-4659-8049-cac32bd511b2:
             uuid: 89a811a6-a720-4659-8049-cac32bd511b2
@@ -195,7 +176,30 @@ third_party_settings:
               render_parent: false
               suggestion: section_menu_get_ready
               hide_on_nonactive: true
-            weight: 6
+            weight: 7
+            additional: {  }
+          30325b49-33d1-422f-901f-6efdcfa5e777:
+            uuid: 30325b49-33d1-422f-901f-6efdcfa5e777
+            region: content
+            configuration:
+              id: 'menu_block:section-menu'
+              label: 'In This Section'
+              label_display: visible
+              provider: menu_block
+              context_mapping: {  }
+              follow: true
+              follow_parent: child
+              display_empty: false
+              label_link: true
+              label_type: parent
+              level: 1
+              depth: 0
+              expand_all_items: false
+              parent: 'section-menu:'
+              render_parent: false
+              suggestion: section_menu
+              hide_on_nonactive: true
+            weight: 3
             additional: {  }
         third_party_settings: {  }
       -
@@ -241,6 +245,16 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_hide_section_menu:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 104
     region: content
   field_meta_description:
     type: basic_string
@@ -298,4 +312,5 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   langcode: true
+  search_api_attachments: true
   search_api_excerpt: true

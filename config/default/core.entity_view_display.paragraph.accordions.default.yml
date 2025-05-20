@@ -4,10 +4,12 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.accordions.field_accordion_items
+    - field.field.paragraph.accordions.field_context
     - field.field.paragraph.accordions.field_widget_title
     - paragraphs.paragraphs_type.accordions
   module:
     - entity_reference_revisions
+    - text
 _core:
   default_config_hash: XKVZ5Td58smhFzmlHunld46LAdv8LdZIfoN2NvOm3rg
 id: paragraph.accordions.default
@@ -22,6 +24,13 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
+    weight: 2
+    region: content
+  field_context:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
     weight: 1
     region: content
   field_widget_title:
@@ -33,4 +42,8 @@ content:
     weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_attachments: true
   search_api_excerpt: true

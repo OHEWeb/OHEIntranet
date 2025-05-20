@@ -5,9 +5,29 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--stat-item {
+  margin-bottom: $spaceSm;
+  @include tab {
+    @include sideRule;
+    margin-bottom: 0;
+    padding-right: $spaceSm;
+  }
 }
 
 .paragraph--type--stat-item .field-number {
-  font-size: $h1Lg;
+  color: $headingTextAlt;
+  font-size: $statSize;
   font-weight: $heavy;
+  text-align: center;
+  line-height: 1.1;
+  @include tab {
+    text-align: left;
+  }
+}
+
+.paragraph--type--stat-item .field-text-plain {
+  color: $headingTextAlt;
+  font-weight: $heavy;
+  @include tab {
+    text-align: left;
+  }
 }

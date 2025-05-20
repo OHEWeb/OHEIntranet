@@ -4,45 +4,72 @@
 
 @use '../../../00-base' as *;
 
-.paragraph--type--section-leadin {
-
-}
-
 .paragraph--type--section-leadin > .widget-wrapper {
   margin: 0 (-$siteMarginMobile);
-  overflow: hidden;
   position: relative;
   > * {
     position: relative;
     z-index: 2;
   }
   > .field-image {
+    @include roundedCorner('right', 10rem);
+    display: none;
     height: 100%;
     margin: 0;
     left: 0;
+    overflow: hidden;
     position: absolute;
     top: 0;
     width: 100%;
     z-index: 1;
+
+    .media-item.image,
+    .field-media-image,
+    .field-media-image picture {
+      display: block;
+      height: 100%;
+    }
     img {
+      height: 100%;
       object-fit: cover;
       width: 100%;
     }
+    body.is-front & {
+      display: block;
+    }
   }
-  @include desk {
-    margin: 0 -10rem;
+  @include tab {
+    margin: 0 (0 - $spaceXxl);
+    max-width: calc(100vw + $spaceMdlg);
+
+    > .field-image {
+      display: block;
+
+      .field-media-image {
+        position: absolute;
+        right: 0;
+        width: 75%;
+        img {
+          max-width: none;
+        }
+      }
+    }
   }
 
+  // On mobile, only homepage-based section-leadins should have images.
+  // Otherwise they should appear with white backgrounds and blue text.
+  // The homepage should show the image (with styled gradient) above the
+  // content.
   .widget-inner {
     color: $leadinText;
-    margin-top: 10rem;
-    padding: 25rem $siteMarginMobile 5rem;
+    padding: 10rem $siteMarginMobile 10rem;
     > * {
       position: relative;
       z-index: 2;
     }
     &:after {
-      @include gradient('bottom', $leadinOverlay, 50%, $transparent);
+      @include roundedCorner('right', 10rem);
+      background: $leadinOverlay;
       content: '';
       display: block;
       height: 100%;
@@ -52,12 +79,60 @@
       width: 100%;
       z-index: 1;
     }
-    @include desk {
+    .widget-title {
+      color: $leadinText;
+    }
+    body.is-front & {
+      margin-top: 10rem;
+      padding: 25rem $siteMarginMobile 10rem;
+      &:after {
+        @include gradient('bottom', $leadinOverlay, 50%, $transparent);
+        display: block;
+      }
+    }
+    // Only on tab do non-homepage leadins have images and gradients, and look
+    // just like the homepage.
+    @include tab {
+      color: $leadinText;
       margin-top: 0;
-      padding: 15.5rem 0 20.5rem 10rem;
+      padding: 15.5rem 0 15rem 10rem;
+      &:before {
+        background-color: $leadinOverlay;
+        content: '';
+        display: block;
+        height: 100%;
+        position: absolute;
+        right: 100%;
+        top: 0;
+        width: 50vw;
+      }
       &:after {
         @include gradient('left', $leadinOverlay, 35%, $transparent);
+        border-radius: 0;
+        display: block;
         width: 75%;
+      }
+      .widget-title {
+        max-width: 560px;
+      }
+      .field-text-plain {
+        max-width: 400px;
+      }
+
+      // Homepage-specific styles.
+      body.is-front & {
+        margin-top: 0;
+        padding: 15.5rem 0 15rem 10rem;
+        &:after {
+          @include gradient('left', $leadinOverlay, 35%, $transparent);
+        }
+      }
+
+      // Support Book-specific styles.
+      .node-support-book & {
+        &:before {
+          display: none;
+        }
       }
     }
   }
@@ -68,18 +143,47 @@
   margin: 0 0 $spaceXs;
   text-align: left;
   text-transform: uppercase;
+  @include tab {
+    color: $baseTextInvert;
+  }
+  body.is-front & {
+    color: $baseTextInvert;
+  }
 }
 
-.paragraph--type--section-leadin .field-leadin-quick-actions,
-.paragraph--type--section-leadin .field-leadin-portals {
-  > div {
-    margin-top: $spaceMd;
-  }
-  @include desk {
-    @include safeFlex(row, no-wrap, start, start);
+.paragraph--type--section-leadin .leadin-subsection {
+  position: relative;
+  z-index: 5;
+  @include tab {
+    @include safeFlex(row, no-wrap, start, stretch);
     gap: $spaceSm;
-    > div {
+    margin-top: 0 - $spaceMdlg;
+    > .paragraph {
       @include safeFlexSize(1, 1, 33%);
     }
+  }
+
+  &.field-leadin-quick-actions {
+    background-color: $siteBack;
+    margin-top: 0;
+    padding-top: $spaceMd;
+
+    @include tab {
+      @include roundedCorner("right", 7rem);
+      margin-top: 0 - $spaceMdlg;
+      padding: 7rem $spaceMdlg;
+    }
+
+    .paragraph--type--quick-action-item {
+      margin-bottom: $spaceMd;
+
+      @include tab {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  body.is-front & {
+    margin-top: 0 - $spaceMdlg;
   }
 }

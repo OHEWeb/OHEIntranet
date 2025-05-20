@@ -18,11 +18,10 @@ optgroup:empty {
 
 .select2-container--default {
   width: 100% !important;
-  max-width: 240px;
 }
 
 body,
-#drupal-off-canvas-wrapper-wrapper {
+.ui-dialog-off-canvas {
   select {
     background: none;
 
@@ -61,17 +60,16 @@ body,
       }
 
       .select2-selection__rendered {
-        padding: .75rem 4rem .75rem 1.5rem;
+        padding: 1.2rem 4rem 1.2rem 1.5rem;
         color: $placeColor;
         text-align: left;
-        background: $siteBack;
       }
 
       .select2-selection__arrow {
         background-image: none;
-        top: 9px;
-        right: 10px;
-        @include transFormAnimate;
+        top: 17px;
+        right: 16px;
+        @include transAll(.15s);
 
         // Hide default select2 arrow.
         b {
@@ -86,6 +84,7 @@ body,
           right: 0;
           z-index: 2;
           pointer-events: none;
+          font-size: 16px;
         }
       }
     }
@@ -175,6 +174,8 @@ body,
       .select2-selection--single {
         .select2-selection__arrow {
           @include rotate(180);
+          top: 7px;
+          right: 12px;
         }
       }
 

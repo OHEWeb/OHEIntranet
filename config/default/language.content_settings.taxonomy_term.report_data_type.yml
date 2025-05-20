@@ -1,0 +1,11 @@
+uuid: 4172c6da-a706-420e-bd04-d01a0b213e69
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.report_data_type
+id: taxonomy_term.report_data_type
+target_entity_type_id: taxonomy_term
+target_bundle: report_data_type
+default_langcode: site_default
+language_alterable: false

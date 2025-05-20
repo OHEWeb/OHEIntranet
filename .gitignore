@@ -127,3 +127,18 @@ oauth_keys/
 # database files
 *.sql
 *.sql.gz
+
+
+# Ignore DDEV files
+-.ddev/.ddev-docker-compose-full.yaml
+-.ddev/.ddev-docker-compose-base.yaml
+-.ddev/traefik/certs/bmeweb.crt
+-.ddev/traefik/certs/bmeweb.key
+
+# Ignore Drupal defaults
+web/sites/default/default.services.pantheon.preproduction.yml
+web/sites/default/default.services.yml
+web/sites/default/default.settings.php
+web/sites/default/settings.pantheon.php
+
+

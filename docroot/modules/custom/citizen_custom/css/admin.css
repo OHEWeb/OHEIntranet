@@ -176,6 +176,10 @@ button.disabled:hover {
   background-image: url('../icons/paragraphs/gallery.svg');
 }
 
+.lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-grants_menu>a:before {
+  background-image: url('../icons/paragraphs/menu.svg');
+}
+
 .lpb-component-list .lpb-component-list__group>.lpb-component-list__group--content>.type-horizontal_rule>a:before {
   background-image: url('../icons/paragraphs/horizontal-rule.svg');
 }

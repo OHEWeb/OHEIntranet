@@ -81,11 +81,17 @@
   <h2{{ title_attributes.addClass("node-field-title") }}>
     <a href="{{- url -}}" rel="bookmark">{{- label.0['#context'].value -}}</a>
   </h2>
-  {% if date_times %}
-    <div class="field-dates-times">
-    {% for time in date_times %}
-      <div class="field-date-time">{{ time }}</div>
-    {% endfor %}
+  {% if date_times or content.field_location %}
+    <div class="event-details">
+      {{ content.field_location }}
+      {% if date_times %}
+        {% for time in date_times %}
+          <div class="field-dates-times">
+            <div class="field-date-time">{{ time }}</div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
   {% endif %}
-  {{- content|without('field_dates') -}}
+  {{- content|without('field_dates', 'field_location') -}}
 {% endblock %}

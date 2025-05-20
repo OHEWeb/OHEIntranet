@@ -83,6 +83,9 @@
       {%- endfor -%}
     </div>
   {%- endif -%}
-
-  {{ content.field_link }}
+  {% if content.field_link.0 %}
+    <a href="{{ content.field_link['#url'] }}" class="button ec-button">
+      {{- content.field_link['#title'] -}}
+    </a>
+  {% endif %}
 {% endblock %}

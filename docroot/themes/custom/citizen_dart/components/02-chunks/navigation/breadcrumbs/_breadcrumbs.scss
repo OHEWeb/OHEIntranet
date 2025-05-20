@@ -6,25 +6,40 @@
 .breadcrumb {
   @include auto;
   height: max-content;
+  margin-bottom: $spaceMdlg;
   max-width: $contentStop;
-  overflow-x: auto;
-  padding: $spaceMd 0 0;
-  scrollbar-width: none;
+  padding: $spaceXs 0;
+  position: relative;
   white-space: nowrap;
+  z-index: 1;
+
+  @include onlyMobile {
+    @include bleed('padding', $siteMarginMobile * 2);
+    & {
+      padding-left: $siteMarginMobile;
+      padding-right: $siteMarginMobile;
+    }
+    :not(body.node-type-landing-page) & {
+      box-shadow: 1rem 1rem 7rem 0 $shadowLight;
+    }
+  }
 
   ol {
     @include listReset;
+    @include safeScrollbar(none);
+    overflow-x: auto;
   }
 
   li {
-    display: inline-block;
     color: $breadCurrent;
-    font-size: 2rem;
+    display: inline-block;
+    font-size: $breadSize;
+    font-weight: $heavy;
 
     a {
-      padding-right: .5rem;
       @include transAll(.3s);
       color: $breadLink;
+      padding-right: $spaceXxs;
 
       &:hover,
       &:focus {
@@ -32,10 +47,34 @@
       }
     }
 
+    &:first-of-type a {
+      &:before {
+        @include transAll(.3s);
+        background: url(../images/elements/breadcrumb-home-green.svg) no-repeat scroll center center transparent;
+        content: '';
+        display: inline;
+        opacity: 1;
+        padding-left: 24px;
+        padding-top: 2px;
+      }
+      span {
+        @include visuallyHidden;
+      }
+      &:hover:before {
+        opacity: .7;
+      }
+    }
+    &:not(:first-of-type) {
+      margin-left: calc($spaceXxs / 2);
+    }
     &:not(:last-of-type) {
       &:after {
-        content: "\00BB";
+        color: $breadSeparator;
+        content: "/";
       }
+    }
+    &:last-of-type {
+      color: $breadCurrent;
     }
   }
 }

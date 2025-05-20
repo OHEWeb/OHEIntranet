@@ -31,7 +31,7 @@
 		@include translate(-50%, -50%);
 		background: #fff;
 		border: 0;
-		overflow-y: scroll;
+		overflow-y: auto;
 		@include tab{
 			min-width: 500px;
 		}
@@ -61,7 +61,9 @@
 		position: relative;
 		h2 {
 			@include heading4;
-			margin: 0 0 1rem;
+      & {
+			  margin: 0 0 1rem;
+      }
 		}
 		//end block title
 		.modal-close {
@@ -85,7 +87,7 @@
 		}
 	} //end modal-header
 	.modal-content {
-		overflow-y: scroll;
+		overflow-y: auto;
 		overflow-x: hidden;
 		color: $modalContent;
 

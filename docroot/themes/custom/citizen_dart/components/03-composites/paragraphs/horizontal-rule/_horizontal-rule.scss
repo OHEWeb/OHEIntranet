@@ -11,5 +11,9 @@
 
   hr {
     border-top: 1px solid $borderRule;
+    .blue---left &,
+    .blue---right & {
+      border-color: $borderRuleAlt;
+    }
   }
 }

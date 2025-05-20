@@ -34,6 +34,11 @@ menu_breadcrumb_menus:
     weight: 0
     taxattach: 0
     langhandle: 0
+  competitive-grants-menu:
+    enabled: 0
+    weight: 0
+    taxattach: 0
+    langhandle: 0
   devel:
     enabled: 0
     weight: 0
@@ -49,6 +54,11 @@ menu_breadcrumb_menus:
     weight: 0
     taxattach: 0
     langhandle: 0
+  grants-scholarships-menu:
+    enabled: 0
+    weight: 0
+    taxattach: 0
+    langhandle: 0
   mgc-main:
     enabled: 1
     weight: 0
@@ -61,6 +71,11 @@ menu_breadcrumb_menus:
     langhandle: 0
   secondary:
     enabled: 0
+    weight: 0
+    taxattach: 0
+    langhandle: 0
+  section-menu:
+    enabled: 1
     weight: 0
     taxattach: 0
     langhandle: 0

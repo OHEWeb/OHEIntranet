@@ -69,4 +69,18 @@
     }
   }
 
+  Drupal.behaviors.searchFiltersAccordion = {
+    attach: function (context, settings) {
+      once('searchFilters', '.exposed-form-container.accordion').forEach(accordion => {
+
+        const openTrigger = accordion.querySelector(".accordion-button");
+        openTrigger.addEventListener("click", event => {
+          event.stopPropagation();
+          event.preventDefault();
+          accordion.classList.toggle("open");
+        });
+      });
+    }
+  }
+
 })(Drupal, once);

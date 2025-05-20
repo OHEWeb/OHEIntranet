@@ -3,26 +3,19 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.subscribe.field_custom_embed
+    - field.field.paragraph.subscribe.field_embed_content
     - field.field.paragraph.subscribe.field_text_plain
     - field.field.paragraph.subscribe.field_widget_title
     - paragraphs.paragraphs_type.subscribe
-  module:
-    - link
 id: paragraph.subscribe.default
 targetEntityType: paragraph
 bundle: subscribe
 mode: default
 content:
-  field_custom_embed:
-    type: link
+  field_embed_content:
+    type: basic_string
     label: hidden
-    settings:
-      trim_length: 80
-      url_only: false
-      url_plain: true
-      rel: '0'
-      target: '0'
+    settings: {  }
     third_party_settings: {  }
     weight: 2
     region: content

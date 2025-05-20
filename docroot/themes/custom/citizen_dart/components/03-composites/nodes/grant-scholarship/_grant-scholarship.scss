@@ -5,17 +5,24 @@
 @use '../../../00-base' as *;
 
 .node-grant-scholarship {
+  @include variableWidthNode;
 
-  #node-section-1,
-  #node-section-3 {
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: 4.5rem;
+    text-transform: none;
+  }
+
+  .block-field-related-attachments {
     @include auto;
     max-width: $contentStop;
+    padding: 0;
+    @include desk {
+      padding: 0 $siteMarginMobile;
+    }
   }
+}
 
-  #node-section-2 {
-    @include auto;
-    @include clearFix;
-    max-width: $textMax;
-  }
-
+.node-grant-scholarship.node-teaser {
+  @include teaserSidebar;
 }

@@ -10,7 +10,7 @@ dependencies:
 id: citizen_dart_getreadymain
 theme: citizen_dart
 region: header
-weight: 0
+weight: -8
 provider: null
 plugin: 'tb_megamenu_menu_block:gr-main'
 settings:

@@ -25,7 +25,7 @@ content:
     weight: 0
     region: content
   field_email:
-    type: basic_string
+    type: email_mailto
     label: above
     settings: {  }
     third_party_settings: {  }
@@ -52,4 +52,5 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_last_updated: true
+  search_api_attachments: true
   search_api_excerpt: true

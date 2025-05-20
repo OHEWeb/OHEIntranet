@@ -3,12 +3,9 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.custom_embed.field_custom_embed
     - field.field.paragraph.custom_embed.field_embed_content
     - field.field.paragraph.custom_embed.field_widget_title
     - paragraphs.paragraphs_type.custom_embed
-  module:
-    - link
 _core:
   default_config_hash: ZijoZLFiB-bLXAnNkyINAuhJWE6V7G5SVPe87f50d0k
 id: paragraph.custom_embed.default
@@ -16,18 +13,6 @@ targetEntityType: paragraph
 bundle: custom_embed
 mode: default
 content:
-  field_custom_embed:
-    type: link
-    label: above
-    settings:
-      trim_length: 80
-      url_only: false
-      url_plain: false
-      rel: ''
-      target: ''
-    third_party_settings: {  }
-    weight: 0
-    region: content
   field_embed_content:
     type: basic_string
     label: hidden
@@ -44,4 +29,7 @@ content:
     weight: 0
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   search_api_excerpt: true

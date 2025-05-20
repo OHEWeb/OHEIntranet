@@ -17,12 +17,12 @@
 {{ q }}
 {% endif %}
 
-<a href="#skip-filters" class="visually-hidden focusable">
+<a href="#{{ form['#id'] }}-skip-filters" class="visually-hidden focusable">
   {%- trans %}Skip filters{% endtrans -%}
 </a>
 
-<div id="views-form-wrapper">
+<div class="views-form-wrapper">
   {{ form }}
 </div>
 
-<a id="skip-filters" tabindex="-2"></a>
+<a id="{{ form['#id'] }}-skip-filters" tabindex="-2"></a>

@@ -26,21 +26,27 @@ $onlyMobile: max-width $desk - 1px;
 
 /* SPACING & LAYOUT VARIABLES
 ----------------------------- */
-$spaceXxs: 1rem;
+$spaceXxs : 1rem;
 $spaceXs : 2rem;
+$spaceSmMd : 2.5rem;
 $spaceSm : 3rem;
 $spaceMd : 4rem;
 $spaceMdlg : 5rem;
 $spaceLg : 6rem;
 $spaceXl : 9rem;
+$spaceXxl : 10rem;
 
 $siteMarginMobile: 3rem;
 $siteMarginDesk: 6rem;
 $headingMobileHeight: 80px;
+$headingMarginDesk: 5rem;
 
-$formElementSpace: $spaceMd;
+$formElementSpace: $spaceXs;
 $inputBorderWidth: 1px;
-$elementSpace: $spaceLg;
+$elementSpace: $spaceMd;
+$elementSpaceMobile: $spaceMd;
+$elementSpaceTab: $spaceLg;
+$elementSpaceDesk: $spaceXxl;
 $siteBottomSpace: 12rem;
 
 $buttonPadding: 1.875rem 3rem;
@@ -49,7 +55,7 @@ $submitPadding: 1.875rem 2rem;
 $sideBar: 300px;
 $sectionGutter: 40px;
 
-$hoverlineWidth: 2px;
+$hoverLineWidth: 2px;
 
 /* BREAKPOINT SHORTHANDS & EDGE MIXINS
 -------------------------- */

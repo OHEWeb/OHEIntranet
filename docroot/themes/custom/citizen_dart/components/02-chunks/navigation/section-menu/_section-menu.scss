@@ -4,9 +4,12 @@
 @use '../../../00-base' as *;
 
 .section-menu {
-
   @include onlyMobile {
     margin-bottom: $spaceLg;
+  }
+
+  .hide-section-menu & {
+    display: none;
   }
 
   h2.block-title {
@@ -19,7 +22,7 @@
     margin-bottom: 0;
     .node-support-book & {
       border-bottom: 1px solid $navy;
-
+      font-size: 3rem;
       a {
         text-decoration: none;
 
@@ -73,6 +76,7 @@
   padding-top: $spaceSm;
   padding-bottom: $spaceMd;
   border-bottom: 2px solid $menuBlockTitleBack;
+  overflow: hidden;
 
   @include onlyMobile {
     padding-left: $siteMarginMobile;
@@ -103,11 +107,18 @@
       padding: .5rem 3.5rem;
       position: relative;
       //hide support menu items from roles that do not need them
-      .node-type-support-book:not(.role-site_manager):not(.role-administrator):not(.role-super-user) &{
+      .node-type-support-book:not(.role-site_manager):not(.role-administrator):not(.role-super-user) & {
         &.item-type-site-management{
           display: none;
         }
       }
+      .node-support-book & {
+        font-size: $smallerSize;
+        &.menu-item--active-trail > a:not(.expander){
+          border-bottom: 1px solid $green;
+        }
+      }
+
       a {
         color: $menuTop;
         text-decoration: none;
@@ -123,11 +134,22 @@
         &.is-active {
           color: $menuTopActive;
           pointer-events: none;
+          border-bottom: 2px solid $green;
         }
 
         // Hide expander that menu--main.html.twig adds for use in the top menu.
         &.menu-item-expand {
           display: none;
+        }
+
+        &.nolink {
+          color: $tbmmTopLink;
+          text-decoration: none;
+          font-family: $header;
+          font-size: $menuSubhead;
+          font-weight: $heavy;
+          letter-spacing: 1px;
+          text-transform: uppercase;
         }
       }
 
@@ -168,6 +190,7 @@
 
           &.is-active {
             color: $menuChildActive;
+            border-bottom: 2px solid $green;
           }
         }
       }

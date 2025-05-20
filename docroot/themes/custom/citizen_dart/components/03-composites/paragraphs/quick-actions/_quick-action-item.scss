@@ -1,0 +1,28 @@
+/* ===============
+   QUICK ACTION ITEM WIDGET
+==================== */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--quick-action-item {
+
+  @include tab {
+    @include sideRule("left", $spaceSm);
+  }
+
+  .paragraph--type--quick-actions & {
+    height: 100%;
+  }
+
+  .field-link {
+    margin-bottom: $spaceXxs;
+    a {
+      @include arrowLink;
+    }
+  }
+
+  .field-text-plain {
+    font-size: $captionSize;
+    line-height: 1.5;
+  }
+}

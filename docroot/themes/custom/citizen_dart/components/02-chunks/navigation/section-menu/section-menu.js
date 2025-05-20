@@ -5,8 +5,9 @@
       once('section-menu', '.section-menu', context).forEach(sectionMenu => {
         const sectionMenuWrapper = sectionMenu.querySelector('.section-menu-wrapper');
         const menuNavigation = sectionMenu.querySelector("ul");
+        const bodyClasses = context.querySelector("body").classList;
 
-        if (sectionMenuWrapper && context.querySelector("body").classList.contains("size-desk")) {
+        if (sectionMenuWrapper && bodyClasses.contains("node-type-support-book") && bodyClasses.contains("size-desk")) {
           slideDown(sectionMenuWrapper, 0);
         }
 
@@ -90,7 +91,6 @@
    * @param {number} duration
    */
   function slideUp(element, duration) {
-    element.style.overflow = 'hidden';
     element.setAttribute('aria-hidden', true);
     window.requestAnimationFrame(timestamp => animateSlide(element, element.scrollHeight, -element.scrollHeight, duration, timestamp));
   }
@@ -131,7 +131,6 @@
       if (endHeight < 0) {
         element.style.display = 'none';
       }
-      element.style.overflow = 'visible';
       element.style.height = 'auto';
     }
   }

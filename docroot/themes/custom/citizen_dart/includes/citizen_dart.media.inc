@@ -149,10 +149,15 @@ function citizen_dart_preprocess_responsive_image(&$variables) {
       $img_height = 187;
       break;
 
-    case 'square':
-      $img_width = 360;
-      $img_height = 360;
+    case 'x_small':
+      $img_width = 180;
+      $img_height = 120;
       break;
+
+    // case 'square':
+    //   $img_width = 360;
+    //   $img_height = 360;
+    //   break;
 
     case 'thumbnail_cropped':
       $img_width = 96;

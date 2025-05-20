@@ -1,0 +1,27 @@
+uuid: 1b6e2efa-f423-4615-8387-ee1c45ba86cf
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_menu
+field_name: field_menu
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: competitive_grants
+      label: 'Competitive Grants'
+    -
+      value: grants_scholarships
+      label: 'Grants & Scholarships'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

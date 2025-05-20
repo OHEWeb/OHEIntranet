@@ -1,0 +1,28 @@
+uuid: 12be4143-4cd4-4d02-92bf-b73481995e75
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.menu_button_container
+    - field.field.block_content.menu_button_container.field_menu_blocks
+id: block_content.menu_button_container.default
+targetEntityType: block_content
+bundle: menu_button_container
+mode: default
+content:
+  field_menu_blocks:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  langcode: true
+  search_api_attachments: true
+  search_api_excerpt: true

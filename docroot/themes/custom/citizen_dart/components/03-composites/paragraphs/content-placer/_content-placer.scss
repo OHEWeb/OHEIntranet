@@ -5,17 +5,67 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--content-placer {
+  &.width-text {
+    @include textConstrain;
+  }
 
   .field-widget-title {
+    font-size: $h2Sm;
     text-align: left;
+    margin-bottom: $spaceXxs;
+    @include tab {
+      margin-bottom: $spaceSm;
+    }
+  }
+
+  .field-text-plain {
+    margin-bottom: $spaceSm;
   }
 
   .field-link {
-    margin-top: $spaceLg;
 
     a {
-      @include button;
+      @include arrowLink;
       margin-bottom: 0;
+    }
+  }
+
+  .views-form-wrapper {
+    @include safeFlex(row, wrap, start, start);
+    gap: $spaceXs;
+    .form-item,
+    .form-actions {
+      width: 100%;
+    }
+    @include tab {
+      .form-item {
+        width: 48%;
+      }
+    }
+    @include desk {
+      @include safeFlex(row, wrap, start, end);
+      gap: $spaceSm;
+      margin-top: $spaceMdlg;
+
+      .form-item {
+        margin-bottom: 0;
+        width: auto;
+        &.js-form-type-select {
+          min-width: 150px;
+          width: calc(48% - 1rem);
+          max-width: 220px;
+        }
+      }
+      .form-actions {
+        width: 100%;
+      }
+    }
+    @include contentStop {
+      .form-item {
+        &.js-form-type-select {
+          width: 26.1%;
+        }
+      }
     }
   }
 }

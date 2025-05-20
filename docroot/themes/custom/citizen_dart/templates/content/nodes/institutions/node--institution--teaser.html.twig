@@ -73,6 +73,8 @@
 
 {% extends 'node--teaser.html.twig' %}
 
+{% set online_only = false %}
+
 {% block nodeMeta %}
 {% endblock %}
 
@@ -87,8 +89,18 @@
           {{ content.field_address.0.locality['#value'] }}, {{ content.field_address.0.administrative_area['#value'] }}
         </div>
       </div>
+    {% elseif content.field_online_only and content.field_online_only.0['#markup'] == 'On' %}
+      {% set online_only = true %}
+      <div class="field field-address address">
+        <div class="address-wrapper">{{ content.field_online_only['#title'] }}</div>
+      </div>
     {% endif %}
-    {{- content|without("field_logo", "field_address") -}}
+    {% if online_only %}
+      {{- content|without("field_logo", "field_address", "field_online_only") -}}
+    {% else %}
+      {{- content|without("field_logo", "field_address") -}}
+    {% endif %}
+
   </div>
   <div class="teaser-right">
     {{- content.field_logo -}}

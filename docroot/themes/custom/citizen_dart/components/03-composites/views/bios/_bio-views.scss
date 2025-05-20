@@ -12,17 +12,32 @@
     padding-bottom: $elementSpace;
   }
 
+  .views-form-wrapper {
+    margin-bottom: $spaceMdlg;
+    .form-text {
+      @include searchInput;
+    }
+    .form-actions {
+      &,
+      .paragraph--type--content-placer & {
+        width: auto;
+
+        .button {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
   .view-content {
-    margin-bottom: -$spaceLg;
     @include bleed(padding, 40px);
+    & {
+      @include safeFlex(row, wrap, start, stretch);
+      margin-bottom: $spaceLg;
+    }
   }
 
   .views-row {
-    text-align: center;
-
-    &:not(:last-child) {
-      margin-bottom: $spaceMd;
-    }
 
     @include smallTab {
       width: 50%;
@@ -38,19 +53,39 @@
   }
 
   .node-teaser {
-    display: block;
+    @include safeFlex(column, no-wrap, start, start);
+    height: 100%;
   }
 
   .node-field-image {
+    @include roundedCorner('right', $spaceSm);
+    display: block;
+    flex: auto;
     margin-bottom: $spaceXs;
+    overflow: hidden;
     padding-right: 0;
     .field-media-image img {
       max-width: 100%;
     }
   }
 
+  .main-node-content {
+    @include sideRule('left', $spaceSm);
+    flex: 1 1 auto;
+  }
+
   .node-field-title {
-    @include heading4;
-    margin-bottom: $spaceXxs;
+    text-transform: none;
+    & {
+      margin-bottom: $spaceXxs;
+    }
+    a {
+      @include arrowLink;
+    }
+  }
+
+  .field-position,
+  .field-affiliations-label {
+    font-size: $captionSize;
   }
 }

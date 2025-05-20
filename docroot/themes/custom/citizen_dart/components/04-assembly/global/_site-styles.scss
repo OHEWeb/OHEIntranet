@@ -17,8 +17,11 @@
 
 .overflow-guard {
   background: $siteBack;
-  overflow-x: hidden;
   width: 100%;
+
+  @include desk {
+    overflow-x: hidden;
+  }
 
   .unpublished & {
     background: $unpub;
@@ -64,9 +67,9 @@
 
 /* SKIP NAV
 ------------- */
-.overflow-guard > a.focusable {
+.layout-container > a.visually-hidden.focusable {
 
-  &:focus {
+  &:focus,&:focus-within {
     position: fixed !important;
     top: 0;
     left: 0;
@@ -75,6 +78,8 @@
     width: 100%;
     background: $siteBack;
     padding: .5rem 3rem;
+    opacity: 1;
+    font-size: 12px;
   }
 }
 

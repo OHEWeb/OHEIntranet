@@ -22,6 +22,13 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
+    weight: 2
+    region: content
+  field_text_plain:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
     weight: 1
     region: content
   field_widget_title:
@@ -37,5 +44,4 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_layout: true
-  field_text_plain: true
   search_api_excerpt: true

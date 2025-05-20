@@ -4,9 +4,11 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.horizontal_rule.field_width
     - paragraphs.paragraphs_type.horizontal_rule
   module:
     - layout_builder
+    - options
 third_party_settings:
   layout_builder:
     enabled: false
@@ -15,9 +17,17 @@ id: paragraph.horizontal_rule.preview
 targetEntityType: paragraph
 bundle: horizontal_rule
 mode: preview
-content: {  }
+content:
+  field_width:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
 hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  search_api_attachments: true
   search_api_excerpt: true

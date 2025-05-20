@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - block_content.type.basic
+    - block_content.type.disclaimer_block
     - field.storage.paragraph.field_block
     - paragraphs.paragraphs_type.block_placer
 _core:
@@ -23,6 +24,7 @@ settings:
   handler_settings:
     target_bundles:
       basic: basic
+      disclaimer_block: disclaimer_block
     sort:
       field: _none
       direction: ASC

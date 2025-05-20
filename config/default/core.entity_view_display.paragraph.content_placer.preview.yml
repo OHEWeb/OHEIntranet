@@ -16,6 +16,7 @@ dependencies:
     - field.field.paragraph.content_placer.field_news_list_type
     - field.field.paragraph.content_placer.field_text_plain
     - field.field.paragraph.content_placer.field_widget_title
+    - field.field.paragraph.content_placer.field_width
     - paragraphs.paragraphs_type.content_placer
   module:
     - layout_builder
@@ -64,4 +65,6 @@ hidden:
   field_microsite: true
   field_news_category: true
   field_news_list_type: true
+  field_width: true
+  search_api_attachments: true
   search_api_excerpt: true

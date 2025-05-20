@@ -3,25 +3,27 @@ PAGERS
 ================= */
 @use '../../00-base' as *;
 
-$pagerLine: 3rem;
+$pagerLine: 4rem;
 
 %pagerItemStyle {
-  display: block;
-  min-width: 28px;
-  height: 28px;
-  padding: 0px 4px;
-  line-height: $pagerLine;
-  text-align: center;
-  border-radius: 4px;
-  color: $pagerNumber;
+  @include transAll(.3s);
   background: $pagerNumberBack;
+  border: 1px solid $pagerBorder;
+  border-radius: 50%;
+  color: $pagerNumber;
+  display: block;
+  font-size: 1.75rem;
+  height: $pagerLine;
+  line-height: 3.75rem;
+  min-width: $pagerLine;
+  text-align: center;
+  text-decoration: underline;
 
   &:hover,
   &:focus {
-    color: $pagerNumberHover;
     background: $pagerNumberBackHover;
+    color: $pagerNumberHover;
     text-decoration: none;
-    @include transAll(.3s);
   }
 }
 
@@ -44,44 +46,68 @@ $pagerLine: 3rem;
 -------------------- */
 .js-pager__items {
   @include listReset;
-  text-align: center;
-  margin-bottom: $spaceSm;
   @include safeFlex(row, wrap, start, start);
+  gap: $spaceXs;
+  text-align: center;
+  width: 100%;
 
   li {
     font-weight: $heavy;
-
-    * {
-      line-height: $pagerLine;
-      display: block;
-    }
-
-    &:not(:first-child):not(:last-child) {
-      margin: 0 .5rem;
-    }
   }
 }
 
 /* FULL PAGER
 ---------------- */
 .pager {
-  border-top: 1px solid $borderRule;
-  padding-top: $spaceSm;
   @include safeFlex(row, wrap, center, center);
+  border-top: 1px solid $borderRule;
+  padding-top: $spaceMd;
+  width: 100%;
 
-  .view-content+& {
-    margin-top: $spaceXl;
+  .pager__item--previous,
+  .pager__item--next {
+    flex: 1;
+    a {
+      display: inline-block;
+    }
   }
 
-  .pager__item {
+  .pager__item--previous {
+    text-align: left;
+    &.disabled .pager__item-text {
+      @include arrowLinkDisabled('left');
+    }
+    a {
+      @include arrowLink("left");
+    }
+  }
+
+  .pager__item--next {
+    text-align: right;
+    &.disabled .pager__item-text {
+      @include arrowLinkDisabled;
+    }
+    a {
+      @include arrowLink;
+    }
+  }
+
+  .pager__item--ellipsis {
+    color: $pagerNumberDisabled;
+  }
+
+  .pager__item:not(.pager__item--previous):not(.pager__item--next) {
+    @include onlyMobile {
+      display: none;
+    }
     a {
       @extend %pagerItemStyle;
     }
 
     &.is-active {
       a {
-        color: $pagerNumberActive;
         background: $pagerNumberActiveBack;
+        color: $pagerNumberActive;
 
         &:hover,
         &:focus {

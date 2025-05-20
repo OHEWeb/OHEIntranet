@@ -1,0 +1,63 @@
+/* ===============
+   INDIVIDUAL PORTAL WIDGET
+================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--portal {
+  margin-bottom: $spaceMdlg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  @include tab {
+    margin-bottom: 0;
+  }
+
+  .widget-wrapper,
+  .portal-item,
+  .portal-link {
+    height: 100%;
+  }
+
+  .portal-item {
+    @include safeFlex(column, no-wrap, start, start);
+    @include auto;
+    max-width: 548px; // Same max width as images in field-image.
+    text-decoration: none;
+
+    .field-image {
+      @include roundedCorner;
+      background-color: $siteBack;
+      margin-bottom: $spaceSm;
+      overflow: hidden;
+      img {
+        @include transAll(.3s);
+      }
+    }
+
+    .portal-item-text {
+      flex: 1;
+      @include tab {
+        @include sideRule("left", $spaceSm);
+      }
+    }
+
+    .portal-item-headline {
+      a{
+        span {
+          @include arrowLink;
+        }
+      }
+    }
+
+    .field-text-plain {
+      color: $captionText;
+      margin-top: $spaceXxs;
+      font-size: $captionSize;
+      font-weight: $regular;
+      line-height: 1.5;
+    }
+  }
+}

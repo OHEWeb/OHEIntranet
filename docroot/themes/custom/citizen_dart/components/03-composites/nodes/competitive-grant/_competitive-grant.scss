@@ -5,17 +5,22 @@
 @use '../../../00-base' as *;
 
 .node-grant {
+  @include variableWidthNode;
 
-  #node-section-1,
-  #node-section-3 {
-    @include auto;
-    max-width: $contentStop;
+  .block-field.block-title{
+    h1.page-title {
+      font-family: $bodyFont;
+      font-size: 4.5rem;
+      text-transform: none;
+    }
   }
 
-  #node-section-2 {
-    @include auto;
-    @include clearFix;
-    max-width: $textMax;
+  .field-related-attachments a {
+    word-break: break-all;
   }
 
+}
+
+.node-grant.node-teaser {
+  @include teaserSidebar;
 }

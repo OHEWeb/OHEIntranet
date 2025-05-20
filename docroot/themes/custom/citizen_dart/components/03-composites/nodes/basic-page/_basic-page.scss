@@ -4,37 +4,186 @@
 
 @use '../../../00-base' as *;
 
-.node-page {
+.node-page.node-full {
+  @include auto;
+  max-width: $contentStop;
+
   .breadcrumb {
-    padding: 0;
+    margin-bottom: 0;
   }
 
-  .block-field-image {
-    @include edgeToEdge;
+  .block-field.block-title {
+    margin-bottom: $spaceXs;
+  }
+
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: $h2Lg;
+    text-transform: none;
   }
 
   .block-field.block-body {
+    font-size: $biggerSize;
+    line-height: 1.5;
     max-width: 100%;
   }
 
-  #node-section-2 {
-    .layout__region {
-      display: grid;
-      grid-auto-columns: 1fr 300px;
-    }
-    .block-title,
-    .block-body {
-      grid-column: 1;
-    }
+  nav.section-menu {
+    overflow: visible;
+    position: relative;
+    z-index: 10;
 
-    nav {
-      grid-column: 2;
-    }
+    h2.section-menu-title {
+      background: transparent;
+      margin: 0;
+      padding: 0;
 
-    @include onlyMobile {
-      .layout__region {
+      a {
+        @include roundedCorner("right", $spaceXxs);
+        background-color: $siteBack;
+        border: 0 solid $buttonOutline;
+        border-left-width: 1px;
+        cursor: pointer;
         display: block;
+        font-size: $smallerSize;
+        padding: calc($spaceSm + 1px) calc($spaceSm + 1px) calc($spaceSm + 1px) $spaceSm;
+        text-align: left;
+        text-decoration: none;
+        text-transform: uppercase;
+        &:before {
+          display: none;
+        }
+        &:after {
+          @include transAll(.3s);
+          background: url(../images/elements/caret-down-green-dark.svg) no-repeat center 8px transparent;
+          content: '';
+          display: inline-block;
+          height: 16px;
+          width: 16px;
+        }
+        &:hover,
+        &.active-nav {
+          border-right-width: 1px;
+          border-top-width: 1px;
+          padding-right: $spaceSm;
+          padding-top: $spaceSm;
+        }
+        &:hover {
+          border-bottom-width: 1px;
+          padding-bottom: $spaceSm;
+        }
+        &.active-nav {
+          &:after {
+            background-position: center 3px;
+            transform: rotate(180deg);
+          }
+          &:hover {
+            border-bottom-width: 0;
+            padding-bottom: calc($spaceSm + 1px);
+          }
+        }
+      }
+    }
+
+    .section-menu-wrapper {
+      border: 1px solid $buttonOutline;
+      border-top: 0;
+      margin: 0;
+      padding-bottom: 0;
+      padding-top: 0;
+      position: absolute;
+      width: 100%;
+
+      > ul:not(.contextual-links){
+        padding-bottom: 3rem;
+        li {
+          padding: $spaceXxs $spaceSm;
+
+          &:first-child {
+            padding-top: 0;
+          }
+          &:last-child {
+            padding-bottom: 0;
+          }
+
+          a {
+            @include hoverLine();
+            color: $link;
+            font-size: $smallerSize;
+            &.is-active {
+              border-bottom: 2px solid $green;
+            }
+            &.nolink {
+              color: $tbmmTopLink;
+              cursor: default;
+              &:hover {
+                border-color: transparent;
+              }
+            }
+            &:hover,
+            &:focus {
+              background: none;
+            }
+            &.expander:hover {
+              border-color: transparent;
+              text-decoration: underline;
+            }
+          }
+
+          &.parent > .expander {
+            top: 10px;
+          }
+
+          ul {
+            margin: $spaceXxs 0 0;
+          }
+        }
       }
     }
   }
+
+  #node-section-2 {
+    @include roundedBlue("bottom-left", $spaceMd, true);
+    & {
+      overflow: visible;
+      padding: $spaceMdlg;
+    }
+    .layout__region {
+      display: grid;
+      grid-auto-columns: 1fr 280px;
+    }
+    .block-field.block-title,
+    .block-field.block-body {
+      grid-column: 1;
+      padding-right: $sectionGutter;
+      & > .field {
+        max-width: $textMax;
+      }
+    }
+
+    nav.section-menu {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    @include onlyMobile {
+      margin: 0 calc(0rem - $siteMarginMobile);
+      .layout__region {
+        display: block;
+      }
+      .block-field.block-title {
+        margin-bottom: $spaceSm;
+      }
+    }
+
+    @include desk {
+      border-bottom-left-radius: $spaceXl;
+      padding: $spaceXxl;
+    }
+
+    @include contentStop {
+      margin: 0 (0 - $sectionGutter);
+    }
+  }
+
 }

@@ -98,7 +98,7 @@ third_party_settings:
                 type: entity_reference_entity_view
                 label: hidden
                 settings:
-                  view_mode: thumbnail_cropped
+                  view_mode: logo
                 third_party_settings: {  }
             weight: 0
             additional: {  }
@@ -505,7 +505,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 0
+            weight: 1
             additional: {  }
           99773bbe-ebf4-46b2-bb90-66c2db4c61b2:
             uuid: 99773bbe-ebf4-46b2-bb90-66c2db4c61b2
@@ -526,7 +526,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 1
+            weight: 2
             additional: {  }
           22de4401-14c2-42bf-ad8b-3628400b7153:
             uuid: 22de4401-14c2-42bf-ad8b-3628400b7153
@@ -547,7 +547,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 2
+            weight: 3
             additional: {  }
           9127a41b-8666-4085-8fcb-5d7124ed6802:
             uuid: 9127a41b-8666-4085-8fcb-5d7124ed6802
@@ -568,7 +568,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 3
+            weight: 4
             additional: {  }
           c5634a28-42ea-4c3a-b32a-61c5051aaf8d:
             uuid: c5634a28-42ea-4c3a-b32a-61c5051aaf8d
@@ -589,7 +589,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 7
+            weight: 5
             additional: {  }
           4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a:
             uuid: 4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a
@@ -622,10 +622,10 @@ third_party_settings:
               label: 'Apply for Financial Aid:'
               label_display: visible
               provider: block_content
+              context_mapping: {  }
               status: true
               info: ''
               view_mode: full
-              context_mapping: {  }
             weight: 2
             additional: {  }
           3d22677c-d0f6-4553-a9ed-928d818973c3:
@@ -702,6 +702,69 @@ third_party_settings:
                   format_type: news_date_short
                 third_party_settings: {  }
             weight: 7
+            additional: {  }
+          6551fe68-4650-484a-8eb0-673c064a1194:
+            uuid: 6551fe68-4650-484a-8eb0-673c064a1194
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_child_care'
+              label: 'Child Care'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 6
+            additional: {  }
+          92ccd11b-9c68-4938-a360-5f88b924c0c9:
+            uuid: 92ccd11b-9c68-4938-a360-5f88b924c0c9
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_sara'
+              label: SARA
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 7
+            additional: {  }
+          13d98f61-9b92-4d2d-ad11-9a8c47e0fef4:
+            uuid: 13d98f61-9b92-4d2d-ad11-9a8c47e0fef4
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_is_title_iv'
+              label: 'Is Title IV'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 0
             additional: {  }
         third_party_settings: {  }
 id: node.institution.default
@@ -1053,4 +1116,5 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   langcode: true
+  search_api_attachments: true
   search_api_excerpt: true

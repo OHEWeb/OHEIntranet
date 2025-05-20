@@ -29,12 +29,60 @@ dependencies:
     - field.storage.paragraph.field_accordion_items
     - field.storage.paragraph.field_long_text
     - field.storage.paragraph.field_widget_title
-    - search_api.server.local
   module:
     - media
     - node
     - paragraphs
+    - search_api_attachments
+    - search_api_solr
     - taxonomy
+third_party_settings:
+  search_api_solr:
+    finalize: false
+    commit_before_finalize: false
+    commit_after_finalize: false
+    debug_finalize: false
+    highlighter:
+      maxAnalyzedChars: 51200
+      fragmenter: gap
+      usePhraseHighlighter: true
+      highlightMultiTerm: true
+      preserveMulti: false
+      regex:
+        slop: 0.5
+        pattern: blank
+        maxAnalyzedChars: 10000
+      highlight:
+        mergeContiguous: false
+        requireFieldMatch: false
+        snippets: 3
+        fragsize: 0
+    mlt:
+      mintf: 1
+      mindf: 1
+      maxdf: 0
+      maxdfpct: 0
+      minwl: 0
+      maxwl: 0
+      maxqt: 100
+      maxntp: 2000
+      boost: false
+      interestingTerms: none
+    term_modifiers:
+      slop: 3
+      fuzzy: 1
+      fuzzy_analyzer: true
+    advanced:
+      index_prefix: ''
+      collection: ''
+      timezone: ''
+    multilingual:
+      limit_to_content_language: false
+      include_language_independent: true
+      use_language_undefined_as_fallback_language: false
+      specific_languages:
+        en: '0'
+      use_universal_collation: false
 _core:
   default_config_hash: t2DsQd4U0dH3PyvGMWVR6HHEBwqdBqnnnMyMMGpL9EE
 id: nodes
@@ -266,6 +314,14 @@ field_settings:
         - field.storage.node.field_report_type
       module:
         - taxonomy
+  saa_field_primary_attachment:
+    label: 'Search api attachments: Primary Attachment'
+    property_path: saa_field_primary_attachment
+    type: string
+  saa_field_related_attachments:
+    label: 'Search api attachments: Related Attachments'
+    property_path: saa_field_related_attachments
+    type: string
   size:
     label: 'Student Body Size'
     datasource_id: 'entity:node'
@@ -324,9 +380,17 @@ datasource_settings:
 processor_settings:
   add_url: {  }
   aggregated_field: {  }
+  auto_aggregated_fulltext_field: {  }
   custom_value: {  }
   entity_status: {  }
   entity_type: {  }
+  file_attachments:
+    excluded_extensions: 'aif art avi bmp gif ico mov oga ogv png psd ra ram rgb flv'
+    number_indexed: 0
+    number_first_bytes: '1 MB'
+    max_filesize: '0'
+    excluded_private: 1
+    excluded_mimes: 'audio/x-aiff image/x-jg video/x-msvideo image/x-ms-bmp image/gif image/vnd.microsoft.icon video/quicktime audio/ogg video/ogg image/png image/x-photoshop audio/x-realaudio audio/x-pn-realaudio image/x-rgb video/x-flv'
   html_filter:
     weights:
       preprocess_index: -47
@@ -373,6 +437,8 @@ processor_settings:
       - program
       - related_attachments_name
       - report_type_name
+      - saa_field_primary_attachment
+      - saa_field_related_attachments
       - size
       - title
       - topic
@@ -388,9 +454,6 @@ processor_settings:
       - Po
       - Ps
   ignorecase:
-    weights:
-      preprocess_index: -48
-      preprocess_query: -48
     all_fields: true
     fields:
       - accordion_header
@@ -413,6 +476,8 @@ processor_settings:
       - program
       - related_attachments_name
       - report_type_name
+      - saa_field_primary_attachment
+      - saa_field_related_attachments
       - size
       - title
       - topic
@@ -420,10 +485,10 @@ processor_settings:
       - type
   language_with_fallback: {  }
   rendered_item: {  }
-  stemmer:
+  solr_date_range:
     weights:
-      preprocess_index: -46
-      preprocess_query: -46
+      preprocess_index: 0
+  stemmer:
     all_fields: true
     fields:
       - accordion_header
@@ -453,9 +518,6 @@ processor_settings:
       mexican: mexic
       texan: texa
   stopwords:
-    weights:
-      preprocess_index: -5
-      preprocess_query: -2
     all_fields: true
     fields:
       - accordion_header
@@ -518,9 +580,6 @@ processor_settings:
       - will
       - with
   tokenizer:
-    weights:
-      preprocess_index: -49
-      preprocess_query: -49
     all_fields: true
     fields:
       - accordion_header
@@ -551,9 +610,6 @@ processor_settings:
     overlap_cjk: 1
     minimum_word_size: '3'
   transliteration:
-    weights:
-      preprocess_index: -50
-      preprocess_query: -50
     all_fields: true
     fields:
       - accordion_header
@@ -576,6 +632,8 @@ processor_settings:
       - program
       - related_attachments_name
       - report_type_name
+      - saa_field_primary_attachment
+      - saa_field_related_attachments
       - size
       - title
       - topic
@@ -599,4 +657,4 @@ options:
   delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
-server: local
+server: null

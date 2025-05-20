@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.financial_program.body
+    - field.field.node.financial_program.field_bio_order
+    - field.field.node.financial_program.field_include_in_fa_forms
     - field.field.node.financial_program.field_meta_description
     - field.field.node.financial_program.field_paragraphs
     - field.field.node.financial_program.field_related_attachments
@@ -40,10 +42,12 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_bio_order: true
   field_include_in_fa_forms: true
   field_paragraphs: true
   field_related_attachments: true
   field_topic: true
   langcode: true
   links: true
+  search_api_attachments: true
   search_api_excerpt: true

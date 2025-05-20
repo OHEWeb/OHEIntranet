@@ -6,33 +6,95 @@
 
 .node-landing-page.node-full {
 
-  #node-section-1 .layout__region--content {
-    @include auto;
-    // The wrapper uses flex at low resolutions to use flex-order on the TOC and
-    // place it last using CSS.
-    @include safeFlex(column, nowrap, justify, center);
-    max-width: $contentStop;
+  #node-section-1 {
+    margin-top: $headingMarginDesk;
+    .layout__region--content {
+      @include auto;
+      // The wrapper uses flex at low resolutions to use flex-order on the TOC and
+      // place it last using CSS.
+      @include safeFlex(column, nowrap, start, start);
+      max-width: $contentStop;
+      &.has-intro {
+        align-items: center;
+        // Make sure to override the grid layout all other landing pages get.
+        @include desk {
+          @include safeFlex(column, nowrap, start, center);
+          margin-top: 0;
+
+          .block-title {
+            margin-left: 0;
+          }
+        }
+      }
+
+      @include desk {
+        grid-template-areas: "title toc"
+                             "body  toc";
+        display: grid;
+        gap: 0 80px;
+        margin-top: $spaceXxl;
+      }
+      @include contentStop {
+        grid-template-columns: $textMax auto;
+      }
+    }
+  }
+
+  .block-field.block-body,
+  .block-title {
+    max-width: $textMax;
+    @include desk {
+      margin-left: $siteMarginDesk;
+    }
+  }
+
+  .block-title {
+    grid-area: title;
+  }
+
+  .block-field.block-body {
+    font-size: $biggerSize;
+    grid-area: body;
   }
 
   .block-field.block-nid {
+    grid-area: toc;
     order: 999;
+    width: 100%;
+  }
+
+  .block-field-image {
+    grid-area: image;
+    width: 100%;
+    @include tab {
+      @include auto;
+      width: 480px;
+    }
+    img {
+      @include roundedCorner("right");
+    }
   }
 
   &.has-image {
-    #node-section-1 .layout__region--content {
-      body:not(.is-front) &{
-        @include auto;
+    #node-section-1 .layout__region--content:not(.has-intro) {
+      @include auto;
 
-        @include desk {
-          columns: 2;
-          display: block;
-          gap: 8rem;
-        }
+      @include desk {
+        grid-template-areas: "title image"
+                              "body  image"
+                              "toc   image";
+        grid-template-columns: 1fr 480px;
+        display: grid;
+        gap: 0 80px;
       }
     }
 
     .block-field.block-nid {
-      break-after: column;
+      @include desk {
+        break-after: column;
+        margin-left: $siteMarginDesk;
+        width: auto;
+      }
     }
 
     .block-title,
@@ -49,9 +111,11 @@
 
   }
 
-  .block-field.block-body {
-    @include auto;
-    max-width: $textMax;
-    text-align: center;
+  .widget.layout-section .widget-section {
+    @include desk {
+      padding-left: $siteMarginDesk;
+      padding-right: $siteMarginDesk;
+    }
   }
+
 }

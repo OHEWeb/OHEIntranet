@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
-    - field.field.paragraph.custom_embed.field_custom_embed
     - field.field.paragraph.custom_embed.field_embed_content
     - field.field.paragraph.custom_embed.field_widget_title
     - paragraphs.paragraphs_type.custom_embed
@@ -33,6 +32,5 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
-  field_custom_embed: true
   field_embed_content: true
   search_api_excerpt: true

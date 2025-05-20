@@ -58,21 +58,40 @@ body .layout-content {
 
 /* GLOBAL VIEW MODES
 -------------------- */
-.node-teaser {
+.node-full {
+  h1.page-title {
+    color: $headingTextAlt;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+}
+
+.node-teaser,
+.node-search-result {
   width: 100%;
 
   .node-field-image {
     margin-bottom: $spaceSm;
+    width: 100%;
   }
 
   .node-field-title {
-    @include heading4;
-    margin-bottom: $spaceXxs;
+    @include heading5;
+    & {
+      margin-bottom: $spaceXxs;
+      text-transform: none;
+    }
+    a {
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 
-  .metatext {
+  .field-date-time {
     @include metaText;
-    margin-bottom: $spaceSm;
+    margin-bottom: $spaceXxs;
   }
 
   @include smallTab {
@@ -91,10 +110,30 @@ body .layout-content {
 
   .node-field-title {
     @include heading4;
-    margin-bottom: $spaceXxs;
+    & {
+      margin-bottom: $spaceXxs;
+    }
   }
 
   .metatext {
     @include metaText;
+  }
+}
+
+.node-search-result {
+  border-top: 1px solid $horizontalRule;
+  padding: 3rem 0 $spaceMdlg;
+
+  mark {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  @include desk {
+    max-width: $textMax;
+  }
+
+  h2.node-field-title {
+    font-family: $bodyFont;
   }
 }

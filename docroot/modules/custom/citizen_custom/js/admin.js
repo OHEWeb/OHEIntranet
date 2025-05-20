@@ -8,7 +8,7 @@
         // Hide select and limit fields that are not the content type (taxonomy)
         // field. These get displayed later depending on which content type is
         // selected.
-        hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context);
+        hideAllBut('.field--widget-options-select, .field--name-field-limit-list, .field--name-field-width', contentTypeField, context);
         const contentTypeSelect = contentTypeField.querySelector("select");
         let typeName = getTypeString(contentTypeSelect);
 
@@ -30,7 +30,7 @@
         contentTypeField.addEventListener("change", event => {
           // Re-hide any fields that may have been unhidden since the last
           // change.
-          hideAllBut('.field--widget-options-select, .field--name-field-limit-list', contentTypeField, context, true);
+          hideAllBut('.field--widget-options-select, .field--name-field-limit-list, .field--name-field-width', contentTypeField, context, true);
 
           typeName = getTypeString(event.target);
           if (typeName && context.querySelector('.field--name-field-' + typeName + '-list-type')) {
@@ -125,6 +125,7 @@
       '.field--name-field-' + typeName + '-category',
       '.field--name-field-microsite',
       '.field--name-field-limit-list',
+      '.field--name-field-width',
     ].join(', ');
     context.querySelectorAll(fields).forEach(element => {
       element.style.display = show ? 'block' : 'none';

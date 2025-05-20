@@ -16,8 +16,17 @@ input[type="search"] {
   @include browserWipe;
 }
 
-.webform-submission-form input[type="submit"].button {
-  @include submitButton;
+.webform-submission-form input[type="submit"] {
+  width: auto;
+
+  &.button--primary,
+  &.save-button {
+    @include buttonInput;
+  }
+
+  &.button--secondary {
+    @include outlineButton;
+  }
 }
 
 .has-error {
@@ -31,6 +40,13 @@ input[type="search"] {
   label {
     @include formLabel;
   }
+
+  .form-item-field-dates-value-min,
+  .form-item-field-dates-value-max {
+    label {
+      font-size: $baseSize;
+    }
+  }
 }
 
 .form-required,
@@ -41,6 +57,10 @@ input[type="search"] {
 
 .description {
   font-size: 2rem;
+}
+
+label+.description {
+  margin-top: $formElementSpace;
 }
 
 .webform-element-description {
@@ -62,9 +82,7 @@ fieldset {
   margin: 0;
 
   legend {
-    font-weight: $heavy;
-    font-size: 2.5rem;
-    margin-bottom: $spaceXs;
+    @include formLabel;
   }
 
   &.webform-composite-hidden-title {
@@ -76,7 +94,7 @@ fieldset {
 /* AUTOCOMPLETE DROPDOWN
 -------------------------- */
 .ui-autocomplete {
-  #drupal-off-canvas-wrapper-wrapper & {
+  .ui-dialog-off-canvas & {
     background: $siteBack;
   }
 
@@ -97,12 +115,12 @@ fieldset {
 /* WEBFORMS
 ----------- */
 .webform-wrapper {
-  max-width: $textMax;
+  max-width: 960px;
   @include auto;
 }
 
 .webform-submission-form {
-  max-width: $textMax;
+  max-width: 960px;
   @include auto;
   padding-top: $spaceMd;
 
@@ -123,22 +141,43 @@ fieldset {
     }
   }
 
+  .js-form-type-webform-markup {
+    h3 {
+      font-size: 4rem;
+    }
+  }
+
+  .form-text,
+  .form-textarea,
+  .form-email,
+  .form-phone {
+    &::placeholder {
+      color: $webformPlaceholderText;
+      font-style: italic;
+    }
+  }
+
+  .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: $webformPlaceholderText;
+  }
+
   .form-actions {
-    padding-top: $spaceMd;
     @include safeFlex(row, wrap, justify, start);
 
     input[type=submit].button {
       margin-bottom: 0;
     }
   }
-}
 
-/* WEBFORM HEADINGS
--------------------------- */
-h1.webform-title {
-  max-width: $textMax;
-  text-align: center;
-  @include auto;
+  .container-50 ~ .form-actions {
+    @include desk {
+      margin-left: 50%;
+    }
+  }
+
+  p:not(:last-child) {
+    margin-bottom: $spaceXxs;
+  }
 }
 
 /* CONFIRMATION
@@ -470,11 +509,16 @@ details.form-wrapper {
 
   h1 {
     margin-bottom: $elementSpace;
+    margin-top: $spaceMd;
   }
 
   #sleds-password-form {
     max-width: 400px;
     margin-bottom: $elementSpace;
+
+    .form-item label {
+      color: $webformLabelText;
+    }
 
     input.form-submit {
       @include submitButton;
@@ -482,3 +526,4 @@ details.form-wrapper {
   }
 
 }
+

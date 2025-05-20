@@ -5,12 +5,16 @@
 @use '../../../00-base' as *;
 
 .node-financial-program {
+  @include variableWidthNode;
 
   .block-field.block-title {
     max-width: 100%;
 
     h1 {
       text-align: left;
+      font-family: $bodyFont;
+      font-size: 4.5rem;
+      text-transform: none;
     }
   }
 
@@ -26,13 +30,12 @@
       margin-bottom: $spaceSm;
     }
   }
-  #node-section-1,
-  #node-section-3 {
-    @include auto;
-    max-width: $contentStop;
+
+  .field-related-attachments a {
+    word-break: break-all;
   }
-  #node-section-2 {
-    @include auto;
-    max-width: $textMax;
-  }
+}
+
+.node-financial-program.node-teaser {
+  @include teaserSidebar;
 }
