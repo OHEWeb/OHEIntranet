@@ -58,6 +58,6 @@
     margin-top: $spaceSm;
   }
   input[type=submit] {
-    @include button;
+    @include buttonInput;
   }
 }
