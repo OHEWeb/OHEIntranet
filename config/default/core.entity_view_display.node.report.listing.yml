@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.listing
     - field.field.node.report.body
+    - field.field.node.report.field_data_type
     - field.field.node.report.field_meta_description
     - field.field.node.report.field_paragraphs
     - field.field.node.report.field_primary_attachment
@@ -36,6 +37,7 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_data_type: true
   field_meta_description: true
   field_paragraphs: true
   field_primary_attachment: true
@@ -45,4 +47,5 @@ hidden:
   field_topic: true
   langcode: true
   links: true
+  search_api_attachments: true
   search_api_excerpt: true

@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - block_content.type.basic
+    - block_content.type.disclaimer_block
     - block_content.type.intro
     - block_content.type.menu_button
     - block_content.type.menu_button_container
@@ -29,6 +30,7 @@ dependencies:
     - taxonomy.vocabulary.award_levels
     - taxonomy.vocabulary.event_categories
     - taxonomy.vocabulary.news_categories
+    - taxonomy.vocabulary.report_data_type
     - taxonomy.vocabulary.report_types
     - taxonomy.vocabulary.topics
     - taxonomy.vocabulary.years
@@ -74,6 +76,7 @@ permissions:
   - 'change own username'
   - 'create basic block content'
   - 'create bios content'
+  - 'create disclaimer_block block content'
   - 'create document media'
   - 'create event content'
   - 'create financial_program content'
@@ -98,6 +101,7 @@ permissions:
   - 'create terms in award_levels'
   - 'create terms in event_categories'
   - 'create terms in news_categories'
+  - 'create terms in report_data_type'
   - 'create terms in report_types'
   - 'create terms in topics'
   - 'create terms in years'
@@ -106,6 +110,8 @@ permissions:
   - 'delete any basic block content'
   - 'delete any basic block content revisions'
   - 'delete any bios content'
+  - 'delete any disclaimer_block block content'
+  - 'delete any disclaimer_block block content revisions'
   - 'delete any event content'
   - 'delete any financial_program content'
   - 'delete any grant content'
@@ -152,11 +158,13 @@ permissions:
   - 'delete terms in award_levels'
   - 'delete terms in event_categories'
   - 'delete terms in news_categories'
+  - 'delete terms in report_data_type'
   - 'delete terms in report_types'
   - 'delete terms in topics'
   - 'delete terms in years'
   - 'edit any basic block content'
   - 'edit any bios content'
+  - 'edit any disclaimer_block block content'
   - 'edit any document media'
   - 'edit any event content'
   - 'edit any financial_program content'
@@ -194,6 +202,7 @@ permissions:
   - 'edit terms in award_levels'
   - 'edit terms in event_categories'
   - 'edit terms in news_categories'
+  - 'edit terms in report_data_type'
   - 'edit terms in report_types'
   - 'edit terms in topics'
   - 'edit terms in years'
@@ -201,6 +210,7 @@ permissions:
   - 'reschedule smart date recur instances'
   - 'revert all revisions'
   - 'revert any basic block content revisions'
+  - 'revert any disclaimer_block block content revisions'
   - 'revert any intro block content revisions'
   - 'revert any menu_button block content revisions'
   - 'revert any menu_button_container block content revisions'
@@ -229,6 +239,7 @@ permissions:
   - 'use text format webform_default'
   - 'view all revisions'
   - 'view any basic block content history'
+  - 'view any disclaimer_block block content history'
   - 'view any intro block content history'
   - 'view any menu_button block content history'
   - 'view any menu_button_container block content history'

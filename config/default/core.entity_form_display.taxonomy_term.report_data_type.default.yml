@@ -1,0 +1,28 @@
+uuid: 26a8e38d-e9d9-4db6-b4c0-dc3bdb4f95db
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.report_data_type
+id: taxonomy_term.report_data_type.default
+targetEntityType: taxonomy_term
+bundle: report_data_type
+mode: default
+content:
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  description: true
+  langcode: true
+  path: true
+  publish_on: true
+  publish_state: true
+  status: true
+  unpublish_on: true
+  unpublish_state: true
