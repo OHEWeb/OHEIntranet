@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.report.body
+    - field.field.node.report.field_data_type
     - field.field.node.report.field_meta_description
     - field.field.node.report.field_paragraphs
     - field.field.node.report.field_primary_attachment
@@ -203,6 +204,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: -20
+    region: content
+  field_data_type:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 102
     region: content
   field_meta_description:
     type: basic_string
