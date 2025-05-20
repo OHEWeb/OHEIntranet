@@ -30,7 +30,7 @@
       border-right: 0;
       //adjust for microsites with different header heights
       //SELF
-      .microsite-81 & { 
+      .microsite-81 & {
         @include contentStop {
           .tbm-link.level-1 {
               padding-top: 5.75rem;
@@ -227,6 +227,8 @@
           line-height: 1;
           a {
             @include hoverLine;
+          }
+          a, span {
             border-bottom: 2px solid transparent;
             font-size: $h6Sm;
             padding: $spaceXxs 0 calc($spaceXxs - 2px);
