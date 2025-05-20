@@ -15,6 +15,7 @@ dependencies:
     - field.field.paragraph.content_placer.field_news_list_type
     - field.field.paragraph.content_placer.field_text_plain
     - field.field.paragraph.content_placer.field_widget_title
+    - field.field.paragraph.content_placer.field_width
     - paragraphs.paragraphs_type.content_placer
   module:
     - link
@@ -67,7 +68,7 @@ content:
       thousand_separator: ''
       prefix_suffix: true
     third_party_settings: {  }
-    weight: 9
+    weight: 10
     region: content
   field_link:
     type: link
@@ -79,7 +80,7 @@ content:
       rel: ''
       target: ''
     third_party_settings: {  }
-    weight: 10
+    weight: 11
     region: content
   field_news_category:
     type: entity_reference_entity_id
@@ -110,9 +111,17 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_width:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 9
+    region: content
 hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_microsite: true
+  search_api_attachments: true
   search_api_excerpt: true

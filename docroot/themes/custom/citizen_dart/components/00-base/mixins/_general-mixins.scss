@@ -71,7 +71,6 @@
   transition: all $time ease;
   -moz-transition: all $time ease;
   -webkit-transition: all $time ease;
-  -webkit-transform: translateZ(0);
 }
 
 @mixin transClear {
@@ -121,4 +120,97 @@
 
 .visually-hidden {
   @include visuallyHidden;
+}
+
+// multicolumnNarrow, Wide, and Any are used to select for when an element
+// may appear within a multicolumn layout, in order to adjust styles for that
+// instance.
+//
+// @param string $qualifier
+//   "child" (default), "sibling", or "parent" alters the type of selector used.
+//
+// @usage:
+//   .layout-section {
+//     @include multicolumnNarrow("sibling") {
+//       font-weight: bold;
+//     }
+//   }
+@mixin multicolumnNarrow($qualifier: "child") {
+  @if $qualifier == "child" {
+    .layout--twocol-section--25-75 .layout__region--first,
+    .layout--twocol-section--33-67 .layout__region--first,
+    .layout--twocol-section--67-33 .layout__region--second,
+    .layout--twocol-section--75-25 .layout__region--second,
+    .layout--threecol-section {
+      @content;
+    }
+  }
+  @else if $qualifier == "sibling" {
+    &.layout--twocol-section--25-75 .layout__region--first,
+    &.layout--twocol-section--33-67 .layout__region--first,
+    &.layout--twocol-section--67-33 .layout__region--second,
+    &.layout--twocol-section--75-25 .layout__region--second,
+    &.layout--threecol-section {
+      @content;
+    }
+  }
+  @else if $qualifier == "parent" {
+    .layout--twocol-section--25-75 .layout__region--first &,
+    .layout--twocol-section--33-67 .layout__region--first &,
+    .layout--twocol-section--67-33 .layout__region--second &,
+    .layout--twocol-section--75-25 .layout__region--second &,
+    .layout--threecol-section & {
+      @content;
+    }
+  }
+}
+
+@mixin multicolumnWide($qualifier: "child") {
+  @if $qualifier == "child" {
+    .layout--twocol-section--25-75 .layout__region--second,
+    .layout--twocol-section--33-67 .layout__region--second,
+    .layout--twocol-section--67-33 .layout__region--first,
+    .layout--twocol-section--75-25 .layout__region--first {
+      @content;
+    }
+  }
+  @else if $qualifier == "sibling" {
+    &.layout--twocol-section--25-75 .layout__region--second,
+    &.layout--twocol-section--33-67 .layout__region--second,
+    &.layout--twocol-section--67-33 .layout__region--first,
+    &.layout--twocol-section--75-25 .layout__region--first {
+      @content;
+    }
+  }
+  @else if $qualifier == "parent" {
+    .layout--twocol-section--25-75 .layout__region--second &,
+    .layout--twocol-section--33-67 .layout__region--second &,
+    .layout--twocol-section--67-33 .layout__region--first &,
+    .layout--twocol-section--75-25 .layout__region--first & {
+      @content;
+    }
+  }
+}
+
+@mixin multicolumnAny($qualifier: "child") {
+  @if $qualifier == "child" {
+    .layout--twocol-section,
+    .layout--threecol-section {
+      @content;
+    }
+  }
+  @else if $qualifier == "sibling" {
+    &.layout--twocol-section,
+    &.layout--threecol-section {
+      .layout__region {
+        @content;
+      }
+    }
+  }
+  @else if $qualifier == "parent" {
+    .layout--twocol-section &,
+    .layout--threecol-section & {
+      @content;
+    }
+  }
 }

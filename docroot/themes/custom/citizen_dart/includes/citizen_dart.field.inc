@@ -1,5 +1,7 @@
 <?php
 
+use \Drupal\system\Entity\Menu;
+
 /**
  * @file
  * Includes all preprocess and alter hooks related to fields.
@@ -57,6 +59,38 @@ function citizen_dart_preprocess_field(&$variables) {
           }
         }
       }
+
+      break;
+
+    case 'field_menu':
+      // Replace the selected menu field with a rendered version of all top-
+      // level links from that menu.
+      if ($option_value = $variables['element']['#items']->first()) {
+        // There should be two options: "competitive_grants" and
+        // "grants_scholarships", which both align with their respective menus:
+        // "competitive-grants-menu" and "grants-scholarships menu".
+        // If the menu this tries to load does not exist, getCurrentRouteMenuTree
+        $menu_name = str_replace("_", "-", $option_value->getValue()['value']) . "-menu";
+
+        // Be sure to ask Menu if this menu even exists.
+        if (Menu::load($menu_name) !== null) {
+          // Then we use Menu Tree to render it out and do access checks.
+          // By default, this version doesn't render more than top-level, which
+          // is what we want.
+          $menu_tree = \Drupal::menuTree();
+          $tree = $menu_tree->load($menu_name, $menu_tree->getCurrentRouteMenuTreeParameters($menu_name));
+          // Make sure the tree is sorted by weight and blocks user access.
+          $tree = $menu_tree->transform($tree, [
+            ['callable' => 'menu.default_tree_manipulators:checkNodeAccess'],
+            ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+            ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+          ]);
+          $menu = $menu_tree->build($tree);
+          if (isset($variables['items'][0]['content'])) {
+            $variables['items'][0]['content']['#markup'] = \Drupal::service('renderer')->render($menu);
+          }
+        }
+      };
 
       break;
 

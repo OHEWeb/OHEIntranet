@@ -7,32 +7,40 @@
 /* ALL GRANTS / SCHOLARSHIPS
 ------------- */
 .grants-scholarships.all-grants-scholarships {
-  .view {
-    padding-bottom: $elementSpace;
+  @include viewColumnsStandard;
+
+  .views-form-wrapper {
+    margin-bottom: $spaceSm;
+    .form-item-combine {
+      label {
+        display: inline-block;
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        text-indent: -99999999px;
+        width: 1px;
+      }
+      input {
+        @include searchInput;
+        width: 513px;
+        max-width: 100%;
+
+        @include multicolumnAny('parent') {
+          min-width: 0;
+        }
+      }
+    }
+    .form-actions {
+      width: auto;
+    }
   }
 
   .view-content {
-    margin-bottom: -$spaceLg;
-    @include bleed(padding, 40px);
-  }
-
-  .views-row {
-    text-align: center;
-
-    &:not(:last-child) {
-      margin-bottom: $spaceMd;
+    > h3 {
+      text-transform: uppercase;
+      @include tab {
+        margin: $spaceMdlg 0;
+      }
     }
-
-    @include tab {
-      width: 50%;
-    }
-
-    @include desk {
-      width: 33.33%;
-    }
-  }
-
-  .node-teaser {
-    display: block;
   }
 }

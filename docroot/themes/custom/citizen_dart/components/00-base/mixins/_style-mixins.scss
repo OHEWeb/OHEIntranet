@@ -3,6 +3,7 @@
 ======================= */
 
 @use '../variables' as *;
+@use 'general-mixins' as *;
 @use 'sass:math';
 
 @mixin overlay($overlayColor) {
@@ -81,7 +82,7 @@
 }
 
 @mixin gradientLightBlue() {
-  @include gradient('left', $darkIce, 0, $water);
+  @include gradient('left', $layoutBackBlueStart, 0, $layoutBackBlueEnd);
 }
 
 @mixin triangle($triDirection, $triHeight, $triWidth, $triColor) {
@@ -187,45 +188,179 @@
   height: #{$height};
 }
 
-@mixin arrowLink{
+@mixin arrowLink($direction: 'right') {
+  @include hoverLine;
   color: $link;
-  margin-bottom: 16px;
   display: inline-block;
+  font-size: 2.25rem;
+  font-weight: $heavy;
   text-decoration: none;
-  &:hover,&:focus{
-    text-decoration: underline;
-    background-color: transparent;
-    &::after{
-      right: -16px;
+  @if $direction == 'right' {
+    &:after {
+      content: '';
+      display: inline-block;
+      margin-left: $spaceXxs;
     }
   }
-  &::after{
-    content: '';
-    transition: all .3s ease;
-    background-image: url(/themes/custom/citizen_dart/images/elements/arrow-right-navy.svg);
-    background-repeat: no-repeat;
-    height: 15px;
-    width: 15px;
-    margin-left: 16px;
-    top: -2px;
-    right: 0;
-    transition-delay: 50ms;
-    position: relative;
-    display: inline-block;
+  @else if $direction == 'left' {
+    &:before {
+      content: '';
+      display: inline-block;
+      margin-right: $spaceXxs;
+      transform: rotate(180deg);
+    }
+  }
+  &:before,
+  &:after {
+    @include transAll(.1s);
+    background: url('../images/elements/arrow-right-green.svg') no-repeat scroll center center transparent;
+    height: 12px;
+    width: 12px;
+  }
+
+  &:hover:before {
+    transform: rotate(225deg);
+  }
+  &:hover:after {
+    transform: rotate(-45deg);
   }
 }
 
-@mixin hoverline() {
-  padding-bottom: $hoverlineWidth;
+@mixin arrowLinkDisabled($direction: 'right') {
+  color: $linkDisabled;
+  display: inline-block;
+  font-size: 2.25rem;
+  font-weight: $heavy;
+
+  @if $direction == 'right' {
+    &:after {
+      content: '';
+      display: inline-block;
+      margin-left: $spaceXxs;
+      transform: rotate(180deg);
+    }
+  }
+  @else if $direction == 'left' {
+    &:before {
+      content: '';
+      display: inline-block;
+      margin-right: $spaceXxs;
+    }
+  }
+
+  &:before,
+  &:after {
+    background: url('../images/elements/arrow-left-gray.svg') no-repeat scroll center center transparent;
+    height: 12px;
+    width: 12px;
+  }
+}
+
+@mixin smallLink {
+  color: $link;
+  font-size: 1.75rem;
+  font-weight: $regular;
   text-decoration: none;
   &:hover,
   &:active {
-    border-bottom: $hoverlineWidth solid $linkUnderline;
-    padding-bottom: 0;
+    color: $hoverLink;
+    text-decoration: underline;
+  }
+}
+
+@mixin hoverLine($width: $hoverLineWidth) {
+  border-bottom: $width solid transparent;
+  text-decoration: none;
+  &:hover,
+  &:active {
+    border-bottom: $width solid $linkUnderline;
     text-decoration: none;
   }
 }
 
-@mixin roundCorner() {
-  border-radius: 0 0 $spaceSm 0;
+@mixin tagText {
+  background: $tagBack;
+  color: $tagText;
+  display: inline-block;
+  font-weight: $heavy;
+  padding: $spaceXxs;
+}
+
+@mixin roundedCorner($direction: "right", $radius: $spaceMdlg) {
+  overflow: hidden;
+  @if $direction == 'left' {
+    border-top-left-radius: $radius;
+  }
+  @else if $direction == 'right' {
+    border-top-right-radius: $radius;
+  }
+  @else if $direction == 'bottom-left' {
+    border-bottom-left-radius: $radius;
+  }
+  @else if $direction == 'bottom-right' {
+    border-bottom-right-radius: $radius;
+  }
+}
+
+@mixin roundedBlue($direction: "right", $radius: $spaceMdlg, $bleed: false) {
+  @include roundedCorner($direction, $radius);
+
+  & {
+    background-color: $layoutBackBlueStart;
+    position: relative;
+  }
+  @include desk {
+    @if $bleed == true {
+      overflow: visible;
+      @if $direction == "right" or $direction == "bottom-right" {
+        &:before {
+          background-color: $layoutBackBlueStart;
+          content: $direction;
+          display: block;
+          height: 100%;
+          position: absolute;
+          right: 100%;
+          top: 0;
+          width: 50vw;
+        }
+      }
+      @else if $direction == "left" or $direction == "bottom-left" {
+        &:after {
+          background-color: $layoutBackBlueStart;
+          content: '';
+          display: block;
+          height: 100%;
+          left: 100%;
+          position: absolute;
+          width: 50vw;
+          top: 0;
+        }
+      }
+    }
+  }
+}
+
+@mixin roundedBlueFade($direction: "right", $radius: $spaceMdlg, $bleed: false) {
+  @include roundedBlue($direction, $radius, $bleed);
+  & {
+    @include gradientLightBlue();
+  }
+
+  @if $direction == "left" or $direction == "bottom-left" {
+    &:after {
+      background-color: $layoutBackBlueEnd;
+    }
+  }
+}
+
+@mixin sideRule($direction: "left", $padding: $spaceMdlg) {
+  display: block;
+  @if $direction == "left" {
+    border-left: 1px solid $borderRuleAlt;
+    padding-left: $padding;
+  }
+  @if $direction == "right" {
+    border-right: 1px solid $borderRuleAlt;
+    padding-right: $padding;
+  }
 }

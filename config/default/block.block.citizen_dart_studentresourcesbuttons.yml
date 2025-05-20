@@ -1,0 +1,25 @@
+uuid: 5c843c35-6578-4481-8529-5cc1383857d9
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:menu_button_container:cd540e40-d9b5-4b08-802c-aacca8fec29c'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_studentresourcesbuttons
+theme: citizen_dart
+region: menublocks
+weight: -10
+provider: null
+plugin: 'block_content:cd540e40-d9b5-4b08-802c-aacca8fec29c'
+settings:
+  id: 'block_content:cd540e40-d9b5-4b08-802c-aacca8fec29c'
+  label: 'Student Resources Buttons'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

@@ -295,4 +295,5 @@ hidden:
   entity_print_view_word_docx: true
   field_list_widget: true
   langcode: true
+  search_api_attachments: true
   search_api_excerpt: true

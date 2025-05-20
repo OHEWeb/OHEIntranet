@@ -5,16 +5,46 @@
 @use '../../../00-base' as *;
 
 .node-report {
-  @include auto;
-  max-width: $contentStop;
+  @include variableWidthNode;
 
-  #node-section-2 {
-    @include auto;
-    max-width: $textMax;
+  .layout--side {
+    .field-primary-attachment {
+      
+    }
   }
 
-  #node-section-3 {
-    @include auto;
-    max-width: $contentStop;
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: 4.5rem;
+    text-transform: none;
+  }
+
+  // In order to make the file link look like a button that also contains the
+  // file icon, we apply the button styles to the span surrounding the link,
+  // while making sure the link itself fills the entire span.
+  .field-primary-attachment {
+    .field-media-file span.file {
+      @include outlineButton;
+      margin-bottom: 0;
+      padding: 0;
+
+      a {
+        border-bottom: 0;
+        display: block;
+        margin: 0;
+        padding: $buttonPadding;
+        padding-left: calc($spaceSm + 22px);
+        &:before {
+          top: auto;
+          left: 22px;
+        }
+      }
+    }
+  }
+
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: $h2Lg;
+    text-transform: none;
   }
 }

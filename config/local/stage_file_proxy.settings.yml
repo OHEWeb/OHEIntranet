@@ -1,5 +1,5 @@
 hotlink: false
-origin: 'https://ohewebsitedev.prod.acquia-sites.com'
+origin: 'https://ohewebsitestage.prod.acquia-sites.com'
 origin_dir: sites/default/files
 proxy_headers: ''
 use_imagecache_root: false

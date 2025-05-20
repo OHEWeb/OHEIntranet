@@ -5,34 +5,30 @@
 @use '../../../00-base' as *;
 
 .view.college-search {
-  @include desk {
-    @include safeFlex(row, no-wrap, start, justify);
-  }
+  @include viewWithSidebar;
 }
 
-.view.college-search .views-exposed-form {
-  width: 100%;
-  @include desk{
-    width: $sideBar;
-  }
-}
-
-.view.college-search .views-exposed-form,
+.view.college-search form.views-exposed-form,
 .block-views-exposed-filter-blockcollege-search-institutes-block {
   position: relative;
-  padding: $spaceLg 0 $spaceXs;
+  padding: 0 0 $spaceXs;
   z-index: 2;
 
-  #views-form-wrapper {
+  .views-form-wrapper {
     @include auto;
+    margin-top: 0;
 
     .form-item {
       min-width: 100%;
       width: 100%;
+      
+      &.js-form-type-select {
+        max-width: 100%;
+      }
 
       &.form-item-city,
       &.form-item-zip {
-        width: 48%;
+        width: 46%;
       }
 
       @include desk {
@@ -42,8 +38,17 @@
     }
 
     .form-actions {
-      display: block;
+      @include safeFlex(row, wrap, start, start);
+      gap: $spaceXs;
       margin: 0;
+      input.form-submit.button.views-reset {
+        margin: 0;
+      }
+    }
+
+    .js-form-type-checkbox {
+      margin-bottom: 0;
+      margin-top: 0;
     }
   }
 }
@@ -60,17 +65,13 @@
     }
   }
 
-  .view-content,
-  .view-empty {
-    @include auto;
-    margin-bottom: $elementSpace;
-    max-width: $textMax;
-    width: 100%;
-  }
-
   .views-row {
+
+    .node-institution.node-teaser {
+      padding-bottom: 0;
+    }
     &:not(:last-child) {
-      margin-bottom: $elementSpace;
+      margin-bottom: $spaceMdlg;
     }
 
     .views-field-title {
@@ -83,10 +84,5 @@
         font-weight: $heavy;
       }
     }
-  }
-
-  .pager {
-    @include auto;
-    max-width: $textMax;
   }
 }

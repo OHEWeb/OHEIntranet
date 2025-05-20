@@ -39,7 +39,8 @@ article+figcaption {
 
 .text-with-summary article.media-item,
 .text-with-summary figure,
-.text-long article {
+.text-long article,
+.text-long > figure {
   margin-bottom: $spaceMd;
 
   &.align-left {
@@ -56,6 +57,10 @@ article+figcaption {
       &.document {
         width: 100%;
         text-align: left;
+      }
+
+      &.remote-video {
+        width: 50%;
       }
     }
   }
@@ -74,6 +79,10 @@ article+figcaption {
       &.document {
         width: 100%;
         text-align: right;
+      }
+
+      &.remote-video {
+        width: 50%;
       }
     }
   }
@@ -96,6 +105,10 @@ article+figcaption {
 
   // Control sizes for images and video.
   @include desk {
+
+    &.x-small {
+      @include xSmallEmbed;
+    }
 
     &.small {
       @include smallEmbed;
@@ -121,12 +134,15 @@ article+figcaption {
 
 .text-with-summary ul article.media-item,
 .text-with-summary ul figure,
-.text-long ul article {
+.text-long ul article,
+.text-long ul > figure {
   margin-bottom: 0;
 }
 
 span.file {
   a {
     @include docIcon;
+    @include hoverLine;
+    margin-right: 2.5rem;
   }
 }

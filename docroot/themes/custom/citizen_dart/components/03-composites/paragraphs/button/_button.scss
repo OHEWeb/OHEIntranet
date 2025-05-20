@@ -1,0 +1,43 @@
+/* =============
+   CALLOUT BOX
+================ */
+@use '../../../00-base' as *;
+
+.paragraph--type--button {
+  @include textConstrain;
+
+  
+  .widget-section > .layout--twocol-section--67-33 > .layout__region--second &,
+  .widget-section > .layout--twocol-section--33-67 > .layout__region--first & { 
+    @include tab {
+      margin-bottom: $spaceLg;
+    }
+  }
+
+  .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
+  .widget-section > .layout--twocol-section--25-75 > .layout__region--first & {
+    @include desk {
+      margin-bottom: $spaceLg;
+    }
+  }
+
+  a.button {
+    margin-bottom: 0; 
+    .widget-section > .layout--twocol-section--67-33 > .layout__region--second &,
+    .widget-section > .layout--twocol-section--33-67 > .layout__region--first & {
+      @include tab {
+        padding-left: 2rem;
+        padding-right: 8rem;
+        letter-spacing: 0;
+      }
+    }
+    .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
+    .widget-section > .layout--twocol-section--25-75 > .layout__region--first & {
+      @include desk {
+        padding-left: 2rem;
+        padding-right: 8rem;
+        letter-spacing: 0;
+      }
+    }
+  }
+}

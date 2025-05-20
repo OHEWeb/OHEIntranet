@@ -25,13 +25,22 @@ $adminTabsText : $black;
 ---------------------- */
 $baseText : $darkGrey;
 $baseTextInvert : $white;
+$infoText : $river;
 $link : $navy;
+$linkInvert : $white;
 $linkUnderline : $green;
+$linkDisabled : $midGrey;
 $activeLink : $midGrey;
 $hoverLink : $navy;
 $breadLink : $link;
 $breadLinkHover : $hoverLink;
-$breadCurrent : $link;
+$breadCurrent : $river;
+$breadSeparator : $coolGrey;
+$headingText : $darkGrey;
+$headingTextAlt : $river;
+$tagText: $navy;
+$tagBack: $darkIce;
+$webformPlaceholderText: $navy;
 
 /* BLOCKS
 ---------------------- */
@@ -43,6 +52,7 @@ $blockText : $white;
 $buttonBack : $grass;
 $buttonBackHover : $white;
 $buttonBackActive : $white;
+$buttonPseudoBack : $green;
 $buttonText : $navy;
 $buttonTextHover : $navy;
 $buttonTextActive : $navy;
@@ -65,6 +75,7 @@ $cautionTextHover : $navy;
 $highlight : $highlightYellow;
 // Header
 $siteBack : $white;
+$secondaryBack : $navy;
 $unpub : $adminPink;
 $logoLink : $black;
 $headerBack : $white;
@@ -81,6 +92,7 @@ $footerLinkHover : $baseTextInvert;
 
 // Rules
 $borderRule : $lightMidGrey;
+$borderRuleAlt : $green;
 
 // Modals
 $modalBack : $darkIce;
@@ -118,7 +130,8 @@ $searchCloseBackHover : $black;
 
 /* FORMS
 --------------------- */
-$labelText : $black;
+$labelText : $darkGrey;
+$webformLabelText : $river;
 $validation : $brightRed;
 $passwordShow : $midGrey;
 
@@ -194,6 +207,7 @@ $verticalRule : $borderRule;
 $imageBorder : $lightGrey;
 $imageBorderHover : $borderRule;
 $captionText : $darkGrey;
+$logoBorder: $darkIce;
 
 /* WYSIWYG
 ---------------- */
@@ -229,16 +243,16 @@ $menuChildActiveHover : $hoverLink;
 /* PAGERS
 --------------------- */
 $pagerBorder : $lightMidGrey;
-$pagerBack : transparent;
+$pagerBack : $siteBack;
 $pagerNumber : $midGrey;
-$pagerNumberBack : transparent;
-$pagerNumberHover : $hoverLink;
-$pagerNumberBackHover : transparent;
+$pagerNumberBack : $siteBack;
+$pagerNumberHover : $siteBack;
+$pagerNumberBackHover : $hoverLink;
 $pagerNumberActive : $navy;
 $pagerNumberActiveBack : $darkIce;
-$pagerNumberActiveHover : $navy;
+$pagerNumberActiveHover : $siteBack;
 $pagerNumberActiveBackHover : $hoverLink;
-$pagerNumberDisabled : $lightGrey;
+$pagerNumberDisabled : $midGrey;
 $pagerLink : $link;
 $pagerLinkBack : transparent;
 $pagerLinkHover : $hoverLink;
@@ -249,11 +263,11 @@ $resultsText : $baseText;
 ------------------- */
 $accordHeader : $navy;
 $accordHeaderHover : $navy;
-$accordHeaderBorder : $darkGrey;
+$accordHeaderBorder : $lightMidGrey;
 $accordHeaderBorderHover : $darkGrey;
-$accordHeaderBack : $siteBack;
-$accordHeaderBackHover : $siteBack;
-$accordContentBack : $siteBack;
+$accordHeaderBack : transparent;
+$accordHeaderBackHover : transparent;
+$accordContentBack : transparent;
 $accordContentBorder : transparent;
 $accordActive : $navy;
 $accordActiveHover : $navy;
@@ -264,7 +278,7 @@ $accordActiveBackHover : $darkGrey;
 
 /* CALLOUT BOX
 --------------------- */
-$calloutBackground : $lightGrey;
+$calloutBackground : $grass;
 
 /* LAYOUTS
 --------------------- */
@@ -274,6 +288,8 @@ $anchorsHover : $transWhite;
 $anchorsRules : $white;
 $layoutBackLightGrey : $offWhite;
 $layoutBackLightBlue : $iceBlue;
+$layoutBackBlueStart : $darkIce;
+$layoutBackBlueEnd : $water;
 
 /* LEADINS
 ------------------- */

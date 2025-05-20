@@ -1,0 +1,156 @@
+/* ==================
+	GTRANSLATE
+=================== */
+@use '../../../00-base' as *;
+
+.block-gtranslate-block {
+  @include safeFlex(row, nowrap, start, center);
+  height: $spaceMdlg;
+  position: relative;
+  z-index: 500;
+  .contextual {
+    display: none;
+  }
+
+  ul.gtranslate-container {
+    list-style: none;
+    margin: 0 0 0 $spaceXs;
+    padding: 0;
+    @include contentStop {
+      margin-left: 0;
+    }
+  }
+
+  .gtranslate-toggle {
+    // The menu will only be in the gtranslate block if we're on desktop, so hide
+    // the mobile title.
+    .label--mobile {
+      display: none;
+    }
+
+    &.tbm-link.level-1 {
+      @include menuTopLink(true);
+
+      &:hover,
+      &:focus {
+        background-color: transparent;
+      }
+    }
+
+    &:before {
+      background: url(../images/elements/globe.svg) no-repeat scroll center center transparent;
+      content: '';
+      display: inline-block;
+      height: 18px;
+      margin-right: 2px;
+      position: relative;
+      width: 24px;
+    }
+
+    &:after {
+      background: url(../images/elements/caret-down-green-light.svg) no-repeat scroll center center transparent;
+      content: '';
+      display: inline-block;
+      height: 7px;
+      position: relative;
+      top: -2px;
+      width: 20px;
+    }
+  }
+
+  .gtranslate-content,
+  .tbm-secondary-toggle {
+    display: none;
+  }
+  .gtranslate-content {
+    top: $spaceMd;
+    position: absolute;
+    width: 256px;
+  }
+  .gtranslate-subnav:hover,
+  .gtranslate-subnav.open {
+    .gtranslate-toggle:after {
+      top: -1px;
+      transform: rotate(180deg);
+    }
+    .gtranslate-content {
+      display: block;
+    }
+  }
+
+  .gtranslate_wrapper {
+    @include listReset;
+    @include safeFlex(column, nowrap, start, start);
+    background: $siteBack;
+    border-radius: 0 0 $spaceSm 0;
+    border-top: 2px solid $tbmmTopHoverBorder;
+    box-shadow: 0 30px 30px 0 $shadow;
+    gap: .75rem;
+    overflow: visible;
+    padding: $spaceMd $spaceMdlg;
+    z-index: 1000;
+    > a {
+      @include menuSubLink;
+      &.gt-current-lang {
+        display: none;
+      }
+    }
+    > .secondary-subnav {
+      background: $siteBack;
+      border-radius: 0 0 $spaceSm 0;
+      border-top: 2px solid $tbmmTopHoverBorder;
+      box-shadow: 0 30px 30px 0 $shadow;
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: $spaceMd $spaceMdlg;
+      position: absolute;
+      right: $spaceXl;
+      top: calc(100% - 2px);
+      width: 265px;
+      z-index: 999;
+      li {
+        margin: 0 0 .75rem;
+        padding: 0;
+        .tbm-link-container {
+          display: block;
+        }
+      }
+
+      .tbm-subnav > .tbm-item > .tbm-link-container > .tbm-link {
+        @include menuSubLink;
+      }
+    }
+    &:hover,
+    &.open {
+      overflow: visible;
+      &:after {
+        top: -1px;
+        transform: rotate(180deg);
+      }
+      > .secondary-subnav {
+        display: block;
+      }
+    }
+  }
+}
+
+.block-main-nav {
+  // This menu will only be in the main nav if we're on mobile.
+  .gtranslate-toggle .label--desk {
+    display: none;
+  }
+  .gtranslate_wrapper {
+    @include safeFlex(column, nowrap, start, start);
+    gap: 4px;
+  }
+  a.glink {
+    @include hoverLine;
+    font-size: 14px;
+    margin: calc($spaceXxs / 2) 0;
+
+    &.gt-current-lang {
+      border-bottom: 2px solid $linkUnderline;
+    }
+  }
+}

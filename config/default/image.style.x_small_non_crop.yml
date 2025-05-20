@@ -1,0 +1,21 @@
+uuid: b3c2b19b-cc01-491b-94ff-850fcdaab675
+langcode: en
+status: true
+dependencies: {  }
+name: x_small_non_crop
+label: 'X-Small Non-Crop'
+effects:
+  b5928930-2f56-4166-a9e4-fcd2786a8792:
+    uuid: b5928930-2f56-4166-a9e4-fcd2786a8792
+    id: image_scale
+    weight: 1
+    data:
+      width: 180
+      height: null
+      upscale: false
+  57a8df9a-20ab-4e10-a097-10da6b8e5356:
+    uuid: 57a8df9a-20ab-4e10-a097-10da6b8e5356
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

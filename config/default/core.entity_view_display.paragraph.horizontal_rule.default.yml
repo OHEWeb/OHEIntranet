@@ -3,11 +3,25 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.horizontal_rule.field_width
     - paragraphs.paragraphs_type.horizontal_rule
+  module:
+    - options
 id: paragraph.horizontal_rule.default
 targetEntityType: paragraph
 bundle: horizontal_rule
 mode: default
-content: {  }
+content:
+  field_width:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_attachments: true
   search_api_excerpt: true

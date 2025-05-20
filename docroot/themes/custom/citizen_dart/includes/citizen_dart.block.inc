@@ -27,6 +27,70 @@ function citizen_dart_theme_suggestions_block_alter(array &$suggestions, array $
  * Implements hook_preprocess_block().
  */
 function citizen_dart_preprocess_block(&$variables) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+
+  if (isset($variables['base_plugin_id'])) {
+    switch ($variables['base_plugin_id']) {
+      case 'block_content':
+        // Store the name of the block into an accessible variable, since otherwise
+        // it can't be reached by templates.
+        if (isset($variables['content']['#block_content'])) {
+          $info = $variables['content']['#block_content']->get('info');
+          if ($info->count() > 0 && $value = $info->first()) {
+            $variables['title'] = $value->view();
+          }
+
+          if ($id = $variables['content']['#block_content']->id()) {
+
+            switch ($id) {
+
+              case "46": // "Apply for Financial Aid" block.
+                // Remove this block if the institution it is on is closed.
+                if ($node && $node->hasField('field_closed_date') && $node->get('field_closed_date')->first() && strtotime($node->get('field_closed_date')->first()->value) < time()) {
+
+                  $variables['content'] = $variables['elements']['content'] = [];
+                  $variables['elements']['#contextual_links'] = [];
+                  $variables['elements']['#configuration'] = [];
+                  $variables['title'] = [];
+                  $variables['label'] = '';
+                }
+
+                break;
+            }
+          }
+        }
+
+        break;
+
+      case 'views_block':
+        // If a views block has no results (and no "no results" text), hide the
+        // title.
+        if (isset($variables['content']['#view'])) {
+          $view = $variables['content']['#view'];
+          if (empty($view->result) && empty($view->empty)) {
+            unset($variables['label']);
+          }
+        }
+
+      case 'field_block':
+        switch ($variables['elements']['#plugin_id']) {
+          case 'field_block:node:institution:field_financial_aid':
+            // Remove this field block if the institution it is on is closed.
+            if ($node && $node->hasField('field_closed_date') && $node->get('field_closed_date')->first() && strtotime($node->get('field_closed_date')->first()->value) < time()) {
+              $variables['content'] = $variables['elements']['content'] = [];
+              $variables['title'] = [];
+              $variables['label'] = '';
+            }
+
+            break;
+        }
+
+        break;
+
+    }
+
+  }
+
   if (isset($variables['elements']['#id'])) {
     $block_id = $variables['elements']['#id'];
     $block = Block::load($block_id);

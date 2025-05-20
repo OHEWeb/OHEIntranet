@@ -1,0 +1,29 @@
+uuid: 8daf083e-1b04-49d8-b2ce-7346f9ba7b66
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_data_type
+    - node.type.report
+    - taxonomy.vocabulary.report_data_type
+id: node.report.field_data_type
+field_name: field_data_type
+entity_type: node
+bundle: report
+label: 'Data Type'
+description: 'Use this field when there is no primary attachment file. The selected data type will show in the report library in place of the primary attachment file.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      report_data_type: report_data_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

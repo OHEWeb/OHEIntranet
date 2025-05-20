@@ -52,20 +52,23 @@
   plClasses
 ]) %}
 
+{% set skipContentCheck = skipContentCheck|default(false) %}
 
-{% block blockAttributes %}
-  <div{% if (content['#block_content'].bundle|clean_class == 'basic') or (content['#block_content'].bundle|clean_class == 'teaser-block-type') or (content['#block_content'].bundle|clean_class == 'contact-accordion-block') or (content['#block_content'].bundle|clean_class == 'paragraphs') %} data-quickedit-entity-id="block_content/{{ elements.content['#block_content'].id() }}"{% endif %}{{ attributes.addClass(drupalClasses) }}>
-{% endblock %}
-  {% block blockSetup %}
-    {{ title_prefix }}
-    {% block blockLabel %}
-      {% if label %}
-        <h2 class="block-title">{% block labelText %}{{ label }}{% endblock %}</h2>
-      {% endif %}
-    {% endblock %}
-    {{ title_suffix }}
-    {% block blockContent %}
-      {{ content }}
-    {% endblock %}
+{% if skipContentCheck or content %}
+  {% block blockAttributes %}
+    <div{% if (content['#block_content'].bundle|clean_class == 'basic') or (content['#block_content'].bundle|clean_class == 'teaser-block-type') or (content['#block_content'].bundle|clean_class == 'contact-accordion-block') or (content['#block_content'].bundle|clean_class == 'paragraphs') %} data-quickedit-entity-id="block_content/{{ elements.content['#block_content'].id() }}"{% endif %}{{ attributes.addClass(drupalClasses) }}>
   {% endblock %}
-</div>
+    {% block blockSetup %}
+        {{ title_prefix }}
+        {% block blockLabel %}
+          {% if label %}
+            <h2 class="block-title">{% block labelText %}{{ label }}{% endblock %}</h2>
+          {% endif %}
+        {% endblock %}
+        {{ title_suffix }}
+        {% block blockContent %}
+          {{ content }}
+        {% endblock %}
+    {% endblock %}
+  </div>
+{% endif %}

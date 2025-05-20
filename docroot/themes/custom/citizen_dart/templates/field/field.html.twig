@@ -37,7 +37,11 @@
  */
 #}
 
-{% set classes = 'field ' ~ field_name|clean_class ~ ' ' ~ field_type|clean_class %}
+{% set classes = classes|default([])|merge([
+  'field ' ~ field_name|clean_class,
+  field_type|clean_class,
+])|sort|join(' ')|trim
+%}
 
 {% block field_preface %}{% endblock %}
 
@@ -89,11 +93,7 @@
         {%- endif -%}
         {% block fieldLabel %}
           {%- for item in items -%}
-            <div{{- item.attributes -}}>
-              {% block fieldSingleLabel %}
-                {{- item.content -}}
-              {% endblock %}
-            </div>
+            <div{{- item.attributes -}}>{% block fieldSingleLabel %}{{- item.content -}}{% endblock %}</div>
           {%- endfor -%}
         {% endblock %}
         {%- if multiple -%}

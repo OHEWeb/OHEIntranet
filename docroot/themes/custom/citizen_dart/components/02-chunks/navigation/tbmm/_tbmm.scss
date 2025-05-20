@@ -25,8 +25,23 @@
   .tbm-nav.level-0 {
     gap: $spaceXs;
     justify-content: flex-end;
+
     .tbm-item.level-1 {
       border-right: 0;
+      //adjust for microsites with different header heights
+      //SELF
+      .microsite-81 & {
+        @include contentStop {
+          .tbm-link.level-1 {
+              padding-top: 5.75rem;
+              padding-bottom: 5.25rem;
+          }
+
+          & > .tbm-submenu {
+            margin-top: 4px;
+          }
+        }
+      }
       .tbm-link.level-1 {
         @include menuTopLink;
         border-bottom: 4px solid transparent;
@@ -37,30 +52,35 @@
           background-color: $siteBack;
           border-bottom-color: $tbmmTopHoverBorder;
         }
-        &:after {
-          background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg);
-          background-repeat: no-repeat;
-          content: '';
-          height: 7px;
-          left: 6px;
-          width: 10px;
-          position: relative;
+        @include contentStop {
+          max-width: 196px;
+          margin: 0 .75rem 0 1rem;
+          letter-spacing: .05rem;
+          padding: 2.75rem 0 2.25rem 0;
         }
+      }
+      button {
+        background-color: transparent;
+        border-left: none;
+        &::before {
+          display: none;
+        }
+      }
+      .tbm-submenu-toggle,
+      .tbm-secondary-toggle {
+        background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
+        border: 0;
+        cursor: pointer;
+        display: block;
+        overflow: hidden;
+        width: 20px;
       }
       &.open {
-        .tbm-link.level-1 {
-          border-bottom-color: $tbmmTopHoverBorder;
-          &:after {
-            bottom: 2px;
-            left: 5px;
-            rotate: 180deg;
-          }
+        .tbm-submenu-toggle,
+        .tbm-secondary-toggle {
+          background-position: 6px center;
+          transform: rotate(180deg);
         }
-      }
-      .tbm-submenu-toggle {
-        // We have to leave the toggle button there to programmatically click
-        // and still have all of the usual TBMM functionality.
-        display: none;
       }
       > .tbm-submenu {
         border: 0;
@@ -72,7 +92,7 @@
         width: 99vw !important;
         z-index: 15;
         @include desk {
-          @include roundCorner;
+          border-radius: 0 0 $spaceSm 0;
           padding: $spaceMd 0 $spaceMdlg;
         }
         > .tbm-row {
@@ -81,8 +101,10 @@
           > .tbm-column {
             padding-left: $spaceSm;
             padding-right: $spaceSm;
-            &:not(:last-of-type) {
-              border-left: 1px solid $tbmmBorderColumn;
+            &.has-menu:not(:first-child) {
+              @include contentStop {
+                border-left: 1px solid $tbmmBorderColumn;
+              }
             }
           }
         }
@@ -93,6 +115,9 @@
       margin-bottom: $spaceXxs;
       .tbm-link-container {
         display: block;
+      }
+      &:last-child {
+        margin-bottom: 0;
       }
     }
 
@@ -111,14 +136,21 @@
       margin-bottom: $spaceXs;
       text-transform: uppercase;
     }
+    a.tbm-link.level-2 {
+      @include hoverLine(1px);
+    }
 
     //level 3 links
-    .tbm-link.level-3 {
-      @include hoverline;
-      color: $tbmmSubLink;
-      display: inline;
-      font-size: $menuSublink;
-      line-height: 1.5;
+    .tbm-link.level-3,
+    .tbm-link.level-3.tbm-group-title {
+      @include hoverLine;
+      & {
+        color: $tbmmSubLink;
+        display: inline;
+        font-size: $menuSublink;
+        line-height: 1.5;
+        text-transform: unset;
+      }
     }
     .menu-image-link {
       position: relative;
@@ -139,7 +171,7 @@
     	}
     	&:hover,
       &:focus {
-    		&::after{
+    		&::after {
     			right: 5rem;
     		}
     	}
@@ -172,6 +204,10 @@
         }
       }
     }
+    //hide fourth level
+    .tbm-item.level-3.tbm-group .tbm-group-container {
+      display: none;
+    }
   }//end tbm-nav level 0
 
   //mobile
@@ -188,34 +224,37 @@
       .tbm-item.level-1 {
         border-top: 0;
         .tbm-link-container {
+          line-height: 1;
           a {
-            border-bottom: 0;
+            @include hoverLine;
+          }
+          a, span {
+            border-bottom: 2px solid transparent;
             font-size: $h6Sm;
-            padding: $spaceXxs 0;
+            padding: $spaceXxs 0 calc($spaceXxs - 2px);
             margin-left: 0;
             &::after {
               display: none;
             }
           }
-          button {
-            background-color: transparent;
-            border-left: none;
-            &::before {
-              display: none;
-            }
-          }
-          .tbm-submenu-toggle {
-            background: url(/themes/custom/citizen_dart/images/elements/caret-down-green-dark.svg) no-repeat center center transparent;
-            display: block;
-            width: 18px;
-          }
-        }//end link container
-        & > .tbm-submenu {
+        }
+        > .tbm-submenu {
           background: transparent;
           border-top: 4px solid $tbmmTopHoverBorder;
           box-shadow: none;
           padding: $spaceSm 0 0 0;
           width: auto !important;
+          a.tbm-link {
+            @include hoverLine;
+            display: inline-block;
+          }
+          a.tbm-link,
+          span.tbm-link {
+            padding-bottom: 0;
+            padding-top: 0;
+            margin-bottom: 1rem;
+            margin-top: 0;
+          }
           .tbm-row .span2:not(:last-of-type) {
             border-right: 0;
           }
@@ -231,92 +270,125 @@
                 order: 0;
                 .tbm-block {
                   padding: 0;
+                  a {
+                    margin-bottom: 0;
+                  }
                 }
               }
             }
           }
           .tbm-subnav {
             margin-left: 0;
+            > .tbm-item {
+              margin-bottom: 0;
+            }
+          }
+        }
+        &.open {
+          > .tbm-link-container > a {
+            border-bottom: 0;
+          }
+          .tbm-submenu-toggle {
+            background-position: 5px center;
           }
         }
       }//end level 1
       .tbm-item.level-2,
       .tbm-item.level-3 {
         border-top: 0;
-        .tbm-link-container {
-          a,
-          span {
-            padding: $spaceXxs 0;
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            padding: 0;
           }
         }
       }
       .tbm-item.level-2 {
-        .tbm-link-container {
-          a,
-          span {
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
             font-size: 12px;
-            margin-bottom: $spaceXxs;
+            margin: $spaceXs 0;
+          }
+          // Account for @hoverLine.
+          > a.tbm-link {
+            margin-bottom: calc($spaceXs - 4px);
           }
         }
       }
       .tbm-item.level-3 {
-        .tbm-link-container {
-          a,
-          span {
+        > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
             font-size: 14px;
+            margin: calc($spaceXxs / 2) 0;
+          }
+        }
+        &:first-child > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            margin-top: 0;
+          }
+        }
+        &:last-child > .tbm-link-container {
+          > a.tbm-link,
+          > span.tbm-link {
+            // line-height: 1;
+            margin-bottom: 0;
           }
         }
       }
     }//end level 0
     .tbm-button {
-      width: 40px;
-      height: 40px;
-      border: 0;
+      @include safeFlex(column, nowrap, center, center);
       background-color: $siteBack;
-      @include safeFlex(column,nowrap,center,center);
+      border: 0;
+      height: 40px;
+      margin-bottom: 0;
+      width: 40px;
       .tbm-button-container {
         height: 17px;
         width: 24px;
-        span{
+        span {
           background-color: $tbmmMobileIcon;
-          height: 3px;
           border-radius: 0;
+          height: 3px;
         }
       }
     }//end tbmm button
     //main dropdown container
     .tbm-collapse {
       border-top: 1px solid $tbmmBorderTop;
+
+      border-radius: 0 0 $spaceSm 0;
+      box-shadow: 0 30px 30px 0 $shadow;
       left: 0;
       padding-left: $spaceSm;
       padding-right: $spaceSm;
       padding-top: $spaceSm;
       padding-bottom: $spaceMdlg;
-      position: fixed;
-      top: $headingMobileHeight;
+      position: absolute;
+      top: 100%;
       width: 100%;
-      .toolbar-fixed & {
-        top: ($headingMobileHeight + 90px);
-      }
-      & > .tbm-nav{
+      & > .tbm-nav {
         background: transparent;
       }
-      .span4:first-child{
+      .span4:first-child {
         display: none;
       }
     }
-    .mobile-secondary{
+    .mobile-secondary {
       padding-left: 0;
-      a{
-        &:hover,&:focus{
+      a {
+        &:hover,&:focus {
           background-color: transparent;
         }
       }
-      li.item-level-1{
+      li.item-level-1 {
         list-style: none;
         border-bottom: 2px solid black;
         position: relative;
-        & > a{
+        & > a {
           border-bottom: 0;
           padding: 2.25rem 0 2rem;
           align-items: center;
@@ -330,7 +402,7 @@
           text-decoration: none;
         }
       }//end top level items
-      button.secondary-toggle{
+      button.secondary-toggle {
         @include buttonWipe;
         background-color: transparent;
         border-left: none;
@@ -342,7 +414,7 @@
         &::before{
           display: none;
         }
-        &::after{
+        &::after {
           content: '';
           @include transAll(.3s);
           background-image: url(/themes/custom/citizen_dart/images/elements/caret-down-navy.svg);
@@ -353,17 +425,17 @@
           right: 3px;
           top: 50%;
         }
-        &[aria-expanded="true"]{
+        &[aria-expanded="true"] {
           &::after{
             @include rotate(180);
           }
         }
       }
-      ul.submenu{
+      ul.submenu {
         @include listReset;
         padding-bottom: 12px;
         display: none;
-        a{
+        a {
           color: black;
           margin-left: 1rem;
           text-decoration: none;
@@ -375,12 +447,6 @@
           display: inline-block;
         }
       }
-    }//end mobile secondary
-    li.secondary-addon a {
-      @include menuTopLink;
-      display: block;
-      font-size: $h6Sm;
-      padding: $spaceXxs 0;
     }
   }//end tbm--mobile
 }//end tbm-main

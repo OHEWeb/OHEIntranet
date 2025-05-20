@@ -3,3 +3,10 @@ services:
     class: Drupal\citizen_custom\TwigExtension
     tags:
       - { name: twig.extension }
+  citizen_custom.config_import_subscriber:
+    class: Drupal\citizen_custom\EventSubscriber\ConfigImportSubscriber
+    arguments:
+      - '@state'
+      - '@config.factory'
+    tags:
+      - { name: event_subscriber }

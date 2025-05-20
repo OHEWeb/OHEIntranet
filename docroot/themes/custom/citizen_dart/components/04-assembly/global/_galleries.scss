@@ -15,7 +15,6 @@
   }
 
   .slick-arrow {
-
     &.slick-prev {
       left: 0;
 
@@ -54,89 +53,58 @@
     margin-left: 5%;
     margin-right: 5%;
 
+    // background: none;
+    // font-size: 24px;
+    // color: $modalGalButton;
+    // text-shadow: 2px 2px 3px $modalGalButtonShadow;
+    // height: 32px;
+    // width: 32px;
+    // font-family: $bodyFont;
+
+    // &:hover,
+    // &:focus {
+    //   color: $modalGalButtonHover;
+    //   background: $modalGalButtonBackHover;
+    //   text-shadow: 2px 2px 3px $modalGalButtonShadowHover;
+    // }
+
     // Controls.
     .featherlight-close-icon {
-      background: none;
-      font-size: 24px;
-      color: $modalGalButton;
-      text-shadow: 2px 2px 3px $modalGalButtonShadow;
-      height: 32px;
-      width: 32px;
-      font-family: $bodyFont;
+      @include transition(opacity, .3s, ease);
+      border-radius: 4px;
+      background-color: $siteBack;
+      border: 1px solid $buttonOutline;
+      cursor: pointer;
+      height: 48px;
+      opacity: 1;
+      right: $spaceXs;
+      top: $spaceXs;
+      width: 48px;
+      z-index: 10;
+      &:hover {
+        opacity: .7;
+      }
+    }
 
-      &:hover,
-      &:focus {
-        color: $modalGalButtonHover;
-        background: $modalGalButtonBackHover;
-        text-shadow: 2px 2px 3px $modalGalButtonShadowHover;
+    .featherlight-previous,
+    .featherlight-next {
+      @include sliderPager;
+      top: 0;
+      span {
+        text-indent: -99vw;
       }
     }
 
     .featherlight-previous {
-      position: absolute;
-      left: 0;
-      top: 0;
-      right: auto;
-      width: 15%;
-      min-width: 60px;
-
-      span {
-        display: block;
-        font-size: 0;
-        width: 0;
-        left: auto;
-        right: 90%;
-
-        &:before {
-          position: absolute;
-          top: 40px;
-          left: 10%;
-          @include materialIcon('arrow_back');
-        }
-      }
-
-      &:hover,
-      &:focus {
-        background: $modalGalButtonBackHover;
-
-        span {
-          border-right-color: $link;
-          @include transition(border-right-color, 0.3s, ease);
-        }
+      left: $spaceXs;
+      &:before {
+        transform: translateY(-50%) rotate(180deg);
       }
     }
 
     .featherlight-next {
-      position: absolute;
-      right: 0;
-      top: 0;
       left: auto;
-      width: 15%;
-      min-width: 60px;
-
-      span {
-        display: block;
-        font-size: 0;
-        width: 0;
-        left: 70%;
-        right: auto;
-
-        &:before {
-          position: absolute;
-          top: 40px;
-          @include materialIcon('arrow_forward');
-        }
-      }
-
-      &:hover,
-      &:focus {
-        background: $modalGalButtonBackHover;
-
-        span {
-          border-left-color: $link;
-          @include transition(border-left-color, 0.3s, ease);
-        }
-      }
+      right: $spaceXs;
     }
 
     img {
@@ -148,9 +116,7 @@
       padding: 1rem 2rem;
       background: rgba(35, 35, 35, 0.6);
       color: white;
-      font-size: 2rem;
-      font-style: italic;
-      text-align: center;
+      font-size: 1.75rem;
       position: absolute;
       bottom: 0;
       left: 0;
@@ -170,57 +136,21 @@
 
   .slick-list {
     @include listReset;
+    @include roundedCorner(right);
   }
 
   .slick-arrow {
-    z-index: 1;
-    height: 100%;
-    top: 0;
-    @include translate(0, 0);
-    width: 15%;
-    min-width: 60px;
-
-    &:before {
-      content: '';
-      display: block;
-      position: absolute;
-      top: calc(50% - 10px);
-    }
+    @include sliderPager;
 
     &.slick-prev {
-      left: 0;
-
+      left: $spaceXs;
       &:before {
-        left: 20px;
-        @include materialIcon('arrow_back');
-      }
-
-      &:hover,
-      &:focus {
-
-        &:before {
-          border-right-color: $link;
-          @include transition(border-right-color, 0.3s, ease);
-        }
+        transform: translateY(-50%) rotate(180deg);
       }
     }
 
     &.slick-next {
-      right: 0;
-
-      &:before {
-        right: 20px;
-        @include materialIcon('arrow_forward');
-      }
-
-      &:hover,
-      &:focus {
-
-        &:before {
-          border-left-color: $link;
-          @include transition(border-left-color, 0.3s, ease);
-        }
-      }
+      right: $spaceXs;
     }
   }
 
@@ -228,8 +158,6 @@
     width: 100%;
     margin-top: $spaceXs;
     color: $captionText;
-    font-size: 2rem;
-    font-style: italic;
-    text-align: center;
+    font-size: 1.75rem;
   }
 }

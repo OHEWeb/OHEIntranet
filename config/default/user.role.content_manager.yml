@@ -4,8 +4,10 @@ status: true
 dependencies:
   config:
     - block_content.type.basic
+    - block_content.type.disclaimer_block
     - block_content.type.intro
     - block_content.type.menu_button
+    - block_content.type.menu_button_container
     - block_content.type.newsletter
     - block_content.type.scholarship
     - block_content.type.social_media_links
@@ -28,6 +30,7 @@ dependencies:
     - taxonomy.vocabulary.award_levels
     - taxonomy.vocabulary.event_categories
     - taxonomy.vocabulary.news_categories
+    - taxonomy.vocabulary.report_data_type
     - taxonomy.vocabulary.report_types
     - taxonomy.vocabulary.topics
     - taxonomy.vocabulary.years
@@ -49,7 +52,6 @@ dependencies:
     - smart_date_recur
     - system
     - taxonomy
-    - webform
 id: content_manager
 label: 'Content Manager'
 weight: -6
@@ -63,16 +65,18 @@ permissions:
   - 'access responsive preview'
   - 'access taxonomy overview'
   - 'access user profiles'
-  - 'access webform overview'
   - 'administer gr-main menu items'
   - 'administer main menu items'
   - 'administer mgc-main menu items'
+  - 'administer nodes'
   - 'administer p20-main menu items'
+  - 'administer section-menu menu items'
   - 'administer self-main menu items'
   - 'cancel smart date recur instances'
   - 'change own username'
   - 'create basic block content'
   - 'create bios content'
+  - 'create disclaimer_block block content'
   - 'create document media'
   - 'create event content'
   - 'create financial_program content'
@@ -84,6 +88,7 @@ permissions:
   - 'create landing_page content'
   - 'create media'
   - 'create menu_button block content'
+  - 'create menu_button_container block content'
   - 'create news content'
   - 'create newsletter block content'
   - 'create page content'
@@ -96,15 +101,17 @@ permissions:
   - 'create terms in award_levels'
   - 'create terms in event_categories'
   - 'create terms in news_categories'
+  - 'create terms in report_data_type'
   - 'create terms in report_types'
   - 'create terms in topics'
   - 'create terms in years'
   - 'create url aliases'
-  - 'create webform'
   - 'delete all revisions'
   - 'delete any basic block content'
   - 'delete any basic block content revisions'
   - 'delete any bios content'
+  - 'delete any disclaimer_block block content'
+  - 'delete any disclaimer_block block content revisions'
   - 'delete any event content'
   - 'delete any financial_program content'
   - 'delete any grant content'
@@ -115,6 +122,8 @@ permissions:
   - 'delete any landing_page content'
   - 'delete any menu_button block content'
   - 'delete any menu_button block content revisions'
+  - 'delete any menu_button_container block content'
+  - 'delete any menu_button_container block content revisions'
   - 'delete any news content'
   - 'delete any newsletter block content'
   - 'delete any newsletter block content revisions'
@@ -142,8 +151,6 @@ permissions:
   - 'delete own news content'
   - 'delete own page content'
   - 'delete own report content'
-  - 'delete own webform'
-  - 'delete own webform submission'
   - 'delete page revisions'
   - 'delete report revisions'
   - 'delete terms in areas_study'
@@ -151,11 +158,13 @@ permissions:
   - 'delete terms in award_levels'
   - 'delete terms in event_categories'
   - 'delete terms in news_categories'
+  - 'delete terms in report_data_type'
   - 'delete terms in report_types'
   - 'delete terms in topics'
   - 'delete terms in years'
   - 'edit any basic block content'
   - 'edit any bios content'
+  - 'edit any disclaimer_block block content'
   - 'edit any document media'
   - 'edit any event content'
   - 'edit any financial_program content'
@@ -166,6 +175,7 @@ permissions:
   - 'edit any intro block content'
   - 'edit any landing_page content'
   - 'edit any menu_button block content'
+  - 'edit any menu_button_container block content'
   - 'edit any news content'
   - 'edit any newsletter block content'
   - 'edit any page content'
@@ -173,7 +183,6 @@ permissions:
   - 'edit any report content'
   - 'edit any scholarship block content'
   - 'edit any social_media_links block content'
-  - 'edit any webform'
   - 'edit layout paragraphs plugin config'
   - 'edit own bios content'
   - 'edit own document media'
@@ -188,12 +197,12 @@ permissions:
   - 'edit own page content'
   - 'edit own remote_video media'
   - 'edit own report content'
-  - 'edit own webform submission'
   - 'edit terms in areas_study'
   - 'edit terms in audiences'
   - 'edit terms in award_levels'
   - 'edit terms in event_categories'
   - 'edit terms in news_categories'
+  - 'edit terms in report_data_type'
   - 'edit terms in report_types'
   - 'edit terms in topics'
   - 'edit terms in years'
@@ -201,8 +210,10 @@ permissions:
   - 'reschedule smart date recur instances'
   - 'revert all revisions'
   - 'revert any basic block content revisions'
+  - 'revert any disclaimer_block block content revisions'
   - 'revert any intro block content revisions'
   - 'revert any menu_button block content revisions'
+  - 'revert any menu_button_container block content revisions'
   - 'revert any newsletter block content revisions'
   - 'revert any scholarship block content revisions'
   - 'revert any social_media_links block content revisions'
@@ -228,12 +239,14 @@ permissions:
   - 'use text format webform_default'
   - 'view all revisions'
   - 'view any basic block content history'
+  - 'view any disclaimer_block block content history'
   - 'view any intro block content history'
   - 'view any menu_button block content history'
+  - 'view any menu_button_container block content history'
   - 'view any newsletter block content history'
   - 'view any scholarship block content history'
   - 'view any social_media_links block content history'
-  - 'view any webform submission'
+  - 'view any unpublished content'
   - 'view bios revisions'
   - 'view event revisions'
   - 'view financial_program revisions'
@@ -241,9 +254,9 @@ permissions:
   - 'view grant_scholarship revisions'
   - 'view institution revisions'
   - 'view landing_page revisions'
+  - 'view latest version'
   - 'view news revisions'
   - 'view own unpublished content'
-  - 'view own webform submission'
   - 'view page revisions'
   - 'view report revisions'
   - 'view scheduled content'

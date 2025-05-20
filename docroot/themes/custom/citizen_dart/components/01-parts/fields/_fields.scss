@@ -14,6 +14,12 @@
       &.field-multi-item {
         &>div {
           display: inline;
+          &:after {
+            content: ', ';
+          }
+          &:last-child:after {
+            content: '';
+          }
         }
       }
     }
@@ -50,5 +56,35 @@
 /* MEDIA FIELDS
 --------------------- */
 .field-media-image img {
-  width: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* RELATED ATTACHMENTS
+--------------------- */
+
+.block-field-related-attachments {
+  @include auto;
+  max-width: $textMax;
+
+  h2.block-title {
+    font-size: 2.75rem;
+    margin-bottom: $spaceXs;
+    max-width: none;
+  }
+}
+.field-related-attachments {
+  border-top: 1px solid $borderRule;
+  padding-top: $spaceXs;
+  & > div:not(:last-child){
+    margin-bottom: $spaceXxs;
+  }
+}
+
+/* BOOLEAN CHECKMARKS
+--------------------- */
+.field--boolean-checkmark {
+  background: url('../images/elements/checkbox.svg') no-repeat left center / 14px 14px transparent;
+  font-size: $captionSize;
+  padding-left: 20px;
 }

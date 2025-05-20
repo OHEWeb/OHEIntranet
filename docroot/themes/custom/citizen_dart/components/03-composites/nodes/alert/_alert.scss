@@ -5,13 +5,29 @@
 @use '../../../00-base' as *;
 
 .node-alert {
-  .breadcrumb {
-    padding: 0;
+
+  h1.page-title {
+    font-family: $bodyFont;
+    font-size: $h2Lg;
+    text-transform: none;
   }
 
+  .block-field.block-title,
   .block-field.block-body,
   .block-field.block-field-date {
     @include auto;
     max-width: $textMax;
+  }
+
+  &.node-teaser {
+    width: 100%;
+    font-size: 2rem;
+    text-align: center;
+    justify-content: center;
+    padding: 1rem 5rem;
+
+    @include desk {
+      padding: 2.1rem 10rem;
+    }
   }
 }

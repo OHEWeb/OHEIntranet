@@ -10,7 +10,7 @@ dependencies:
 id: citizen_dart_mainnavigation
 theme: citizen_dart
 region: header
-weight: -5
+weight: -9
 provider: null
 plugin: 'tb_megamenu_menu_block:main'
 settings:
@@ -22,4 +22,4 @@ visibility:
   request_path:
     id: request_path
     negate: true
-    pages: "/get-ready\r\n/get-ready/*\r\n/mgc\r\n/mgc/*\r\n/p-20\r\n/p-20/*\r\n/selfloan\r\n/selfloan/*"
+    pages: "/get-ready\r\n/get-ready/*\r\n/mngoestocollege\r\n/mngoestocollege/*\r\n/p-20\r\n/p-20/*\r\n/selfloan\r\n/selfloan/*"

@@ -17,73 +17,66 @@
     'clearfix'
   ]
 %}
+
 {% if content %}
   <div{{ attributes.addClass(classes) }}>
     <div class="layout--twocol-staggered-left-col">
-      {% if content.content %}
-        <div {{ region_attributes.content.addClass('layout__region', 'layout__region--content', 'layout--staggered-full-region') }}>
-          {{ content.content }}
-        </div>
-      {% endif %}
-      {% if content.second %}
-        <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', 'layout--staggered-quarter-region') }}>
-          {{ content.second }}
-        </div>
-      {% endif %}
-      {% if content.third %}
-        <div {{ region_attributes.third.addClass('layout__region', 'layout__region--third', 'layout--staggered-threequarter-region') }}>
-          {{ content.third }}
-        </div>
-      {% endif %}
-      {% if content.fourth %}
-        <div {{ region_attributes.fourth.addClass('layout__region', 'layout__region--fourth', 'layout--staggered-full-region') }}>
-          {{ content.fourth }}
-        </div>
-      {% endif %}
-      {% if content.fifth %}
-        <div {{ region_attributes.fifth.addClass('layout__region', 'layout__region--fifth', 'layout--staggered-full-region') }}>
-          {{ content.fifth }}
-        </div>
-      {% endif %}
-      {% if content.sixth and content.sixth|render is not empty %}
-        <div {{ region_attributes.sixth.addClass('layout__region', 'layout__region--sixth', 'layout--staggered-full-region') }}>
+      {{ _self.layout_region(_context, 'content', 'full-region') }}
+      {{ _self.layout_region(_context, 'second', 'quarter-region') }}
+      {{ _self.layout_region(_context, 'third', 'threequarter-region') }}
+      {{ _self.layout_region(_context, 'fourth', 'full-region') }}
+      {{ _self.layout_region(_context, 'fifth', 'full-region') }}
+      {% if content.sixth or content.seventh %}
+        <div class="layout__region layout--staggered-full-region">
           <h4>{{ "General Contact Information:"|t }}</h4>
-          <div class="layout--twocol-staggered-container">
-            {{ content.sixth }}
-          </div>
+          {{ _self.layout_region(_context, 'sixth', 'container') }}
+          {{ _self.layout_region(_context, 'seventh', 'container') }}
         </div>
       {% endif %}
-      {% if content.eighth and content.eighth|render is not empty %}
-        <div {{ region_attributes.eighth.addClass('layout__region', 'layout__region--eighth', 'layout--staggered-half-region') }}>
-          <h4>{{ "Scholarships"|t }}</h4>
-          {{ content.eighth }}
-        </div>
-      {% endif %}
-      {% set content_ninth %}
-        {{ content.ninth|render }}
-      {% endset %}
-      {% if content.ninth and content_ninth|render is not empty %}
-        <div {{ region_attributes.ninth.addClass('layout__region', 'layout__region--ninth', 'layout--staggered-half-region') }}>
-          {# This region renders a bunch of boolean fields, which need to be hidden if they are empty. #}
-          {# Manually make sure this region has content before rendering. #}
-          {% set empty = TRUE %}
-          {% for key, value in content.ninth %}
-            {% if empty == TRUE and key != "#cache" and value.content.0['#field_type'] == 'boolean' and value.content.0["0"]['#markup'] != "Off" %}
-              {% set empty = FALSE %}
+      {{ _self.layout_region(_context, 'eighth', 'half-region', 'Scholarships') }}
+
+      {% if content.ninth %}
+        {% set content_ninth = content.content|render|trim %}
+        {% if content_ninth is not empty %}
+          <div {{ region_attributes.ninth.addClass('layout__region', 'layout__region--ninth', 'layout--staggered-half-region') }}>
+            {# This region renders a bunch of boolean fields, which need to be hidden if they are empty. #}
+            {# Manually make sure this region has content before rendering. #}
+            {% set empty = TRUE %}
+            {% for key, value in content.ninth %}
+              {% if empty == TRUE and key != "#cache" and value.content.0['#field_type'] == 'boolean' and value.content.0["0"]['#markup'] != "Off" %}
+                {% set empty = FALSE %}
+              {% endif %}
+            {% endfor %}
+            {% if not empty %}
+              <h4>{{ "Additional:"|t }}</h4>
+              {{ content.ninth }}
             {% endif %}
-          {% endfor %}
-          {% if not empty %}
-            <h4>{{ "Additional:"|t }}</h4>
-            {{ content.ninth }}
-          {% endif %}
-        </div>
+          </div>
+        {% endif %}
       {% endif %}
     </div>
 
     {% if content.sidebar %}
-      <div {{ region_attributes.sidebar.addClass('layout__region', 'layout__region--sidebar', 'layout--twocol-staggered-right-col') }}>
-        {{ content.sidebar }}
-      </div>
+      {% set content_sidebar = content.sidebar|render|striptags('<!-- -->')|trim %}
+      {% if content_sidebar is not empty %}
+        <div {{ region_attributes.sidebar.addClass('layout__region', 'layout__region--sidebar', 'layout--twocol-staggered-right-col') }}>
+          {{ content.sidebar }}
+        </div>
+      {% endif %}
     {% endif %}
   </div>
 {% endif %}
+
+{% macro layout_region(context, name, size, title = null) %}
+  {% if context.content[name] %}
+    {% set layout_content = context.content[name]|render|trim %}
+    {% if layout_content is not empty %}
+      <div {{ context.region_attributes[name].addClass('layout__region', 'layout__region--' ~ name, 'layout--staggered-' ~ size) }}>
+        {% if title %}
+          <h4>{{ title|t }}</h4>
+        {% endif %}
+        {{ context.content[name] }}
+      </div>
+    {% endif %}
+  {% endif %}
+{% endmacro %}

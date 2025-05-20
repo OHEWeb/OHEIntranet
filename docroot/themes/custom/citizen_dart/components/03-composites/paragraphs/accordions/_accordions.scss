@@ -2,55 +2,119 @@
    ACCORDIONS
 ================= */
 @use '../../../00-base' as *;
+@use 'sass:color';
+
 
 .paragraph--type--accordions {
   @include textConstrain;
-}
 
-.accordion-item {
-
-  .accordion-header {
-    a {
-      padding: 1rem 3rem 1rem 2.5rem;
-      display: block;
-      color: $accordHeader;
-      font-weight: $heavy;
-      position: relative;
-      font-size: 2.5rem;
-      border: 2px solid $accordHeaderBorder;
-      margin-top: -2px;
-      background: $accordHeaderBack;
-
-      @include tab {
-        padding: 1rem 4rem 1rem 3.5rem;
-        font-size: 2.75rem;
+  .widget-wrapper {
+    @include safeFlex(row,wrap,justify,end);
+    column-gap: 24px;
+    .accordion-group-text {
+      @include smallTab{
+        width: calc(100% - 160px);
       }
 
-      &:after {
-        position: absolute;
-        right: 2.5rem;
-        top: 1rem;
-        content: "+";
-
-        @include tab {
-          right: 3.5rem;
+      .widget-title:only-child {
+        @include smallTab {
+          margin-bottom: 0;
         }
       }
 
-      &:hover,
-      &:focus {
-        color: $accordHeaderHover;
-        background: $accordHeaderBackHover;
-        border-color: $accordHeaderBorderHover;
-        @include transAll(.3s);
+      .field-context {
+        @include onlyPhone {
+          margin-bottom: $spaceSm;
+        }
       }
+    }
+  
+    .accordion-expand-all {
+      @include button;
+      font-size: $formLabelSmall;
+      line-height: 1;
+      padding: 1.5rem $spaceXs;
+      margin-bottom: .5rem;
+
+      &.open {
+        @include outlineButton;
+        font-size: $formLabelSmall;
+        line-height: 1;
+        padding: 1.5rem $spaceXs;
+      }
+
+      &:first-child {
+        margin-left: auto;
+      }
+      @include onlyPhone {
+        margin-left: auto;
+      }
+    }
+  }
+  
+  .field-accordion-items {
+    width: 100%;
+  }
+}
+
+.accordion-item {
+  border: solid $accordHeaderBorder;
+  border-width: 0 0 1px 0;
+
+  .blue---left &,
+  .blue---right & {
+    border-color: $borderRuleAlt;
+  }
+
+  .accordion-header {
+    @include safeFlex(row, no-wrap, justify, center);
+    cursor: pointer;
+    gap: $spaceXs;
+    padding: $spaceSm 0;
+    position: relative;
+    &:after {
+      @include transAll(.3s);
+      background: url('../images/elements/caret-down-green-dark.svg') no-repeat scroll center center transparent;
+      content: '';
+      display: inline-block;
+      flex: 1 1 16px;
+      height: 16px;
+      width: 16px;
+    }
+    &:hover {
+      &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: $green;
+      }
+    }
+    a {
+      background: $accordHeaderBack;
+      color: $accordHeader;
+      flex: 1 1 100%;
+      font-size: $biggerSize;
+      font-weight: $heavy;
+      position: relative;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+  }
+
+  &:first-child {
+    .accordion-header a {
+      padding-top: 0;
     }
   }
 
   // Accordion content.
-  .field-long-text {
-    max-height: 0;
+  .accordion-content {
     transition: max-height .6s ease-out;
+    max-height: 0;
     overflow: hidden;
 
     &.show-content {
@@ -58,33 +122,15 @@
     }
 
     .inner-text {
-      padding: 2.5rem 4rem;
+      padding: 6px 0 $spaceSm;
       background: $accordContentBack;
-      border-left: 1px solid $accordContentBorder;
-      border-right: 1px solid $accordContentBorder;
     }
   }
 
   // Active accordion.
-  &.accord-active {
-    .accordion-header {
-      a {
-        color: $accordActive;
-        background: $accordActiveBack;
-        border-color: $accordActiveBorder;
-        border-bottom: 0;
-
-        &:after {
-          content: "–";
-        }
-
-        &:hover,
-        &:focus {
-          color: $accordActiveHover;
-          background: $accordActiveBackHover;
-          border-color: $accordActiveBorderHover;
-        }
-      }
+  &.expanded {
+    .accordion-header:after {
+      transform: rotate(180deg);
     }
   }
 }

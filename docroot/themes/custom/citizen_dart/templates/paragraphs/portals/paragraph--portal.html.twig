@@ -40,10 +40,12 @@
 
 {% block widgetContent %}
   <div class="portal-item">
-    <a href="{{ content.field_link.0['#plain_text'] }}" class="portal-link">
-      {{ content.field_image }}
-      {{ content.field_link['#items'].0.title }}
-    </a>
-    {{ content.field_text_plain }}
+    {{ content.field_image }}
+    <div class="portal-item-text">
+      <div class="portal-item-headline">
+        <a href="{{ content.field_link.0['#plain_text'] }}" class="portal-link"><span>{{ content.field_link['#items'].0.title }}</span></a>
+      </div>
+      {{ content.field_text_plain }}
+      </div>
   </div>
 {% endblock %}

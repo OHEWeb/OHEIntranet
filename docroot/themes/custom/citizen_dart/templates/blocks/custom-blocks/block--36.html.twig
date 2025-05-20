@@ -42,10 +42,12 @@
 			'#format': content.body.0['#format']
 		} %}
 	{% endif %}
-
+  {% if content.field_form_embed.0 %}
+    {% set embedForm = content.field_form_embed.0['#context']['value']|raw %}
+  {% endif %}
 	{% embed "@citizen_dart/custom/modal.twig"
 		with {
-			modalIdentifier: ontent['#block_content'].id(),
+      modalIdentifier: content['#block_content'].id(),
       hrefTarget: "#newsletter-modal",
 		}
 	%}

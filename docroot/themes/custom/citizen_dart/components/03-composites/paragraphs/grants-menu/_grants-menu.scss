@@ -1,0 +1,28 @@
+/* ===============
+   GRANTS MENU WIDGET
+==================== */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--grants-menu {
+  @include textConstrain;
+
+  .widget-title {
+    margin-bottom: $spaceXs;
+  }
+
+  .field-menu {
+    ul,
+    li {
+      @include listReset;
+      margin-bottom: $spaceXxs;
+
+      a{
+        &:hover,&:focus {
+          @include gradientLightBlue;
+          @include transAll(.3s);
+        }
+      }
+    }
+  }
+}

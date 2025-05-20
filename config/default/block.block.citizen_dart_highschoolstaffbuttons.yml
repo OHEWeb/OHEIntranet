@@ -1,0 +1,25 @@
+uuid: b0cfc222-f7c8-4089-b522-0b8077cc732a
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:menu_button_container:6eb0ad21-0293-40e6-8f00-b34662794ef7'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_highschoolstaffbuttons
+theme: citizen_dart
+region: menublocks
+weight: -9
+provider: null
+plugin: 'block_content:6eb0ad21-0293-40e6-8f00-b34662794ef7'
+settings:
+  id: 'block_content:6eb0ad21-0293-40e6-8f00-b34662794ef7'
+  label: 'High School & Staff Buttons'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

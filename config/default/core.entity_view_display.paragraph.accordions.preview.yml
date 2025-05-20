@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
     - field.field.paragraph.accordions.field_accordion_items
+    - field.field.paragraph.accordions.field_context
     - field.field.paragraph.accordions.field_widget_title
     - paragraphs.paragraphs_type.accordions
   module:
@@ -34,5 +35,7 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_context: true
   field_widget_title: true
+  search_api_attachments: true
   search_api_excerpt: true

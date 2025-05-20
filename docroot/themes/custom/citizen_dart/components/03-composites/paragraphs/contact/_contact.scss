@@ -5,7 +5,98 @@
 @use '../../../00-base' as *;
 
 .paragraph--type--contact {
+  @include textConstrain;
+  @include roundedBlue('right', $spaceMdlg);
+
+  & {
+    padding: $spaceSm;
+    color: $river;
+  }
+
+  @include smallTab {
+    .widget-section > .layout.layout--onecol & {
+      padding: $spaceMdlg;
+    }
+  }
+
+  @include tab {
+    .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
+    .widget-section > .layout--twocol-section--25-75 > .layout__region--first &,
+    .widget-section > .layout--twocol-section--67-33 > .layout__region--second &,
+    .widget-section > .layout--twocol-section--33-67 > .layout__region--first & { 
+      margin-bottom: $spaceLg;
+    }
+  }
+
+  @include desk {
+    .widget-section > .layout:not(.layout--onecol) & {
+      padding: $spaceSm;
+
+      .field {
+        .inline-label {
+          display: block;
+          margin-bottom: 4px;
+        }
+      }
+    }
+  }
+
+  .widget-title {
+    font-size: $h5Lg;
+    margin-bottom: $spaceXs;
+    @media screen and (min-width: 980px) and (max-width: 1085px) {
+      .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
+      .widget-section > .layout--twocol-section--25-75 > .layout__region--first & {
+        font-size: $h5Sm;
+      }
+    }
+  }
+
+  .field {
+    font-size: $spaceXs;
+
+    &:not(:last-child) {
+      margin-bottom: 10px;
+    }
+
+    .inline-label {
+      display: block;
+      margin-bottom: 4px;
+      font-family: $header;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+
+      @include smallTab {
+        .widget-section > .layout.layout--onecol & {
+          display: inline-block;
+          margin-bottom: 0;
+        }
+      }
+
+    }
+  }
+
+  .field-name {
+    font-weight: $heavy;
+  }
+
+  .field-description {
+    font-size: 1.75rem;
+  }
+
   a {
-    word-break: break-word;
+    @include desk {
+      .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
+      .widget-section > .layout--twocol-section--25-75 > .layout__region--first & { 
+        word-break: break-all;
+      }
+    }
+    @media screen and (min-width: 800px) and (max-width: 1200px) {
+      .widget-section > .layout--twocol-section--67-33 > .layout__region--second &,
+      .widget-section > .layout--twocol-section--33-67 > .layout__region--first & {
+        word-break: break-all;
+      }
+    }
   }
 }

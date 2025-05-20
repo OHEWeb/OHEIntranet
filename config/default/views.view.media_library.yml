@@ -13,7 +13,6 @@ dependencies:
     - media_library
     - taxonomy
     - user
-    - views_infinite_scroll
   enforced:
     module:
       - media_library
@@ -1457,9 +1456,10 @@ display:
           hide_alter_empty: true
           view_mode: media_library
       pager:
-        type: infinite_scroll
+        type: mini
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 24
           total_pages: null
           id: 0
@@ -1474,9 +1474,6 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
-          views_infinite_scroll:
-            button_text: 'Load More'
-            automatically_load_content: true
       access:
         type: perm
         options:
@@ -1990,9 +1987,10 @@ display:
               granularity: 2
               refresh: 60
       pager:
-        type: infinite_scroll
+        type: mini
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 24
           total_pages: null
           id: 0
@@ -2007,9 +2005,6 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
-          views_infinite_scroll:
-            button_text: 'Load More'
-            automatically_load_content: true
       access:
         type: perm
         options:

@@ -1,0 +1,18 @@
+uuid: 5e94fc6e-e1c0-46d3-bd9b-2c727d114b4e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_hide_section_menu
+field_name: field_hide_section_menu
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

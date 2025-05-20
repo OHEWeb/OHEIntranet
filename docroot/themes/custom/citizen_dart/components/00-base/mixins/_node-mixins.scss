@@ -4,6 +4,7 @@
 
 @use '../variables' as *;
 @use 'layout-mixins' as *;
+@use 'style-mixins' as *;
 
 @mixin sectionLimit {
   max-width: $contentStop;
@@ -27,5 +28,129 @@
 
   #block-citizen-dart-content {
     padding-top: 0 !important;
+  }
+}
+
+@mixin articleTitle {
+  color: $headingTextAlt;
+  line-height: 1.2;
+  font-family: $bodyFont;
+  font-size: $h2Lg;
+  text-align: center;
+  text-transform: none;
+}
+
+@mixin calendarDate($date: '.date--date', $month: '.date--month') {
+  @include safeFlex(column, no-wrap, center, center);
+  @include roundedBlue('right', $spaceXs);
+
+  & {
+    box-sizing: content-box;
+    color: $link;
+    font-family: $bodyFont;
+    font-size: $biggerSize;
+    font-weight: $heavy;
+    height: $spaceXl;
+    padding: $spaceXxs;
+    text-align: center;
+    text-transform: uppercase;
+    width: $spaceXl;
+    margin-bottom: $spaceXxs;
+  }
+
+  #{$month} {
+    @include safeFlexOrder(0);
+  }
+
+  #{$date} {
+    @include safeFlexOrder(1);
+  }
+}
+
+@mixin teaserSidebar {
+  h3.node-field-title {
+    font-family: $bodyFont;
+    margin-bottom: $spaceXxs;
+    text-align: left;
+    a {
+      @include arrowLink;
+      margin-left: 0;
+      text-transform: none;
+    }
+  }
+
+  .field-meta-description {
+    font-size: $captionSize;
+    text-align: left;
+  }
+
+  @include tab {
+    @include sideRule("left", $spaceSm);
+  }
+}
+
+/**
+ * Apply to a full-view node to set the general width of the "body" fields at
+ * $contentStop when multicolumn layout paragraphs are used and $textMax when
+ * only single columns are used.
+ */
+@mixin variableWidthNode {
+
+  #node-section-1,
+  #node-section-3 {
+    @include auto;
+  }
+
+  #node-section-2 {
+    @include clearFix;
+    text-align: left;
+
+    .layout {
+      @include auto;
+      max-width: $textMax;
+
+    }
+
+    .layout.layout--wide {
+      max-width: $contentStop;
+      .block-title,
+      .block-body {
+        text-align: left;
+      }
+      .block-field.block-title {
+        max-width: 880px;
+      }
+      .block-field.block-body {
+        max-width: $textMax;
+      }
+      @include desk {
+        .block-field {
+          margin-left: $siteMarginMobile;
+          margin-right: $siteMarginMobile;
+        }
+      }
+    }
+
+    .block-title,
+    .block-body {
+      max-width: none;
+    }
+  }
+
+  #node-section-3 .layout.layout--wide {
+    .widget.layout-section .widget-section:not(.blue---left):not(.blue---right) {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .block-field-paragraphs {
+      @include auto;
+      max-width: $contentStop;
+    }
+    @include desk {
+      .widget.layout-section .widget-section:not(.blue---left):not(.blue---right) {
+        padding-left: $siteMarginMobile;
+        padding-right: $siteMarginMobile;
+      }
+    }
   }
 }

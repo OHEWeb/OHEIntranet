@@ -1,0 +1,31 @@
+uuid: c4d9f70e-a2fd-482e-b35b-31fd5ca80ac5
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.logo
+    - image.style.logo_1_5x
+    - image.style.logo_2x
+    - image.style.logo_non_webp
+  theme:
+    - citizen_dart
+id: logo
+label: Logo
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: logo
+    breakpoint_id: citizen_dart.mobile
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: logo_1_5x
+    breakpoint_id: citizen_dart.mobile
+    multiplier: 1.5x
+  -
+    image_mapping_type: image_style
+    image_mapping: logo_2x
+    breakpoint_id: citizen_dart.mobile
+    multiplier: 2x
+breakpoint_group: citizen_dart
+fallback_image_style: logo_non_webp

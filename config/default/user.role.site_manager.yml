@@ -4,11 +4,14 @@ status: true
 dependencies:
   config:
     - block_content.type.basic
+    - block_content.type.disclaimer_block
     - block_content.type.intro
     - block_content.type.menu_button
+    - block_content.type.menu_button_container
     - block_content.type.newsletter
     - block_content.type.scholarship
     - block_content.type.social_media_links
+    - core.entity_view_display.node.landing_page.default
     - filter.format.limited_html
     - filter.format.support_html
     - filter.format.webform_default
@@ -26,11 +29,14 @@ dependencies:
     - node.type.news
     - node.type.page
     - node.type.report
+    - node.type.support_book
     - taxonomy.vocabulary.areas_study
     - taxonomy.vocabulary.audiences
     - taxonomy.vocabulary.award_levels
     - taxonomy.vocabulary.event_categories
+    - taxonomy.vocabulary.microsites
     - taxonomy.vocabulary.news_categories
+    - taxonomy.vocabulary.report_data_type
     - taxonomy.vocabulary.report_types
     - taxonomy.vocabulary.topics
     - taxonomy.vocabulary.years
@@ -44,10 +50,12 @@ dependencies:
     - file
     - filter
     - help
+    - layout_builder
     - media
     - menu_admin_per_menu
     - node
     - path
+    - pathauto
     - redirect
     - responsive_preview
     - scheduler
@@ -55,6 +63,7 @@ dependencies:
     - smart_date_recur
     - system
     - taxonomy
+    - tb_megamenu
     - webform
 _core:
   default_config_hash: JotecaDH6FqenwPpGTB370LYSGcRJAdLfXPZkjhsM64
@@ -75,15 +84,20 @@ permissions:
   - 'access user profiles'
   - 'access webform overview'
   - 'administer ancillary menu items'
+  - 'administer competitive-grants-menu menu items'
   - 'administer footer menu items'
   - 'administer gr-main menu items'
+  - 'administer grants-scholarships-menu menu items'
   - 'administer main menu items'
   - 'administer mgc-main menu items'
+  - 'administer nodes'
   - 'administer p20-main menu items'
   - 'administer redirects'
   - 'administer secondary menu items'
+  - 'administer section-menu menu items'
   - 'administer self-main menu items'
   - 'administer support-book menu items'
+  - 'administer tb_megamenu'
   - 'administer url aliases'
   - 'administer users'
   - 'administer webform element access'
@@ -91,12 +105,15 @@ permissions:
   - 'assign content_manager role'
   - 'assign editor role'
   - 'assign site_manager role'
+  - 'bulk update aliases'
   - 'cancel account'
   - 'cancel smart date recur instances'
   - 'change own username'
+  - 'configure editable landing_page node layout overrides'
   - 'create alert content'
   - 'create basic block content'
   - 'create bios content'
+  - 'create disclaimer_block block content'
   - 'create document media'
   - 'create event content'
   - 'create financial_program content'
@@ -108,6 +125,7 @@ permissions:
   - 'create landing_page content'
   - 'create media'
   - 'create menu_button block content'
+  - 'create menu_button_container block content'
   - 'create news content'
   - 'create newsletter block content'
   - 'create page content'
@@ -115,11 +133,13 @@ permissions:
   - 'create report content'
   - 'create scholarship block content'
   - 'create social_media_links block content'
+  - 'create support_book content'
   - 'create terms in areas_study'
   - 'create terms in audiences'
   - 'create terms in award_levels'
   - 'create terms in event_categories'
   - 'create terms in news_categories'
+  - 'create terms in report_data_type'
   - 'create terms in report_types'
   - 'create terms in topics'
   - 'create terms in years'
@@ -131,6 +151,8 @@ permissions:
   - 'delete any basic block content'
   - 'delete any basic block content revisions'
   - 'delete any bios content'
+  - 'delete any disclaimer_block block content'
+  - 'delete any disclaimer_block block content revisions'
   - 'delete any event content'
   - 'delete any financial_program content'
   - 'delete any grant content'
@@ -141,6 +163,8 @@ permissions:
   - 'delete any landing_page content'
   - 'delete any menu_button block content'
   - 'delete any menu_button block content revisions'
+  - 'delete any menu_button_container block content'
+  - 'delete any menu_button_container block content revisions'
   - 'delete any news content'
   - 'delete any newsletter block content'
   - 'delete any newsletter block content revisions'
@@ -150,6 +174,7 @@ permissions:
   - 'delete any scholarship block content revisions'
   - 'delete any social_media_links block content'
   - 'delete any social_media_links block content revisions'
+  - 'delete any support_book content'
   - 'delete any webform'
   - 'delete any webform submission'
   - 'delete bios revisions'
@@ -172,21 +197,25 @@ permissions:
   - 'delete own news content'
   - 'delete own page content'
   - 'delete own report content'
+  - 'delete own support_book content'
   - 'delete own webform'
   - 'delete own webform submission'
   - 'delete page revisions'
   - 'delete report revisions'
+  - 'delete support_book revisions'
   - 'delete terms in areas_study'
   - 'delete terms in audiences'
   - 'delete terms in award_levels'
   - 'delete terms in event_categories'
   - 'delete terms in news_categories'
+  - 'delete terms in report_data_type'
   - 'delete terms in report_types'
   - 'delete terms in topics'
   - 'delete terms in years'
   - 'edit any alert content'
   - 'edit any basic block content'
   - 'edit any bios content'
+  - 'edit any disclaimer_block block content'
   - 'edit any document media'
   - 'edit any event content'
   - 'edit any financial_program content'
@@ -197,6 +226,7 @@ permissions:
   - 'edit any intro block content'
   - 'edit any landing_page content'
   - 'edit any menu_button block content'
+  - 'edit any menu_button_container block content'
   - 'edit any news content'
   - 'edit any newsletter block content'
   - 'edit any page content'
@@ -204,6 +234,7 @@ permissions:
   - 'edit any report content'
   - 'edit any scholarship block content'
   - 'edit any social_media_links block content'
+  - 'edit any support_book content'
   - 'edit any webform'
   - 'edit any webform submission'
   - 'edit layout paragraphs plugin config'
@@ -221,13 +252,16 @@ permissions:
   - 'edit own page content'
   - 'edit own remote_video media'
   - 'edit own report content'
+  - 'edit own support_book content'
   - 'edit own webform'
   - 'edit own webform submission'
   - 'edit terms in areas_study'
   - 'edit terms in audiences'
   - 'edit terms in award_levels'
   - 'edit terms in event_categories'
+  - 'edit terms in microsites'
   - 'edit terms in news_categories'
+  - 'edit terms in report_data_type'
   - 'edit terms in report_types'
   - 'edit terms in topics'
   - 'edit terms in years'
@@ -236,8 +270,10 @@ permissions:
   - 'revert alert revisions'
   - 'revert all revisions'
   - 'revert any basic block content revisions'
+  - 'revert any disclaimer_block block content revisions'
   - 'revert any intro block content revisions'
   - 'revert any menu_button block content revisions'
+  - 'revert any menu_button_container block content revisions'
   - 'revert any newsletter block content revisions'
   - 'revert any scholarship block content revisions'
   - 'revert any social_media_links block content revisions'
@@ -251,6 +287,7 @@ permissions:
   - 'revert news revisions'
   - 'revert page revisions'
   - 'revert report revisions'
+  - 'revert support_book revisions'
   - 'schedule publishing of nodes'
   - 'switch shortcut sets'
   - 'update any media'
@@ -267,11 +304,14 @@ permissions:
   - 'view all media revisions'
   - 'view all revisions'
   - 'view any basic block content history'
+  - 'view any disclaimer_block block content history'
   - 'view any intro block content history'
   - 'view any menu_button block content history'
+  - 'view any menu_button_container block content history'
   - 'view any newsletter block content history'
   - 'view any scholarship block content history'
   - 'view any social_media_links block content history'
+  - 'view any unpublished content'
   - 'view any webform submission'
   - 'view bios revisions'
   - 'view event revisions'
@@ -280,10 +320,12 @@ permissions:
   - 'view grant_scholarship revisions'
   - 'view institution revisions'
   - 'view landing_page revisions'
+  - 'view latest version'
   - 'view news revisions'
   - 'view own unpublished content'
   - 'view own webform submission'
   - 'view page revisions'
   - 'view report revisions'
   - 'view scheduled content'
+  - 'view support_book revisions'
   - 'view the administration theme'

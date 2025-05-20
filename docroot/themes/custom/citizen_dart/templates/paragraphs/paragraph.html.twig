@@ -40,7 +40,7 @@
 {% set class = class|default([])|merge([
   'paragraph',
   'paragraph--type--' ~ paragraph.bundle|clean_class,
-  id ? 'paragraphs-item-' ~ paragraph.id.value : '',
+  paragraph.id.value ? 'paragraphs-item-' ~ paragraph.id.value : '',
 ])|join(' ')|trim %}
 
 <div{{ attributes|without('class') }} class="{{ class }}">

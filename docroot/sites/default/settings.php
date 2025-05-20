@@ -3,7 +3,14 @@
 // phpcs:ignoreFile
 use Acquia\Drupal\RecommendedSettings\Helpers\EnvironmentDetector;
 
+// Temporary module until Aqcuia upgrades to MySQL 8 for Drupal 11.
+require DRUPAL_ROOT . '/modules/contrib/mysql57/settings.inc';
+
 if (file_exists('/var/www/site-php')) {
+  // On Cloud Platform, this include file configures Drupal to use the correct
+  // database in each site environment (Dev, Stage, or Prod). To use this
+  // settings.php for development on your local workstation, set $databases
+  // (Drupal 7 or 9+) as described in comments above.
   require '/var/www/site-php/ohewebsite/ohewebsite-settings.inc';
 }
 
@@ -901,11 +908,6 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 
 $repoRoot = EnvironmentDetector::getRepoRoot();
 
-
-// Default case for CDEs
-
-$config['config_split.config_split.dev']['status'] = TRUE;
-
 if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
   $settings['file_temp_path'] = '/tmp';
 
@@ -914,11 +916,13 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
       $config['config_split.config_split.prod']['status'] = TRUE;
       break;
 
-    case 'test':
+    case 'stage':
       $config['config_split.config_split.stage']['status'] = TRUE;
       break;
 
     default:
+      // CDEs should have $_ENV['AH_SITE_ENVIRONMENT'] set
+      // So they will get the Dev split as the default
       $config['config_split.config_split.dev']['status'] = TRUE;
       break;
 
@@ -926,16 +930,14 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 } else {
   // LOCAL
   $config['config_split.config_split.local']['status'] = TRUE;
-
-  /**
-   * If there is a docksal settings file, then include it
-   */
-  $docksal_settings =$repoRoot . "/docroot/sites/default/settings.docksal.php";
-  if (file_exists($docksal_settings)) {
-    include $docksal_settings;
-  }
 }
 
+if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] !== 'https') {
+  $redirect = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+  header('HTTP/1.1 301 Moved Permanently');
+  header('Location: ' . $redirect);
+  exit();
+}
 
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
 /**
@@ -946,3 +948,9 @@ require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/ac
  *
  * @link https://docs.acquia.com/
  */
+
+// Automatically generated include for settings managed by ddev.
+$ddev_settings = __DIR__ . '/settings.ddev.php';
+if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
+  require $ddev_settings;
+}

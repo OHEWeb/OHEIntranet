@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.listing
     - field.field.node.grant_scholarship.body
+    - field.field.node.grant_scholarship.field_bio_order
     - field.field.node.grant_scholarship.field_gs_type
     - field.field.node.grant_scholarship.field_meta_description
     - field.field.node.grant_scholarship.field_paragraphs
@@ -34,6 +35,7 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_bio_order: true
   field_gs_type: true
   field_meta_description: true
   field_paragraphs: true
@@ -41,4 +43,5 @@ hidden:
   field_topic: true
   langcode: true
   links: true
+  search_api_attachments: true
   search_api_excerpt: true

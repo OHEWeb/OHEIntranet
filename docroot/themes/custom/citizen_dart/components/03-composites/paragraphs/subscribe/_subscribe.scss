@@ -1,0 +1,48 @@
+/* ================
+  SUBSCRIBE WIDGET
+======================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--subscribe {
+  .widget-title {
+    @include auto;
+    margin-bottom: $spaceSm;
+    text-align: center;
+  }
+  .widget-wrapper {
+
+    .field-text-plain,
+    .field-custom-embed {
+      margin-bottom: $spaceSm;
+      text-align: center;
+      @include multicolumnNarrow("parent") {
+        text-align: left;
+      }
+    }
+
+    .field-text-plain {
+      max-width: $textMax;
+      @include auto;
+    }
+
+    .field-embed-content {
+      margin-bottom: 0;
+      form {
+        @include safeFlex(row, no-wrap, center, center);
+        @include textConstrain;
+        gap: $spaceXxs;
+
+        @include multicolumnNarrow("parent") {
+          @include tab {
+            @include safeFlex(row, wrap, start, start);
+          }
+          @include contentStop {
+            @include safeFlex(row, no-wrap, center, center);
+          }
+        }
+
+      }
+    }
+  }
+}

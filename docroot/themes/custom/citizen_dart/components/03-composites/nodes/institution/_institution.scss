@@ -4,6 +4,30 @@
 
 @use '../../../00-base' as *;
 
+.node-institution {
+  .media-item.logo .image {
+    @include safeFlex(row, no-wrap, center, center);
+    height: 56px;
+    overflow: hidden;
+    width: 56px;
+
+    @include desk {
+      height: 96px;
+      width: 96px;
+    }
+  }
+  .field--boolean-checkmark span.inline-label {
+    color: $infoText;
+    font-weight: $regular;
+  }
+
+  .field-apply a {
+    @include button;
+    @include buttonPseudos;
+    margin-bottom: 0;
+  }
+}
+
 .node-institution.node-full {
 
   #node-section-1 {
@@ -17,23 +41,137 @@
   }
 
   #node-section-2 {
-    .layout__region.layout--staggered-quarter-region,
-    .layout__region.layout--staggered-threequarter-region,
-    .layout__region.layout--staggered-full-region,
-    .layout__region.layout--staggered-half-region {
-      > * {
-        margin-bottom: 1rem;
+    margin-bottom: $spaceXxl;
+    > .layout {
+
+      @include desk {
+        padding: 0 $siteMarginMobile;
       }
     }
 
     h4 {
+      color: $infoText;
       display: block;
+      font-family: $bodyFont;
+      font-size: $baseSize;
+      margin-bottom: $spaceXs;
+      text-transform: none;
       width: 100%;
     }
   }
 
-  .field-multi-item div {
-    margin-right: 15px;
+  .field-image img {
+    @include roundedCorner;
+  }
+
+  .block-field-meta-description {
+    width: 100%;
+  }
+
+  .block-field-scholarship {
+    font-size: $captionSize;
+    line-height: 1.5;
+    margin-bottom: $spaceXxs;
+  }
+
+  .layout__region--third {
+    align-self: center;
+
+    .block-field-address,
+    .block-field-website {
+      color: $infoText;
+      font-weight: $heavy;
+      padding-left: 28px;
+    }
+
+    .block-field-address {
+      background: url('../images/elements/location-pin.svg') no-repeat left -2px / 24px 24px transparent;
+      margin-bottom: $spaceXxs;
+    }
+
+    .block-field-website {
+      background: url('../images/elements/external-link-institute.svg') no-repeat left -2px / 24px 24px transparent;
+      margin-bottom: 0;
+      a.ext:after {
+        display: none;
+      }
+    }
+  }
+
+  .layout__region--fourth {
+    @include safeFlex(row, wrap, stretch, start);
+    border-bottom: 1px solid $borderRule;
+    gap: $spaceSm;
+    padding-bottom: $spaceSm;
+    .block-field-image,
+    .block-field-meta-description {
+      margin-bottom: 0;
+    }
+  }
+
+  // The first three regions have no borders, but if they skip straight to the
+  // fifth or sixth, we need to make sure there's a rule and spacing (normally
+  // handled by the fourth region).
+  .layout__region--content,
+  .layout__region--second,
+  .layout__region--third {
+    +.layout__region--fifth,
+    +.layout__region--sixth {
+      border-top: 1px solid $borderRule;
+      padding-top: $spaceSm;
+    }
+  }
+
+  .layout__region--fifth,
+  .layout__region--sixth {
+    border-bottom: 1px solid $borderRule;
+    padding-bottom: $spaceSm;
+  }
+
+  .layout__region--fifth {
+    color: $infoText;
+
+    .block-field {
+      margin-bottom: $spaceXxs;
+    }
+
+    .field {
+      @include smallTab {
+        @include safeFlex(row, no-wrap, start, stretch);
+      }
+
+      & {
+        font-size: $captionSize;
+        width: 100%;
+      }
+
+      span.inline-label {
+        min-width: 20rem;
+      }
+    }
+  }
+
+  .layout__region--sixth,
+  .layout__region--seventh {
+    color: $infoText;
+  }
+
+  .layout__region--sixth {
+    .block-field {
+      font-size: $captionSize;
+      margin-bottom: $spaceXxs;
+    }
+  }
+
+  .layout__region--ninth {
+    .block-field {
+      margin-bottom: $spaceXxs;
+    }
+  }
+
+  .layout--twocol-staggered .layout__region--second.layout--staggered-quarter-region {
+    @include safeFlexSize(0, 0, 96px);
+    align-self: center;
   }
 
   .layout--twocol-staggered-container {
@@ -49,25 +187,109 @@
     }
   }
 
+  .block-field-financial-aid,
+  .block-field-student-records {
+    @include roundedBlue;
+
+    & {
+      color: $infoText;
+      padding: $spaceSm;
+    }
+
+    .block-title {
+      font-size: $h5Lg;
+      margin-bottom: $spaceXs;
+    }
+
+    .widget-title {
+      display: none;
+    }
+
+    .field-contact {
+      font-size: $smallerSize;
+      font-weight: $heavy;
+      margin-bottom: $spaceXxs;
+    }
+
+    .field {
+      margin-bottom: $spaceXxs;
+      .label {
+        font-size: $formLabelSmall;
+        font-weight: $heavy;
+        margin-bottom: 4px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .block-field + .block-apply-for-financial-aid {
+    border-top: 1px solid $horizontalRule;
+    padding-top: $spaceXs;
+  }
+
+  .block-apply-for-financial-aid {
+    h2.block-title {
+      color: $headingTextAlt;
+      font-size: $h5Lg;
+      margin-bottom: $spaceXs;
+    }
+
+    .field.body {
+      p {
+        margin-bottom: $spaceXxs;
+      }
+      a {
+        @include arrowLink;
+      }
+    }
+  }
+
 }
 
 .node-institution.node-teaser,
-.node-institution.node-listing {
+.node-institution.node-listing,
+.node-institution.node-search-result {
   @include auto;
   border-top: 1px solid $horizontalRule;
-  max-width: $textMax;
   padding: 3rem 0;
+
+  @include desk {
+    max-width: $textMax;
+  }
 
   .main-node-content {
     @include safeFlex(row, wrap, justify, center);
     width: 100%;
 
-    .field-address {
+    .teaser-left {
+      @include safeFlexOrder(1);
+    }
+    .teaser-right {
+      @include safeFlexOrder(0);
       margin-bottom: $spaceSm;
+      width: 100%;
+      @include desk {
+        @include safeFlexOrder(2);
+        margin-bottom: 0;
+        width: auto;
+      }
     }
 
-    .field--boolean-checkmark span.inline-label{
-      font-weight: $regular;
+    h2.node-field-title {
+      font-family: $bodyFont;
+    }
+
+    .field-address {
+      background: url('../images/elements/location-pin.svg') no-repeat -5px -2px / 24px 24px transparent;
+      margin-bottom: $spaceXxs;
+      padding-left: $spaceSm;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .field--boolean-checkmark {
+      display: inline-block;
     }
   }
 }

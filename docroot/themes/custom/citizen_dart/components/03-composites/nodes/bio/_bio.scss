@@ -26,8 +26,15 @@
     @include clearFix;
   }
 
+  #node-section-2 {
+    @include desk {
+      padding: 0 $siteMarginMobile;
+    }
+  }
+
   .block-field-image {
     max-width: 320px;
+    width: 100%;
     @include auto;
 
     @include tab {
@@ -36,12 +43,15 @@
     }
 
     img {
+      @include roundedCorner;
       width: 100%;
     }
   }
 
   .block-field.block-title {
     @extend %imageBio;
+    margin-bottom: $spaceXs;
+    text-align: center;
 
     @include tab {
       text-align: left;
@@ -51,53 +61,57 @@
   .block-field-position {
     @extend %imageBio;
     @include heading4;
-    margin-top: -$spaceMd;
-    text-align: center;
+
+    & {
+      text-align: center;
+    }
 
     @include tab {
       text-align: left;
     }
 
     &:not(:last-child) {
-      margin-bottom: $spaceMd;
+      margin-bottom: $spaceXxs;
     }
   }
 
   .block-field-affiliations-label {
     @extend %imageBio;
-    margin-top: -$spaceSm;
     text-align: center;
     @include tab {
       text-align: left;
     }
 
     &:not(:last-child) {
-      margin-bottom: $spaceMd;
+      margin-bottom: $spaceXxs;
     }
   }
 
-  .block-field-email {
-    @extend %imageBio;
-
-    h2.block-title {
-      @include inlineBlockTitle;
-    }
-
-    &:not(:nth-last-child(2)) {
-      margin-bottom: $spaceXs;
-    }
-  }
-
+  .block-field-email,
   .block-field-phone {
     @extend %imageBio;
+    font-size: $baseSize;
+    margin-top: $spaceXs;
 
     h2.block-title {
       @include inlineBlockTitle;
+      & {
+        font-size: $baseSize;
+      }
     }
+  }
+
+  .block-field-email+.block-field-phone {
+    margin-top: 0;
+  }
+
+  .block-field-email:not(:nth-last-child(2)) {
+    margin-bottom: $spaceXxs;
   }
 
   .block-field.block-body {
     @extend %imageBio;
+    font-size: $smallerSize;
 
     @include tab {
       margin-right: 0;
@@ -106,6 +120,11 @@
 
   &.node-teaser .main-node-content {
     width: 100%;
+    margin-bottom: $spaceMd;
+
+    .node-field-image {
+      flex: unset;
+    }
 
     .field-position {
       font-weight: $heavy;

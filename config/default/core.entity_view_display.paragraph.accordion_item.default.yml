@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.accordion_item.field_accordion_header
+    - field.field.paragraph.accordion_item.field_anchor
     - field.field.paragraph.accordion_item.field_long_text
     - paragraphs.paragraphs_type.accordion_item
   module:
@@ -28,6 +29,14 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_anchor:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
   field_long_text:
     type: text_default
     label: hidden
@@ -36,4 +45,8 @@ content:
     weight: 1
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  search_api_attachments: true
   search_api_excerpt: true

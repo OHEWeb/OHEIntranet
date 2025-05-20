@@ -1,0 +1,8 @@
+uuid: d6272521-a8c1-4657-b018-6686668710bc
+langcode: en
+status: true
+dependencies: {  }
+id: section-menu
+label: 'Section Menu'
+description: 'Menu for subsection groups of nodes'
+locked: false

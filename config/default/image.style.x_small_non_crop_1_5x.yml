@@ -1,0 +1,29 @@
+uuid: c18f9289-bb80-466e-bd2f-144a3c45b6f4
+langcode: en
+status: true
+dependencies:
+  module:
+    - image_style_quality
+name: x_small_non_crop_1_5x
+label: 'X-Small Non-Crop 1.5x'
+effects:
+  71043cb9-8274-45b6-aa27-a7a451706faa:
+    uuid: 71043cb9-8274-45b6-aa27-a7a451706faa
+    id: image_scale
+    weight: 1
+    data:
+      width: 270
+      height: null
+      upscale: false
+  be4edcd4-41c0-4609-ac74-ad2c1e39d84e:
+    uuid: be4edcd4-41c0-4609-ac74-ad2c1e39d84e
+    id: image_style_quality
+    weight: 2
+    data:
+      quality: 45
+  4034349b-0d6b-4cd1-a105-f7c30ceb6efd:
+    uuid: 4034349b-0d6b-4cd1-a105-f7c30ceb6efd
+    id: image_convert
+    weight: 3
+    data:
+      extension: webp

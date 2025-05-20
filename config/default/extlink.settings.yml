@@ -18,7 +18,7 @@ extlink_additional_tel_classes: ''
 extlink_exclude: ''
 extlink_include: ''
 extlink_exclude_noreferrer: ''
-extlink_class: '0'
+extlink_class: ext
 extlink_label: '(link is external)'
 extlink_img_class: false
 extlink_css_exclude: ''
@@ -33,6 +33,6 @@ extlink_font_awesome_classes:
   links: 'fa fa-external-link'
   mailto: 'fa fa-envelope-o'
   tel: 'fa fa-phone'
-extlink_icon_placement: before
+extlink_icon_placement: after
 extlink_prevent_orphan: false
 whitelisted_domains: {  }

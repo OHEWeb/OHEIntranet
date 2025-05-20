@@ -4,6 +4,62 @@
 
 @use '../../00-base' as *;
 
-.webform-submission-form {
+h1.webform-title {
+  color: $headingTextAlt;
+  text-align: left;
+}
 
+.webform-submission-form {
+  @include safeFlex(row, wrap, start, justify);
+  gap: $formElementSpace;
+
+  input,
+  .form-wrapper {
+    width: 100%;
+  }
+
+  .js-form-type-select,
+  .js-form-type-number,
+  .js-form-type-tel {
+    @include tab {
+      width: 48%;
+    }
+  }
+
+  .container-50 {
+    width: 48%;
+    @include onlyMobile {
+      width: 100%;
+    }
+
+    .js-form-type-select,
+    .js-form-type-number,
+    .js-form-type-tel {
+      width: 100%;
+    }
+  }
+
+  > .form-item {
+    margin-bottom: 0;
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .form-item label,
+  fieldset legend {
+    color: $webformLabelText;
+  }
+
+  .form-actions {
+    margin-bottom: 0;
+  }
+
+  .container .form-item {
+    margin-bottom: $formElementSpace;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }

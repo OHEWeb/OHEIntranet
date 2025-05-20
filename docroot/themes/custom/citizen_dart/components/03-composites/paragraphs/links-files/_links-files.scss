@@ -24,5 +24,11 @@
     & > div {
       margin-bottom: 1rem;
     }
+    a {
+      @include smallLink;
+    }
+    & + .button {
+      margin-top: $spaceXs;
+    }
   }
 }

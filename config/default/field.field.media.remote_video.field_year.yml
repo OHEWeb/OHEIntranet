@@ -1,0 +1,29 @@
+uuid: df32c747-8187-473a-a974-c501780e2d1c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_year
+    - media.type.remote_video
+    - taxonomy.vocabulary.years
+id: media.remote_video.field_year
+field_name: field_year
+entity_type: media
+bundle: remote_video
+label: Year
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      years: years
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

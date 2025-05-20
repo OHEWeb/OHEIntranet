@@ -6,37 +6,87 @@
 
 .block-field-paragraphs {
   @include edgeToEdge;
+  @include desk {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 /* WIDGETS
 --------------------- */
 .widget {
-  width: 100%;
-  padding: 0 $siteMarginMobile;
-  position: relative;
-
-  &:not(.layout-section) {
-    margin-bottom: $elementSpace;
-  }
 
   &.layout-section {
-    &.background {
-      padding-top: $elementSpace;
+    margin-top: $spaceMdlg;
+    @include desk {
+      margin-top: $spaceLg;
+    }
+    .widget-section {
+      position: relative;
 
-      &.light-grey {
+      @include onlyMobile {
+        padding: 0 $siteMarginMobile;
+      }
+    }
+    .layout__region{
+      &:last-child > .paragraph:last-child {
+        margin-bottom: 0;
+      }
+      & > .paragraph {
+        margin-bottom: $elementSpaceMobile;
+        @include tab {
+          margin-bottom: $elementSpaceTab;
+        }
+        @include desk {
+          margin-bottom: $elementSpaceDesk;
+        }
+      }
+    }
+    &.background {
+      @include desk {
+        margin-top: $spaceXxl;
+      }
+
+      .widget-section {
+        padding-bottom: $spaceMdlg;
+        padding-top: $spaceMdlg;
+        @include desk {
+          padding-bottom: $spaceXl;
+          padding-top: $spaceXl;
+        }
+      }
+
+      &.light-grey .widget-section {
         background: $layoutBackLightGrey;
       }
 
-      &.light-blue {
+      &.light-blue .widget-section {
         background: $layoutBackLightBlue;
+      }
+
+      &.blue---right .widget-section {
+        @include roundedBlueFade('left', $spaceMdlg, true);
+        & {
+          overflow: visible;
+        }
+      }
+
+      &.blue---left .widget-section {
+        @include roundedBlueFade('right', $spaceMdlg, true);
+        & {
+          overflow: visible;
+        }
       }
 
       & + .backless {
         margin-top: $elementSpace;
       }
-
-      &:last-child {
-        margin-bottom: -$siteBottomSpace;
+    }
+    @include multicolumnNarrow {
+      .widget-title {
+        margin-left: 0;
+        margin-right: 0;
+        text-align: left;
       }
     }
   }
