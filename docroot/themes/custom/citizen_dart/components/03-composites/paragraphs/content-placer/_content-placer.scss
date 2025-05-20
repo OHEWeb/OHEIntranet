@@ -26,11 +26,7 @@
 
     a {
       @include arrowLink;
-      font-family: $header;
-      font-size: $smallerSize;
-      letter-spacing: 1.5px;
       margin-bottom: 0;
-      text-transform: uppercase;
     }
   }
 
