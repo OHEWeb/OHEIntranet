@@ -322,7 +322,7 @@
 .layout.layout--threecol-section{
 	@include bleed(padding,40px);
 	//33/33/33 layout
-	&.layout--three-section--33-33-33{
+	&.layout--threecol-section--33-34-33{
 		& > .layout__region{
 			@include safeFlexSize(0,0,100%);
 			@include tab{
