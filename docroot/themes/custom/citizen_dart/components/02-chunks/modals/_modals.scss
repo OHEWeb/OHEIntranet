@@ -40,19 +40,20 @@ dialog.modal-wrapper {
 		.modal-close {
 			background: 0 0;
 			border: 0;
-			color: #000;
+			color: $darkGrey;
+      cursor: pointer;
 			font-family: $bodyFont;
 			font-size: 16px;
 			height: 24px;
 			padding: 0;
 			position: absolute;
-			right: 0;
-			top: 0;
+			right: $spaceXxs;
+			top: $spaceXxs;
 			width: 24px;
 			z-index: 9999;
 			&:focus,
 			&:hover {
-				color: #bf0e0e;
+				color: $navy;
 			}
 		}
 	}

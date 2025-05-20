@@ -11,24 +11,32 @@
     }
   }
 
-  ol {
+  ol.form {
+    @include clearFix;
     list-style: none;
-    margin: 0;
+    margin: $spaceXs 0 0;
     padding: 0;
+    li {
+      float: left;
+      margin-right: $spaceXs;
+    }
   }
 
   label {
+    @include formLabel;
     display: block;
-    font-weight: $heavy;
+    // font-weight: $heavy;
     margin-top: $spaceXs;
   }
 
   select {
     @include inputSelect;
+    appearance: none;
+    background: url('../images/elements/caret-down-gray.svg') no-repeat scroll right $spaceXs center $siteBack;
     font-size: $formInputSize;
     font-family: $bodyFont;
     min-height: 48px;
-    padding: 1.2rem 1.75rem 1.3rem;
+    padding: 0 $spaceXs;
     width: 300px;
   }
 
@@ -37,9 +45,16 @@
   input[type=tel] {
     @include textInput;
     max-width: 300px;
+    padding: 0 $spaceXs;
+  }
+
+  #country_code_display {
+    display: none;
   }
 
   .button_panel {
+    clear: both;
+    float: none;
     margin-top: $spaceSm;
   }
   input[type=submit] {
