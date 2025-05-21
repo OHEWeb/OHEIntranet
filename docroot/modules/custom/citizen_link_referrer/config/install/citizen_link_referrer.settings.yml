@@ -1,0 +1,17 @@
+path_prefix: '/selfloan'
+whitelist:
+  - ref
+  - campaign
+  - fbclid
+  - gbraid
+  - msclkid
+  - pqid
+  - sscid
+  - subid
+  - gclid
+  - qfid
+target_domains:
+  - myothersite.com
+  - mysite.com
+  - yoursite.com
+capture_hosts: []
