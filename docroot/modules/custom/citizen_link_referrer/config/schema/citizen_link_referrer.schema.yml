@@ -1,0 +1,22 @@
+citizen_link_referrer.settings:
+  type: mapping
+  label: 'Citizen Link Referrer settings'
+  mapping:
+    path_prefix:
+      type: string
+      label: 'Path prefix for capturing query parameters'
+    whitelist:
+      type: sequence
+      label: 'List of whitelisted query parameters'
+      sequence:
+        type: string
+    target_domains:
+      type: sequence
+      label: 'List of target domains'
+      sequence:
+        type: string
+    capture_hosts:
+      type: sequence
+      label: 'List of hosts / sub-domains to capture on'
+      sequence:
+        type: string

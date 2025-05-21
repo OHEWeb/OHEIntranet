@@ -1,0 +1,7 @@
+link_referrer:
+  version: 1.x
+  js:
+    js/link_referrer.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

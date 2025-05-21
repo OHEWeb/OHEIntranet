@@ -1,0 +1,7 @@
+citizen_link_referrer.settings:
+  path: '/admin/config/system/citizen-link-referrer'
+  defaults:
+    _form: '\Drupal\citizen_link_referrer\Form\SettingsForm'
+    _title: 'Citizen Link Referrer settings'
+  requirements:
+    _permission: 'administer site configuration'
