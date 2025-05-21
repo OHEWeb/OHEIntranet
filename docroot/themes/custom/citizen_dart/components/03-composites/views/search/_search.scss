@@ -4,6 +4,17 @@
 
 @use '../../../00-base' as *;
 
+#views-exposed-form-site-search-site-search-block {
+  .form-actions {
+    @include desk {
+      .button.views-reset {
+        margin-left: 0;
+        margin-top: 2rem;
+      }
+    }
+  }
+}
+
 .views-element-container.block-site-search {
   // Site search can only be added via the Layouts interface, meaning it will
   // never be contained by the Widgets container, unlike most other views on
