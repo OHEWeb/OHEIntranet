@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "645a521b5f56dfcf8c1161aeafbba132",
+    "content-hash": "755456550ae024c1ffdd41f86f289988",
     "packages": [
         {
             "name": "acquia/drupal-environment-detector",
@@ -8993,40 +8993,6 @@
                 }
             ],
             "time": "2025-03-06T22:45:56+00:00"
-        },
-        {
-            "name": "electriccitizen/citizen_migrate",
-            "version": "dev-OHE",
-            "source": {
-                "type": "git",
-                "url": "git@github.com:electriccitizen/citizen_migrate.git",
-                "reference": "e956f34896a58e4a0453ba6a97373de846b40d8e"
-            },
-            "require": {
-                "drupal/core": "^10 || ^11",
-                "drupal/migrate_plus": "^6.0",
-                "drupal/migrate_source_csv": "^3.7",
-                "drupal/migrate_tools": "^6.0",
-                "drupal/migrate_upgrade": "^4.0",
-                "php": ">=8.1"
-            },
-            "type": "drupal-custom-module",
-            "extra": {
-                "drupal": {
-                    "package": "Custom"
-                }
-            },
-            "license": [
-                "proprietary"
-            ],
-            "authors": [
-                {
-                    "name": "David Kirkwood",
-                    "email": "david@electriccitizen.com"
-                }
-            ],
-            "description": "EC's custom module base for custom migration code.",
-            "time": "2025-05-20T19:19:17+00:00"
         },
         {
             "name": "friends-of-behat/mink-extension",
@@ -18242,8 +18208,7 @@
         "drupal/entity_usage": 10,
         "drupal/openai": 10,
         "drupal/tb_megamenu": 15,
-        "drupal/webform": 10,
-        "electriccitizen/citizen_migrate": 20
+        "drupal/webform": 10
     },
     "prefer-stable": true,
     "prefer-lowest": false,
