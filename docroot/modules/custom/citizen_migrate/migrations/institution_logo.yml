@@ -1,0 +1,53 @@
+id: institution_logo
+label: Institution Logos
+migration_group: ecm
+migration_tags:
+  - nodes
+  - institutions
+migration_dependencies:
+  required: { }
+#    - files
+#    - layout_paras
+  optional:
+    - financial_aid_contacts
+    - student_records_contacts
+includes:
+  - cm_defaults
+  - csv_defaults
+  - node_process
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/institution_v5.csv'
+  ids:
+    - InstitutionID
+  log_data: true
+destination:
+  plugin: citizen_field_logo
+process:
+  validate:
+      plugin: skip_on_empty
+      source: Profile Image URL
+      method: row
+  bundle:
+    plugin: default_value
+    default_value: institution
+  deleted:
+    plugin: default_value
+    default_value: 0
+  entity_id:
+    plugin: migration_lookup
+    migration: institution
+    source: InstitutionID
+  revision_id:
+    plugin: citizen_vid_lookup
+    source: '@entity_id'
+  langcode:
+    plugin: default_value
+    default_value: en
+  delta:
+    plugin: default_value
+    default_value: 0
+  field_logo_target_id:
+    plugin: migration_lookup
+    migration: media_inst_img
+    source: InstitutionID

@@ -1,0 +1,89 @@
+id: files_inst_img
+label: 'Institution Image Files'
+
+migration_group: ecm
+migration_tags:
+  - files
+
+migration_dependencies:
+  required: {  }
+  optional: {  }
+
+include:
+  - cm_defaults
+  - csv_defaults
+
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/institution_v5.csv'
+  ids:
+    - InstitutionID
+  constants:
+    dest_uri: 'public:/'
+    filename_suffix: ' logo'
+
+destination:
+  plugin: entity:file
+
+process:
+  filename:
+    -
+      plugin: skip_on_empty
+      method: row
+      source: Profile Image URL
+    -
+      plugin: concat
+      source:
+        - InstitutionName
+        - constants/filename_suffix
+
+  path:
+    -
+      plugin: callback
+      callable: parse_url
+      source: Profile Image URL
+    -
+      plugin: extract
+      index:
+        - path
+
+  destination_folder:
+    plugin: concat
+    source:
+      - constants/dest_uri
+      - '@path'
+#    delimiter: '/'
+
+  uri:
+    - plugin: download
+      source:
+        - Profile Image URL
+        - '@destination_folder'
+      file_exists: use_existing
+
+  filemime:
+    plugin: citizen_filemime
+    source: Profile Image URL
+
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+#  created:
+#    plugin: format_date
+#    source: CREATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'
+#  changed:
+#    plugin: format_date
+#    source: UPDATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'
+
+  # Move to media migration
+#  field_media_file: ''
+#  'Media Name': ''
+#  field_year: ''
+#  field_topic: ''

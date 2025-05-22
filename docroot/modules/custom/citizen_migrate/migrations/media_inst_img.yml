@@ -1,0 +1,81 @@
+id: media_inst_img
+label: Institution Media
+
+migration_group: ecm
+migration_tags:
+  - media
+
+migration_dependencies:
+  required: { }
+#    - files
+  optional: {  }
+
+includes:
+  - cm_defaults
+  - csv_defaults
+
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/institution_v5.csv'
+  ids:
+    - InstitutionID
+  constants:
+    alt_text_suffix: ' logo'
+
+destination:
+  plugin: 'entity:media'
+  default_bundle: image
+
+process:
+  'field_media_image/target_id':
+    -
+      plugin: skip_on_empty
+      method: row
+      source: Profile Image URL
+    -
+      plugin: migration_lookup
+      migration: files_inst_img
+      source: InstitutionID
+  'field_media_image/alt':
+    plugin: concat
+    source:
+      - InstitutionName
+      - constants/alt_text_suffix
+  'field_media_image/title':
+    plugin: concat
+    source:
+      - InstitutionName
+      - constants/alt_text_suffix
+  'field_media_image/display':
+    plugin: default_value
+    default_value: 1
+  'thumbnail/target_id':
+    plugin: migration_lookup
+    migration: files_inst_img
+    source: InstitutionID
+  'thumbnail/alt':
+    plugin: concat
+    source:
+      - InstitutionName
+      - constants/alt_text_suffix
+  'thumbnail/title':
+    plugin: concat
+    source:
+      - InstitutionName
+      - constants/alt_text_suffix
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+#  created:
+#    plugin: format_date
+#    source: CREATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'
+#  changed:
+#    plugin: format_date
+#    source: UPDATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'

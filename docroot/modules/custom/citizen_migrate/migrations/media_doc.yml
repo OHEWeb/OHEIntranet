@@ -1,0 +1,120 @@
+id: media_doc
+label: Media
+
+migration_group: ecm
+migration_tags:
+  - media
+
+migration_dependencies:
+  required: { }
+  optional: { }
+
+includes:
+  - cm_defaults
+  - csv_defaults
+  -
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/Documents_Final.csv'
+  ids:
+    - url
+
+destination:
+  plugin: 'entity:media'
+  default_bundle: document
+
+process:
+  # Determine if the file is an image, skip if so.
+  validate:
+    -
+      plugin: migration_lookup
+      migration: files
+      source: url
+    -
+      plugin: entity_value
+      entity_type: file
+      field_name: filemime
+    -
+      plugin: extract
+      index:
+        - 0
+        - value
+    -
+      plugin: substr
+      start: 0
+      length: 5
+    -
+      plugin: skip_on_value
+      value: image
+      method: row
+  'field_media_file/target_id':
+    plugin: migration_lookup
+    migration: files
+    source: url
+  'field_media_file/description': Name
+  'field_media_file/display':
+    plugin: default_value
+    default_value: 1
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+#  created:
+#    plugin: format_date
+#    source: CREATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'
+#  changed:
+#    plugin: format_date
+#    source: UPDATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'
+  field_topic:
+    -
+      plugin: callback
+      callable: trim
+      source: tag_Topic_terms
+#    -
+#      plugin: callback
+#      callable: var_dump
+#      source: tag_Topic_terms
+    -
+      plugin: static_map
+      map:
+        About OHE: 501
+        Research, Data & Reports: 502
+        Applying for College: 391
+        College Resources: 401
+        SchoolANDLicensure: 503
+        Financial Aid: 386
+#  test:
+#    plugin: callback
+#    callable: var_dump
+#    source: '@field_topic'
+  field_year:
+#    -
+#      plugin: callback
+#      callable: var_dump
+#      source: tag_year_term
+    -
+      plugin: skip_on_value
+      value: '-1'
+      source: tag_year_term
+      method: process
+    -
+      plugin: static_map
+      map:
+        2015: 451
+        2016: 446
+        2017: 441
+        2018: 436
+        2019: 431
+        2020: 426
+        2021: 421
+        2022: 416
+        2023: 411
+        2024: 406
+        2025: 491
+

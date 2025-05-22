@@ -1,0 +1,83 @@
+id: media_img
+label: Media
+
+migration_group: ecm
+migration_tags:
+  - media
+
+migration_dependencies:
+  required: { }
+#    - files
+  optional: {  }
+
+includes:
+  - cm_defaults
+  - csv_defaults
+
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/Documents_Final.csv'
+  ids:
+    - url
+
+destination:
+  plugin: 'entity:media'
+  default_bundle: image
+
+process:
+  # Determine if the file is an image, skip if not.
+  validate:
+    -
+      plugin: migration_lookup
+      migration: files
+      source: url
+    -
+      plugin: entity_value
+      entity_type: file
+      field_name: filemime
+    -
+      plugin: extract
+      index:
+        - 0
+        - value
+    -
+      plugin: substr
+      start: 0
+      length: 5
+    -
+      plugin: skip_on_value
+      value: image
+      method: row
+      not_equals: true
+
+  'field_media_image/target_id':
+    plugin: migration_lookup
+    migration: files
+    source: url
+  'field_media_image/alt': Name
+  'field_media_image/title': Name
+  'field_media_image/display':
+    plugin: default_value
+    default_value: 1
+  'thumbnail/target_id':
+    plugin: migration_lookup
+    migration: files
+    source: url
+  'thumbnail/alt': Name
+  'thumbnail/title': Name
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+#  created:
+#    plugin: format_date
+#    source: CREATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'
+#  changed:
+#    plugin: format_date
+#    source: UPDATE_DATE
+#    from_format: 'n/j/Y'
+#    to_format: 'U'
