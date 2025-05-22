@@ -1,0 +1,6 @@
+services:
+  citizen_link_referrer.referrer_subscriber:
+    class: Drupal\citizen_link_referrer\EventSubscriber\ReferrerSubscriber
+    arguments: ['@request_stack', '@config.factory']
+    tags:
+      - { name: event_subscriber }

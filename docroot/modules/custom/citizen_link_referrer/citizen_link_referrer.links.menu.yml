@@ -1,0 +1,6 @@
+citizen_link_referrer.settings:
+  title: 'Link Referrer Settings'
+  description: 'Configure the query parameter whitelist, target domains, and path prefix.'
+  route_name: citizen_link_referrer.settings
+  parent: system.admin_config_system
+  weight: 100
