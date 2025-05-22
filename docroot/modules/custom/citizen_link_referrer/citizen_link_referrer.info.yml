@@ -1,0 +1,5 @@
+name: 'Citizen Link Referrer'
+type: module
+description: 'Captures query parameters on specified pages and appends them to outbound links server-side.'
+core_version_requirement: ^11
+package: Custom

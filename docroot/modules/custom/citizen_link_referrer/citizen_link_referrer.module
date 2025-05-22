@@ -1,0 +1,53 @@
+<?php
+/**
+ * @file
+ * Main module file for Citizen Link Referrer.
+ */
+
+/**
+ * Implements hook_preprocess_HOOK() for links.
+ */
+function citizen_link_referrer_preprocess_link(array &$variables) {
+  if (isset($variables['url']) && $variables['url'] instanceof \Drupal\Core\Url && $variables['url']->isExternal()) {
+    $url = $variables['url'];
+    $uri = $url->getUri();
+    $host = parse_url($uri, PHP_URL_HOST);
+    $config = \Drupal::config('citizen_link_referrer.settings');
+    $domains = $config->get('target_domains') ?: [];
+    if (in_array($host, $domains, TRUE)) {
+      $session = \Drupal::request()->getSession();
+      $params = $session->get('citizen_link_referrer_params', []);
+      if (!empty($params)) {
+        $existing = $url->getOption('query') ?: [];
+        $url->setOption('query', $existing + $params);
+        $variables['url'] = $url;
+      }
+    }
+  }
+}
+/**
+ * Implements hook_page_attachments().
+ *
+ * Attaches a JS library and Drupal settings for client-side link rewriting.
+ */
+function citizen_link_referrer_page_attachments(array &$attachments) {
+  // Always attach the client-side library if target domains are configured.
+  $config = \Drupal::config('citizen_link_referrer.settings');
+  $domains = $config->get('target_domains') ?: [];
+  if (empty($domains)) {
+    return;
+  }
+  // Retrieve stored params from session.
+  $session = \Drupal::request()->getSession();
+  $params = $session->get('citizen_link_referrer_params', []);
+  // Attach the JS library.
+  $attachments['#attached']['library'][] = 'citizen_link_referrer/link_referrer';
+  // Prepare settings: always include domains, include params if present.
+  $settings = [
+    'domains' => $domains,
+  ];
+  if (!empty($params)) {
+    $settings['params'] = $params;
+  }
+  $attachments['#attached']['drupalSettings']['citizen_link_referrer'] = $settings;
+}
