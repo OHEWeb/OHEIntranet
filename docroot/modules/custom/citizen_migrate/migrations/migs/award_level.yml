@@ -1,0 +1,30 @@
+id: award_level
+label: 'Award Level'
+
+migration_group: ecm
+
+migration_tags:
+  - terms
+
+migration_dependencies:
+  required:
+    - files
+  optional: {  }
+
+includes:
+  - cm_defaults
+  - csv_defaults
+
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/files.csv'
+#  ids:
+#  fields:
+
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: award_levels
+
+process:
+  name: DegreeLevelName
+  description: Comment

@@ -1,0 +1,68 @@
+# See the EC-MIGRATE.md file for detailed information about how to use this file.
+
+# Source defaults: Common settings for all migrations.
+cm_defaults:
+  source:
+    # Enable/Disable logging for all migrations.
+    # You can override this setting in the individual migration file.
+    log_data: true
+
+# CSV Source default settings.
+csv_defaults:
+  source:
+    delimiter: ','
+    enclosure: '"'
+    header_offset: 0
+
+# Taxonomy migration defaults.
+taxonomy_process:
+  process: { }
+
+# User migration defaults.
+user_process:
+  process: { }
+
+# File migration defaults.
+file_process:
+  process: { }
+
+# Media migration defaults.
+media_process:
+  process: { }
+
+# Paragraph migration defaults.
+paragraph_process:
+  process: { }
+
+# Node migration defaults.
+node_process:
+  process:
+    langcode:
+      plugin: default_value
+      default_value: en
+    status:
+      plugin: default_value
+      default_value: 1
+    promote:
+      plugin: default_value
+      default_value: 0
+    sticky:
+      plugin: default_value
+      default_value: 0
+    revision_uid:
+      plugin: migration_lookup
+      migration: users
+      source: user_id
+    uid:
+      plugin: default_value
+      default_value: 1
+    created: created
+    changed: timestamp
+    moderation_state:
+      plugin: default_value
+      default_value: published
+
+
+
+
+# Add additional configuration keys and settings as needed.

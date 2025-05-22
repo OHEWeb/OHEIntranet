@@ -1,0 +1,85 @@
+id: news
+label: News
+
+migration_group: ecm
+migration_tags:
+  - nodes
+  - news
+
+migration_dependencies:
+  required: { }
+#    - files
+#    - financial_aid_contacts
+#    - student_records_contacts
+  optional: { }
+
+includes:
+  - cm_defaults
+  - csv_defaults
+
+source:
+  plugin: 'csv'
+  path: 'modules/custom/citizen_migrate/source_data/news_final.csv'
+  ids:
+    - NewsItemID
+  log_data: true
+
+destination:
+  plugin: 'entity:node'
+  default_bundle: news
+
+process:
+  title: NewsItemHeadline
+  moderation_state:
+    plugin: default_value
+    default_value: published
+  revision_uid:
+    plugin: migration_lookup
+    migration: users
+    source: user_id
+  uid:
+    plugin: default_value
+    default_value: 1
+  layout_para_id:
+    plugin: migration_lookup
+    migration: para_layout_news
+    source: NewsItemID
+  text_para_id:
+    -
+      plugin: citizen_get_para_ids
+      source: NewsItemID
+      source_file: 'modules/custom/citizen_migrate/source_data/output_text.csv'
+    -
+      plugin: multiple_values
+    -
+      plugin: migration_lookup
+      migration: para_news_text
+  img_para_id:
+    -
+      plugin: citizen_get_para_ids
+      source: NewsItemID
+      source_file: 'modules/custom/citizen_migrate/source_data/output_images.csv'
+    -
+      plugin: multiple_values
+    -
+      plugin: migration_lookup
+      migration: para_news_img
+  field_paragraphs:
+    -
+      plugin: citizen_merge_arrays
+      source:
+        - '@layout_para_id'
+        - '@text_para_id'
+        - '@img_para_id'
+    -
+      plugin: sub_process
+      process:
+        target_id: '0'
+        target_revision_id: '1'
+  field_category: { }
+  field_list_widget:
+    plugin: default_value
+    default_value: 71
+#  field_microsite: 'New field in Drupal'
+#  field_meta_description: source TBD
+#  body: PageText

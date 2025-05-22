@@ -1,0 +1,104 @@
+id: student_records_contacts
+label: 'Student Records Contacts'
+migration_group: ecm
+migration_tags:
+  - para
+  - institutions
+migration_dependencies:
+  required: {  }
+  optional: {  }
+includes: {  }
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/institution_v4.csv'
+  ids:
+    - SR_StudentRecordsID
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: student_record_contact
+process:
+  validate:
+    plugin: skip_on_value
+    value: 'NULL'
+    source: SR_StudentRecordsID
+    method: row
+#  field_school: School
+  type:
+    plugin: default_value
+    default_value: student_record_contact
+  parent_type:
+    plugin: default_value
+    default_value: node
+  parent_field_name:
+    plugin: default_value
+    default_value: field_paragraphs
+  field_contact:
+    plugin: skip_on_value
+    value:
+      - 'NULL'
+      - ''
+      - '&nbsp;'
+    source: SR_ContactName
+    method: process
+  field_address/langcode:
+    plugin: default_value
+    default_value: en
+  field_address/country_code:
+    plugin: default_value
+    default_value: US
+  field_address/administrative_area:
+    plugin: skip_on_value
+    value:
+      - 'NULL'
+      - ''
+    method: process
+    source: SR_State
+  field_address/locality:
+    plugin: skip_on_value
+    value:
+      - 'NULL'
+      - ''
+    method: process
+    source: SR_City
+  field_address/dependent_locality: ''
+  field_address/postal_code:
+    plugin: skip_on_value
+    value:
+      - 'NULL'
+      - ''
+    method: process
+    source: SR_Zipcode
+  field_address/sorting_code: ''
+  field_address/address_line1:
+    plugin: skip_on_value
+    value:
+      - 'NULL'
+      - ''
+    method: process
+    source: SR_Address
+  field_address/address_line2: ''
+  field_address/address_line3: ''
+  field_address/organization: ''
+  field_address/given_name: ''
+  field_address/additional_name: ''
+  field_address/family_name: ''
+  field_phone:
+    -
+      plugin: callback
+      callable: trim
+      source: SR_Phone
+    -
+      plugin: skip_on_value
+      value:
+        - 'NULL'
+        - ''
+      method: process
+    -
+      plugin: citizen_phone_format
+  field_memo:
+    plugin: skip_on_value
+    value:
+      - 'NULL'
+      - ''
+    source: SR_Memo
+    method: process

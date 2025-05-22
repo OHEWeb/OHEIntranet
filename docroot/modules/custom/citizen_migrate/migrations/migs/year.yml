@@ -1,0 +1,17 @@
+id: year
+label: Year
+migration_group: ecm
+migration_tags:
+  - terms
+migration_dependencies:
+  required: {  }
+  optional: {  }
+includes: {  }
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/files.csv'
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: years
+process:
+  name: ''

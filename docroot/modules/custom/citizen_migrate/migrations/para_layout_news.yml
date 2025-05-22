@@ -1,0 +1,44 @@
+id: para_layout_news
+label: 'News Layout Paragraphs'
+
+migration_group: ecm
+migration_tags:
+  - para
+  - news
+
+migration_dependencies:
+  required: {  }
+  optional:
+    - files
+
+includes:
+  - cm_defaults
+  - csv_defaults
+
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/news_final.csv'
+  ids:
+    - NewsItemID
+  log_data: true
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: layout_section_simple
+
+process:
+  type:
+    plugin: default_value
+    default_value: layout_section_simple
+  parent_id:
+    plugin: migration_lookup
+    migration: news
+    source: NewsItemID
+    no_stub: true
+  parent_type:
+    plugin: default_value
+    default_value: node
+  parent_field_name:
+    plugin: default_value
+    default_value: field_paragraphs
+  behavior_settings:
+    plugin: citizen_behavior_settings

@@ -30,6 +30,7 @@
         "drupal/captcha": "^2.0",
         "drupal/ckeditor5_fullscreen": "^1.0@beta",
         "drupal/ckeditor5_paste_filter": "^1.0",
+        "drupal/config_filter": "^2.7",
         "drupal/config_ignore": "^3.0",
         "drupal/config_split": "^2.0",
         "drupal/config_sync_without_site_uuid": "^1.0@beta",
@@ -68,6 +69,10 @@
         "drupal/menu_block": "^1.6",
         "drupal/menu_breadcrumb": "^2.0",
         "drupal/metatag": "^2.0",
+        "drupal/migrate_plus": "^6.0",
+        "drupal/migrate_source_csv": "^3.7",
+        "drupal/migrate_tools": "^6.0",
+        "drupal/migrate_upgrade": "^4.0",
         "drupal/mysql57": "^1.0",
         "drupal/openai": "^1.0@beta",
         "drupal/paragraphs": "^1.12",
@@ -90,6 +95,7 @@
         "drupal/stage_file_proxy": "^3.0",
         "drupal/tb_megamenu": "^3.0@alpha",
         "drupal/token": "^1.7",
+        "drupal/tour": "^2.0",
         "drupal/turnstile": "^1.1",
         "drupal/twig_tweak": "^3.1",
         "drupal/upgrade_status": "^4.3",
@@ -101,6 +107,7 @@
         "drush-ops/behat-drush-endpoint": "^9.4",
         "drush/drush": "^13",
         "justinrainbow/json-schema": "^6.0",
+        "league/csv": "^9.21",
         "mikehaertl/phpwkhtmltopdf": "~2.1",
         "oomphinc/composer-installers-extender": "^2.0",
         "tecnickcom/tcpdf": "~6"
@@ -218,6 +225,14 @@
         {
             "type": "composer",
             "url": "https://asset-packagist.org"
+        },
+        {
+            "type": "git",
+            "url": "git@github.com:electriccitizen/citizen_migrate.git"
+        },
+        {
+            "type": "git",
+            "url": "git@github.com:electriccitizen/citizen_sb.git"
         }
     ],
     "minimum-stability": "dev",

@@ -1,0 +1,26 @@
+{
+  "name": "electriccitizen/citizen_migrate",
+  "description": "EC's custom module base for custom migration code.",
+  "type": "drupal-custom-module",
+  "minimum-stability": "dev",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "David Kirkwood",
+      "email": "david@electriccitizen.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "drupal/core": "^10 || ^11",
+    "drupal/migrate_plus": "^6.0",
+    "drupal/migrate_tools": "^6.0",
+    "drupal/migrate_upgrade": "^4.0",
+    "drupal/migrate_source_csv": "^3.7"
+  },
+  "extra": {
+    "drupal": {
+      "package": "Custom"
+    }
+  }
+}

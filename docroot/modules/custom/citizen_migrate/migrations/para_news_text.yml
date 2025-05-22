@@ -1,0 +1,84 @@
+id: para_news_text
+label: 'News Paragraphs: Text'
+
+# This migration will be run with all the other migrations in
+# the ECM group when using the --group tag in Drush.
+#
+# Example: fin drush migrate:import --group=ecm
+migration_group: ecm
+
+# This migration will be run with the other migrations when
+# this tag is called in Drush with any migrate command. Tags
+# allow you to create and run smaller migration clusters
+# of similar items.
+#
+# Example: files, media, taxonomy, etc.
+# @Drush: fin drush migrate:import --tag=files
+migration_tags:
+  - para
+  - news
+
+# Adding dependencies allows migrations to be run in the proper
+# order when run as part of the ECM Group or in a tag.
+migration_dependencies:
+  required: { }
+#    - para_layout_news
+  optional: { }
+
+# These keys hold the shared configuration used by this and other
+# migrations of this type. You can add or modify the keys in the
+# shared config file.
+#
+# @See citizen_migrate.migrate_shared_configuration.yml.
+include:
+  - cm_defaults
+  - csv_defaults
+
+# Keys set here for source, process and destination will override
+# any keys with the same name set in the shared configuration.
+#
+# @See citizen_migrate.migrate_shared_configuration.yml.
+#
+# @ATTN: EMPTY KEYS WILL THROW AN EXCEPTION.
+# If you uncomment any of the source, process or destination keys,
+# you must put a field with a value.
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/output_text.csv'
+  ids:
+    - composite_id
+  log_data: true
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: text
+
+# Add processing for fields specific to this content type.
+process:
+  layout_parent_id:
+    plugin: migration_lookup
+    migration: para_layout_news
+    source: news_item_id
+  type:
+    plugin: default_value
+    default_value: text
+  parent_type:
+    plugin: default_value
+    default_value: node
+  parent_id:
+    plugin: migration_lookup
+    migration: news
+    source: news_item_id
+  parent_field_name:
+    plugin: default_value
+    default_value: field_paragraphs
+  behavior_settings:
+    -
+      plugin: single_value
+      source: '@layout_parent_id'
+    -
+      plugin: citizen_behavior_settings
+
+  'field_long_text/value': value
+  'field_long_text/format':
+    plugin: default_value
+    default_value: basic_html

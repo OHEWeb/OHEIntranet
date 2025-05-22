@@ -1,0 +1,13 @@
+services:
+  citizen_migrate.tools:
+    class: Drupal\citizen_migrate\Services\CitizenMigrateTools
+    arguments:
+      - '@file_system'
+      - '@logger.factory'
+      - '@tempstore.private'
+#      - '@database'
+  citizen_migrate.data_logger:
+    class: Drupal\citizen_migrate\EventSubscriber\CitizenDataLogger
+    arguments: ['@citizen_migrate.tools', '@tempstore.private']
+    tags:
+      - { name: 'event_subscriber' }

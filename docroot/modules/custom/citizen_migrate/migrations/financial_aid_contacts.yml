@@ -1,0 +1,86 @@
+id: financial_aid_contacts
+label: 'Financial Aid Contacts'
+migration_group: ecm
+migration_tags:
+  - para
+  - institutions
+migration_dependencies:
+  required: {  }
+  optional: {  }
+includes:
+  - csv_defaults
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/institution_v4.csv'
+  ids:
+    - FAC_ID
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: financial_aid_contact
+process:
+  validate:
+    plugin: skip_on_value
+    value: 'NULL'
+    source: FAC_ID
+    method: row
+#  field_contact: FinAidContact
+  type:
+    plugin: default_value
+    default_value: financial_aid_contact
+  parent_type:
+    plugin: default_value
+    default_value: node
+  parent_field_name:
+    plugin: default_value
+    default_value: field_paragraphs
+  field_phone:
+    -
+      plugin: callback
+      callable: trim
+      source: FAC_FinAidAreaCode
+    -
+      plugin: skip_on_value
+      value:
+        - 'NULL'
+        - ''
+      method: process
+    -
+      plugin: citizen_phone_format
+      source:
+        - FAC_FinAidAreaCode
+        - FAC_FinAidPhone
+#  field_fax: 'FinAidFaxAreaCode & FinAidFaxPhone' not needed per build spec.
+  field_toll_free:
+    -
+      plugin: callback
+      callable: trim
+      source: FAC_FinAidTollFreeAreaCode
+    -
+      plugin: skip_on_value
+      value:
+        - 'NULL'
+        - ''
+      method: process
+    -
+      plugin: citizen_phone_format
+      source:
+        - FAC_FinAidTollFreeAreaCode
+        - FAC_FinAidTollFreePhone
+  field_email:
+    plugin: skip_on_value
+    value:
+      - 'NULL'
+      - ''
+    source: FAC_FinAidEmail
+    method: process
+  field_last_updated:
+    -
+      plugin: skip_on_value
+      source: FAC_lastupdatedate
+      value: 'NULL'
+      method: process
+    -
+      plugin: format_date
+      from_format: 'n/j/Y'
+      to_format: 'Y-m-d\TH:i:s'
+      to_timezone: 'UTC'
