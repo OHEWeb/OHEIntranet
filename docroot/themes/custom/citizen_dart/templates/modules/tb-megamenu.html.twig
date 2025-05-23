@@ -5,7 +5,11 @@
   }
 </style>
 {% endif %}
-<nav {{ attributes }}>
+{# Override the default ID (normally the menu's machine name) to "tbm-main" for
+   all TBMM menus, so that the "skip to navigation" link always functions. We
+   shouldn't see more than one TBMM on a page in any case, if pages are being
+   built properly. #}
+<nav {{ attributes.setAttribute('id', 'tbm-main') }}>
   {% if section == 'frontend' %}
     <button class="tbm-button" type="button">
       <span class="tbm-button-text">{{ "Expand Main Menu"|t }}</span>
