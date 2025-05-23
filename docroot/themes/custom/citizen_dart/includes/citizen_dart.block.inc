@@ -148,11 +148,12 @@ function citizen_dart_preprocess_block(&$variables) {
     }
   }
 
-  if ($variables['elements']['#plugin_id'] == "field_block:node:landing_page:nid" && $variables['content'][0]) {
+  if (($variables['elements']['#plugin_id'] == "field_block:node:landing_page:nid" && $variables['content'][0]) || ($variables['elements']['#plugin_id'] == "field_block:node:report:nid" && $variables['content'][0])) {
     $node = $variables['content'][0]['#object'];
     if ($node && $node->hasField('field_paragraphs')) {
       // Make list of anchors to put into the Table of Contents.
-      // @see templates//field/landing-pages/node--nid--landing-page.
+      // @see templates/block/landing-pages/block--field-block--node--landing-page--nid.
+      // @see templates/block/report/block--field-block--node--report--nid.
       $paragraphs = $node->get('field_paragraphs');
       if (count($paragraphs) > 0) {
         $variables['toc'] = [];

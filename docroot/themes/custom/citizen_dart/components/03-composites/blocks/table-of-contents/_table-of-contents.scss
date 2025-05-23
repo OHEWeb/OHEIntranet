@@ -4,7 +4,19 @@
 
 @use '../../../00-base' as *;
 
-.section-table-of-contents {
+@mixin tocTitle {
+  background: url('../images/elements/arrow-down-navy.svg') no-repeat 3px 2px transparent;
+  color: $headingTextAlt;
+  font-family: $header;
+  font-size: $menuSubhead;
+  font-weight: $heavy;
+  letter-spacing: 1px;
+  padding-left: $spaceSm;
+  text-transform: uppercase;
+}
+
+// landing page section
+.section-table-of-contents:not(.report-toc) {
   @include auto;
   @include roundedBlueFade('right', $spaceMd);
 
@@ -27,14 +39,7 @@
   }
 
   .toc-section-title {
-    background: url('../images/elements/arrow-down-navy.svg') no-repeat 3px 2px transparent;
-    color: $headingTextAlt;
-    font-family: $header;
-    font-size: $menuSubhead;
-    font-weight: $heavy;
-    letter-spacing: 1px;
-    padding-left: $spaceSm;
-    text-transform: uppercase;
+    @include tocTitle;
   }
 
   ul.section-toc-wrapper {
@@ -55,6 +60,44 @@
         font-weight: $heavy;
         line-height: .75;
         text-decoration: none;
+      }
+    }
+  }
+}
+
+//report section
+.section-table-of-contents.report-toc {
+  padding-top: $elementSpace;
+
+  @include smallTab {
+    @include safeFlex(row,nowrap,start,end);
+    column-gap: 2rem;
+  }
+
+  .toc-section-title {
+    margin-bottom: $spaceXs;
+    @include tocTitle;
+
+    @include smallTab{
+      margin-bottom: 0;
+    }
+  }
+
+  .section-toc-wrapper {
+    @include listReset;
+    @include safeFlex(row,wrap,start,start);
+    li {
+      a {
+        display: inline-block;
+        vertical-align: middle;
+      }
+      span{
+        display: inline-block;
+        height: 2.5rem;
+        width: 2px;
+        background: $green;
+        margin: .25rem 1.25rem 0 .75rem;
+        vertical-align: middle;
       }
     }
   }

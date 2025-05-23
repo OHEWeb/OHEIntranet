@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.layout_section_simple.field_anchor
     - field.field.paragraph.layout_section_simple.field_column_seperator
     - field.field.paragraph.layout_section_simple.field_style
     - paragraphs.paragraphs_type.layout_section_simple
@@ -11,6 +12,14 @@ targetEntityType: paragraph
 bundle: layout_section_simple
 mode: default
 content:
+  field_anchor:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
   field_column_seperator:
     type: boolean
     label: hidden
@@ -33,4 +42,5 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  search_api_attachments: true
   search_api_excerpt: true

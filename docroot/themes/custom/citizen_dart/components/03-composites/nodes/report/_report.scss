@@ -19,6 +19,16 @@
     text-transform: none;
   }
 
+  .block-nid {
+    max-width: $contentStop;
+    @include auto;
+
+    @include desk {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
   // In order to make the file link look like a button that also contains the
   // file icon, we apply the button styles to the span surrounding the link,
   // while making sure the link itself fills the entire span.
@@ -42,9 +52,4 @@
     }
   }
 
-  h1.page-title {
-    font-family: $bodyFont;
-    font-size: $h2Lg;
-    text-transform: none;
-  }
 }

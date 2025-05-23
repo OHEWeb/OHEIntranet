@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.layout_section_simple.field_anchor
     - field.field.paragraph.layout_section_simple.field_column_seperator
     - field.field.paragraph.layout_section_simple.field_style
     - paragraphs.paragraphs_type.layout_section_simple
@@ -30,5 +31,7 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_anchor: true
   field_column_seperator: true
+  search_api_attachments: true
   search_api_excerpt: true

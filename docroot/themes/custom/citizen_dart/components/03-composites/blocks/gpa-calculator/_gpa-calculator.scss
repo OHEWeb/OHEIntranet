@@ -30,5 +30,10 @@
   input[type=button] {
     @include buttonInput;
     margin-top: $spaceMd;
+    background: $grass;
+    padding-right: 3rem;
+    &:hover,&:focus {
+      background: $white;
+    }
   }
 }
