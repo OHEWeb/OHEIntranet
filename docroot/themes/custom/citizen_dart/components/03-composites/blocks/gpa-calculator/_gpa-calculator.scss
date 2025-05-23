@@ -1,0 +1,34 @@
+/* =================
+   GPA CALCULATOR BLOCK
+=================== */
+@use '../../../00-base' as *;
+
+.block-citizen-gpa-calculator-block {
+  @include auto;
+  margin-top: $spaceMdlg;
+  max-width: $textMax;
+
+  ol:first-child {
+    padding-left: 2.5rem; // Cancel out number indenting.
+  }
+
+  .gpa-caption {
+    border-bottom: 1px solid $borderRule;
+    color: $headingTextAlt;
+    margin-bottom: $spaceSm;
+  }
+
+  table th {
+    color: $headingTextAlt;
+  }
+
+  input[type=text] {
+    @include textInput;
+    min-height: 0;
+  }
+
+  input[type=button] {
+    @include buttonInput;
+    margin-top: $spaceMd;
+  }
+}
