@@ -53,13 +53,12 @@
       column-rule: 1px solid $borderRuleAlt;
     }
     > li {
-      margin-bottom: $spaceXxs;
-      margin-left: $spaceSm;
-      margin-right: 1rem;
+      margin: 0 $spaceXs $spaceXxs $spaceSm;
       a {
         @include hoverLine;
         font-size: $menuSublink;
         font-weight: $heavy;
+        line-height: .75;
         text-decoration: none;
       }
     }
@@ -78,7 +77,7 @@
   .toc-section-title {
     margin-bottom: $spaceXs;
     @include tocTitle;
-  
+
     @include smallTab{
       margin-bottom: 0;
     }
@@ -103,4 +102,3 @@
     }
   }
 }
-

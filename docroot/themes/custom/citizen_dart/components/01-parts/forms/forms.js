@@ -50,6 +50,11 @@
             $(select).select2({
               placeholder: 'Select an option'
             });
+            // Select2 adds a redundant title attribute to the rendered spans
+            // that matches the enveloped text. This makes accessibility
+            // checkers upset, and can make screen readers repeat themselves.
+            // This bug is over 10 years old.
+            $(".select2-selection__rendered").removeAttr('title');
           });
         }
 
