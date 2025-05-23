@@ -48,12 +48,12 @@
       column-rule: 1px solid $borderRuleAlt;
     }
     > li {
-      margin-bottom: $spaceXxs;
-      margin-left: $spaceSm;
+      margin: 0 $spaceXs $spaceXxs $spaceSm;
       a {
         @include hoverLine;
         font-size: $menuSublink;
         font-weight: $heavy;
+        line-height: .75;
         text-decoration: none;
       }
     }
