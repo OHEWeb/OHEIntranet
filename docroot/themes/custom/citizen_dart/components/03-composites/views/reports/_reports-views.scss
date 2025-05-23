@@ -10,13 +10,19 @@
   .view-header {
     margin-bottom: $spaceXs;
   }
-  td.views-field-attachment-title {
+  td.views-field-nid {
     min-width: 150px;
+    font-size: 1.75rem;
 
     a {
       @include docIcon;
       word-break: break-word;
-      font-size: 1.75rem;
+    }
+    
+    div{
+      &:not(:only-child){
+        margin-top: .5rem;
+      }
     }
   }
 }
