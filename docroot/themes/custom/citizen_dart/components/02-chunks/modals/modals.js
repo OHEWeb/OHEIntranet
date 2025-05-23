@@ -66,7 +66,9 @@
 						}
 					}//end modal close
 					//open the modal
-					function openModal() {
+          function openModal(event) {
+            event.preventDefault();
+            event.stopPropagation();
 						modalRoot.classList.add('active-modal');
 						if(modal.getElementsByTagName('form').length != 0) {
 							modal.getElementsByTagName('form')[0].getElementsByTagName('input')[0].focus();
@@ -76,9 +78,8 @@
 					}
 					//prevent close when the modal inner content is clicked
 					function modalClick(e) {
-					//e.preventDefault();
-					e.stopPropagation();
-					e.stopImmediatePropagation();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
 					return false;
 					}
 					document.addEventListener('keydown', function (event) {
