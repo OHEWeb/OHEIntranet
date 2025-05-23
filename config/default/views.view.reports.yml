@@ -1022,7 +1022,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "{% if attachment_title %}\r\n{{ attachment_title }}\r\n{% elseif field_data_type %}\r\n{{ field_data_type }}\r\n{% endif %}"
+            text: "{% if attachment_title %}\r\n{{ attachment_title }}\r\n{% endif %}\r\n{% if field_data_type %}\r\n<div class=\"data-type\">{{ field_data_type }}</div>\r\n{% endif %}"
             make_link: false
             path: ''
             absolute: false
