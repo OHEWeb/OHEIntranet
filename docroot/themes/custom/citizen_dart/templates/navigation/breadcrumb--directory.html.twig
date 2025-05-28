@@ -5,37 +5,38 @@
  *
  * Available variables:
  * - breadcrumb: Breadcrumb trail items.
- * - directory_links: Array of url/text pairs for additional links to add.
- * - directory_link: A single URL to add (legacy strategy).
- * - directory_text: The label of that single URL.
+ * - directory_links: Array of node IDs to add to the breadcrumb.
+ * - directory_node: A single node ID to add to the breadcrumb.
  */
 #}
 
 {% extends 'breadcrumb.html.twig' %}
 
 {% set directory_links = directory_links|default([
-    {
-      url: directory_link|default(path('entity.node.canonical', {'node':10})),
-      text: directory_text|default("Directory"|t),
-    }
-  ])
-%}
+  directory_node|default(),
+]) %}
 
 {% block trail %}
   {{ parent() }}
 
-  {% for new_link in directory_links %}
+  {% for nid in directory_links %}
     {% set no_link = FALSE %}
+    {% set node_url = path('entity.node.canonical', {'node': nid })%}
+
     {% for link in breadcrumb %}
-      {% if no_link == FALSE and link.url == new_link.url %}
+      {% if no_link == FALSE and link.url == node_url %}
         {% set no_link = TRUE %}
       {% endif %}
     {% endfor %}
 
-    {% if no_link == FALSE %}
-      <li>
-        <a href="{{ new_link.url }}">{{ new_link.text }}</a>
-      </li>
+    {% if no_link == FALSE and node_url %}
+
+      {% set node_title = drupal_field('title', 'node', nid) %}
+      {% if node_title.0['#context'].value %}
+        <li>
+          <a href="{{ node_url }}">{{ node_title.0['#context'].value }}</a>
+        </li>
+      {% endif %}
     {% endif %}
   {% endfor %}
 
