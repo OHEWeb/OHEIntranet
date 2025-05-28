@@ -5,28 +5,38 @@
  *
  * Available variables:
  * - breadcrumb: Breadcrumb trail items.
+ * - directory_links: Array of url/text pairs for additional links to add.
+ * - directory_link: A single URL to add (legacy strategy).
+ * - directory_text: The label of that single URL.
  */
 #}
 
 {% extends 'breadcrumb.html.twig' %}
 
-{% set directory_link = directory_link|default(path('entity.node.canonical', {'node':10})) %}
-{% set directory_text = directory_text|default("Directory"|t) %}
+{% set directory_links = directory_links|default([
+    {
+      url: directory_link|default(path('entity.node.canonical', {'node':10})),
+      text: directory_text|default("Directory"|t),
+    }
+  ])
+%}
 
 {% block trail %}
   {{ parent() }}
-  {% set no_directory = TRUE %}
 
-  {% for link in breadcrumb %}
-    {% if no_directory == TRUE and link.url == directory_link %}
-      {% set no_directory = FALSE %}
+  {% for new_link in directory_links %}
+    {% set no_link = FALSE %}
+    {% for link in breadcrumb %}
+      {% if no_link == FALSE and link.url == new_link.url %}
+        {% set no_link = TRUE %}
+      {% endif %}
+    {% endfor %}
+
+    {% if no_link == FALSE %}
+      <li>
+        <a href="{{ new_link.url }}">{{ new_link.text }}</a>
+      </li>
     {% endif %}
   {% endfor %}
-
-  {% if no_directory %}
-    <li>
-      <a href="{{ directory_link }}">{{ directory_text }}</a>
-    </li>
-  {% endif %}
 
 {% endblock %}

@@ -10,5 +10,13 @@
 
 {% extends 'breadcrumb--directory.html.twig' %}
 
-{% set directory_link = path('entity.node.canonical', {'node':316}) %}
-{% set directory_text = "Grants & Scholarships"|t %}
+{% set directory_links = [
+  {
+    url: path('entity.node.canonical', {'node':11}),
+    text: "Paying for College"|t,
+  },
+  {
+    url: path('entity.node.canonical', {'node':316}),
+    text: "Grants & Scholarships"|t,
+  },
+] %}
