@@ -175,6 +175,7 @@ function citizen_dart_preprocess_block(&$variables) {
       'field_housing',
       'field_online_only',
       'field_has_online_courses',
+      'field_licensed_career_school',
       'field_evening_weekend',
       'field_self_loan',
     ];

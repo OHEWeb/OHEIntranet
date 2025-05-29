@@ -204,6 +204,17 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+              field_licensed_career_school:
+                plugin_id: bef_single
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
               award_levels:
                 plugin_id: default
                 advanced:
@@ -577,6 +588,49 @@ display:
             operator_list: {  }
             identifier: evening_weekend
             required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              site_manager: '0'
+              content_manager: '0'
+              editor: '0'
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+        field_licensed_career_school:
+          id: field_licensed_career_school
+          table: search_api_index_college_search
+          field: field_licensed_career_school
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: search_api_boolean
+          operator: '='
+          value: '0'
+          group: 1
+          exposed: true
+          expose:
+            operator_id: ''
+            label: 'Licensed Career School'
+            description: ''
+            use_operator: false
+            operator: field_licensed_career_school_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: licensed_career_school
+            required: true
             remember: false
             multiple: false
             remember_roles:
@@ -1021,33 +1075,14 @@ display:
         - 'search_api_list:college_search'
   all_institutes:
     id: all_institutes
-    display_title: Embed
+    display_title: 'College Finder'
     display_plugin: embed
     position: 1
     display_options:
       defaults:
         filters: true
         filter_groups: true
-      display_extenders: {  }
-    cache_metadata:
-      max-age: -1
-      contexts:
-        - 'languages:language_content'
-        - 'languages:language_interface'
-        - url
-        - url.query_args
-        - 'user.node_grants:view'
-      tags:
-        - 'config:field.storage.node.field_address'
-        - 'config:search_api.index.college_search'
-        - 'search_api_list:college_search'
-  institutes_block:
-    id: institutes_block
-    display_title: Block
-    display_plugin: block
-    position: 2
-    display_options:
-      exposed_block: true
+      display_description: ''
       display_extenders: {  }
     cache_metadata:
       max-age: -1
