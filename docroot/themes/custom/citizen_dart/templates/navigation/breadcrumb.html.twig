@@ -14,13 +14,15 @@
     <ol class="breadcrumb-list">
       {% block trail %}
         {% for item in breadcrumb %}
-          <li>
-            {% if item.url %}
-              <a href="{{- item.url -}}"><span>{{- item.text -}}</span></a>
-            {% else %}
-              {{- item.text -}}
-            {% endif %}
-          </li>
+          {% if item.url %}
+            <li>
+              {% if item.url %}
+                <a href="{{- item.url -}}"><span>{{- item.text -}}</span></a>
+              {% else %}
+                {{- item.text -}}
+              {% endif %}
+            </li>
+          {% endif %}
         {% endfor %}
       {% endblock %}
       <li>{{ currentNode.title.value }}</li>
