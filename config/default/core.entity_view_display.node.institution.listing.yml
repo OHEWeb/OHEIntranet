@@ -23,6 +23,7 @@ dependencies:
     - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
+    - field.field.node.institution.field_licensed_career_school
     - field.field.node.institution.field_licensor
     - field.field.node.institution.field_list_widget
     - field.field.node.institution.field_logo
@@ -106,6 +107,7 @@ hidden:
   field_include_in_fa_forms: true
   field_is_title_iv: true
   field_iseek_code: true
+  field_licensed_career_school: true
   field_licensor: true
   field_list_widget: true
   field_meta_description: true
@@ -123,4 +125,5 @@ hidden:
   field_website: true
   langcode: true
   links: true
+  search_api_attachments: true
   search_api_excerpt: true

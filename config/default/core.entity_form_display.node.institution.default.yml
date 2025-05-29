@@ -22,6 +22,7 @@ dependencies:
     - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
+    - field.field.node.institution.field_licensed_career_school
     - field.field.node.institution.field_licensor
     - field.field.node.institution.field_list_widget
     - field.field.node.institution.field_logo
@@ -101,6 +102,7 @@ third_party_settings:
         - field_online_only
         - field_has_online_courses
         - field_evening_weekend
+        - field_licensed_career_school
         - field_sara
         - field_child_care
         - field_self_loan
@@ -177,7 +179,7 @@ content:
     third_party_settings: {  }
   field_college_navigator:
     type: link_default
-    weight: 12
+    weight: 13
     region: content
     settings:
       placeholder_url: ''
@@ -192,7 +194,7 @@ content:
     third_party_settings: {  }
   field_evening_weekend:
     type: boolean_checkbox
-    weight: 28
+    weight: 27
     region: content
     settings:
       display_label: true
@@ -207,7 +209,7 @@ content:
     third_party_settings: {  }
   field_financial_aid:
     type: paragraphs
-    weight: 14
+    weight: 15
     region: content
     settings:
       title: Paragraph
@@ -233,7 +235,7 @@ content:
     third_party_settings: {  }
   field_has_online_courses:
     type: boolean_checkbox
-    weight: 27
+    weight: 26
     region: content
     settings:
       display_label: true
@@ -268,10 +270,17 @@ content:
     third_party_settings: {  }
   field_iseek_code:
     type: number
-    weight: 11
+    weight: 12
     region: content
     settings:
       placeholder: ''
+    third_party_settings: {  }
+  field_licensed_career_school:
+    type: boolean_checkbox
+    weight: 28
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_licensor:
     type: string_textfield
@@ -298,7 +307,7 @@ content:
     third_party_settings: {  }
   field_net_price:
     type: link_default
-    weight: 13
+    weight: 14
     region: content
     settings:
       placeholder_url: ''
@@ -314,7 +323,7 @@ content:
     third_party_settings: {  }
   field_online_only:
     type: boolean_checkbox
-    weight: 26
+    weight: 25
     region: content
     settings:
       display_label: true
@@ -335,13 +344,13 @@ content:
     third_party_settings: {  }
   field_scholarship:
     type: options_select
-    weight: 9
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
   field_scholarship_link:
     type: link_default
-    weight: 10
+    weight: 11
     region: content
     settings:
       placeholder_url: ''
@@ -362,7 +371,7 @@ content:
     third_party_settings: {  }
   field_student_records:
     type: paragraphs
-    weight: 15
+    weight: 16
     region: content
     settings:
       title: Paragraph
@@ -403,19 +412,19 @@ content:
     third_party_settings: {  }
   moderation_state:
     type: moderation_state_default
-    weight: 18
+    weight: 19
     region: content
     settings: {  }
     third_party_settings: {  }
   path:
     type: path
-    weight: 17
+    weight: 18
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 16
+    weight: 17
     region: content
     settings:
       display_label: true

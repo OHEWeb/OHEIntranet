@@ -1,0 +1,21 @@
+uuid: 24c2ed2b-b699-4430-aa6c-8ccd01463692
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_licensed_career_school
+    - node.type.institution
+id: node.institution.field_licensed_career_school
+field_name: field_licensed_career_school
+entity_type: node
+bundle: institution
+label: 'Licensed Career School'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

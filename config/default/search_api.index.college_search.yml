@@ -11,6 +11,7 @@ dependencies:
     - field.storage.node.field_evening_weekend
     - field.storage.node.field_geographic_setting
     - field.storage.node.field_has_online_courses
+    - field.storage.node.field_licensed_career_school
     - field.storage.node.field_meta_description
     - field.storage.node.field_online_only
     - field.storage.node.field_size
@@ -142,6 +143,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_evening_weekend
+  field_licensed_career_school:
+    label: 'Licensed Career School'
+    datasource_id: 'entity:node'
+    property_path: field_licensed_career_school
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_licensed_career_school
   geographic_setting:
     label: 'Geographic Setting'
     datasource_id: 'entity:node'

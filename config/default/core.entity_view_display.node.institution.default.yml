@@ -22,6 +22,7 @@ dependencies:
     - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
+    - field.field.node.institution.field_licensed_career_school
     - field.field.node.institution.field_licensor
     - field.field.node.institution.field_list_widget
     - field.field.node.institution.field_logo
@@ -589,7 +590,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 5
+            weight: 6
             additional: {  }
           4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a:
             uuid: 4d46bcea-6913-4ccd-bb8e-5a5deed9bd5a
@@ -722,7 +723,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 6
+            weight: 7
             additional: {  }
           92ccd11b-9c68-4938-a360-5f88b924c0c9:
             uuid: 92ccd11b-9c68-4938-a360-5f88b924c0c9
@@ -743,7 +744,7 @@ third_party_settings:
                   format_custom_false: ''
                   format_custom_true: ''
                 third_party_settings: {  }
-            weight: 7
+            weight: 8
             additional: {  }
           13d98f61-9b92-4d2d-ad11-9a8c47e0fef4:
             uuid: 13d98f61-9b92-4d2d-ad11-9a8c47e0fef4
@@ -765,6 +766,27 @@ third_party_settings:
                   format_custom_true: ''
                 third_party_settings: {  }
             weight: 0
+            additional: {  }
+          5085423f-dbcc-4a15-9b5e-6a01082a6990:
+            uuid: 5085423f-dbcc-4a15-9b5e-6a01082a6990
+            region: ninth
+            configuration:
+              id: 'field_block:node:institution:field_licensed_career_school'
+              label: 'Licensed Career School'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: boolean
+                label: inline
+                settings:
+                  format: default
+                  format_custom_false: ''
+                  format_custom_true: ''
+                third_party_settings: {  }
+            weight: 5
             additional: {  }
         third_party_settings: {  }
 id: node.institution.default
@@ -950,6 +972,16 @@ content:
       prefix_suffix: true
     third_party_settings: {  }
     weight: 53
+    region: content
+  field_licensed_career_school:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 104
     region: content
   field_licensor:
     type: string
