@@ -28,18 +28,30 @@
 
     .field-embed-content {
       margin-bottom: 0;
-      form {
+      form,
+      form#newsletter {
         @include safeFlex(row, no-wrap, center, center);
         @include textConstrain;
         gap: $spaceXxs;
 
         @include multicolumnNarrow("parent") {
+          p:not(:last-child) {
+            margin-bottom: $spaceXs;
+          }
+          input[type=email].text,
+          input[type=text] {
+            max-width: 100%;
+            &::placeholder {
+              font-style: italic;
+            }
+          }
+          input[type=submit] {
+            margin-left: 0;
+            margin-top: $spaceXxs;
+          }
           @include tab {
             display: block;
           }
-        }
-        input[type=email] {
-          min-width: 50%;
         }
 
       }
