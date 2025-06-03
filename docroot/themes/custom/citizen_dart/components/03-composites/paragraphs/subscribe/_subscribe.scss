@@ -41,6 +41,9 @@
             @include safeFlex(row, no-wrap, center, center);
           }
         }
+        input[type=email] {
+          min-width: 50%;
+        }
 
       }
     }

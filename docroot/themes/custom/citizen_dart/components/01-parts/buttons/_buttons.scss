@@ -31,6 +31,10 @@ input.button {
   @include button;
 }
 
+input.button--input {
+  @include buttonInput;
+}
+
 a.ext {
   &:after {
     background: url('../images/elements/external-link-institute.svg') no-repeat scroll center center / 16px 16px transparent;

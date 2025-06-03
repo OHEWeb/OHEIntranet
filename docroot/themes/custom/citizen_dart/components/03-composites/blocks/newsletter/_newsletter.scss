@@ -60,3 +60,16 @@
     }
   }
 }
+
+#newsletter {
+
+  input[type=email].text {
+    @include textInput;
+    box-sizing: border-box;
+    width: auto;
+  }
+  input[type=submit] {
+    margin-bottom: 1px;
+    margin-left: .5rem;
+  }
+}
