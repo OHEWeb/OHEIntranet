@@ -51,6 +51,83 @@
         @include hoverLine;
         display: block;
         line-height: 2.75;
+
+        @include tab {
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+}
+
+/* SELF LOAN FOOTER LINKS */
+/*
+//when in prefooter
+.block-146 {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0;
+  margin-bottom: -50px;
+
+  &:after {
+    @include fullBack($white);
+  }
+
+  .text-with-summary ul {
+    @include listReset;
+
+    li {
+      margin: 0;
+
+      &:before {
+        content: none;
+      }
+
+      span.file a {
+        margin-right: 0;
+      }
+    }
+    @include tab {
+      @include safeFlex(row,wrap,center,start);
+      gap: 3rem;
+    }
+  }
+}
+*/
+//when in footer
+.block-146 {
+  .text-with-summary ul:not(.contextual-links) {
+    @include listReset;
+
+    li{
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:before {
+        content: none;
+      }
+
+      a {
+        font-size: 1.75rem;
+        @include hoverLine;
+
+        &:hover,&:focus {
+          background: none;
+        }
+
+        &.ext:after {
+          background: url('../images/elements/external-link-white.svg');
+        }
+      }
+    }
+
+    span.file a {
+      margin-right: 0;
+
+      &:before {
+        top: -1px;
+        background: url('../images/elements/file-white.svg');
       }
     }
   }

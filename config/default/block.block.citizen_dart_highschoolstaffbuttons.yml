@@ -11,7 +11,7 @@ dependencies:
 id: citizen_dart_highschoolstaffbuttons
 theme: citizen_dart
 region: menublocks
-weight: -9
+weight: -11
 provider: null
 plugin: 'block_content:6eb0ad21-0293-40e6-8f00-b34662794ef7'
 settings:
