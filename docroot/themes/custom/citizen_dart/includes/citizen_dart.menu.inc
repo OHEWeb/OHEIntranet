@@ -69,3 +69,20 @@ function _menu_item_classes_recursive(array &$items) {
     }
   }
 }
+
+/**
+ * Implements template_preprocess_tb_megamenu().
+ *
+ * We override all megamenus to have the same ID ("tbm-main") in
+ * @see templates/modules/tb-megamenu.html.twig
+ * So we need to update the drupalSettings to make sure tbm-main is "registered"
+ * with configuration variables. The only config it actually cares about in this
+ * specific array is the "arrows" setting.
+ */
+function citizen_dart_preprocess_tb_megamenu(&$variables) {
+  if (!isset($variables['#attached']['drupalSettings']['TBMegaMenu']['tbm-main'])) {
+    $variables['#attached']['drupalSettings']['TBMegaMenu']['tbm-main'] = [
+      'arrows' => $variables['block_config']['auto-arrow'],
+    ];
+  }
+}
