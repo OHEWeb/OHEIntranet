@@ -35,10 +35,7 @@
 
         @include multicolumnNarrow("parent") {
           @include tab {
-            @include safeFlex(row, wrap, start, start);
-          }
-          @include contentStop {
-            @include safeFlex(row, no-wrap, center, center);
+            display: block;
           }
         }
         input[type=email] {
