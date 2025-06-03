@@ -29,7 +29,7 @@ dependencies:
     - search_api_solr
 id: searchstax_doc_extraction
 name: 'SearchStax Doc Extraction'
-description: ''
+description: 'SearchStax interim server for doc extraction only, not to be used for indexing or querying'
 backend: search_api_solr
 backend_config:
   retrieve_data: false
