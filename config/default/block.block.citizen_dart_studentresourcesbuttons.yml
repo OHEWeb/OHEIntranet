@@ -11,7 +11,7 @@ dependencies:
 id: citizen_dart_studentresourcesbuttons
 theme: citizen_dart
 region: menublocks
-weight: -10
+weight: -12
 provider: null
 plugin: 'block_content:cd540e40-d9b5-4b08-802c-aacca8fec29c'
 settings:

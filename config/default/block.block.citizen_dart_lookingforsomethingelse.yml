@@ -11,7 +11,7 @@ dependencies:
 id: citizen_dart_lookingforsomethingelse
 theme: citizen_dart
 region: prefooter
-weight: 0
+weight: -13
 provider: null
 plugin: 'block_content:4c8d0d4c-7747-4c23-bdf2-22dbee87498d'
 settings:

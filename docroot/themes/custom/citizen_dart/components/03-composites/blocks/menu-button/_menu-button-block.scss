@@ -28,6 +28,12 @@
     text-align: left;
     text-transform: none;
 
+    &.ext {
+      &:after {
+        content: none;
+      }
+    }
+
     .block-description {
       display: inline-block;
       font-family: $bodyFont;

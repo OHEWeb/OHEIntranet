@@ -1,0 +1,25 @@
+uuid: 122c658c-b6a5-4be0-9853-677d97341935
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:menu_button:42e9f9d7-41d4-49d7-8767-bdb6c8cd8c85'
+  module:
+    - block_content
+  theme:
+    - citizen_dart
+id: citizen_dart_applynow
+theme: citizen_dart
+region: menublocks
+weight: -9
+provider: null
+plugin: 'block_content:42e9f9d7-41d4-49d7-8767-bdb6c8cd8c85'
+settings:
+  id: 'block_content:42e9f9d7-41d4-49d7-8767-bdb6c8cd8c85'
+  label: 'Apply Now'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

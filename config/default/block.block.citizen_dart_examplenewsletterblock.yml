@@ -11,7 +11,7 @@ dependencies:
 id: citizen_dart_examplenewsletterblock
 theme: citizen_dart
 region: footer
-weight: 0
+weight: -6
 provider: null
 plugin: 'block_content:e11b41cc-26ce-45bd-ab7f-9456a39af0c7'
 settings:

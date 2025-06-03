@@ -11,7 +11,7 @@ dependencies:
 id: citizen_dart_address
 theme: citizen_dart
 region: footer
-weight: -6
+weight: -12
 provider: null
 plugin: 'block_content:1c862835-dd84-4cdd-a31a-903fb9121c85'
 settings:
