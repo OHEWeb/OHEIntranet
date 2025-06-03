@@ -66,7 +66,7 @@
   input[type=email].text {
     @include textInput;
     box-sizing: border-box;
-    width: auto;
+    max-width: 50%;
   }
   input[type=submit] {
     margin-bottom: 1px;
