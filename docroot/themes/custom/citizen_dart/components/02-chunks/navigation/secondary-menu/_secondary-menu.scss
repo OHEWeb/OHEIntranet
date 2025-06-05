@@ -12,7 +12,7 @@
     @include safeFlex(row, nowrap, end, center);
     gap: $spaceXs;
     position: relative;
-    padding: 0 $siteMarginMobile;
+    padding: 0;
 
     > li {
       @include safeFlex(row, no-wrap, center, center);
