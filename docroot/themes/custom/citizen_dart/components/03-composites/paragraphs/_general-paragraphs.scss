@@ -92,5 +92,10 @@
         text-align: left;
       }
     }
+    @include multicolumnAny() {
+      .layout__region > .paragraph:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 }
