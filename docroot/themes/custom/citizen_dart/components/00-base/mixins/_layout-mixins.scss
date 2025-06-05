@@ -134,3 +134,11 @@
     display: $style;  /* Safari and Chrome */
   }
 }
+
+@mixin safeClamp($lines) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: $lines; /* number of lines to show */
+          line-clamp: $lines;
+  -webkit-box-orient: vertical;
+}

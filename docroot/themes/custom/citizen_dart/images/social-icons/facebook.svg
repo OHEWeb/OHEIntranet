@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39"><defs><style>.cls-1{fill:#d8d8d8;}</style></defs><g id="Layer_2" data-name="Layer 2"><g id="Layer_1-2" data-name="Layer 1"><g id="Page-1"><g id="Group-4-Copy"><circle id="Oval-Copy" class="cls-1" cx="19.5" cy="19.5" r="19.5"/><path id="Path" d="M25,20.68l.66-4.3H21.55V13.59A2.15,2.15,0,0,1,24,11.26h1.88V7.6a22.87,22.87,0,0,0-3.33-.29c-3.4,0-5.62,2.06-5.62,5.79v3.28H13.12v4.3H16.9v10.4h4.65V20.68Z"/></g></g></g></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 39 39">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #d8d8d8;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #000;
+      }
+    </style>
+  </defs>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="Layer_1-2" data-name="Layer 1-2">
+      <g id="Page-1">
+        <g id="Group-4-Copy">
+          <circle id="Oval-Copy" class="cls-1" cx="19.5" cy="19.5" r="19.5"/>
+          <path id="Path" class="cls-2" d="M23.6,20.3l.5-3.2h-3.1v-2.1c0-.9.6-1.7,1.5-1.8.1,0,.3,0,.4,0h1.4v-2.7c-.8-.1-1.7-.2-2.5-.2-2.5,0-4.2,1.5-4.2,4.3v2.5h-2.9v3.2h2.8v7.8h3.5v-7.8h2.6Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

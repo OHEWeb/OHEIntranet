@@ -16,7 +16,7 @@
     list-style: none;
     margin: 0 0 0 $spaceXs;
     padding: 0;
-    @include contentStop {
+    @include tab {
       margin-left: 0;
     }
   }

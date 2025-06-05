@@ -127,7 +127,7 @@
 
     //level 2 links (parents and solos)
     .tbm-link.level-2 {
-      color: $tbmmTopLink;
+      color: $tbmmTopLink !important;
       text-decoration: none;
       font-family: $header;
       font-size: $menuSubhead;

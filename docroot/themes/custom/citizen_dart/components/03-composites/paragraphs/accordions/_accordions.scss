@@ -28,19 +28,24 @@
         }
       }
     }
-  
+
     .accordion-expand-all {
-      @include button;
-      font-size: $formLabelSmall;
+      cursor: pointer;
       line-height: 1;
-      padding: 1.5rem $spaceXs;
       margin-bottom: .5rem;
 
       &.open {
-        @include outlineButton;
-        font-size: $formLabelSmall;
         line-height: 1;
-        padding: 1.5rem $spaceXs;
+      }
+
+      &:hover,
+      &:focus {
+        @include gradientLightBlue;
+        @include transAll(.3s);
+        &:active,
+        &:visited {
+          color: $activeLink;
+        }
       }
 
       &:first-child {
@@ -51,7 +56,7 @@
       }
     }
   }
-  
+
   .field-accordion-items {
     width: 100%;
   }

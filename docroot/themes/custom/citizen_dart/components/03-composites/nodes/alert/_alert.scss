@@ -20,11 +20,12 @@
   }
 
   &.node-teaser {
-    width: 100%;
+    color: $infoText;
     font-size: 2rem;
     text-align: center;
     justify-content: center;
     padding: 1rem 5rem;
+    width: 100%;
 
     @include desk {
       padding: 2.1rem 10rem;

@@ -80,6 +80,9 @@
 
       & + .backless {
         margin-top: $elementSpace;
+        @include desk {
+          margin-top: $elementSpaceDesk;
+        }
       }
     }
     @include multicolumnNarrow {
@@ -87,6 +90,11 @@
         margin-left: 0;
         margin-right: 0;
         text-align: left;
+      }
+    }
+    @include multicolumnAny() {
+      .layout__region > .paragraph:last-child {
+        margin-bottom: 0;
       }
     }
   }

@@ -16,6 +16,10 @@
     @include tab {
       margin-bottom: $spaceSm;
     }
+
+    @include multicolumnAny("parent") {
+      font-size: $h5Lg;
+    }
   }
 
   .field-text-plain {

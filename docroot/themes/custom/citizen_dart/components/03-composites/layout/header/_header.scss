@@ -30,7 +30,6 @@
   & > div {
     @include auto;
     @include safeFlex(row, wrap, justify, center);
-    max-width: $contentStop;
   }
 }
 
@@ -46,11 +45,10 @@
   .region-wrapper {
     @include safeFlex(row, nowrap, justify, center);
     height: $spaceMdlg;
+    padding: 0 $siteMarginMobile;
     position: relative;
     @include contentStop {
       box-sizing: border-box;
-      max-width: $contentStop;
-      margin: 0 auto;
     }
   }
 }
