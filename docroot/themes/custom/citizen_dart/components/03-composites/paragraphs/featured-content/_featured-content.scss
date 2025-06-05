@@ -7,7 +7,7 @@
 .paragraph--type--featured-content {
   @include clearFix;
 
-  &.featured-content--with-image .widget-wrapper{
+  &.featured-content--with-image .widget-wrapper {
     .widget-section > .layout--onecol &,
     .node-support-book & {
       @include tab {
@@ -17,6 +17,18 @@
 
       @include contentStop {
         gap: 10rem;
+      }
+    }
+  }
+  &.featured-content--image-left,
+  &.featured-content--image-right {
+    .featured-content-content {
+      .field-widget-title {
+        margin-bottom: $spaceXs;
+      }
+      .field-text-plain,
+      .field-links {
+        margin-bottom: $spaceMdlg;
       }
     }
   }
@@ -53,6 +65,7 @@
   }
 
   .featured-content-content {
+    .field-widget-title,
     .field-text-plain {
       margin-bottom: $spaceSm;
     }
@@ -76,7 +89,7 @@
           margin-bottom: $spaceXs;
         }
 
-        a{
+        a {
           @include arrowLink;
         }
       }

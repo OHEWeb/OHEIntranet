@@ -80,6 +80,9 @@
 
       & + .backless {
         margin-top: $elementSpace;
+        @include desk {
+          margin-top: $elementSpaceDesk;
+        }
       }
     }
     @include multicolumnNarrow {
