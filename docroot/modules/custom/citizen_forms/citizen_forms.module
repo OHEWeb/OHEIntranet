@@ -111,7 +111,6 @@ function citizen_forms_form_alter(&$form, FormStateInterface $form_state, $form_
       return;
     }
 
-    citizen_forms_update_aid_program_options($form);
     citizen_forms_update_academic_year_options($form);
 
     // Update the "Save and Print (PDF)" button behavior.
@@ -227,37 +226,6 @@ function citizen_forms_update_school_name_options(&$form): void {
 
   if (isset($form['elements']['school_name'])) {
     $form['elements']['school_name']['#options'] = $school_options;
-  }
-}
-
-/**
- * Updates the options for the aid_program dropdown.
- */
-function citizen_forms_update_aid_program_options(&$form): void {
-  $query = \Drupal::entityTypeManager()
-    ->getStorage('node')
-    ->getQuery()
-    ->condition('type', 'financial_program')
-    ->condition('status', 1)
-    ->condition('field_include_in_fa_forms', 1)
-    ->sort('title', 'ASC')
-    ->accessCheck(TRUE);
-
-  $nids = $query->execute();
-  $aid_program_options = [];
-
-  if (!empty($nids)) {
-    $nodes = \Drupal::entityTypeManager()
-      ->getStorage('node')
-      ->loadMultiple($nids);
-    foreach ($nodes as $node) {
-      $title = $node->getTitle();
-      $aid_program_options[$title] = $title;
-    }
-  }
-
-  if (isset($form['elements']['aid_program'])) {
-    $form['elements']['aid_program']['#options'] = $aid_program_options;
   }
 }
 
