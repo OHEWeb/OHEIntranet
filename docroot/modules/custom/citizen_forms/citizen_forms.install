@@ -38,6 +38,25 @@ function citizen_forms_update_11001() {
     }
   }
   fclose($fh);
+  // Load duplicate titles CSV to force-exclude those institutions.
+  $dupe_csv = DRUPAL_ROOT . '/' . $module_path . '/data/institution_dupes.csv';
+  if (!file_exists($dupe_csv)) {
+    throw new \Exception("Duplicate CSV not found at $dupe_csv");
+  }
+  $fh2 = fopen($dupe_csv, 'r');
+  if ($fh2 === FALSE) {
+    throw new \Exception("Unable to open duplicates CSV at $dupe_csv");
+  }
+  // Skip header row.
+  fgetcsv($fh2);
+  $exclude_titles = [];
+  while ($row2 = fgetcsv($fh2)) {
+    $t = trim($row2[0]);
+    if ($t !== '') {
+      $exclude_titles[$t] = TRUE;
+    }
+  }
+  fclose($fh2);
 
   $nids = \Drupal::entityQuery('node')
     ->condition('type', 'institution')
@@ -57,11 +76,15 @@ function citizen_forms_update_11001() {
     $base = trim($parts[0]);
     $base_padded = str_pad($base, 6, '0', STR_PAD_LEFT);
     $normalized = $base_padded . '-00';
-    if (!isset($keep[$normalized])) {
-      $node->set('field_include_in_fa_forms', 0);
-      $node->save();
+    $title = trim($node->getTitle());
+    if (!isset($keep[$normalized]) || isset($exclude_titles[$title])) {
+      \Drupal::database()->update('node__field_include_in_fa_forms')
+        ->fields(['field_include_in_fa_forms_value' => 0])
+        ->condition('entity_id', $nid)
+        ->execute();
       $updated++;
     }
   }
+  \Drupal::logger('citizen_forms')->notice('Finished processing @count nodes', ['@count' => $updated]);
   return t('Unset include-in-forms flag on @count institutions.', ['@count' => $updated]);
 }
