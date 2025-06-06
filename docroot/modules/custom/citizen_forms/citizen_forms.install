@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall routines for the Citizen Forms module.
+ */
+
+/**
+ * Unset field_include_in_fa_forms on institutions not listed in our CSV.
+ *
+ * Reads the CSV in data/institutions.csv, extracts the Ficecode column,
+ * and clears the include-in-forms flag on any institution node whose
+ * field_fice_code value is not present in that list.
+ */
+function citizen_forms_update_11001() {
+  $module_path = \Drupal::service('extension.list.module')->getPath('citizen_forms');
+  $csv = DRUPAL_ROOT . '/' . $module_path . '/data/institutions.csv';
+  if (!file_exists($csv)) {
+    throw new \Exception("CSV not found at $csv");
+  }
+  $fh = fopen($csv, 'r');
+  if ($fh === FALSE) {
+    throw new \Exception("Unable to open CSV at $csv");
+  }
+  $header = fgetcsv($fh);
+  $idx = array_search('Ficecode', $header);
+  if ($idx === FALSE) {
+    fclose($fh);
+    throw new \Exception("Ficecode column not found in CSV");
+  }
+  $keep = [];
+  while ($row = fgetcsv($fh)) {
+    $csv_fice = trim($row[$idx]);
+    if ($csv_fice !== '') {
+      // Normalize to six-digit padded FICE plus '-00' suffix to match stored value.
+      $normalized = str_pad($csv_fice, 6, '0', STR_PAD_LEFT) . '-00';
+      $keep[$normalized] = TRUE;
+    }
+  }
+  fclose($fh);
+
+  $nids = \Drupal::entityQuery('node')
+    ->condition('type', 'institution')
+    ->condition('field_include_in_fa_forms', 1)
+    ->accessCheck(FALSE)
+    ->execute();
+  $updated = 0;
+  foreach ($nids as $nid) {
+    $node = \Drupal\node\Entity\Node::load($nid);
+    if (! $node) {
+      continue;
+    }
+    $node_fice = $node->get('field_fice_code')->value;
+    // Normalize stored FICE: extract prefix before '-', pad to six chars, append '-00'.
+    $raw_fice = (string) $node_fice;
+    $parts = explode('-', $raw_fice, 2);
+    $base = trim($parts[0]);
+    $base_padded = str_pad($base, 6, '0', STR_PAD_LEFT);
+    $normalized = $base_padded . '-00';
+    if (!isset($keep[$normalized])) {
+      $node->set('field_include_in_fa_forms', 0);
+      $node->save();
+      $updated++;
+    }
+  }
+  return t('Unset include-in-forms flag on @count institutions.', ['@count' => $updated]);
+}
