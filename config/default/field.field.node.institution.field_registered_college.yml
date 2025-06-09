@@ -1,0 +1,21 @@
+uuid: a306f568-8d24-432f-9f22-15761f1cc985
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_registered_college
+    - node.type.institution
+id: node.institution.field_registered_college
+field_name: field_registered_college
+entity_type: node
+bundle: institution
+label: 'Registered College'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

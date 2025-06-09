@@ -32,6 +32,7 @@ dependencies:
     - field.field.node.institution.field_ohe_license
     - field.field.node.institution.field_online_only
     - field.field.node.institution.field_phone
+    - field.field.node.institution.field_registered_college
     - field.field.node.institution.field_sara
     - field.field.node.institution.field_scholarship
     - field.field.node.institution.field_scholarship_link
@@ -115,6 +116,7 @@ hidden:
   field_ohe_license: true
   field_online_only: true
   field_phone: true
+  field_registered_college: true
   field_sara: true
   field_scholarship: true
   field_scholarship_link: true
