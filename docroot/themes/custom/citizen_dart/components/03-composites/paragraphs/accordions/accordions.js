@@ -38,17 +38,10 @@
         const expand_text = document.createTextNode(Drupal.t("Expand All"));
         const collapse_text = document.createTextNode( Drupal.t("Collapse All"));
         const children = accordion_container.querySelectorAll('.accordion-item');
-
-        // First disable any links that appear within the children's content.
-        children.forEach(accordion => {
-          toggleDisableLinks(accordion);
-        })
-
         if (children.length > 1) {
           // Create the "Expand/Collapse All" link.
           const expand_all = document.createElement("a");
           expand_all.classList.add("accordion-expand-all");
-          expand_all.setAttribute('href', '#');
           expand_all.appendChild(expand_text);
           expand_all.addEventListener("click", function (e) {
             // On click, go through all accordions and ensure they match the
@@ -78,14 +71,6 @@
         }
       });
 
-      function toggleDisableLinks(accordion, state = true) {
-        accordion.querySelectorAll(".accordion-content a").forEach(element => {
-          element.setAttribute('disabled', state);
-          element.setAttribute('aria-disabled', state);
-          element.setAttribute('tabIndex', state ? -1 : 0);
-        });
-      }
-
       /**
        * Opens or closes an accordion to match the state passed in "open".
        *
@@ -100,7 +85,6 @@
         if (open && accordion.classList.contains('collapsed')) {
           accordion.classList.remove('collapsed');
           accordion.classList.add('expanded');
-          toggleDisableLinks(accordion, false);
 
           header.setAttribute('aria-expanded', 'true');
           content.setAttribute('aria-hidden', 'false');
@@ -115,7 +99,6 @@
         if (!open && accordion.classList.contains('expanded')) {
           accordion.classList.remove('expanded');
           accordion.classList.add('collapsed');
-          toggleDisableLinks(accordion, true);
 
           header.setAttribute('aria-expanded', 'false');
           // Ensure smooth transition by setting initial max-height, if

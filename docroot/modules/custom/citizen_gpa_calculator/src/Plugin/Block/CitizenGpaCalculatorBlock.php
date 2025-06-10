@@ -102,7 +102,7 @@ class CitizenGpaCalculatorBlock extends BlockBase {
       $output .= sprintf(
         '<tr class="%s">
           <td><label for="%s"><b>%s</b></label></td>
-          <td><input type="text" title="Enter total %s grades" name="%s" id="%s" size="3"></td>
+          <td><input type="text" name="%s" id="%s" size="3"></td>
           <td>x</td>
           <td class="text-align-right">%s</td>
           <td>=</td>
@@ -110,7 +110,6 @@ class CitizenGpaCalculatorBlock extends BlockBase {
         </tr>',
         $row_class,
         $key,
-        $grade['label'],
         $grade['label'],
         $key,
         $key,
@@ -133,16 +132,16 @@ class CitizenGpaCalculatorBlock extends BlockBase {
     $output .= '<caption class="gpa-caption">Results</caption>';
     $output .= '<tbody>
                   <tr>
-                    <th scope="row" class="text-align-right"><label for="total-points" id="total-points-label">Total Points</label></th>
-                    <td><input type="text" name="total-points" id="total-points" size="4" aria-labelledby="total-points-label"></td>
+                    <th scope="row" class="text-align-right"><label for="total-points">Total Points</label></th>
+                    <td><input type="text" name="points" id="total-points" size="4"></td>
                   </tr>
                   <tr>
-                    <th scope="row" class="text-align-right"><label for="total-classes" id="total-classes-label">Total Classes</label></th>
-                    <td><input type="text" name="total-classes" id="total-classes" size="4" aria-labelledby="total-classes-label"></td>
+                    <th scope="row" class="text-align-right"><label for="total-classes">Total Classes</label></th>
+                    <td><input type="text" name="classes" id="total-classes" size="4"></td>
                   </tr>
                   <tr>
-                    <th scope="row" class="text-align-right"><label for="gpa" id="total-gpa-label">Your Grade Point Average</label></th>
-                    <td><input type="text" name="total-gpa" id="gpa-value" size="4" aria-labelledby="total-gpa-label"></td>
+                    <th scope="row" class="text-align-right"><label for="gpa">Your Grade Point Average</label></th>
+                    <td><input type="text" name="gpa" id="gpa-value" size="4"></td>
                   </tr>
                 </tbody>';
     $output .= '</table>';
