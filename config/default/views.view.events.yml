@@ -339,7 +339,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values: '- Any -|Select microsite(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false

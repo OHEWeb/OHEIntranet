@@ -220,7 +220,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any - |Select option(s)'
+                    filter_rewrite_values: '- Any - |Select award level(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -231,7 +231,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any - |Select option(s)'
+                    filter_rewrite_values: '- Any - |Select area(s) of study'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -242,7 +242,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any - |Select option(s)'
+                    filter_rewrite_values: '- Any - |Select type(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -253,7 +253,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any - |Select option(s)'
+                    filter_rewrite_values: '- Any - |Select setting(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -264,7 +264,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any - |Select option(s)'
+                    filter_rewrite_values: '- Any - |Select size(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
