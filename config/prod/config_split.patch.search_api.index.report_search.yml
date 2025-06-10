@@ -1,7 +1,0 @@
-adding:
-  dependencies:
-    config:
-      - search_api.server.searchstax
-  server: searchstax
-removing:
-  server: null
