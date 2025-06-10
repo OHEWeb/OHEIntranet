@@ -164,16 +164,10 @@
       position: relative;
 
       a {
-        @include transAll(.3s);
+        @include hoverLine;
         display: block;
         font-size: $button;
         font-weight: $regular;
-        text-decoration: none;
-
-        &:hover,
-        &:focus {
-          text-decoration: underline;
-        }
       }
     }
   }
