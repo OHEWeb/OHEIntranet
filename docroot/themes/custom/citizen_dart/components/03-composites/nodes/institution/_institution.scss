@@ -24,7 +24,9 @@
   .field-apply a {
     @include button;
     @include buttonPseudos;
-    margin-bottom: 0;
+    & {
+      margin-bottom: 0;
+    }
   }
 }
 

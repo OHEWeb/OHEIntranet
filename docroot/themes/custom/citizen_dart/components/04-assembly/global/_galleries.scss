@@ -89,7 +89,9 @@
     .featherlight-previous,
     .featherlight-next {
       @include sliderPager;
-      top: 0;
+      & {
+        top: 0;
+      }
       span {
         text-indent: -99vw;
       }
