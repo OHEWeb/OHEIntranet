@@ -943,6 +943,64 @@ if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROT
   exit();
 }
 
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$uri = $_SERVER['REQUEST_URI'] ?? '';
+
+$primary_domain = 'ohe.ddev.site';
+$subdomain_map = [
+  'selfloan.ddev.site' => '/selfloan',
+  'getready.ddev.site' => '/get-ready',
+  'mngoestocollege.ddev.site' => '/mngoestocollege',
+];
+
+$protocol = 'https://';
+$normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
+$intent_cookie = 'subdomain_visited';
+
+// 1. On the primary domain and visiting a subdomain path → redirect to subdomain
+if ($host === $primary_domain) {
+  foreach ($subdomain_map as $sub_host => $sub_path) {
+    if (str_starts_with($normalized_uri, $sub_path)) {
+      header("Location: $protocol$sub_host$normalized_uri", true, 301);
+      exit;
+    }
+  }
+}
+
+// 2. On a subdomain
+if (array_key_exists($host, $subdomain_map)) {
+  $expected_path = $subdomain_map[$host];
+
+  // Set a cookie to indicate they've visited this subdomain
+  setcookie($intent_cookie, '1', [
+    'path' => '/',
+    'httponly' => false,
+    'secure' => false, // Set to true if using HTTPS
+    'samesite' => 'Lax'
+  ]);
+
+  // 2a. On root path `/`
+  if ($normalized_uri === '/') {
+    if (!isset($_COOKIE[$intent_cookie])) {
+      // First visit → redirect to section landing
+      header("Location: $protocol$host$expected_path", true, 302);
+      exit;
+    } else {
+      // Returning user clicking "Home" → redirect to main domain
+      header("Location: $protocol$primary_domain/", true, 301);
+      exit;
+    }
+  }
+
+  // 2b. On path not under expected → redirect to main domain and preserve path
+  if (!str_starts_with($normalized_uri, $expected_path)) {
+    header("Location: $protocol$primary_domain$normalized_uri", true, 301);
+    exit;
+  }
+
+  // 2c. All other cases (within expected path) → allow
+}
+
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
 /**
  * IMPORTANT.
