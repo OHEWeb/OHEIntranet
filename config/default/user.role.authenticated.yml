@@ -7,6 +7,7 @@ dependencies:
     - filter.format.limited_html
     - filter.format.webform_default
   module:
+    - entity_print
     - file
     - filter
     - media
@@ -24,6 +25,7 @@ permissions:
   - 'access shortcuts'
   - 'access toolbar'
   - 'delete own files'
+  - 'entity print access type webform_submission'
   - 'use text format basic_html'
   - 'use text format limited_html'
   - 'use text format webform_default'
