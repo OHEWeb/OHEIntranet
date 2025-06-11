@@ -85,6 +85,7 @@
 
 .node-event.node-teaser,
 .node-event .node-listing {
+  @include safeFlexWrap(nowrap);
   gap: $spaceSm;
   h2.node-field-title {
     font-family: $bodyFont;
