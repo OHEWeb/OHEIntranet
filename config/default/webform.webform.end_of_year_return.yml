@@ -240,7 +240,9 @@ access:
     users: {  }
     permissions: {  }
   view_own:
-    roles: {  }
+    roles:
+      - anonymous
+      - authenticated
     users: {  }
     permissions: {  }
   update_own:
@@ -274,28 +276,28 @@ handlers:
     weight: null
     settings:
       id: save_and_print
+      handler_id: null
       label: 'Save and Print (PDF)'
       notes: ''
-      handler_id: null
-      status: 1
+      status: true
       conditions: {  }
-      weight: ''
+      weight: null
       settings:
         id: save_and_print
-        handler_id: null
         label: 'Save and Print (PDF)'
         notes: ''
-        status: true
+        handler_id: null
+        status: 1
         conditions: {  }
-        weight: null
+        weight: ''
         settings:
           id: save_and_print
+          handler_id: null
           label: 'Save and Print (PDF)'
           notes: ''
-          handler_id: null
-          status: 1
+          status: true
           conditions: {  }
-          weight: ''
+          weight: null
           settings:
             id: save_and_print
             label: 'Save and Print (PDF)'
@@ -378,11 +380,19 @@ handlers:
                               weight: ''
                               settings:
                                 id: save_and_print
-                                handler_id: null
                                 label: 'Save and Print (PDF)'
                                 notes: ''
-                                status: true
+                                handler_id: null
+                                status: 1
                                 conditions: {  }
-                                weight: null
-                                settings: {  }
+                                weight: ''
+                                settings:
+                                  id: save_and_print
+                                  handler_id: null
+                                  label: 'Save and Print (PDF)'
+                                  notes: ''
+                                  status: true
+                                  conditions: {  }
+                                  weight: null
+                                  settings: {  }
 variants: {  }
