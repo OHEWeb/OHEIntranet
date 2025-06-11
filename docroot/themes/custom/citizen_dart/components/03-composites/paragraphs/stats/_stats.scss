@@ -20,11 +20,13 @@
       @include safeFlex(row, nowrap, center, stretch);
     }
     > .paragraph {
-      @include auto;
       margin-bottom: $spaceSm;
       max-width: 330px;
       .layout--onecol > .layout__region > & {
         @include safeFlexSize(1, 1, 33%);
+        margin-left: 0;
+        margin-right: 0;
+        max-width: none;
         margin-bottom: 0;
       }
     }
