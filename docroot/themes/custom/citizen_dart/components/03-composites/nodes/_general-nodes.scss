@@ -82,10 +82,7 @@ body .layout-content {
       text-transform: none;
     }
     a {
-      text-decoration: none;
-      &:hover {
-        text-decoration: underline;
-      }
+      @include hoverLine;
     }
   }
 

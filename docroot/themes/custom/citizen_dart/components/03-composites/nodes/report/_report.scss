@@ -9,7 +9,7 @@
 
   .layout--side {
     .field-primary-attachment {
-      
+
     }
   }
 
@@ -44,6 +44,10 @@
         margin: 0;
         padding: $buttonPadding;
         padding-left: calc($spaceSm + 22px);
+        text-decoration: none;
+        &:hover {
+          text-decoration: none;
+        }
         &:before {
           top: auto;
           left: 22px;

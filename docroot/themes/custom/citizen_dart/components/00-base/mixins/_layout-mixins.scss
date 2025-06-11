@@ -37,6 +37,12 @@
   flex-direction: $direction;
   -ms-flex-direction: $direction;
 
+  @include safeFlexWrap($wrap);
+  @include safeFlexJustify($justify);
+  @include safeFlexAlign($align);
+}
+
+@mixin safeFlexWrap($wrap) {
   @if $wrap =='wrap' {
     flex-wrap: wrap;
     -ms-flex-wrap: wrap;
@@ -46,8 +52,6 @@
     flex-wrap: nowrap;
     -ms-flex-wrap: none;
   }
-  @include safeFlexJustify($justify);
-  @include safeFlexAlign($align);
 }
 
 @mixin safeFlexSize($grow, $shrink, $size) {
