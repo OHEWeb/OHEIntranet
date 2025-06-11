@@ -353,14 +353,14 @@
   }
 }
 
-@mixin sideRule($direction: "left", $padding: $spaceMdlg) {
+@mixin sideRule($direction: "left", $padding: $spaceMdlg, $color: $borderRuleAlt) {
   display: block;
   @if $direction == "left" {
-    border-left: 1px solid $borderRuleAlt;
+    border-left: 1px solid $color;
     padding-left: $padding;
   }
   @if $direction == "right" {
-    border-right: 1px solid $borderRuleAlt;
+    border-right: 1px solid $color;
     padding-right: $padding;
   }
 }

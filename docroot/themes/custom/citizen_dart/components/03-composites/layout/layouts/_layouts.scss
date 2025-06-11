@@ -24,20 +24,21 @@
 }
 
 .widget-section.column-separator > {
-  .layout--twocol-section,
-  .layout--threecol-section {
-    .layout__region:not(:first-child) {
-      @include tab {
-        @include sideRule;
-        & {
-          border-left-color: $lightMidGrey;
-        }
+  .layout--twocol-section .layout__region {
+    @include tab {
+      &.layout__region--first {
+        padding-right: $spaceMdlg;
+      }
+      &:not(:first-child) {
+        @include sideRule("left", $siteMarginMobile, $borderRule)
       }
     }
   }
-  .layout--twocol-section .layout__region--first {
+  .layout--threecol-section .layout__region {
     @include tab {
-      padding-right: $spaceMdlg;
+      &:not(:first-child) {
+        @include sideRule("left", 20px, $borderRule)
+      }
     }
   }
 }
