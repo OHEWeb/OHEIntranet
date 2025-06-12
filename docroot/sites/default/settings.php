@@ -936,22 +936,64 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 
 }
 
-if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] !== 'https') {
-  $redirect = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-  header('HTTP/1.1 301 Moved Permanently');
-  header('Location: ' . $redirect);
-  exit();
+// --- START: Enforce non-www and HTTPS ---
+$current_host = $_SERVER['HTTP_HOST'] ?? '';
+$request_uri = $_SERVER['REQUEST_URI'] ?? '';
+$redirect_url = '';
+$redirect_needed = FALSE;
+
+// Determine the protocol based on X-Forwarded-Proto for load-balanced environments
+$is_https = (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+
+// 1. Check for www. and remove it
+if (strpos($current_host, 'www.') === 0) {
+  $bare_domain = substr($current_host, 4);
+  // Always aim for HTTPS in the redirect URL if www is present
+  $redirect_url = 'https://' . $bare_domain . $request_uri;
+  $redirect_needed = TRUE;
+  $current_host = $bare_domain; // Update current_host for subsequent checks
 }
+
+// 2. Enforce HTTPS if not already done by www check
+// If a www redirect is already set, we ensure its protocol is HTTPS.
+// If no www redirect, we check if the current connection is HTTP.
+if (!$is_https) {
+  // If we already have a redirect_url from the www check, we re-use it and ensure HTTPS.
+  // Otherwise, construct a new HTTPS URL from the current (potentially non-www) host.
+  $redirect_url = empty($redirect_url) ? 'https://' . $current_host . $request_uri : $redirect_url;
+  $redirect_needed = TRUE;
+}
+
+
+if ($redirect_needed) {
+  header('HTTP/1.1 301 Moved Permanently');
+  header('Location: ' . $redirect_url);
+  exit(); // Stop execution immediately after redirect
+}
+
+// --- END: Enforce non-www and HTTPS ---
+
+
+// Subdomain redirects
 
 $host = $_SERVER['HTTP_HOST'] ?? '';
 $uri = $_SERVER['REQUEST_URI'] ?? '';
 
-$primary_domain = 'ohe.ddev.site';
-$subdomain_map = [
-  'selfloan.ddev.site' => '/selfloan',
-  'getready.ddev.site' => '/get-ready',
-  'mngoestocollege.ddev.site' => '/mngoestocollege',
-];
+if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+  $primary_domain = 'ohe.mn.gov';
+  $subdomain_map = [
+    'selfloan.mn.gov' => '/selfloan',
+    'getready.mn.gov' => '/get-ready',
+    'mngoestocollege.mn.gov' => '/mngoestocollege',
+  ];
+} else {
+  $primary_domain = 'ohe.ddev.site';
+  $subdomain_map = [
+    'selfloan.ddev.site' => '/selfloan',
+    'getready.ddev.site' => '/get-ready',
+    'mngoestocollege.ddev.site' => '/mngoestocollege',
+  ];
+}
 
 $protocol = 'https://';
 $normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
