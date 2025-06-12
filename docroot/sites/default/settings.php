@@ -271,7 +271,7 @@ if (file_exists(__DIR__ . '/settings.ddev.php')) {
  * directory in the public files path. The setting below allows you to set
  * its location.
  */
- $settings['config_sync_directory'] = '../config/default';
+$settings['config_sync_directory'] = '../config/default';
 
 /**
  * Settings:
@@ -936,22 +936,93 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 
 }
 
-if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] !== 'https') {
-  $redirect = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-  header('HTTP/1.1 301 Moved Permanently');
-  header('Location: ' . $redirect);
-  exit();
-}
+// --- START: Enforce non-www and HTTPS ---
+// This block should come very early in settings.php.
 
+// Check if PHP is running in a web server environment.
+// Drush and other CLI scripts do not use 'apache2handler', 'fpm-fcgi', 'cgi-fcgi', etc.
+// They use 'cli'.
+if (php_sapi_name() !== 'cli') {
+
+  $current_host = $_SERVER['HTTP_HOST'] ?? '';
+  $request_uri = $_SERVER['REQUEST_URI'] ?? '';
+  $redirect_url = '';
+  $redirect_needed = FALSE;
+
+  // Define domains that should be exempt from www/HTTPS enforcement.
+  // These are typically local development or specific testing domains.
+  $exempt_domains = [
+    'ohe.ddev.site', // Your DDEV domain
+    'selfloan.ddev.site',
+    'getready.ddev.site',
+    'mngoestocollege.ddev.site',
+    // Add any other specific dev/test domains here, e.g.:
+    // 'qa.example.com',
+    // 'staging.example.com',
+  ];
+
+  // Check if the current host is an exempted domain.
+  $is_exempt_domain = in_array($current_host, $exempt_domains);
+
+  // Also check for Acquia environments that might not need this redirect
+  $is_acquia_dev_or_test = (isset($_ENV['AH_SITE_ENVIRONMENT']) && in_array($_ENV['AH_SITE_ENVIRONMENT'], ['dev', 'test', 'ra', 'ua']));
+
+
+  // Only apply the www/HTTPS enforcement if not an exempt domain and not an Acquia dev/test environment
+  if (!$is_exempt_domain && !$is_acquia_dev_or_test) {
+
+    // Determine the protocol based on X-Forwarded-Proto for load-balanced environments
+    $is_https = (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+
+    // 1. Check for www. and remove it
+    if (strpos($current_host, 'www.') === 0) {
+      $bare_domain = substr($current_host, 4);
+      // Always aim for HTTPS in the redirect URL if www is present
+      $redirect_url = 'https://' . $bare_domain . $request_uri;
+      $redirect_needed = TRUE;
+      // Important: Update current_host here so subsequent checks in this block use the bare domain.
+      $current_host = $bare_domain;
+    }
+
+    // 2. Enforce HTTPS if not already done by www check
+    if (!$is_https) {
+      $redirect_url = empty($redirect_url) ? 'https://' . $current_host . $request_uri : $redirect_url;
+      $redirect_needed = TRUE;
+    }
+
+    if ($redirect_needed) {
+      header('HTTP/1.1 301 Moved Permanently');
+      header('Location: ' . $redirect_url);
+      exit(); // Stop execution immediately after redirect
+    }
+  }
+} // End of php_sapi_name() !== 'cli' check
+
+// --- END: Enforce non-www and HTTPS ---
+
+
+// Your existing domain logic follows here.
+// Note: $host and $uri will now reflect the non-www, HTTPS version (if a redirect occurred
+// AND it wasn't an exempt domain/environment).
 $host = $_SERVER['HTTP_HOST'] ?? '';
 $uri = $_SERVER['REQUEST_URI'] ?? '';
 
-$primary_domain = 'ohe.ddev.site';
-$subdomain_map = [
-  'selfloan.ddev.site' => '/selfloan',
-  'getready.ddev.site' => '/get-ready',
-  'mngoestocollege.ddev.site' => '/mngoestocollege',
-];
+if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+  $primary_domain = 'ohe.mn.gov';
+  $subdomain_map = [
+    'selfloan.mn.gov' => '/selfloan',
+    'getready.mn.gov' => '/get-ready',
+    'mngoestocollege.mn.gov' => '/mngoestocollege',
+  ];
+} else {
+  // This is your local/DDEV environment.
+  $primary_domain = 'ohe.ddev.site';
+  $subdomain_map = [
+    'selfloan.ddev.site' => '/selfloan',
+    'getready.ddev.site' => '/get-ready',
+    'mngoestocollege.ddev.site' => '/mngoestocollege',
+  ];
+}
 
 $protocol = 'https://';
 $normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
@@ -961,8 +1032,11 @@ $intent_cookie = 'subdomain_visited';
 if ($host === $primary_domain) {
   foreach ($subdomain_map as $sub_host => $sub_path) {
     if (str_starts_with($normalized_uri, $sub_path)) {
-      header("Location: $protocol$sub_host$normalized_uri", true, 301);
-      exit;
+      // Add the CLI check here too, as this also performs redirects
+      if (php_sapi_name() !== 'cli') {
+        header("Location: $protocol$sub_host$normalized_uri", true, 301);
+        exit;
+      }
     }
   }
 }
@@ -972,10 +1046,12 @@ if (array_key_exists($host, $subdomain_map)) {
   $expected_path = $subdomain_map[$host];
 
   // Set a cookie to indicate they've visited this subdomain
+  // This is fine for CLI, as setcookie simply returns false if headers already sent, or if CLI.
+  // No need to wrap setcookie in a cli check.
   setcookie($intent_cookie, '1', [
     'path' => '/',
     'httponly' => false,
-    'secure' => false, // Set to true if using HTTPS
+    'secure' => true,
     'samesite' => 'Lax'
   ]);
 
@@ -983,19 +1059,25 @@ if (array_key_exists($host, $subdomain_map)) {
   if ($normalized_uri === '/') {
     if (!isset($_COOKIE[$intent_cookie])) {
       // First visit → redirect to section landing
-      header("Location: $protocol$host$expected_path", true, 302);
-      exit;
+      if (php_sapi_name() !== 'cli') {
+        header("Location: $protocol$host$expected_path", true, 302);
+        exit;
+      }
     } else {
       // Returning user clicking "Home" → redirect to main domain
-      header("Location: $protocol$primary_domain/", true, 301);
-      exit;
+      if (php_sapi_name() !== 'cli') {
+        header("Location: $protocol$primary_domain/", true, 301);
+        exit;
+      }
     }
   }
 
   // 2b. On path not under expected → redirect to main domain and preserve path
   if (!str_starts_with($normalized_uri, $expected_path)) {
-    header("Location: $protocol$primary_domain$normalized_uri", true, 301);
-    exit;
+    if (php_sapi_name() !== 'cli') {
+      header("Location: $protocol$primary_domain$normalized_uri", true, 301);
+      exit;
+    }
   }
 
   // 2c. All other cases (within expected path) → allow
