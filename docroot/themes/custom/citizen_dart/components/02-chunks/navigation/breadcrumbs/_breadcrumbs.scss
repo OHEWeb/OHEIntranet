@@ -38,11 +38,14 @@
 
     a {
       @include transAll(.3s);
-      color: $breadLink;
-      padding-right: $spaceXxs;
+      & {
+        color: $breadLink;
+        padding-right: $spaceXxs;
+      }
 
       &:hover,
       &:focus {
+        @include gradientLightBlue;
         color: $breadLinkHover;
       }
     }
@@ -60,8 +63,11 @@
       span {
         @include visuallyHidden;
       }
-      &:hover:before {
-        opacity: .7;
+      &:hover {
+        background: none;
+        &:before {
+          opacity: .7;
+        }
       }
     }
     &:not(:first-of-type) {
