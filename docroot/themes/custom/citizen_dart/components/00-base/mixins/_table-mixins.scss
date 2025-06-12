@@ -2,6 +2,7 @@
 	 TABLES
 ============== */
 @use '../variables' as *;
+@use 'style-mixins' as *;
 @use "sass:color";
 
 %tableSort {
@@ -93,9 +94,15 @@
     &:last-child {
       padding-right: 3.5rem;
     }
+    a:hover {
+      @include gradientLightBlue;
+    }
+    span.file a:hover {
+      background: none;
+    }
   }
 
-  thead { 
+  thead {
     tr {
       &:not(:last-child) {
         th {
