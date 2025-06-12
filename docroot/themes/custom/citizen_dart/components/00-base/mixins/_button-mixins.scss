@@ -68,9 +68,6 @@
     &:before {
       rotate: -45deg;
     }
-    &:after {
-      background-color: $buttonBackHover;
-    }
   }
 
   &:active {
@@ -133,6 +130,9 @@
       right: 0;
       top: 0;
       width: 47px;
+    }
+    &:hover:after {
+      background-color: $buttonBackHover;
     }
   }
 }
