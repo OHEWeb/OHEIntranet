@@ -73,4 +73,11 @@
       }
     }
   }
+
+  .field-link {
+    margin-top: $spaceXs;
+    @include tab {
+      margin-top: $spaceSm;
+    }
+  }
 }
