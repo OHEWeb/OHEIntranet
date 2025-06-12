@@ -27,7 +27,7 @@
   .layout--twocol-section .layout__region {
     @include tab {
       &.layout__region--first {
-        padding-right: $spaceMdlg;
+        padding-right: $siteMarginMobile;
       }
       &:not(:first-child) {
         @include sideRule("left", $siteMarginMobile, $borderRule)
