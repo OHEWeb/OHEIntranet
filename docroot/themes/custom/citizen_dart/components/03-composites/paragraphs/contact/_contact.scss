@@ -85,6 +85,14 @@
     font-size: 1.75rem;
   }
 
+  .field-phone,
+  .field-toll-free,
+  .field-email {
+    a:hover {
+      @include gradientLightBlue;
+    }
+  }
+
   .field-email a {
     word-break: break-all;
   }
