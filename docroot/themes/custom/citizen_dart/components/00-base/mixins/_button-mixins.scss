@@ -172,13 +172,16 @@
 
 @mixin outlineButtonPseudos($outlineColor: $buttonOutline) {
   @include buttonPseudos;
-  &:after {
-    background-color: $buttonBackHover;
-  }
-  &:hover,
-  &:focus {
+  &,
+  &.ext {
     &:after {
-      background-color: $outlineColor;
+      background-color: $buttonBackHover;
+    }
+    &:hover,
+    &:focus {
+      &:after {
+        background-color: $outlineColor;
+      }
     }
   }
 }
