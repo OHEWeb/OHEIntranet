@@ -30,6 +30,7 @@
     }
   }
 
+  .form-item-title .form-text,
   .form-item-keywords .form-text,
   .form-item-combine .form-text {
     @include searchInput;
