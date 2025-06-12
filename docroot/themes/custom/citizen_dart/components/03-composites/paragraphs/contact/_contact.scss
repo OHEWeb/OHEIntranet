@@ -95,9 +95,6 @@
 
   .field-email a {
     word-break: break-all;
-    &:hover {
-      @include gradientLightBlue;
-    }
   }
 
   a {
