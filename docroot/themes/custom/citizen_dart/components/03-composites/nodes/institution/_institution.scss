@@ -84,6 +84,9 @@
       color: $infoText;
       font-weight: $heavy;
       padding-left: 28px;
+      a:hover {
+        @include gradientLightBlue;
+      }
     }
 
     .block-field-address {
@@ -156,6 +159,10 @@
   .layout__region--sixth,
   .layout__region--seventh {
     color: $infoText;
+
+    a:hover {
+      @include gradientLightBlue;
+    }
   }
 
   .layout__region--sixth {
@@ -168,6 +175,9 @@
   .layout__region--ninth {
     .block-field {
       margin-bottom: $spaceXxs;
+    }
+    a:hover {
+      @include gradientLightBlue;
     }
   }
 
