@@ -936,6 +936,9 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 
 }
 
+// Simple Sitemap Key
+$settings['simple_sitemap_engines.index_now.key'] = '3b1da7e6-0853-4b5e-ab71-b033290ac633';
+
 // --- START: Enforce non-www and HTTPS ---
 // This block should come very early in settings.php.
 
