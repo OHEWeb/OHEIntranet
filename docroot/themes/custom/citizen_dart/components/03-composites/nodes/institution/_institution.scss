@@ -76,6 +76,10 @@
     margin-bottom: $spaceXxs;
   }
 
+  .block-field-scholarship-link a {
+    word-break: break-word;
+  }
+
   .layout__region--third {
     align-self: center;
 
@@ -166,9 +170,13 @@
   }
 
   .layout__region--sixth {
+    columns: 2;
     .block-field {
       font-size: $captionSize;
       margin-bottom: $spaceXxs;
+    }
+    .block-field-website {
+      break-after: column;
     }
   }
 
