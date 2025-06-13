@@ -15,5 +15,5 @@ module:
 theme: {  }
 complete_list:
   - search_api.server.searchstax
-partial_list:
   - system.performance
+partial_list: {  }
