@@ -76,6 +76,10 @@
     margin-bottom: $spaceXxs;
   }
 
+  .block-field-scholarship-link a {
+    word-break: break-word;
+  }
+
   .layout__region--third {
     align-self: center;
 
@@ -166,9 +170,15 @@
   }
 
   .layout__region--sixth {
+    @include desk {
+      columns: 2;
+    }
     .block-field {
       font-size: $captionSize;
       margin-bottom: $spaceXxs;
+    }
+    .block-field-website {
+      break-after: column;
     }
   }
 
@@ -184,19 +194,6 @@
   .layout--twocol-staggered .layout__region--second.layout--staggered-quarter-region {
     @include safeFlexSize(0, 0, 96px);
     align-self: center;
-  }
-
-  .layout--twocol-staggered-container {
-
-    @include desk {
-      columns: 2;
-
-      .block-field-phone,
-      .block-field-toll-free,
-      .block-field-website {
-        break-before: avoid;
-      }
-    }
   }
 
   .block-field-financial-aid,
