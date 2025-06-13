@@ -170,7 +170,9 @@
   }
 
   .layout__region--sixth {
-    columns: 2;
+    @include tab {
+      columns: 2;
+    }
     .block-field {
       font-size: $captionSize;
       margin-bottom: $spaceXxs;
@@ -192,19 +194,6 @@
   .layout--twocol-staggered .layout__region--second.layout--staggered-quarter-region {
     @include safeFlexSize(0, 0, 96px);
     align-self: center;
-  }
-
-  .layout--twocol-staggered-container {
-
-    @include desk {
-      columns: 2;
-
-      .block-field-phone,
-      .block-field-toll-free,
-      .block-field-website {
-        break-before: avoid;
-      }
-    }
   }
 
   .block-field-financial-aid,

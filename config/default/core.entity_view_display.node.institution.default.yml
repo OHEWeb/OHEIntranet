@@ -810,6 +810,29 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 9
             additional: {  }
+          443d55dd-f332-4dea-85d6-8dc2bbc97f0f:
+            uuid: 443d55dd-f332-4dea-85d6-8dc2bbc97f0f
+            region: sixth
+            configuration:
+              id: 'field_block:node:institution:field_net_price'
+              label: 'Net Price'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: link
+                label: inline
+                settings:
+                  trim_length: 80
+                  url_only: false
+                  url_plain: false
+                  rel: '0'
+                  target: '0'
+                third_party_settings: {  }
+            weight: 9
+            additional: {  }
         third_party_settings: {  }
 id: node.institution.default
 targetEntityType: node
