@@ -170,7 +170,7 @@
   }
 
   .layout__region--sixth {
-    @include tab {
+    @include desk {
       columns: 2;
     }
     .block-field {
