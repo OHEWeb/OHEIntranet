@@ -1,0 +1,38 @@
+uuid: 0a4b1625-9b45-4827-9665-24801d3a3bcd
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - user
+id: G-LJBH6D4NM1.684dfe913ab003.61113020
+label: G-LJBH6D4NM1
+weight: 0
+tag_container_ids:
+  - G-LJBH6D4NM1
+advanced_settings:
+  consent_mode: false
+dimensions_metrics: {  }
+conditions:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/selfloan/*'
+  user_role:
+    id: user_role
+    negate: true
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated
+events:
+  webform_purchase: {  }
+  sign_up:
+    method: CMS
+  custom: {  }
+  login:
+    method: CMS
+  search: {  }
+  generate_lead:
+    value: ''
+    currency: ''
