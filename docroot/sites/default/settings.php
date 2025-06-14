@@ -953,15 +953,11 @@ if (php_sapi_name() !== 'cli') {
   $redirect_needed = FALSE;
 
   // Define domains that should be exempt from www/HTTPS enforcement.
-  // These are typically local development or specific testing domains.
   $exempt_domains = [
     'ohe.ddev.site', // Your DDEV domain
     'selfloan.ddev.site',
     'getready.ddev.site',
     'mngoestocollege.ddev.site',
-    // Add any other specific dev/test domains here, e.g.:
-    // 'qa.example.com',
-    // 'staging.example.com',
   ];
 
   // Check if the current host is an exempted domain.
@@ -969,7 +965,6 @@ if (php_sapi_name() !== 'cli') {
 
   // Also check for Acquia environments that might not need this redirect
   $is_acquia_dev_or_test = (isset($_ENV['AH_SITE_ENVIRONMENT']) && in_array($_ENV['AH_SITE_ENVIRONMENT'], ['dev', 'test', 'ra', 'ua']));
-
 
   // Only apply the www/HTTPS enforcement if not an exempt domain and not an Acquia dev/test environment
   if (!$is_exempt_domain && !$is_acquia_dev_or_test) {
@@ -1001,12 +996,7 @@ if (php_sapi_name() !== 'cli') {
   }
 } // End of php_sapi_name() !== 'cli' check
 
-// --- END: Enforce non-www and HTTPS ---
-
-
-// Your existing domain logic follows here.
-// Note: $host and $uri will now reflect the non-www, HTTPS version (if a redirect occurred
-// AND it wasn't an exempt domain/environment).
+// Subdomain redirects
 $host = $_SERVER['HTTP_HOST'] ?? '';
 $uri = $_SERVER['REQUEST_URI'] ?? '';
 
@@ -1018,7 +1008,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
     'mngoestocollege.mn.gov' => '/mngoestocollege',
   ];
 } else {
-  // This is your local/DDEV environment.
+  // local/DDEV environment.
   $primary_domain = 'ohe.ddev.site';
   $subdomain_map = [
     'selfloan.ddev.site' => '/selfloan',
@@ -1029,7 +1019,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 
 $protocol = 'https://';
 $normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
-$intent_cookie = 'subdomain_visited'; // Keep cookie name, but its use will change
+$intent_cookie = 'subdomain_visited';
 
 // 1. On the primary domain and visiting a subdomain path → redirect to subdomain
 if ($host === $primary_domain) {
@@ -1048,7 +1038,6 @@ if (array_key_exists($host, $subdomain_map)) {
   $expected_path = $subdomain_map[$host];
 
   // Set a cookie to indicate they've visited this subdomain
-  // This cookie is still useful if you plan other features based on subdomain visitation.
   setcookie($intent_cookie, '1', [
     'path' => '/',
     'httponly' => false,
@@ -1064,8 +1053,6 @@ if (array_key_exists($host, $subdomain_map)) {
       exit;
     }
   }
-  // No "else" block for the cookie check.
-  // This means hitting the subdomain's root (e.g., selfloan.mn.gov) will ALWAYS redirect to its expected path (selfloan.mn.gov/selfloan)
 
   // 2b. On path not under expected → redirect to main domain and preserve path
   if (!str_starts_with($normalized_uri, $expected_path)) {
@@ -1074,9 +1061,8 @@ if (array_key_exists($host, $subdomain_map)) {
       exit;
     }
   }
-
-  // 2c. All other cases (within expected path) → allow
 }
+
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
 /**
  * IMPORTANT.

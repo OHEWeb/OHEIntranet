@@ -37,9 +37,18 @@ function citizen_dart_preprocess_menu(&$variables) {
         }
       }
       if ($remove_home) {
+        $expected_home_url = 'https://ohe.mn.gov';
+
         foreach ($variables['items'] as $item_key => $menu_item) {
-          if ($menu_item['url']->getRouteName() === '<front>') {
-            unset($variables['items'][$item_key]);
+          if (isset($menu_item['url']) && ($menu_item['url'] instanceof \Drupal\Core\Url)) {
+
+           $menu_item_absolute_url = $menu_item['url']->setAbsolute()->toString();
+            $normalized_menu_url = rtrim($menu_item_absolute_url, '/');
+            $normalized_expected_url = rtrim($expected_home_url, '/');
+
+            if ($normalized_menu_url === $normalized_expected_url) {
+              unset($variables['items'][$item_key]);
+            }
           }
         }
       }
