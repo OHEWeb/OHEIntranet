@@ -1029,13 +1029,12 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 
 $protocol = 'https://';
 $normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
-$intent_cookie = 'subdomain_visited';
+$intent_cookie = 'subdomain_visited'; // Keep cookie name, but its use will change
 
 // 1. On the primary domain and visiting a subdomain path → redirect to subdomain
 if ($host === $primary_domain) {
   foreach ($subdomain_map as $sub_host => $sub_path) {
     if (str_starts_with($normalized_uri, $sub_path)) {
-      // Add the CLI check here too, as this also performs redirects
       if (php_sapi_name() !== 'cli') {
         header("Location: $protocol$sub_host$normalized_uri", true, 301);
         exit;
@@ -1049,8 +1048,7 @@ if (array_key_exists($host, $subdomain_map)) {
   $expected_path = $subdomain_map[$host];
 
   // Set a cookie to indicate they've visited this subdomain
-  // This is fine for CLI, as setcookie simply returns false if headers already sent, or if CLI.
-  // No need to wrap setcookie in a cli check.
+  // This cookie is still useful if you plan other features based on subdomain visitation.
   setcookie($intent_cookie, '1', [
     'path' => '/',
     'httponly' => false,
@@ -1058,22 +1056,16 @@ if (array_key_exists($host, $subdomain_map)) {
     'samesite' => 'Lax'
   ]);
 
-  // 2a. On root path `/`
+  // 2a. On root path `/` - SIMPLIFIED LOGIC HERE
   if ($normalized_uri === '/') {
-    if (!isset($_COOKIE[$intent_cookie])) {
-      // First visit → redirect to section landing
-      if (php_sapi_name() !== 'cli') {
-        header("Location: $protocol$host$expected_path", true, 302);
-        exit;
-      }
-    } else {
-      // Returning user clicking "Home" → redirect to main domain
-      if (php_sapi_name() !== 'cli') {
-        header("Location: $protocol$primary_domain/", true, 301);
-        exit;
-      }
+    // Always redirect to the section landing if hitting the subdomain root
+    if (php_sapi_name() !== 'cli') {
+      header("Location: $protocol$host$expected_path", true, 302); // 302 for consistency or 301 if truly permanent
+      exit;
     }
   }
+  // No "else" block for the cookie check.
+  // This means hitting the subdomain's root (e.g., selfloan.mn.gov) will ALWAYS redirect to its expected path (selfloan.mn.gov/selfloan)
 
   // 2b. On path not under expected → redirect to main domain and preserve path
   if (!str_starts_with($normalized_uri, $expected_path)) {
@@ -1085,7 +1077,6 @@ if (array_key_exists($host, $subdomain_map)) {
 
   // 2c. All other cases (within expected path) → allow
 }
-
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
 /**
  * IMPORTANT.
