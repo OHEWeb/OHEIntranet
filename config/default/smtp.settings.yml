@@ -7,7 +7,7 @@ smtp_port: '25'
 smtp_protocol: standard
 smtp_autotls: true
 smtp_timeout: 30
-smtp_username: AKIATGHFEJHEO3V7RA7
+smtp_username: AKIATGHFEJHEO3V7RA77
 smtp_password: BPDvlMEZVx+AIlKO2hmITr0Gsyy8wDfRoarpIKnyhIYp
 smtp_from: OHE-web-no-reply@state.mn.us
 smtp_fromname: 'MN Department of Higher Education'
