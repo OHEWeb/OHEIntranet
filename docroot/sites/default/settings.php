@@ -1019,7 +1019,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
 
 $protocol = 'https://';
 $normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
-$intent_cookie = 'subdomain_visited';
+//$intent_cookie = 'subdomain_visited';
 
 // 1. On the primary domain and visiting a subdomain path → redirect to subdomain
 if ($host === $primary_domain) {
@@ -1038,12 +1038,12 @@ if (array_key_exists($host, $subdomain_map)) {
   $expected_path = $subdomain_map[$host];
 
   // Set a cookie to indicate they've visited this subdomain
-  setcookie($intent_cookie, '1', [
-    'path' => '/',
-    'httponly' => false,
-    'secure' => true,
-    'samesite' => 'Lax'
-  ]);
+//  setcookie($intent_cookie, '1', [
+//    'path' => '/',
+//    'httponly' => false,
+//    'secure' => true,
+//    'samesite' => 'Lax'
+//  ]);
 
   // 2a. On root path `/` - SIMPLIFIED LOGIC HERE
   if ($normalized_uri === '/') {

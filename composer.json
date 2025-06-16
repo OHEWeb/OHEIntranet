@@ -218,6 +218,9 @@
           "drupal/focal_point": {
             "Require jquery_ui_draggable": "https://www.drupal.org/files/issues/2023-04-03/3351521-2.patch"
           },
+            "drupal/google_tag": {
+                "Multiple containers don't load": "https://www.drupal.org/files/issues/2024-03-05/3376960-9.patch"
+            },
           "drupal/tb_megamenu": {
               "3441346: Mega Menu causing crash/tab freeze after too many click events": "https://git.drupalcode.org/project/tb_megamenu/-/merge_requests/90.patch",
               "3471262: Can't add blocks to menu": "https://git.drupalcode.org/project/tb_megamenu/-/merge_requests/93.patch"
