@@ -264,12 +264,10 @@ processor_settings:
     alt: true
     tags:
       b: 2
-      em: 1
       h1: 5
       h2: 3
       h3: 2
       strong: 2
-      u: 1
   ignore_character:
     weights:
       preprocess_index: -10
@@ -317,7 +315,9 @@ processor_settings:
       - zip
   language_with_fallback: {  }
   rendered_item: {  }
-  solr_date_range: {  }
+  solr_date_range:
+    weights:
+      preprocess_index: 0
   stemmer:
     weights:
       preprocess_index: 0
@@ -340,7 +340,7 @@ processor_settings:
     weights:
       preprocess_index: -5
       preprocess_query: -2
-    all_fields: true
+    all_fields: false
     fields:
       - address
       - area_study_name
@@ -349,7 +349,6 @@ processor_settings:
       - geographic_setting
       - meta_description
       - size
-      - title
       - type
     stopwords:
       - a
