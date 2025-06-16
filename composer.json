@@ -57,7 +57,6 @@
         "drupal/geolocation": "^3.2.0",
         "drupal/gin": "^4.0.2",
         "drupal/gin_toolbar": "^2.0.0",
-        "drupal/google_tag": "^2.0",
         "drupal/gtranslate": "^3.0",
         "drupal/honeypot": "^2.2",
         "drupal/hreflang": "^1.3",
