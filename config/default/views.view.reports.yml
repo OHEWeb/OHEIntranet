@@ -1153,7 +1153,7 @@ display:
               field_program:
                 plugin_id: default
                 advanced:
-                  placeholder_text: 'Select option(s)'
+                  placeholder_text: 'Select program(s)'
                   collapsible: false
                   collapsible_disable_automatic_open: false
                   is_secondary: false
@@ -1163,7 +1163,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values: '- Any -|Select report(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -1174,7 +1174,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values: '- Any -|Select topic(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
