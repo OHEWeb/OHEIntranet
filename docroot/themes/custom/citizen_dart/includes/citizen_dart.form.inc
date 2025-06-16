@@ -124,3 +124,14 @@ function citizen_dart_theme_suggestions_form_alter(array &$suggestions, array $v
     $suggestions[] = 'form__' . $variables['element']['#form_id'];
   }
 }
+
+/**
+ * Implements hook_preprocess_form_element_label().
+ *
+ * Add an ID to the label.
+ */
+function citizen_dart_preprocess_form_element_label(&$variables) {
+  if ($variables['element']['#id']) {
+    $variables['attributes']['id'] = $variables['element']['#id'] . '-label';
+  }
+}
