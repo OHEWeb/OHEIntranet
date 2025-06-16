@@ -728,8 +728,25 @@ $settings['update_free_access'] = FALSE;
 /**
  * Load services definition file.
  */
-$settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+  $settings['file_temp_path'] = '/tmp';
 
+  switch ($_ENV['AH_SITE_ENVIRONMENT']) {
+    case 'prod':
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+      break;
+    case 'dev':
+    case 'stage':
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.dev.yml';
+      break;
+    default:
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+      break;
+
+  }
+} else {
+  $settings['container_yamls'][] = DRUPAL_ROOT . '/sites/ddev.services.yml';
+}
 /**
  * Override the default service container class.
  *
@@ -950,7 +967,7 @@ if (php_sapi_name() !== 'cli') {
   $allowed_cors_origins = [];
 
   if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
-    // Acquia Production/Dev/Test environments
+    // Acquia Production
     $allowed_cors_origins[] = 'https://ohe.mn.gov'; // Allow self
     $allowed_cors_origins[] = 'https://selfloan.mn.gov';
     $allowed_cors_origins[] = 'https://getready.mn.gov';
@@ -1097,9 +1114,6 @@ if (array_key_exists($host, $subdomain_map)) {
       exit;
     }
   }
-}
-if (!isset($_ENV['AH_SITE_ENVIRONMENT'])) {
-  $settings['container_yamls'][] = DRUPAL_ROOT . '/sites/ddev.services.yml';
 }
 
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
