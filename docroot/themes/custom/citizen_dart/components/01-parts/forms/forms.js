@@ -61,11 +61,22 @@
         // Function to update accessibility attributes for Select2 search
         // fields.
         function updateSelect2Accessibility() {
+          // Set the searchfield itself to be labelled the same as the label for
+          // the field.
           document.querySelectorAll('.select2-search__field').forEach(function (searchField) {
             const label = searchField.closest('.select2-container').previousElementSibling.innerText;
             searchField.setAttribute('aria-label', label);
             searchField.removeAttribute('role');
             searchField.closest('.select2-selection').removeAttribute('role');
+          });
+          // Do the same for the span composing the "currently selected" option
+          // in the select2 dropdown, referencing the label field directly.
+          document.querySelectorAll('.js-form-type-select').forEach((select_container) => {
+            const label = select_container.querySelector('label');
+            const select2_selection = select_container.querySelector('.select2-selection');
+            if (label && select2_selection) {
+              select2_selection.setAttribute('aria-labelledby', label.getAttribute("id"));
+            }
           });
         }
 
