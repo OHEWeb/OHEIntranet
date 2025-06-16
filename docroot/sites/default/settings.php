@@ -1016,6 +1016,11 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
     'mngoestocollege.ddev.site' => '/mngoestocollege',
   ];
 }
+// IMPORTANT: Only set this for production/Acquia environments.
+// For local DDEV, this often causes issues or isn't necessary.
+if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+  $settings['session.storage.options']['cookie_domain'] = '.mn.gov';
+}
 
 $protocol = 'https://';
 $normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
