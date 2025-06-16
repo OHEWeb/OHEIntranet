@@ -14,7 +14,7 @@ seckit_xss:
     img-src: ''
     media-src: ''
     frame-src: ''
-    frame-ancestors: selfloan.mn.gov
+    frame-ancestors: "'self', https://ohe.mn.gov , https://selfloan.mn.gov , https://getready.mn.gov , https://mngoestocollege.mn.gov"
     child-src: ''
     font-src: ''
     connect-src: ''
@@ -29,8 +29,8 @@ seckit_csrf:
 seckit_clickjacking:
   js_css_noscript: false
   noscript_message: 'Sorry, you need to enable JavaScript to visit this website.'
-  x_frame: '1'
-  x_frame_allow_from: ''
+  x_frame: '0'
+  x_frame_allow_from: "https://ohe.mn.gov\r\nhttps://selfloan.mn.gov\r\nhttps://getready.mn.gov\r\nhttps://mngoestocollege.mn.gov"
 seckit_ssl:
   hsts: true
   hsts_subdomains: true
@@ -45,8 +45,8 @@ seckit_fp:
   feature_policy: false
   feature_policy_policy: ''
 seckit_various:
-  from_origin: false
-  from_origin_destination: same
+  from_origin: true
+  from_origin_destination: 'https://ohe.mn.gov, https://selfloan.mn.gov, https://getready.mn.gov, https://mngoestocollege.mn.gov'
   referrer_policy: true
   referrer_policy_policy: no-referrer-when-downgrade
   disable_autocomplete: false

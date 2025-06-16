@@ -946,8 +946,44 @@ $settings['simple_sitemap_engines.index_now.key'] = '3b1da7e6-0853-4b5e-ab71-b03
 // Drush and other CLI scripts do not use 'apache2handler', 'fpm-fcgi', 'cgi-fcgi', etc.
 // They use 'cli'.
 if (php_sapi_name() !== 'cli') {
+  // Define allowed origins for CORS based on environment
+  $allowed_cors_origins = [];
 
-  $current_host = $_SERVER['HTTP_HOST'] ?? '';
+  if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+    // Acquia Production/Dev/Test environments
+    $allowed_cors_origins[] = 'https://ohe.mn.gov'; // Allow self
+    $allowed_cors_origins[] = 'https://selfloan.mn.gov';
+    $allowed_cors_origins[] = 'https://getready.mn.gov';
+    $allowed_cors_origins[] = 'https://mngoestocollege.mn.gov';
+  } else {
+    // Local DDEV environment
+    $allowed_cors_origins[] = 'https://ohe.ddev.site'; // Allow self
+    $allowed_cors_origins[] = 'https://selfloan.ddev.site';
+    $allowed_cors_origins[] = 'https://getready.ddev.site';
+    $allowed_cors_origins[] = 'https://mngoestocollege.ddev.site';
+  }
+  // Get the origin of the incoming request
+  $request_origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+  // Check if the incoming origin is in our allowed list
+  if (in_array($request_origin, $allowed_cors_origins)) {
+    header("Access-Control-Allow-Origin: $request_origin");
+    header("Access-Control-Allow-Methods: GET, POST, OPTIONS"); // Add any other methods your AJAX uses (PUT, DELETE)
+    header("Access-Control-Allow-Credentials: true"); // Crucial if your AJAX requests send cookies (e.g., for authenticated users)
+    header("Access-Control-Max-Age: 86400"); // Cache preflight response for 24 hours
+  }
+
+  // Handle preflight OPTIONS requests
+  // Browsers send an OPTIONS request before certain cross-origin requests
+  // to check server permissions.
+  if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    // Ensure you list all headers your client-side AJAX might send
+    header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+    // Stop execution after sending the preflight response
+    exit();
+  }
+
+$current_host = $_SERVER['HTTP_HOST'] ?? '';
   $request_uri = $_SERVER['REQUEST_URI'] ?? '';
   $redirect_url = '';
   $redirect_needed = FALSE;

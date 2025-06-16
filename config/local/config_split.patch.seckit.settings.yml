@@ -1,0 +1,13 @@
+adding:
+  seckit_xss:
+    csp:
+      frame-ancestors: "'self', https://ohe.ddev.site , https://selfloan.ddev.site , https://getready.ddev.site , https://mngoestocollege.ddev.site"
+  seckit_various:
+    from_origin_destination: 'https://ohe.ddev.site, https://selfloan.ddev.site, https://getready.ddev.site, https://mngoestocollege.ddev.site'
+removing:
+  seckit_xss:
+    csp:
+      frame-ancestors: "'self',https://ohe.mn.gov, https://selfloan.mn.gov, https://getready.mn.gov, https://mngoestocollege.mn.gov"
+  seckit_various:
+    from_origin_destination: "'self', https://ohe.mn.gov, https://selfloan.mn.gov, https://getready.mn.gov, https://mngoestocollege.mn.gov"
+
