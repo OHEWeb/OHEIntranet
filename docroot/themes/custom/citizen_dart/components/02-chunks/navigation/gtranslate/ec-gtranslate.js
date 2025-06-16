@@ -12,15 +12,17 @@
         const translateLabel = translateToggle.querySelector('.label--desk');
         const translateContent = translateContainer.querySelector('.gtranslate_wrapper');
         let translatePicked = translateContainer.querySelector('.gt-current-lang');
-        translateLabel.textContent = translatePicked.textContent;
+        if (translatePicked) {
+          translateLabel.textContent = translatePicked.textContent;
+        }
 
         // If the user clicks anywhere in the translate menu, update the toggle.
         // They may not be clicking a language, in which case: no harm done.
         translateContent.addEventListener("click", () => {
-          // const translateToggle = translateContainer.querySelector('.gtranslate-toggle');
-          // const translateLabel = translateToggle.querySelector('.label--desk');
-          let translatePicked = translateContainer.querySelector('.gt-current-lang');
-          translateLabel.textContent = translatePicked.textContent;
+          translatePicked = translateContainer.querySelector('.gt-current-lang');
+          if (translatePicked) {
+            translateLabel.textContent = translatePicked.textContent;
+          }
         });
 
         // Make sure keyboard users (or particularly voracious clickers) can
