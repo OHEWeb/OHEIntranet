@@ -14,7 +14,7 @@ seckit_xss:
     img-src: ''
     media-src: ''
     frame-src: ''
-    frame-ancestors: "ohe.mn.gov, selfloan.mn.gov, getready.mn.gov, mngoestocollege.mn.gov"
+    frame-ancestors: 'ohe.mn.gov, selfloan.mn.gov, getready.mn.gov, mngoestocollege.mn.gov'
     child-src: ''
     font-src: ''
     connect-src: ''
