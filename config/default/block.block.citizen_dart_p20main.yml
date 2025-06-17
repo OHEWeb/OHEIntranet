@@ -22,4 +22,4 @@ visibility:
   request_path:
     id: request_path
     negate: false
-    pages: "/p-20\r\n/p-20/*"
+    pages: "/p20\r\n/p20/*"

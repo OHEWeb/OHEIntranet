@@ -22,4 +22,4 @@ visibility:
   request_path:
     id: request_path
     negate: true
-    pages: "/get-ready\r\n/get-ready/*\r\n/mngoestocollege\r\n/mngoestocollege/*\r\n/p-20\r\n/p-20/*\r\n/selfloan\r\n/selfloan/*"
+    pages: "/get-ready\r\n/get-ready/*\r\n/mngoestocollege\r\n/mngoestocollege/*\r\n/p20\r\n/p20/*\r\n/selfloan\r\n/selfloan/*"
