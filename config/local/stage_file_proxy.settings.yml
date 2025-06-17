@@ -1,5 +1,5 @@
 hotlink: false
-origin: 'https://ohewebsitestage.prod.acquia-sites.com'
+origin: 'https://ohe.mn.gov'
 origin_dir: sites/default/files
 proxy_headers: ''
 use_imagecache_root: false
