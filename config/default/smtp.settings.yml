@@ -13,7 +13,7 @@ smtp_from: OHE-web-no-reply@state.mn.us
 smtp_fromname: 'MN Department of Higher Education'
 smtp_client_hostname: state.mn.us
 smtp_client_helo: ''
-smtp_allowhtml: false
+smtp_allowhtml: true
 smtp_test_address: ''
 smtp_reroute_address: ''
 smtp_debugging: false
