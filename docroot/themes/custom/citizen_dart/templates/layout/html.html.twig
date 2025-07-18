@@ -72,6 +72,17 @@
 		{% endblock %}
 	</head>
 	<body {{ attributes.addClass(body_classes) }}>
+  {% if micrositeTID == '81' %}
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src=https://www.googletagmanager.com/ns.html?id=GTM-5H68XBZ3
+                      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+  {% else %}
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K7QRCG3C"
+                      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+  {% endif %}
 		<div class="overflow-guard">
 			{{ page_top }}
 			{{ page }}
@@ -82,16 +93,5 @@
 		</div>
 		<css-placeholder token="{{ placeholder_token|raw }}">
 		<js-bottom-placeholder token="{{ placeholder_token|raw }}">
-    {% if micrositeTID == '81' %}
-        <!-- Google Tag Manager (noscript) -->
-        <noscript><iframe src=https://www.googletagmanager.com/ns.html?id=GTM-5H68XBZ3
-        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-        <!-- End Google Tag Manager (noscript) -->
-      {% else %}
-        <!-- Google Tag Manager (noscript) -->
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K7QRCG3C"
-        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-        <!-- End Google Tag Manager (noscript) -->
-      {% endif %}
 	</body>
 </html>
