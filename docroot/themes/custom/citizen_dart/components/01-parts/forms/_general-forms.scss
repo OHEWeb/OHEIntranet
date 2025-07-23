@@ -409,9 +409,10 @@ fieldset {
 
     .password-reset {
       position: absolute;
-      top: 12px;
-      right: 0;
-      font-size: 2rem;
+      top: 1px;
+      right: 1px;
+      font-size: 1.75rem;
+      font-weight: $regular;
     }
 
     .show-password {

@@ -101,6 +101,9 @@ if (file_exists('/var/www/site-php')) {
  * @endcode
  */
 $databases = [];
+if (file_exists(__DIR__ . '/settings.ddev.php')) {
+  include __DIR__ . '/settings.ddev.php';
+}
 
 /**
  * Customizing database settings.
@@ -268,7 +271,7 @@ $databases = [];
  * directory in the public files path. The setting below allows you to set
  * its location.
  */
- $settings['config_sync_directory'] = '../config/default';
+$settings['config_sync_directory'] = '../config/default';
 
 /**
  * Settings:
@@ -725,8 +728,25 @@ $settings['update_free_access'] = FALSE;
 /**
  * Load services definition file.
  */
-$settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+  $settings['file_temp_path'] = '/tmp';
 
+  switch ($_ENV['AH_SITE_ENVIRONMENT']) {
+    case 'prod':
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+      break;
+    case 'dev':
+    case 'stage':
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.dev.yml';
+      break;
+    default:
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+      break;
+
+  }
+} else {
+  $settings['container_yamls'][] = DRUPAL_ROOT . '/sites/ddev.services.yml';
+}
 /**
  * Override the default service container class.
  *
@@ -931,19 +951,169 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
   // LOCAL
   $config['config_split.config_split.local']['status'] = TRUE;
 
-  // Automatically generated include for settings managed by ddev.
-  $ddev_settings = __DIR__ . '/settings.ddev.php';
-  if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
-    require $ddev_settings;
-  }
-
 }
 
-if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] !== 'https') {
-  $redirect = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-  header('HTTP/1.1 301 Moved Permanently');
-  header('Location: ' . $redirect);
-  exit();
+// Simple Sitemap Key
+$settings['simple_sitemap_engines.index_now.key'] = '3b1da7e6-0853-4b5e-ab71-b033290ac633';
+
+// --- START: Enforce non-www and HTTPS ---
+// This block should come very early in settings.php.
+
+// Check if PHP is running in a web server environment.
+// Drush and other CLI scripts do not use 'apache2handler', 'fpm-fcgi', 'cgi-fcgi', etc.
+// They use 'cli'.
+if (php_sapi_name() !== 'cli') {
+  // Define allowed origins for CORS based on environment
+  $allowed_cors_origins = [];
+
+  if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+    // Acquia Production
+    $allowed_cors_origins[] = 'https://ohe.mn.gov'; // Allow self
+    $allowed_cors_origins[] = 'https://selfloan.mn.gov';
+    $allowed_cors_origins[] = 'https://getready.mn.gov';
+    $allowed_cors_origins[] = 'https://mngoestocollege.mn.gov';
+  } else {
+    // Local DDEV environment
+    $allowed_cors_origins[] = 'https://ohe.ddev.site'; // Allow self
+    $allowed_cors_origins[] = 'https://selfloan.ddev.site';
+    $allowed_cors_origins[] = 'https://getready.ddev.site';
+    $allowed_cors_origins[] = 'https://mngoestocollege.ddev.site';
+  }
+  // Get the origin of the incoming request
+  $request_origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+  // Check if the incoming origin is in our allowed list
+  if (in_array($request_origin, $allowed_cors_origins)) {
+    header("Access-Control-Allow-Origin: $request_origin");
+    header("Access-Control-Allow-Methods: GET, POST, OPTIONS"); // Add any other methods your AJAX uses (PUT, DELETE)
+    header("Access-Control-Allow-Credentials: true"); // Crucial if your AJAX requests send cookies (e.g., for authenticated users)
+    header("Access-Control-Max-Age: 86400"); // Cache preflight response for 24 hours
+  }
+
+  // Handle preflight OPTIONS requests
+  // Browsers send an OPTIONS request before certain cross-origin requests
+  // to check server permissions.
+  if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    // Ensure you list all headers your client-side AJAX might send
+    header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+    // Stop execution after sending the preflight response
+    exit();
+  }
+
+$current_host = $_SERVER['HTTP_HOST'] ?? '';
+  $request_uri = $_SERVER['REQUEST_URI'] ?? '';
+  $redirect_url = '';
+  $redirect_needed = FALSE;
+
+  // Define domains that should be exempt from www/HTTPS enforcement.
+  $exempt_domains = [
+    'ohe.ddev.site', // Your DDEV domain
+    'selfloan.ddev.site',
+    'getready.ddev.site',
+    'mngoestocollege.ddev.site',
+  ];
+
+  // Check if the current host is an exempted domain.
+  $is_exempt_domain = in_array($current_host, $exempt_domains);
+
+  // Also check for Acquia environments that might not need this redirect
+  $is_acquia_dev_or_test = (isset($_ENV['AH_SITE_ENVIRONMENT']) && in_array($_ENV['AH_SITE_ENVIRONMENT'], ['dev', 'test', 'ra', 'ua']));
+
+  // Only apply the www/HTTPS enforcement if not an exempt domain and not an Acquia dev/test environment
+  if (!$is_exempt_domain && !$is_acquia_dev_or_test) {
+
+    // Determine the protocol based on X-Forwarded-Proto for load-balanced environments
+    $is_https = (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+
+    // 1. Check for www. and remove it
+    if (strpos($current_host, 'www.') === 0) {
+      $bare_domain = substr($current_host, 4);
+      // Always aim for HTTPS in the redirect URL if www is present
+      $redirect_url = 'https://' . $bare_domain . $request_uri;
+      $redirect_needed = TRUE;
+      // Important: Update current_host here so subsequent checks in this block use the bare domain.
+      $current_host = $bare_domain;
+    }
+
+    // 2. Enforce HTTPS if not already done by www check
+    if (!$is_https) {
+      $redirect_url = empty($redirect_url) ? 'https://' . $current_host . $request_uri : $redirect_url;
+      $redirect_needed = TRUE;
+    }
+
+    if ($redirect_needed) {
+      header('HTTP/1.1 301 Moved Permanently');
+      header('Location: ' . $redirect_url);
+      exit(); // Stop execution immediately after redirect
+    }
+  }
+} // End of php_sapi_name() !== 'cli' check
+
+// Subdomain redirects
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$uri = $_SERVER['REQUEST_URI'] ?? '';
+
+if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
+  $primary_domain = 'ohe.mn.gov';
+  $subdomain_map = [
+    'selfloan.mn.gov' => '/selfloan',
+    'getready.mn.gov' => '/get-ready',
+    'mngoestocollege.mn.gov' => '/mngoestocollege',
+  ];
+} else {
+  // local/DDEV environment.
+  $primary_domain = 'ohe.ddev.site';
+  $subdomain_map = [
+    'selfloan.ddev.site' => '/selfloan',
+    'getready.ddev.site' => '/get-ready',
+    'mngoestocollege.ddev.site' => '/mngoestocollege',
+  ];
+}
+
+$protocol = 'https://';
+$normalized_uri = $uri === '' || $uri === '/index.php' ? '/' : $uri;
+//$intent_cookie = 'subdomain_visited';
+
+// 1. On the primary domain and visiting a subdomain path → redirect to subdomain
+if ($host === $primary_domain) {
+  foreach ($subdomain_map as $sub_host => $sub_path) {
+    if (str_starts_with($normalized_uri, $sub_path)) {
+      if (php_sapi_name() !== 'cli') {
+        header("Location: $protocol$sub_host$normalized_uri", true, 301);
+        exit;
+      }
+    }
+  }
+}
+
+// 2. On a subdomain
+if (array_key_exists($host, $subdomain_map)) {
+  $expected_path = $subdomain_map[$host];
+
+  // Set a cookie to indicate they've visited this subdomain
+//  setcookie($intent_cookie, '1', [
+//    'path' => '/',
+//    'httponly' => false,
+//    'secure' => true,
+//    'samesite' => 'Lax'
+//  ]);
+
+  // 2a. On root path `/` - SIMPLIFIED LOGIC HERE
+  if ($normalized_uri === '/') {
+    // Always redirect to the section landing if hitting the subdomain root
+    if (php_sapi_name() !== 'cli') {
+      header("Location: $protocol$host$expected_path", true, 302); // 302 for consistency or 301 if truly permanent
+      exit;
+    }
+  }
+
+  // 2b. On path not under expected → redirect to main domain and preserve path
+  if (!str_starts_with($normalized_uri, $expected_path)) {
+    if (php_sapi_name() !== 'cli') {
+      header("Location: $protocol$primary_domain$normalized_uri", true, 301);
+      exit;
+    }
+  }
 }
 
 require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/acquia-recommended.settings.php";
@@ -955,3 +1125,10 @@ require DRUPAL_ROOT . "/../vendor/acquia/drupal-recommended-settings/settings/ac
  *
  * @link https://docs.acquia.com/
  */
+
+// Automatically generated include for settings managed by ddev.
+
+$ddev_settings = __DIR__ . '/settings.ddev.php';
+if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
+  require $ddev_settings;
+}

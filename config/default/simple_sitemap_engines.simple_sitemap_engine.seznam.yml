@@ -1,0 +1,11 @@
+uuid: 5c919f0f-8b6e-4ab3-9eb4-14f9ae76e8ca
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: SFrpkTm9eV-a9yZurLBwkU8BkSu3Lj9WcNIPUx9W2Nc
+id: seznam
+label: Seznam
+url: null
+index_now_url: 'https://search.seznam.cz/indexnow?url=[url]&key=[key]'
+sitemap_variants: {  }

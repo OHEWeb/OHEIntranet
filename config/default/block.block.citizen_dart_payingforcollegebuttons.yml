@@ -11,7 +11,7 @@ dependencies:
 id: citizen_dart_payingforcollegebuttons
 theme: citizen_dart
 region: menublocks
-weight: -11
+weight: -13
 provider: null
 plugin: 'block_content:9bcfb358-89d4-42e7-b357-e4afe84f11a4'
 settings:

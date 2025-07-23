@@ -45,6 +45,7 @@
   {% if content.field_form_embed.0 %}
     {% set embedForm = content.field_form_embed.0['#context']['value']|raw %}
   {% endif %}
+  <a id="newsletter-modal"></a>
 	{% embed "@citizen_dart/custom/modal.twig"
 		with {
       modalIdentifier: content['#block_content'].id(),

@@ -33,7 +33,9 @@ function citizen_dart_preprocess_html(&$variables) {
       $variables['attributes']['class'][] = 'hide-section-menu';
     }
     if (!empty($node->field_microsite[0])) {
+      $variables['micrositeTID'] = $node->field_microsite[0]->target_id;
       $variables['attributes']['class'][] = 'microsite-' . $node->field_microsite[0]->target_id;
+
     }
   }
   // Get the mtime of the critical.css file for cache-busting.

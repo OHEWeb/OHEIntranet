@@ -115,26 +115,23 @@
       .node-support-book & {
         font-size: $smallerSize;
         &.menu-item--active-trail > a:not(.expander){
-          border-bottom: 1px solid $green;
+          text-decoration: underline;
+          text-decoration-color: $linkUnderline;
+          &:hover {
+            text-decoration-thickness: 2px;
+          }
         }
       }
 
       a {
+        @include hoverLine;
         color: $menuTop;
-        text-decoration: none;
         display: block;
-
-        &:hover,
-        &:focus {
-          color: $menuTopHover;
-          background: $sky;
-          text-decoration: underline;
-        }
 
         &.is-active {
           color: $menuTopActive;
           pointer-events: none;
-          border-bottom: 2px solid $green;
+          text-decoration: underline;
         }
 
         // Hide expander that menu--main.html.twig adds for use in the top menu.

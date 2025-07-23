@@ -10,9 +10,9 @@
   & > ul:not(.contextual-links) {
     @include listReset;
     @include safeFlex(row, nowrap, end, center);
-    gap: 2rem;
+    gap: $spaceXs;
     position: relative;
-    padding: 0 $siteMarginMobile;
+    padding: 0;
 
     > li {
       @include safeFlex(row, no-wrap, center, center);

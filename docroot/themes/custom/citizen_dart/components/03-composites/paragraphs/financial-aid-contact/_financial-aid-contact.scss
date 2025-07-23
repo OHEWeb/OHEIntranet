@@ -1,0 +1,16 @@
+/* ===============
+  FINANCIAL AID CONTACT WIDGET
+================= */
+
+@use '../../../00-base' as *;
+
+.paragraph--type--financial-aid-contact {
+
+  .field-phone,
+  .field-toll-free,
+  .field-email {
+    a:hover {
+      @include gradientLightBlue;
+    }
+  }
+}

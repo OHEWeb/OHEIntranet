@@ -1,0 +1,26 @@
+# Local development services.
+#
+# To activate this feature, follow the instructions at the top of the
+# 'example.settings.local.php' file, which sits next to this file.
+parameters:
+  # Toggles the super user access policy. If your website has at least one user
+  # with the Administrator role, it is advised to set this to false. This allows
+  # you to make user 1 a regular user, strengthening the security of your site.
+  security.enable_super_user: true
+  session.storage.options:
+    # Set the SameSite cookie attribute: 'None', 'Lax', or 'Strict'. If set,
+    # this value will override the server value. See
+    # https://www.php.net/manual/en/session.security.ini.php for more
+    # information.
+    # @default no value
+    cookie_samesite: Lax
+    # Set for Domain Access
+    cookie_domain: '.ddev.site'
+  http.response.debug_cacheability_headers: false
+  twig.config:
+    debug: true
+    cache: false
+    auto_reload: true
+services:
+  cache.backend.null:
+    class: Drupal\Core\Cache\NullBackendFactory

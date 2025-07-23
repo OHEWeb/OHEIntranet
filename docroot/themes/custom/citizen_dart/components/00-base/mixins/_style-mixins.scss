@@ -269,12 +269,12 @@
 }
 
 @mixin hoverLine($width: $hoverLineWidth) {
-  border-bottom: $width solid transparent;
   text-decoration: none;
   &:hover,
   &:active {
-    border-bottom: $width solid $linkUnderline;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: $width;
+    text-decoration-color: $linkUnderline;
   }
 }
 
@@ -353,14 +353,14 @@
   }
 }
 
-@mixin sideRule($direction: "left", $padding: $spaceMdlg) {
+@mixin sideRule($direction: "left", $padding: $spaceMdlg, $color: $borderRuleAlt) {
   display: block;
   @if $direction == "left" {
-    border-left: 1px solid $borderRuleAlt;
+    border-left: 1px solid $color;
     padding-left: $padding;
   }
   @if $direction == "right" {
-    border-right: 1px solid $borderRuleAlt;
+    border-right: 1px solid $color;
     padding-right: $padding;
   }
 }

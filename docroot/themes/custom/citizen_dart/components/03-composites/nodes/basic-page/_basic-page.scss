@@ -26,6 +26,10 @@
     font-size: $biggerSize;
     line-height: 1.5;
     max-width: 100%;
+
+    @include contentStop {
+      font-size: $biggestSize;
+    }
   }
 
   nav.section-menu {

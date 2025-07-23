@@ -10,9 +10,10 @@ stackable: false
 no_patching: false
 storage: folder
 folder: ../config/prod
-module: {  }
+module:
+  shield: 0
 theme: {  }
 complete_list:
   - search_api.server.searchstax
-partial_list:
   - system.performance
+partial_list: {  }

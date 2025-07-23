@@ -166,7 +166,7 @@ third_party_settings:
                 settings:
                   view_mode: default
                 third_party_settings: {  }
-            weight: 0
+            weight: 1
             additional: {  }
           07d56b62-ff2a-4fda-b132-d06958745f2a:
             uuid: 07d56b62-ff2a-4fda-b132-d06958745f2a
@@ -185,7 +185,27 @@ third_party_settings:
                 settings:
                   view_mode: default
                 third_party_settings: {  }
-            weight: 1
+            weight: 2
+            additional: {  }
+          f645166e-fa1e-40bf-af6f-16b96c282d78:
+            uuid: f645166e-fa1e-40bf-af6f-16b96c282d78
+            region: content
+            configuration:
+              id: 'field_block:node:report:nid'
+              label: ID
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: number_integer
+                label: hidden
+                settings:
+                  thousand_separator: ''
+                  prefix_suffix: false
+                third_party_settings: {  }
+            weight: 0
             additional: {  }
         third_party_settings: {  }
 id: node.report.default

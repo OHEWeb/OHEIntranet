@@ -24,7 +24,9 @@
   .field-apply a {
     @include button;
     @include buttonPseudos;
-    margin-bottom: 0;
+    & {
+      margin-bottom: 0;
+    }
   }
 }
 
@@ -49,7 +51,7 @@
       }
     }
 
-    h4 {
+    h2 {
       color: $infoText;
       display: block;
       font-family: $bodyFont;
@@ -74,6 +76,10 @@
     margin-bottom: $spaceXxs;
   }
 
+  .block-field-scholarship-link a {
+    word-break: break-word;
+  }
+
   .layout__region--third {
     align-self: center;
 
@@ -82,6 +88,9 @@
       color: $infoText;
       font-weight: $heavy;
       padding-left: 28px;
+      a:hover {
+        @include gradientLightBlue;
+      }
     }
 
     .block-field-address {
@@ -154,12 +163,22 @@
   .layout__region--sixth,
   .layout__region--seventh {
     color: $infoText;
+
+    a:hover {
+      @include gradientLightBlue;
+    }
   }
 
   .layout__region--sixth {
+    @include desk {
+      columns: 2;
+    }
     .block-field {
       font-size: $captionSize;
       margin-bottom: $spaceXxs;
+    }
+    .block-field-website {
+      break-after: column;
     }
   }
 
@@ -167,24 +186,14 @@
     .block-field {
       margin-bottom: $spaceXxs;
     }
+    a:hover {
+      @include gradientLightBlue;
+    }
   }
 
   .layout--twocol-staggered .layout__region--second.layout--staggered-quarter-region {
     @include safeFlexSize(0, 0, 96px);
     align-self: center;
-  }
-
-  .layout--twocol-staggered-container {
-
-    @include desk {
-      columns: 2;
-
-      .block-field-phone,
-      .block-field-toll-free,
-      .block-field-website {
-        break-before: avoid;
-      }
-    }
   }
 
   .block-field-financial-aid,
@@ -241,6 +250,7 @@
       }
       a {
         @include arrowLink;
+        background: none;
       }
     }
   }

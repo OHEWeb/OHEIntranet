@@ -63,3 +63,11 @@
     margin-bottom: $spaceLg;
   }
 }
+
+/* MAIN NEWS LIST
+------------------- */
+.news.main-news {
+  .views-row:not(:last-child) {
+    margin-bottom: $spaceLg;
+  }
+}

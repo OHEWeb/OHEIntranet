@@ -9,7 +9,7 @@
 
   .layout--side {
     .field-primary-attachment {
-      
+
     }
   }
 
@@ -17,6 +17,16 @@
     font-family: $bodyFont;
     font-size: 4.5rem;
     text-transform: none;
+  }
+
+  .block-nid {
+    max-width: $contentStop;
+    @include auto;
+
+    @include desk {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
   }
 
   // In order to make the file link look like a button that also contains the
@@ -34,6 +44,10 @@
         margin: 0;
         padding: $buttonPadding;
         padding-left: calc($spaceSm + 22px);
+        text-decoration: none;
+        &:hover {
+          text-decoration: none;
+        }
         &:before {
           top: auto;
           left: 22px;
@@ -42,9 +56,4 @@
     }
   }
 
-  h1.page-title {
-    font-family: $bodyFont;
-    font-size: $h2Lg;
-    text-transform: none;
-  }
 }

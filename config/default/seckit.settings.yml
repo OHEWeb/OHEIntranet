@@ -1,0 +1,52 @@
+_core:
+  default_config_hash: zzgpgFFYVnDh4Bu8k2ZNyNtoVeOOmmjTKvv41SWyRXo
+seckit_xss:
+  csp:
+    checkbox: true
+    vendor-prefix:
+      x: false
+      webkit: false
+    report-only: false
+    default-src: ''
+    script-src: ''
+    object-src: ''
+    style-src: ''
+    img-src: ''
+    media-src: ''
+    frame-src: ''
+    frame-ancestors: 'https://ohe.mn.gov https://selfloan.mn.gov https://getready.mn.gov https://mngoestocollege.mn.gov'
+    child-src: ''
+    font-src: ''
+    connect-src: ''
+    report-uri: /report-csp-violation
+    upgrade-req: false
+    policy-uri: ''
+  x_xss:
+    select: 0
+seckit_csrf:
+  origin: false
+  origin_whitelist: ''
+seckit_clickjacking:
+  js_css_noscript: false
+  noscript_message: 'Sorry, you need to enable JavaScript to visit this website.'
+  x_frame: '0'
+  x_frame_allow_from: "https://ohe.mn.gov\r\nhttps://selfloan.mn.gov\r\nhttps://getready.mn.gov\r\nhttps://mngoestocollege.mn.gov"
+seckit_ssl:
+  hsts: true
+  hsts_subdomains: true
+  hsts_max_age: 1000
+  hsts_preload: false
+seckit_ct:
+  expect_ct: false
+  max_age: 86400
+  report_uri: ''
+  enforce: false
+seckit_fp:
+  feature_policy: false
+  feature_policy_policy: ''
+seckit_various:
+  from_origin: true
+  from_origin_destination: 'https://ohe.mn.gov, https://selfloan.mn.gov, https://getready.mn.gov, https://mngoestocollege.mn.gov'
+  referrer_policy: true
+  referrer_policy_policy: no-referrer-when-downgrade
+  disable_autocomplete: false

@@ -39,6 +39,7 @@ $x-heavy: 900;
 -------------------- */
 $baseSize: 2rem;
 $biggerSize: 2.25rem;
+$biggestSize: 2.5rem;
 $smallerSize: 1.75rem;
 $tinySize: 1.5rem;
 $descriptiveSize: 1.75rem;
@@ -49,12 +50,13 @@ $formInputSize: 1.75rem;
 $button: 1.75rem;
 $menuSubhead: 1.5rem;
 $menuSublink: 1.75rem;
-$socialIcons: 4rem;
+$socialIcons: 40px;
 $captionSize: 1.75rem;
 $homeIntroSizeSm: 7rem;
 $homeIntroSize: 9rem;
 $statSize: 9rem;
 $breadSize: 1.75rem;
+$heroMaxSize: 10rem;
 
 //h1 sizes
 $h1Sm: 4.5rem;
@@ -122,6 +124,7 @@ $h6Sm: 2rem;
 @mixin heading3 {
   @include headerGlobals;
   font-size: $h3Sm;
+  line-height: 1.5;
 
   @include tab {
     font-size: $h3Mid;

@@ -68,9 +68,6 @@
     &:before {
       rotate: -45deg;
     }
-    &:after {
-      background-color: $buttonBackHover;
-    }
   }
 
   &:active {
@@ -105,32 +102,38 @@
 // that wants to have the arrow appearing after it should add this mixin after
 // button().
 @mixin buttonPseudos {
-  padding-right: 9rem;
-  &:before {
-    @include transition(rotate, .3s, ease);
-    content: '';
-    background: no-repeat center center / 13px 13px url('../images/elements/arrow-right-navy.svg');
-    display: block;
-    height: 100%;
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 47px;
-    z-index: 2;
-  }
+  &,
+  &.ext {
+    padding-right: 9rem;
+    &:before {
+      @include transition(rotate, .3s, ease);
+      content: '';
+      background: no-repeat center center / 13px 13px url('../images/elements/arrow-right-navy.svg');
+      display: block;
+      height: 100%;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 47px;
+      z-index: 2;
+    }
 
-  &:after {
-    @include transition(background-color, .3s, ease);
-    content: '';
-    background: $buttonPseudoBack;
-    border-left: 1px solid $buttonPseudoBack;
-    border-radius: 0 4px 4px 0;
-    display: block;
-    height: 100%;
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 47px;
+    &:after {
+      @include transition(background-color, .3s, ease);
+      content: '';
+      background: $buttonPseudoBack;
+      border-left: 1px solid $buttonPseudoBack;
+      border-radius: 0 4px 4px 0;
+      display: block;
+      height: 100%;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 47px;
+    }
+    &:hover:after {
+      background-color: $buttonBackHover;
+    }
   }
 }
 
@@ -169,13 +172,16 @@
 
 @mixin outlineButtonPseudos($outlineColor: $buttonOutline) {
   @include buttonPseudos;
-  &:after {
-    background-color: $buttonBackHover;
-  }
-  &:hover,
-  &:focus {
+  &,
+  &.ext {
     &:after {
-      background-color: $outlineColor;
+      background-color: $buttonBackHover;
+    }
+    &:hover,
+    &:focus {
+      &:after {
+        background-color: $outlineColor;
+      }
     }
   }
 }
@@ -239,15 +245,17 @@
 
 @mixin sliderPager {
   @include buttonPseudos;
-  background: none;
-  bottom: auto;
-  cursor: pointer;
-  height: 100%;
-  overflow: hidden;
-  padding-right: 0;
-  top: 50%;
-  width: 50px;
-  z-index: 1;
+  & {
+    background: none;
+    bottom: auto;
+    cursor: pointer;
+    height: 100%;
+    overflow: hidden;
+    padding-right: 0;
+    top: 50%;
+    width: 50px;
+    z-index: 1;
+  }
 
   &:before,
   &:after {

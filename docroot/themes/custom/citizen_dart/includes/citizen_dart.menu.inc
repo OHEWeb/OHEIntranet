@@ -37,9 +37,18 @@ function citizen_dart_preprocess_menu(&$variables) {
         }
       }
       if ($remove_home) {
+        $expected_home_url = 'https://ohe.mn.gov';
+
         foreach ($variables['items'] as $item_key => $menu_item) {
-          if ($menu_item['url']->getRouteName() === '<front>') {
-            unset($variables['items'][$item_key]);
+          if (isset($menu_item['url']) && ($menu_item['url'] instanceof \Drupal\Core\Url)) {
+
+           $menu_item_absolute_url = $menu_item['url']->setAbsolute()->toString();
+            $normalized_menu_url = rtrim($menu_item_absolute_url, '/');
+            $normalized_expected_url = rtrim($expected_home_url, '/');
+
+            if ($normalized_menu_url === $normalized_expected_url) {
+              unset($variables['items'][$item_key]);
+            }
           }
         }
       }
@@ -67,5 +76,22 @@ function _menu_item_classes_recursive(array &$items) {
     if ($item['url']->toString() === \Drupal::request()->getRequestUri()) {
       $item['link_classes'][] = 'is-active';
     }
+  }
+}
+
+/**
+ * Implements template_preprocess_tb_megamenu().
+ *
+ * We override all megamenus to have the same ID ("tbm-main") in
+ * @see templates/modules/tb-megamenu.html.twig
+ * So we need to update the drupalSettings to make sure tbm-main is "registered"
+ * with configuration variables. The only config it actually cares about in this
+ * specific array is the "arrows" setting.
+ */
+function citizen_dart_preprocess_tb_megamenu(&$variables) {
+  if (!isset($variables['#attached']['drupalSettings']['TBMegaMenu']['tbm-main'])) {
+    $variables['#attached']['drupalSettings']['TBMegaMenu']['tbm-main'] = [
+      'arrows' => $variables['block_config']['auto-arrow'],
+    ];
   }
 }

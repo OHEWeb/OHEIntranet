@@ -5,7 +5,7 @@
 
 .block.block-menu-button {
   margin-bottom: $spaceSm;
-  a{
+  a {
     width: 100%;
     max-width: 400px;
   }
@@ -28,6 +28,12 @@
     text-align: left;
     text-transform: none;
 
+    &.ext {
+      &:after {
+        content: none;
+      }
+    }
+
     .block-description {
       display: inline-block;
       font-family: $bodyFont;
@@ -36,8 +42,9 @@
 
     .field-additional-text {
       font-weight: $regular;
+      font-size: $menuSubhead;
       font-style: italic;
-      margin-top: $spaceXxs;
+      margin-top: $spaceXxxs;
     }
     .button-arrow {
       @include transAll(.3s);

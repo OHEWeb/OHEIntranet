@@ -30,7 +30,7 @@
       border-right: 0;
       //adjust for microsites with different header heights
       //SELF
-      .microsite-81 & {
+      .microsite-81 &,.microsite-76 & {
         @include contentStop {
           .tbm-link.level-1 {
               padding-top: 5.75rem;
@@ -127,7 +127,7 @@
 
     //level 2 links (parents and solos)
     .tbm-link.level-2 {
-      color: $tbmmTopLink;
+      color: $tbmmTopLink !important;
       text-decoration: none;
       font-family: $header;
       font-size: $menuSubhead;
@@ -345,7 +345,13 @@
       border: 0;
       height: 40px;
       margin-bottom: 0;
+      overflow: hidden;
+      position: relative;
       width: 40px;
+      .tbm-button-text {
+        position: absolute;
+        left: 100vw;
+      }
       .tbm-button-container {
         height: 17px;
         width: 24px;

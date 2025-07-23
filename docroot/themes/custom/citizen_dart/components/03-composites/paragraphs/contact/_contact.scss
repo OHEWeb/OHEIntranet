@@ -23,7 +23,7 @@
     .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
     .widget-section > .layout--twocol-section--25-75 > .layout__region--first &,
     .widget-section > .layout--twocol-section--67-33 > .layout__region--second &,
-    .widget-section > .layout--twocol-section--33-67 > .layout__region--first & { 
+    .widget-section > .layout--twocol-section--33-67 > .layout__region--first & {
       margin-bottom: $spaceLg;
     }
   }
@@ -85,10 +85,22 @@
     font-size: 1.75rem;
   }
 
+  .field-phone,
+  .field-toll-free,
+  .field-email {
+    a:hover {
+      @include gradientLightBlue;
+    }
+  }
+
+  .field-email a {
+    word-break: break-all;
+  }
+
   a {
     @include desk {
       .widget-section > .layout--twocol-section--75-25 > .layout__region--second &,
-      .widget-section > .layout--twocol-section--25-75 > .layout__region--first & { 
+      .widget-section > .layout--twocol-section--25-75 > .layout__region--first & {
         word-break: break-all;
       }
     }

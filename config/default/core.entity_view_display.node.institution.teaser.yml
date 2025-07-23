@@ -23,6 +23,7 @@ dependencies:
     - field.field.node.institution.field_include_in_fa_forms
     - field.field.node.institution.field_is_title_iv
     - field.field.node.institution.field_iseek_code
+    - field.field.node.institution.field_licensed_career_school
     - field.field.node.institution.field_licensor
     - field.field.node.institution.field_list_widget
     - field.field.node.institution.field_logo
@@ -31,6 +32,7 @@ dependencies:
     - field.field.node.institution.field_ohe_license
     - field.field.node.institution.field_online_only
     - field.field.node.institution.field_phone
+    - field.field.node.institution.field_registered_college
     - field.field.node.institution.field_sara
     - field.field.node.institution.field_scholarship
     - field.field.node.institution.field_scholarship_link
@@ -126,12 +128,14 @@ hidden:
   field_include_in_fa_forms: true
   field_is_title_iv: true
   field_iseek_code: true
+  field_licensed_career_school: true
   field_licensor: true
   field_list_widget: true
   field_meta_description: true
   field_net_price: true
   field_ohe_license: true
   field_phone: true
+  field_registered_college: true
   field_sara: true
   field_scholarship: true
   field_scholarship_link: true
@@ -143,4 +147,5 @@ hidden:
   field_website: true
   langcode: true
   links: true
+  search_api_attachments: true
   search_api_excerpt: true

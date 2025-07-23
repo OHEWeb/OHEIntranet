@@ -41,7 +41,19 @@ elements: |-
     '#type': select
     '#title': 'Select Aid Program'
     '#options':
-      _none: Select
+      'Aspiring Teachers of Color Scholarship': 'Aspiring Teachers of Color Scholarship'
+      'Fostering Independence Grant': 'Fostering Independence Grant'
+      'Get Ready Student Success Scholarship': 'Get Ready Student Success Scholarship'
+      'ID grant': 'ID grant'
+      'MN Dream Act': 'MN Dream Act'
+      'MN Future Together Grant': 'MN Future Together Grant'
+      'MN Indian Scholarship': 'MN Indian Scholarship'
+      'North Star Promise Scholarship Program': 'North Star Promise Scholarship Program'
+      'Postsecondary Child Care Grant': 'Postsecondary Child Care Grant'
+      'State Grant': 'State Grant'
+      'State Work Study': 'State Work Study'
+      'Student Teachers in Shortage Areas Grant': 'Student Teachers in Shortage Areas Grant'
+      'Underrepresented Student Teacher Grant': 'Underrepresented Student Teacher Grant'
   amount:
     '#type': number
     '#title': Amount
@@ -231,7 +243,9 @@ access:
     users: {  }
     permissions: {  }
   view_own:
-    roles: {  }
+    roles:
+      - anonymous
+      - authenticated
     users: {  }
     permissions: {  }
   update_own:
@@ -263,5 +277,13 @@ handlers:
     status: true
     conditions: {  }
     weight: null
-    settings: {  }
+    settings:
+      id: save_and_print
+      handler_id: null
+      label: 'Save and Print (PDF)'
+      notes: ''
+      status: true
+      conditions: {  }
+      weight: null
+      settings: {  }
 variants: {  }

@@ -1022,7 +1022,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "{% if attachment_title %}\r\n{{ attachment_title }}\r\n{% elseif field_data_type %}\r\n{{ field_data_type }}\r\n{% endif %}"
+            text: "{% if attachment_title %}\r\n{{ attachment_title }}\r\n{% endif %}\r\n{% if field_data_type %}\r\n<div class=\"data-type\">{{ field_data_type }}</div>\r\n{% endif %}"
             make_link: false
             path: ''
             absolute: false
@@ -1153,7 +1153,7 @@ display:
               field_program:
                 plugin_id: default
                 advanced:
-                  placeholder_text: 'Select option(s)'
+                  placeholder_text: 'Select program(s)'
                   collapsible: false
                   collapsible_disable_automatic_open: false
                   is_secondary: false
@@ -1163,7 +1163,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values: '- Any -|Select report(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -1174,7 +1174,7 @@ display:
                 advanced:
                   sort_options: false
                   rewrite:
-                    filter_rewrite_values: '- Any -|Select option(s)'
+                    filter_rewrite_values: '- Any -|Select topic(s)'
                     filter_rewrite_values_key: false
                   collapsible: false
                   collapsible_disable_automatic_open: false
@@ -1240,7 +1240,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: search_api_fulltext
-          operator: and
+          operator: or
           value: ''
           group: 1
           exposed: true
@@ -1279,7 +1279,7 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          parse_mode: terms
+          parse_mode: phrase
           min_length: null
           fields:
             - attachment_2_title

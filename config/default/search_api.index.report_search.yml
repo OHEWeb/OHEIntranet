@@ -10,6 +10,7 @@ dependencies:
     - field.storage.node.field_related_attachments
     - field.storage.node.field_report_type
     - field.storage.node.field_topic
+    - search_api.server.local
   module:
     - media
     - node
@@ -361,4 +362,4 @@ options:
   delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
-server: null
+server: local

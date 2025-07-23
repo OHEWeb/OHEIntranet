@@ -22,5 +22,6 @@ theme: {  }
 complete_list:
   - search_api.server.searchstax
 partial_list:
+  - seckit.settings
   - system.logging
   - system.performance

@@ -16,6 +16,10 @@
     @include tab {
       margin-bottom: $spaceSm;
     }
+
+    @include multicolumnAny("parent") {
+      font-size: $h5Lg;
+    }
   }
 
   .field-text-plain {
@@ -31,7 +35,7 @@
   }
 
   .views-form-wrapper {
-    @include safeFlex(row, wrap, start, start);
+    @include safeFlex(row, wrap, start, end);
     gap: $spaceXs;
     .form-item,
     .form-actions {
@@ -39,6 +43,7 @@
     }
     @include tab {
       .form-item {
+        margin-bottom: 0;
         width: 48%;
       }
     }
@@ -66,6 +71,13 @@
           width: 26.1%;
         }
       }
+    }
+  }
+
+  .field-link {
+    margin-top: $spaceXs;
+    @include tab {
+      margin-top: $spaceSm;
     }
   }
 }

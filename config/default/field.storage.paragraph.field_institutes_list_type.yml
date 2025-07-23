@@ -30,6 +30,12 @@ settings:
       value: self
       label: SELF
     -
+      value: licensed_career_schools
+      label: 'Licensed Career Schools'
+    -
+      value: registered_colleges
+      label: 'Registered Colleges'
+    -
       value: closed
       label: Closed
   allowed_values_function: ''

@@ -36,6 +36,10 @@
       }
       @include contentStop {
         grid-template-columns: $textMax auto;
+
+        .field-long-text {
+            font-size: $biggestSize;
+        }
       }
     }
   }
@@ -50,6 +54,11 @@
 
   .block-title {
     grid-area: title;
+
+    @include contentStop {
+      font-size: $heroMaxSize;
+      line-height: 1;
+    }
   }
 
   .block-field.block-body {

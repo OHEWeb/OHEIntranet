@@ -54,9 +54,35 @@
 			<meta name="msapplication-TileColor" content="#da532c">
 			<meta name="msapplication-config" content="/themes/custom/citizen_dart/images/favicons/browserconfig.xml">
 			<meta name="theme-color" content="#ffffff">
+      {% if micrositeTID == '81' %}
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore})(window,document,'script','dataLayer','GTM-5H68XBZ3');</script>
+        <!-- End Google Tag Manager -->
+      {% else %}
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore})(window,document,'script','dataLayer','GTM-K7QRCG3C');</script>
+        <!-- End Google Tag Manager -->
+      {% endif %}
 		{% endblock %}
 	</head>
 	<body {{ attributes.addClass(body_classes) }}>
+  {% if micrositeTID == '81' %}
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src=https://www.googletagmanager.com/ns.html?id=GTM-5H68XBZ3
+                      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+  {% else %}
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K7QRCG3C"
+                      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+  {% endif %}
 		<div class="overflow-guard">
 			{{ page_top }}
 			{{ page }}

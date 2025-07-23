@@ -7,4 +7,16 @@
 .view.institutes {
   @include auto;
   max-width: $textMax;
+
+  .views-form-wrapper {
+    margin-bottom: $spaceSm;
+    .form-item-title {
+      @include desk {
+        width: 48%;
+      }
+    }
+    .form-actions {
+      width: auto;
+    }
+  }
 }
