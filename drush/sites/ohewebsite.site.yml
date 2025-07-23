@@ -1,0 +1,69 @@
+# Application 'ohewebsite', environment 'dev'.
+dev:
+  root: /var/www/html/docroot
+  ac-site: ohewebsite
+  ac-env: dev
+  ac-realm: prod
+  uri: ohewebsitedev.prod.acquia-sites.com
+  host: ohewebsitedev.ssh.prod.acquia-sites.com
+  user: ohewebsite.dev
+  paths:
+    drush-script: drush
+
+
+# Application 'ohewebsite', environment 'ode161'.
+ode161:
+  root: /var/www/html/ohewebsite.ode11/docroot
+  ac-site: ohewebsite
+  ac-env: ode161
+  ac-realm: prod
+  uri: ohewebsiteode161.prod.acquia-sites.com
+  ode11.livedev:
+    parent: '@ohewebsite.ode161'
+    root: /mnt/gfs/ohewebsite.ode11/livedev/docroot
+  host: ohewebsiteode161.ssh.prod.acquia-sites.com
+  user: ohewebsite.ode161
+  paths:
+    drush-script: drush
+
+ode211:
+  root: /var/www/html/ohewebsite.ode11/docroot
+  ac-site: ohewebsite
+  ac-env: ode211
+  ac-realm: prod
+  uri: ohewebsiteode211.prod.acquia-sites.com
+  ode11.livedev:
+    parent: '@ohewebsite.ode211'
+    root: /mnt/gfs/ohewebsite.ode11/livedev/docroot
+  host: ohewebsiteode211.ssh.prod.acquia-sites.com
+  user: ohewebsite.ode211
+  paths:
+    drush-script: drush
+
+
+# Application 'ohewebsite', environment 'prod'.
+prod:
+  root: /var/www/html/docroot
+  ac-site: ohewebsite
+  ac-env: prod
+  ac-realm: prod
+  uri: ohewebsiteprod.prod.acquia-sites.com
+  host: ohewebsiteprod.ssh.prod.acquia-sites.com
+  user: ohewebsite.prod
+  paths:
+    drush-script: drush
+
+
+# Application 'ohewebsite', environment 'stage'.
+stage:
+  root: /var/www/html/docroot
+  ac-site: ohewebsite
+  ac-env: stage
+  ac-realm: prod
+  uri: ohewebsitestage.prod.acquia-sites.com
+  host: ohewebsitestage.ssh.prod.acquia-sites.com
+  user: ohewebsite.stage
+  paths:
+    drush-script: drush
+
+
