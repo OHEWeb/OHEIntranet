@@ -1,0 +1,320 @@
+id: self_institution
+label: Self Institutions
+migration_group: ecm
+migration_tags:
+  - nodes
+  - institutions
+migration_dependencies:
+  required: { }
+#    - files
+#    - layout_paras
+  optional:
+    - financial_aid_contacts
+    - student_records_contacts
+includes:
+  - cm_defaults
+  - csv_defaults
+  - node_process
+source:
+  plugin: csv
+  path: 'modules/custom/citizen_migrate/source_data/institution_v6_selfmissingonly.csv'
+  ids:
+    - InstitutionID
+  log_data: true
+destination:
+  plugin: entity:node
+  default_bundle: institution
+process:
+  validate:
+    plugin: skip_on_empty
+    source: InstitutionID
+    method: row
+  moderation_state:
+    plugin: default_value
+    default_value: published
+  revision_uid:
+    plugin: migration_lookup
+    migration: users
+    source: user_id
+  uid:
+    plugin: default_value
+    default_value: 1
+  title: InstitutionName
+  field_type:
+    -
+      plugin: callback
+      callable: trim
+      source: InstitutionType
+    -
+      plugin: skip_on_value
+      value:
+        - 'Unknown'
+        - 'NULL'
+        - ''
+      method: process
+    -
+      plugin: static_map
+      map:
+        Public: public
+        PrivateNonprofit: private_non_profit
+        PrivateFor-profit: private_for_profit
+        TribalCollege: tribal_college
+        CareerSchool: career_school
+
+  field_award_levels:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      method: process
+      source: DLI_DegreeLevelID
+    -
+      plugin: explode
+      delimiter: '","'
+    -
+      plugin: str_replace
+      search: '"'
+      replace: ''
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: static_map
+      default_value: 0
+      map:
+        5: 26 # Diploma/certificate
+        6: 31 # Associate degree
+        7: 36 # Bachelor degree
+        8: 41 # Post-Baccaulaureate
+        9: 41 # Masters degree
+        11: 41 # Doctors requirements
+        12: 41 # Doctors degree - Professional
+  #      14: 0 # Cooperative degree with another institution
+        15: 496 # Professional development courses/CEU
+        16: 496 # Short-Term Training
+
+  field_area_study:
+    -
+      plugin: explode
+      source: PNI_CIPProgramTitle
+      delimiter: '","'
+    -
+      plugin: str_replace
+      search: '"'
+      replace: ''
+    -
+      plugin: callback
+      callable: trim
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      method: process
+    -
+      plugin: citizen_area_of_study
+  field_address/langcode:
+    plugin: default_value
+    default_value: en
+  field_address/country_code:
+    plugin: default_value
+    default_value: US
+  field_address/administrative_area:
+    - plugin: callback
+      callable: trim
+      source: State
+    -
+      plugin: skip_on_value
+      value:
+        - 'NULL'
+        - ''
+      method: process
+  field_address/locality:
+    - plugin: callback
+      callable: trim
+      source: City
+    -
+      plugin: skip_on_value
+      value:
+        - 'NULL'
+        - ''
+      method: process
+  field_address/dependent_locality: ''
+  field_address/postal_code:
+    - plugin: callback
+      callable: trim
+      source: Zipcode
+    -
+      plugin: skip_on_value
+      value:
+        - 'NULL'
+        - ''
+      method: process
+  field_address/sorting_code: ''
+  field_address/address_line1:
+    - plugin: callback
+      callable: trim
+      source: Address
+    -
+      plugin: skip_on_value
+      value:
+        - 'NULL'
+        - ''
+      method: process
+  field_address/address_line2: ''
+  field_address/address_line3: ''
+  field_address/organization: ''
+  field_address/given_name: ''
+  field_address/additional_name: ''
+  field_address/family_name: ''
+  field_phone:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      source: Phone
+      method: process
+    -
+      plugin: citizen_phone_format
+
+  field_toll_free:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      source: TollFree
+      method: process
+    -
+      plugin: citizen_phone_format
+  field_website/uri:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      method: process
+      source: Website
+    -
+      plugin: citizen_uri_format
+
+  field_campus:
+    plugin: skip_on_value
+    value: 'NULL'
+    source: InstCampus
+    method: process
+  field_county: CountyNumber
+  field_closed_date:
+    -
+      plugin: skip_on_value
+      source: DateClosedInactive
+      value: 'NULL'
+      method: process
+    -
+      plugin: format_date
+      from_format: 'n/j/Y'
+      to_format: 'Y-m-d'
+  field_ohe_license: OHELicensed
+  field_fice_code:
+    plugin: skip_on_value
+    value: 'NULL'
+    source: FederalSchoolCode
+    method: process
+  field_is_title_iv: TitleIVEligible
+  field_licensor: InstLicenseBody
+  field_online_only: OnlineOnly
+  field_has_online_courses: OnlineCourses
+  field_sara: SARA
+  field_child_care: ChildCare
+  field_self_loan: SELF
+  field_evening_weekend: EveningWeekendCourses
+  field_iseek_code:
+    plugin: skip_on_value
+    value: 'NULL'
+    source: iseek_url_inst_code
+    method: process
+  field_college_navigator/uri:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      source: CollegeNavigator_URL
+      method: process
+    -
+      plugin: citizen_uri_format
+  financial_aid_contact_para:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      source: FAC_ID
+      method: process
+    -
+      plugin: migration_lookup
+      migration: financial_aid_contacts
+  field_financial_aid:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      source: FAC_ID
+      method: process
+    -
+      plugin: sub_process
+      source:
+        - '@financial_aid_contact_para'
+      process:
+        target_id: '0'
+        target_revision_id: '1'
+  field_include_in_fa_forms:
+    plugin: static_map
+    source: FederalSchoolCode
+    map:
+      '': 0
+    default_value: TRUE
+  student_record_contact_para:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      source: SR_StudentRecordsID
+      method: process
+    -
+      plugin: migration_lookup
+      migration: student_records_contacts
+  field_student_records:
+    -
+      plugin: skip_on_value
+      value: 'NULL'
+      source: SR_StudentRecordsID
+      method: process
+    -
+      plugin: sub_process
+      source:
+        - '@student_record_contact_para'
+      process:
+        target_id: '0'
+        target_revision_id: '1'
+#  body: Comment
+#  field_list_widget: ''
+#  field_logo: ''
+#  field_image: ''
+#  field_meta_description: ''
+#  field_apply: ''
+#  field_net_price: ''
+#  field_president_contact: ''
+#  field_scholarship: ''
+#  field_scholarship_link: ''
+#  field_gi_bill_compatible: GIBill
+#  field_misp: MISP
+#  field_itr: ITR
+#  field_deed: DEED
+#  field_gmnitcp: GMNITCP
+#  field_accrediting: InstAccrediting
+#  field_work_study: WorkStudy
+#  field_state_grant: StateGrant
+#  field_ser_category: InstCategorySER
+#  field_simon_category: InstCategorySIMON_Enroll
+#  field_sleds_category: SLEDS_INST_CATEGORY
+#  field_ipeds: IPEDS
+#  field_parent_ind: ParentInd
+#  field_association: InstAssn
+#  field_vendor_number: VendorNumber
+#  field_swift_number: SwiftVendorNumber
+#  field_ohe_code: OHECode
+#  field_ope_id: OPEID
+#  field_unit: UNITID
+#  field_is_active: ActiveInactive
+#  field_active_date: DateOpenActive
+#  field_system: InstSystem
+#  field_fax: FAX
+#  field_degree_names: ''
+#  field_level: InstLevel

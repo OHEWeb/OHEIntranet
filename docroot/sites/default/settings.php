@@ -740,7 +740,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
       $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.dev.yml';
       break;
     default:
-      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.dev.yml';
       break;
 
   }
@@ -944,6 +944,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
       // CDEs should have $_ENV['AH_SITE_ENVIRONMENT'] set
       // So they will get the Dev split as the default
       $config['config_split.config_split.dev']['status'] = TRUE;
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.dev.yml';
       break;
 
   }
