@@ -740,7 +740,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
       $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.dev.yml';
       break;
     default:
-      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
+      $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.dev.yml';
       break;
 
   }
