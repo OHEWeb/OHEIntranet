@@ -47,7 +47,7 @@ prod:
   ac-site: ohewebsite
   ac-env: prod
   ac-realm: prod
-  uri: ohewebsiteprod.prod.acquia-sites.com
+  uri: ohe.mn.gov
   host: ohewebsiteprod.ssh.prod.acquia-sites.com
   user: ohewebsite.prod
   paths:
