@@ -1,4 +1,6 @@
-cache:
+_core:
+  default_config_hash: u3ke1FkzpUpgU3IXRRgv2LZeTrleOMXiCFb7qrpnJgw
+  cache:
   page:
     max_age: 10800
 css:
@@ -13,5 +15,3 @@ js:
   preprocess: true
   gzip: true
 stale_file_threshold: 2592000
-_core:
-  default_config_hash: u3ke1FkzpUpgU3IXRRgv2LZeTrleOMXiCFb7qrpnJgw
