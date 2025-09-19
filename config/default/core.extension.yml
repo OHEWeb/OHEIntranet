@@ -1,7 +1,6 @@
 _core:
   default_config_hash: R4IF-ClDHXxblLcG0L7MgsLvfBIMAvi_skumNFQwkDc
 module:
-  acquia_purge: 0
   addanother: 0
   address: 0
   admin_toolbar: 0
@@ -91,11 +90,6 @@ module:
   path_alias: 0
   pathologic: 0
   phpass: 0
-  purge: 0
-  purge_processor_cron: 0
-  purge_processor_lateruntime: 0
-  purge_queuer_coretags: 0
-  purge_ui: 0
   redirect: 0
   responsive_image: 0
   responsive_preview: 0

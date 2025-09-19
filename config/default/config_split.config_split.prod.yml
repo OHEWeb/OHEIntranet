@@ -11,6 +11,12 @@ no_patching: false
 storage: folder
 folder: ../config/prod
 module:
+  acquia_purge: 0
+  purge: 0
+  purge_processor_cron: 0
+  purge_processor_lateruntime: 0
+  purge_queuer_coretags: 0
+  purge_ui: 0
   shield: 0
 theme: {  }
 complete_list:
