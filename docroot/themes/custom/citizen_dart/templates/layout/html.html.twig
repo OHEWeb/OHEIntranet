@@ -54,7 +54,7 @@
         <meta name="msapplication-TileColor" content="#da532c">
         <meta name="msapplication-config" content="/themes/custom/citizen_dart/images/favicons/browserconfig.xml">
         <meta name="theme-color" content="#ffffff">
-        {% if not logged_in %}
+        {% if is_production and not logged_in %}
         {% if micrositeTID == '81' %}
         <!-- Google Tag Manager -->
         <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -77,7 +77,7 @@
       {% endblock %}
 </head>
 <body {{ attributes.addClass(body_classes) }}>
-{% if not logged_in %}
+{% if is_production and not logged_in %}
   {% if micrositeTID == '81' %}
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src=https://www.googletagmanager.com/ns.html?id=GTM-5H68XBZ3

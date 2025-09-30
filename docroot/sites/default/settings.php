@@ -934,6 +934,7 @@ if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
   switch ($_ENV['AH_SITE_ENVIRONMENT']) {
     case 'prod':
       $config['config_split.config_split.prod']['status'] = TRUE;
+      $config['system.performance']['environment'] = 'production';
       break;
 
     case 'stage':

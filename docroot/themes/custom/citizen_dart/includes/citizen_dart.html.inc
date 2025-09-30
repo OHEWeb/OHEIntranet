@@ -40,6 +40,13 @@ function citizen_dart_preprocess_html(&$variables) {
   }
   // Get the mtime of the critical.css file for cache-busting.
   $variables['critical_css_mtime'] = filemtime(DRUPAL_ROOT . '/themes/custom/citizen_dart/dist/critical.css');
+
+  // Set production env for GTM loading on prod only in html.html.twig
+  $config = \Drupal::config('system.performance');
+
+  // Set a variable in the Twig template if the environment is production.
+  $variables['is_production'] = ($config->get('environment') === 'production');
+
 }
 
 /**
