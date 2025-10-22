@@ -1,0 +1,222 @@
+{
+    "id": "default",
+    "viewports": [
+        {
+            "label": "citizen_dart: Desk",
+            "height": 900,
+            "width": 896
+        },
+        {
+            "label": "citizen_dart: Large Desk",
+            "height": 900,
+            "width": 1320
+        },
+        {
+            "label": "citizen_dart: Mobile",
+            "height": 900,
+            "width": 300
+        },
+        {
+            "label": "citizen_dart: Tablet",
+            "height": 900,
+            "width": 496
+        }
+    ],
+    "scenarioDefaults": {
+        "delay": 500,
+        "misMatchThreshold": 0.25,
+        "requireSameDimensions": true
+    },
+    "scenarios": [
+        {
+            "label": "menu:main::Grants & Scholarships",
+            "url": "http://ohe.ddev.site",
+            "referenceUrl": "https://ohe.mn.gov"
+        },
+        {
+            "label": "node:bios:Example Bio",
+            "url": "http://ohe.ddev.site/node/41",
+            "referenceUrl": "https://ohe.mn.gov/node/41"
+        },
+        {
+            "label": "node:event:Example event",
+            "url": "http://ohe.ddev.site/node/336",
+            "referenceUrl": "https://ohe.mn.gov/node/336"
+        },
+        {
+            "label": "node:event:FAFSA 101",
+            "url": "http://ohe.ddev.site/node/5351",
+            "referenceUrl": "https://ohe.mn.gov/node/5351"
+        },
+        {
+            "label": "node:event:Is College Worth It?",
+            "url": "http://ohe.ddev.site/node/5431",
+            "referenceUrl": "https://ohe.mn.gov/node/5431"
+        },
+        {
+            "label": "node:financial_program:Minnesota Agricultural Education Loan Repayment Program",
+            "url": "http://ohe.ddev.site/node/2431",
+            "referenceUrl": "https://ohe.mn.gov/node/2431"
+        },
+        {
+            "label": "node:financial_program:Minnesota Rural Veterinarian Loan Repayment Program",
+            "url": "http://ohe.ddev.site/node/2441",
+            "referenceUrl": "https://ohe.mn.gov/node/2441"
+        },
+        {
+            "label": "node:financial_program:Work Study",
+            "url": "http://ohe.ddev.site/node/2416",
+            "referenceUrl": "https://ohe.mn.gov/node/2416"
+        },
+        {
+            "label": "Home",
+            "url": "http://ohe.ddev.site/",
+            "referenceUrl": "https://ohe.mn.gov/"
+        },
+        {
+            "label": "node:grant:Dual Training Grant",
+            "url": "http://ohe.ddev.site/node/2456",
+            "referenceUrl": "https://ohe.mn.gov/node/2456"
+        },
+        {
+            "label": "node:grant:Intervention for College Attendance Program",
+            "url": "http://ohe.ddev.site/node/2411",
+            "referenceUrl": "https://ohe.mn.gov/node/2411"
+        },
+        {
+            "label": "node:grant:Spinal Cord Injury and Traumatic Brain Injury Research Grant Program",
+            "url": "http://ohe.ddev.site/node/2591",
+            "referenceUrl": "https://ohe.mn.gov/node/2591"
+        },
+        {
+            "label": "node:grant_scholarship:Grants for Students with Intellectual and Developmental Disabilities",
+            "url": "http://ohe.ddev.site/node/2366",
+            "referenceUrl": "https://ohe.mn.gov/node/2366"
+        },
+        {
+            "label": "node:grant_scholarship:Minnesota Student Teacher Grant",
+            "url": "http://ohe.ddev.site/node/2351",
+            "referenceUrl": "https://ohe.mn.gov/node/2351"
+        },
+        {
+            "label": "node:grant_scholarship:North Star Promise",
+            "url": "http://ohe.ddev.site/node/2121",
+            "referenceUrl": "https://ohe.mn.gov/node/2121"
+        },
+        {
+            "label": "node:institution:Ansgar College",
+            "url": "http://ohe.ddev.site/node/1724",
+            "referenceUrl": "https://ohe.mn.gov/node/1724"
+        },
+        {
+            "label": "node:institution:Chicago School of Professional Psychology",
+            "url": "http://ohe.ddev.site/node/3846",
+            "referenceUrl": "https://ohe.mn.gov/node/3846"
+        },
+        {
+            "label": "node:institution:Northwestern University (Chicago, IL)",
+            "url": "http://ohe.ddev.site/node/4606",
+            "referenceUrl": "https://ohe.mn.gov/node/4606"
+        },
+        {
+            "label": "menu:main:landing_page:Outreach & Professional Resources",
+            "url": "http://ohe.ddev.site/outreach-professional-resources",
+            "referenceUrl": "https://ohe.mn.gov/outreach-professional-resources"
+        },
+        {
+            "label": "menu:main:landing_page:Paying For College",
+            "url": "http://ohe.ddev.site/paying-college",
+            "referenceUrl": "https://ohe.mn.gov/paying-college"
+        },
+        {
+            "label": "menu:main:landing_page:Research, Data, & Reports",
+            "url": "http://ohe.ddev.site/research-data-reports",
+            "referenceUrl": "https://ohe.mn.gov/research-data-reports"
+        },
+        {
+            "label": "menu:main:landing_page:Student Resources",
+            "url": "http://ohe.ddev.site/student-resources",
+            "referenceUrl": "https://ohe.mn.gov/student-resources"
+        },
+        {
+            "label": "node:landing_page:Data and Reports",
+            "url": "http://ohe.ddev.site/node/2281",
+            "referenceUrl": "https://ohe.mn.gov/node/2281"
+        },
+        {
+            "label": "node:landing_page:For Educators",
+            "url": "http://ohe.ddev.site/node/2271",
+            "referenceUrl": "https://ohe.mn.gov/node/2271"
+        },
+        {
+            "label": "node:landing_page:Manage Your Loan",
+            "url": "http://ohe.ddev.site/node/3296",
+            "referenceUrl": "https://ohe.mn.gov/node/3296"
+        },
+        {
+            "label": "node:news:Empowering Futures: Apollo High School's CO2 Field Trip at SCSU",
+            "url": "http://ohe.ddev.site/node/3481",
+            "referenceUrl": "https://ohe.mn.gov/node/3481"
+        },
+        {
+            "label": "node:news:Get Ready Celebrates Scholars: Highlights from the Second Annual Student Success Scholarship Ceremony",
+            "url": "http://ohe.ddev.site/node/3461",
+            "referenceUrl": "https://ohe.mn.gov/node/3461"
+        },
+        {
+            "label": "node:news:Get Ready GEAR UP Minnesota Scholarships Support Student Success Across the State",
+            "url": "http://ohe.ddev.site/node/3446",
+            "referenceUrl": "https://ohe.mn.gov/node/3446"
+        },
+        {
+            "label": "node:page:Historical Financial Aid Documents",
+            "url": "http://ohe.ddev.site/node/3341",
+            "referenceUrl": "https://ohe.mn.gov/node/3341"
+        },
+        {
+            "label": "node:page:SELF Institutions",
+            "url": "http://ohe.ddev.site/node/661",
+            "referenceUrl": "https://ohe.mn.gov/node/661"
+        },
+        {
+            "label": "node:page:Schools Not Participating in State Grant On-Line Questionnaire System",
+            "url": "http://ohe.ddev.site/node/2731",
+            "referenceUrl": "https://ohe.mn.gov/node/2731"
+        },
+        {
+            "label": "node:report:Minnesota State Grant Data",
+            "url": "http://ohe.ddev.site/node/3016",
+            "referenceUrl": "https://ohe.mn.gov/node/3016"
+        },
+        {
+            "label": "node:report:Minnesota Teacher Shortage Loan Repayment Program Legislative Report",
+            "url": "http://ohe.ddev.site/node/3251",
+            "referenceUrl": "https://ohe.mn.gov/node/3251"
+        },
+        {
+            "label": "node:report:Undergraduate Financial Aid",
+            "url": "http://ohe.ddev.site/node/2981",
+            "referenceUrl": "https://ohe.mn.gov/node/2981"
+        }
+    ],
+    "paths": {
+        "bitmaps_reference": "backstop_data/bitmaps_reference",
+        "bitmaps_test": "backstop_data/bitmaps_test",
+        "engine_scripts": "backstop_data/engine_scripts",
+        "html_report": "backstop_data/html_report_default/",
+        "ci_report": "backstop_data/ci_report_default/"
+    },
+    "report": [
+        "browser"
+    ],
+    "engine": "puppeteer",
+    "engineOptions": {
+        "args": [
+            "--no-sandbox"
+        ]
+    },
+    "asyncCaptureLimit": 5,
+    "asyncCompareLimit": 50,
+    "debug": false,
+    "debugWindow": false
+}
