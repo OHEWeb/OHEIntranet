@@ -2,7 +2,7 @@ _core:
   default_config_hash: CcTvq9NJh4YY_ZOjrq8rE1874HTyr-m5aQKrr3D9zwI
 extraction_method: solr_extractor
 cache_backend: search_api_attachments.cache_keyvalue
-cache_file_scheme: private
+cache_file_scheme: public
 tika_extractor_configuration:
   java_path: java
   tika_path: ''

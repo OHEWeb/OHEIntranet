@@ -128,6 +128,8 @@ oauth_keys/
 *.sql
 *.sql.gz
 
+# Ignore Backstop Data files.
+/tests/backstop/backstop_data/
 
 # Ignore DDEV files
 -.ddev/.ddev-docker-compose-full.yaml

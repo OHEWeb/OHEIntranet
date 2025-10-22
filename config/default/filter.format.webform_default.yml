@@ -1,10 +1,13 @@
-uuid: 9f34d23a-e279-4840-a860-ce2ce063f394
+uuid: null
 langcode: en
 status: true
 dependencies:
-  module:
-    - webform
+  enforced:
+    module:
+      - webform
 name: 'Webform (Default) - DO NOT EDIT'
 format: webform_default
 weight: 100
+roles:
+  - authenticated
 filters: {  }
