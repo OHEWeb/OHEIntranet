@@ -4,6 +4,17 @@
  */
 
 (function (Drupal, drupalSettings, jQuery) {
+
+  function parseAmountToCents(input) {
+    const s = String(input ?? '').replace(/[^0-9.\-]/g, '').trim();
+    if (s === '' || s === '-' || s === '.' || s === '-.') return 0;
+    const neg = s.startsWith('-') ? -1 : 1;
+    const [wholeRaw, fracRaw = ''] = s.replace(/^\-/, '').split('.');
+    const whole = parseInt(wholeRaw || '0', 10);
+    const frac = parseInt((fracRaw + '00').slice(0, 2), 10);
+    return neg * (whole * 100 + frac);
+  }
+
   Drupal.behaviors.citizenForms = {
     attach: function (context, settings) {
       // Clear and hide or show the student data form fields on page load.
@@ -225,28 +236,18 @@
 
                 if (studentDataJson && mainAmountField) {
                   const studentData = JSON.parse(studentDataJson.value || '[]');
-                  const totalAmount = studentData.reduce((sum, student) => {
-                    return sum + (parseFloat(student.student_amount) || 0);
-                  }, 0);
+                  const totalCents = studentData.reduce(
+                    (sum, s) => sum + parseAmountToCents(s.student_amount),
+                    0
+                  );
+                  const mainCents = parseAmountToCents(mainAmountField.value || 0);
+                  const amountMismatchInput = document.getElementById('amount-mismatch-action');
 
-                  const mainAmount = parseFloat(mainAmountField.value || 0);
-
-                  let amountMismatchInput = document.getElementById('amount-mismatch-action');
-
-                  if (studentData.length === 0 || totalAmount !== mainAmount) {
-                    // Clear the save-and-print-action input.
+                  if (studentData.length === 0 || totalCents !== mainCents) {
                     saveAndPrintInput.value = '';
-
-                    // Mark the amount mismatch.
-                    if (amountMismatchInput) {
-                      amountMismatchInput.value = '1';
-                    }
+                    if (amountMismatchInput) amountMismatchInput.value = '1';
                   } else {
-                    // Clear the amount mismatch marker.
-                    if (amountMismatchInput) {
-                      amountMismatchInput.value = '';
-                    }
-                    // Mark save-and-print-action for PDF download.
+                    if (amountMismatchInput) amountMismatchInput.value = '';
                     saveAndPrintInput.value = '1';
                   }
                 } else {
